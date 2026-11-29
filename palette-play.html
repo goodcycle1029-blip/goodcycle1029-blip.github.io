@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#120e0b">
+<meta name="description" content="PALETTE 선곡 14곡을 Suno에서 바로 듣는 바로가기 페이지. 홈 화면에 추가해 두고 한 번에 열어요.">
+<title>🎧 PALETTE 선곡</title>
+
+<!-- 홈 화면에 추가했을 때 깔끔하게 보이도록 -->
+<meta name="application-name" content="PALETTE 선곡">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PALETTE 선곡">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest-palette-play.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-palette-192.png">
+<link rel="apple-touch-icon" href="./icon-palette-192.png">
+<link rel="canonical" href="https://goodcycle1029-blip.github.io/palette-play.html">
+<meta property="og:type" content="music.playlist">
+<meta property="og:title" content="🎧 PALETTE 선곡">
+<meta property="og:description" content="14곡 · 가족 노래 제외. 한 번 누르면 Suno에서 바로 재생돼요.">
+<meta property="og:url" content="https://goodcycle1029-blip.github.io/palette-play.html">
+<meta property="og:site_name" content="PALETTE">
+<style>
+  *,*::before,*::after{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;
+    min-height:100dvh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:calc(24px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(120% 70% at 50% 0%, rgba(198,120,58,.26) 0%, rgba(18,14,11,0) 62%),
+      radial-gradient(90% 55% at 80% 100%, rgba(126,86,178,.18) 0%, rgba(18,14,11,0) 60%),
+      #120e0b;
+    color:#fdf5e9;
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
+    text-align:center;
+    word-break:keep-all;
+    -webkit-text-size-adjust:100%;
+  }
+  main{width:100%;max-width:480px}
+  .badge{
+    display:inline-block;
+    margin:0 0 20px;
+    padding:8px 16px;
+    border:1px solid rgba(240,182,120,.34);
+    border-radius:999px;
+    background:rgba(240,182,120,.12);
+    color:#f7d7b4;
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:.02em;
+  }
+  h1{
+    margin:0 0 14px;
+    font-size:clamp(32px,9vw,44px);
+    line-height:1.28;
+    font-weight:800;
+    letter-spacing:-.02em;
+  }
+  .sub{
+    margin:0 0 clamp(34px,8vh,56px);
+    font-size:clamp(18px,5vw,22px);
+    font-weight:600;
+    color:#e7d9c7;
+  }
+  .go{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    width:100%;
+    min-height:92px;
+    padding:18px 22px;
+    border-radius:28px;
+    background:linear-gradient(180deg,#f6c58e 0%,#f0b678 52%,#e0a163 100%);
+    color:#23150a;
+    font-size:clamp(22px,6.4vw,28px);
+    font-weight:800;
+    letter-spacing:-.01em;
+    text-decoration:none;
+    box-shadow:0 20px 44px -22px rgba(240,182,120,.9), inset 0 1px 0 rgba(255,255,255,.45);
+    transition:transform .18s cubic-bezier(.22,.8,.28,1), box-shadow .18s ease;
+  }
+  .go:active{
+    transform:scale(.975);
+    box-shadow:0 10px 26px -20px rgba(240,182,120,.9), inset 0 1px 0 rgba(255,255,255,.35);
+  }
+  .go:focus-visible{outline:3px solid #ffcf9c;outline-offset:4px}
+  .guide{
+    margin:clamp(28px,6vh,44px) 0 0;
+    padding:16px 18px;
+    border:1px solid rgba(255,233,208,.13);
+    border-radius:18px;
+    background:rgba(255,233,208,.06);
+    color:#cbb9a6;
+    font-size:clamp(15px,4.2vw,17px);
+    font-weight:600;
+    line-height:1.6;
+  }
+  .tip{
+    margin:14px 0 0;
+    color:#8d7d6e;
+    font-size:14px;
+    line-height:1.55;
+  }
+  @media (prefers-reduced-motion:reduce){
+    .go{transition:none}
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="badge">Suno 플레이리스트</p>
+  <h1>🎧 PALETTE 선곡</h1>
+  <p class="sub">14곡 · 가족 노래 제외</p>
+
+  <a class="go" href="https://suno.com/playlist/825bee57-b76d-4f7a-89bc-b519dbf1b5a6" target="_blank" rel="noopener">▶️ Suno에서 바로 듣기</a>
+
+  <p class="guide">크롬 오른쪽 위 ⋮ → 홈 화면에 추가</p>
+  <p class="tip">앱으로 넘어가면 그대로 재생돼요. 뒤로 가면 이 화면으로 돌아옵니다.</p>
+</main>
+</body>
+</html>
