@@ -3405,7 +3405,7 @@
     h += '<p class="fine" style="margin:-2px 0 8px">' + esc(yt.handle || '@palette_kr') + ' · 유튜브 채널에서 직접 읽은 값 · ' + esc(yt.updated_at || '-') + ' 기준</p>';
     h += '<div class="yt-stats">';
     h += '<div class="yt-stat"><span class="n">' + esc(num(yt.subscribers)) + '</span><span class="l">구독자</span></div>';
-    h += '<div class="yt-stat"><span class="n">' + esc(num(yt.videos_public != null ? yt.videos_public : yt.shorts_public)) + '</span><span class="l">공개 영상(쇼츠)</span></div>';
+    h += '<div class="yt-stat"><span class="n">' + esc(num(yt.videos_public != null ? yt.videos_public : yt.shorts_public)) + '</span><span class="l">공개 영상</span></div>';
     h += '<div class="yt-stat"><span class="n">' + esc(num(yt.total_views)) + '</span><span class="l">쇼츠 합산 조회</span></div>';
     h += '</div>';
     var it = yt.items || [];
