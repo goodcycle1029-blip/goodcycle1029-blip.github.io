@@ -1,0 +1,99 @@
+{
+ "updated": "2026-11-30T15:00:28+00:00",
+ "checked": 10,
+ "alive": 10,
+ "rule_ok": 10,
+ "pipeline": "서울 1호기 /opt/gcu/sourcing_sd (매일 05:40 KST)",
+ "items": [
+  {
+   "id": "14188577",
+   "url": "https://www.superdelivery.com/p/r/pd_p/14188577/",
+   "http": 200,
+   "image": "○",
+   "online": "○",
+   "presale": "×",
+   "alive": true
+  },
+  {
+   "id": "12067780",
+   "url": "https://www.superdelivery.com/p/r/pd_p/12067780/",
+   "http": 200,
+   "image": "○",
+   "online": "○",
+   "presale": "×",
+   "alive": true
+  },
+  {
+   "id": "3345638",
+   "url": "https://www.superdelivery.com/p/r/pd_p/3345638/",
+   "http": 200,
+   "image": "○",
+   "online": "○",
+   "presale": "×",
+   "alive": true
+  },
+  {
+   "id": "3345575",
+   "url": "https://www.superdelivery.com/p/r/pd_p/3345575/",
+   "http": 200,
+   "image": "○",
+   "online": "○",
+   "presale": "×",
+   "alive": true
+  },
+  {
+   "id": "9202917",
+   "url": "https://www.superdelivery.com/p/r/pd_p/9202917/",
+   "http": 200,
+   "image": "○",
+   "online": "○",
+   "presale": "×",
+   "alive": true
+  },
+  {
+   "id": "11125438",
+   "url": "https://www.superdelivery.com/p/r/pd_p/11125438/",
+   "http": 200,
+   "image": "○",
+   "online": "○",
+   "presale": "×",
+   "alive": true
+  },
+  {
+   "id": "3581595",
+   "url": "https://www.superdelivery.com/p/r/pd_p/3581595/",
+   "http": 200,
+   "image": "○",
+   "online": "○",
+   "presale": "×",
+   "alive": true
+  },
+  {
+   "id": "6796003",
+   "url": "https://www.superdelivery.com/p/r/pd_p/6796003/",
+   "http": 200,
+   "image": "○",
+   "online": "○",
+   "presale": "×",
+   "alive": true
+  },
+  {
+   "id": "12067773",
+   "url": "https://www.superdelivery.com/p/r/pd_p/12067773/",
+   "http": 200,
+   "image": "○",
+   "online": "○",
+   "presale": "×",
+   "alive": true
+  },
+  {
+   "id": "14195121",
+   "url": "https://www.superdelivery.com/p/r/pd_p/14195121/",
+   "http": 200,
+   "image": "○",
+   "online": "○",
+   "presale": "×",
+   "alive": true
+  }
+ ]
+}
