@@ -2,7 +2,7 @@
   "id": "./company.html",
   "name": "굳사이클 본사 현황판",
   "short_name": "굳사이클 본사",
-  "description": "마켓별 수량, 직원별 지금 하는 일, 막힌 곳을 폰에서 한눈에 보는 굳사이클 AI 컴퍼니 본사 현황판.",
+  "description": "오늘 주문·4대 마켓 판매중·나미와 서버 3대 상태·지금 확인할 일만 한 화면에 보는 굳사이클 AI 컴퍼니 본사 현황판.",
   "lang": "ko",
   "start_url": "./company.html",
   "scope": "./",
@@ -11,13 +11,34 @@
   "background_color": "#0a0f1c",
   "theme_color": "#0a0f1c",
   "icons": [
-    { "src": "./icon-company-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "./icon-company-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+    {
+      "src": "./icon-company-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-company-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
   ],
   "shortcuts": [
-    { "name": "📋 대표님 종합 현황", "short_name": "종합", "url": "./company.html#p6" },
-    { "name": "📊 실시간 현황", "short_name": "현황", "url": "./company.html#p0" },
-    { "name": "🧭 조직도", "short_name": "조직도", "url": "./company.html#p1" },
-    { "name": "🚨 비상 대처", "short_name": "비상", "url": "./company.html#p4" }
+    {
+      "name": "📌 한눈에",
+      "short_name": "한눈에",
+      "url": "./company.html#p0"
+    },
+    {
+      "name": "🔎 자세히",
+      "short_name": "자세히",
+      "url": "./company.html#p1"
+    },
+    {
+      "name": "🛠 시키기·매뉴얼",
+      "short_name": "매뉴얼",
+      "url": "./company.html#p2"
+    }
   ]
 }
