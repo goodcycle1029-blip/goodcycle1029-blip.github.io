@@ -356,6 +356,24 @@ def _sig(product, market) -> tuple:
     return (str(product or "")[:14], str(market or ""))
 
 
+_MONEY_PAT = re.compile(r"\s*\(\s*[₩]?\s*[\d,]{3,}\s*원\s*\)|[₩]?\s*[\d,]{3,}\s*원")
+_ID_PAT = re.compile(r"\b(?:PJP|EL|CJ)\d{6,}\b|\bJ\d{6}\b")
+
+
+def _public_text(s: str) -> str:
+    """공개 화면에 나가면 안 되는 값을 지운다 — 결제·원가 금액(예: "8,565원")과 송장·사서함 번호.
+
+    비공개 파일(`company_site_state/orders_progress.json`)의 summary·note에 금액이나 송장번호를
+    적어 두어도 현황판(status.json)에는 올라가지 않게 여기서 한 번 더 막는다(2026-12-04).
+    """
+    out = _ID_PAT.sub("", str(s or ""))
+    out = _MONEY_PAT.sub("", out)
+    out = re.sub(r"\(\s*\)", "", out)
+    out = re.sub(r"\s*·\s*·", " ·", out)
+    out = re.sub(r"\s*—\s*$", "", out)
+    return re.sub(r"  +", " ", out).strip()
+
+
 def _step(no: int, state: str, at: str = "", note: str = "") -> dict:
     return {"no": no, "label": STAGE_NAMES[no - 1], "state": state, "at": at, "note": note}
 
@@ -431,6 +449,11 @@ def _entry(product, market, market_key, received, steps: dict, extra: dict) -> d
     if not nxt:
         pend = next((s for s in order_steps if s["state"] in ("hold", "now", "wait")), None)
         nxt = (f"{pend['label']} — {pend.get('note')}" if pend and pend.get("note") else (pend["label"] if pend else ""))
+    # 공개 화면에 나가는 글은 금액·송장번호를 지운 뒤 넣는다(비공개 파일에 적혀 있어도 막힌다)
+    summary = _public_text(summary)
+    nxt = _public_text(nxt)
+    order_steps = [dict(s, note=_public_text(s.get("note") or s.get("note", "")))
+                   if s.get("note") else s for s in order_steps]
     return {
         "product": product, "market": market, "market_key": market_key,
         "received": received, "state": state, "state_label": STATE_LABEL.get(state, ""),
