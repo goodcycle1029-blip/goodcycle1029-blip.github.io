@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1113">
+<title>재팬마트박스 · 굿사이클 로고 시안 68종</title>
+<meta name="description" content="재팬마트박스 · 굿사이클 로고 시안 68종 모바일 갤러리">
+<meta property="og:title" content="재팬마트박스 · 굿사이클 로고 시안 68종">
+<meta property="og:description" content="마음에 드는 로고를 골라 번호를 복사해 보내 주세요.">
+<meta property="og:image" content="https://goodcycle1029-blip.github.io/logos/cover.jpg">
+<meta property="og:type" content="website">
+<link rel="apple-touch-icon" href="img/thumb/GC-01.jpg">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:#0b1113;color:#f2f0ea;
+  font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+  font-size:17px;line-height:1.45;-webkit-text-size-adjust:100%;
+  padding-bottom:calc(150px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px}
+header{padding:26px 0 14px;text-align:center;background:
+  radial-gradient(120% 90% at 50% -20%,rgba(216,178,106,.20),rgba(11,17,19,0) 62%)}
+.eyebrow{font-size:11px;letter-spacing:.28em;color:#c9a463;margin:0 0 10px;font-weight:700}
+h1{margin:0;font-size:23px;line-height:1.35;font-weight:800;letter-spacing:-.02em;color:#fff}
+h1 em{font-style:normal;color:#e6c68a}
+.lead{margin:12px auto 0;max-width:520px;font-size:14.5px;color:#a9b3ad;line-height:1.6}
+.lead b{color:#e6c68a;font-weight:700}
+
+nav.tabs{
+  position:sticky;top:0;z-index:30;
+  display:flex;gap:8px;justify-content:center;flex-wrap:wrap;
+  padding:10px 10px;background:rgba(11,17,19,.93);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(216,178,106,.18);
+}
+.tab{
+  appearance:none;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);
+  color:#dfe4df;font:inherit;font-size:15px;font-weight:700;
+  padding:9px 15px;border-radius:999px;min-height:42px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.tab b{font-size:12.5px;color:#9aa5a0;font-weight:700}
+.tab.on{background:#d8b26a;border-color:#d8b26a;color:#14100a}
+.tab.on b{color:#3a2d13}
+
+h2.sec{
+  font-size:14px;font-weight:700;color:#8f9b96;letter-spacing:.02em;
+  margin:26px 0 10px;padding-left:4px;
+  display:flex;align-items:center;gap:8px;
+}
+h2.sec::before{content:"";width:4px;height:15px;border-radius:2px;background:#d8b26a;display:block}
+.secn{font-size:12px;color:#6f7a75;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+
+.card{
+  background:#12191c;border:1px solid rgba(255,255,255,.08);border-radius:16px;
+  overflow:hidden;transition:border-color .15s,box-shadow .15s,transform .15s;
+}
+.card.sel{border-color:#d8b26a;box-shadow:0 0 0 2px rgba(216,178,106,.55),0 6px 22px rgba(216,178,106,.14)}
+.pic{
+  display:block;width:100%;padding:0;margin:0;border:0;background:#0e1416;
+  position:relative;cursor:zoom-in;line-height:0;aspect-ratio:1/1;
+}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.card .badge{
+  position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:50%;
+  background:#d8b26a;color:#14100a;font-size:17px;font-weight:900;line-height:30px;
+  text-align:center;display:none;box-shadow:0 2px 8px rgba(0,0,0,.45);
+}
+.card.sel .badge{display:block}
+.meta{display:flex;align-items:center;gap:6px;padding:8px 8px 9px 11px}
+.code{font-size:20px;font-weight:800;letter-spacing:-.01em;color:#f6f1e4;flex:1;line-height:1.1}
+.card.sel .code{color:#e6c68a}
+.pick{
+  appearance:none;border:1px solid rgba(216,178,106,.5);background:rgba(216,178,106,.10);
+  color:#e6c68a;font:inherit;font-size:13px;font-weight:800;cursor:pointer;
+  border-radius:10px;min-height:40px;padding:0 11px;
+  display:inline-flex;align-items:center;gap:4px;
+}
+.pick .tick{font-size:14px;font-weight:900}
+.card.sel .pick{background:#d8b26a;color:#14100a;border-color:#d8b26a}
+
+/* 하단 고정 바 */
+.bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:rgba(14,20,22,.97);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-top:1px solid rgba(216,178,106,.35);
+  box-shadow:0 -8px 26px rgba(0,0,0,.5);
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));
+}
+.bar-in{max-width:1180px;margin:0 auto}
+.selrow{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;min-height:22px}
+.selrow .lab{font-size:12.5px;font-weight:800;color:#c9a463;white-space:nowrap;letter-spacing:.04em}
+.seltext{
+  font-size:15px;font-weight:700;color:#f2f0ea;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:keep-all;
+}
+.seltext.none{color:#7d8781;font-weight:600}
+.btnrow{display:flex;gap:8px}
+.copy{
+  flex:1;appearance:none;border:0;border-radius:14px;cursor:pointer;
+  background:linear-gradient(180deg,#e7c88e,#d0a558);color:#1a1305;
+  font:inherit;font-size:17px;font-weight:900;letter-spacing:-.01em;
+  min-height:54px;padding:0 14px;
+  box-shadow:0 4px 14px rgba(216,178,106,.28);
+}
+.copy:active{transform:translateY(1px)}
+.copy[disabled]{background:#2a3235;color:#6f7a75;box-shadow:none;cursor:default}
+.clear{
+  appearance:none;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);
+  color:#cfd6d1;font:inherit;font-size:14px;font-weight:700;border-radius:14px;
+  min-height:54px;padding:0 14px;cursor:pointer;white-space:nowrap;
+}
+
+/* 모달 */
+.modal{
+  position:fixed;inset:0;z-index:80;display:none;
+  background:rgba(4,7,8,.96);
+  padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));
+}
+.modal.on{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.modal .mimg{
+  width:min(94vw,560px);height:auto;max-height:64vh;object-fit:contain;
+  border-radius:14px;background:#0e1416;box-shadow:0 12px 40px rgba(0,0,0,.6);
+}
+.mtop{position:absolute;top:calc(10px + env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center;pointer-events:none}
+.mcode{font-size:26px;font-weight:900;color:#f7f2e5;letter-spacing:.02em;background:rgba(0,0,0,.55);padding:6px 16px;border-radius:999px}
+.mnav{display:flex;align-items:center;gap:10px;margin-top:16px;width:min(94vw,560px)}
+.arrow{
+  appearance:none;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);
+  color:#fff;font:inherit;font-size:22px;font-weight:700;width:52px;height:52px;border-radius:14px;cursor:pointer;
+}
+.mpick{
+  flex:1;appearance:none;border:0;border-radius:14px;min-height:52px;cursor:pointer;
+  background:#d8b26a;color:#14100a;font:inherit;font-size:16.5px;font-weight:900;
+}
+.modal.sel-on .mpick{background:#2f3a36;color:#e6c68a;box-shadow:inset 0 0 0 2px #d8b26a}
+.mclose{
+  margin-top:12px;appearance:none;border:0;background:transparent;color:#9aa5a0;
+  font:inherit;font-size:15px;font-weight:700;padding:12px 22px;cursor:pointer;
+}
+.toast{
+  position:fixed;left:50%;bottom:calc(164px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);
+  background:#d8b26a;color:#14100a;font-weight:900;font-size:15px;
+  padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.22s;z-index:90;
+  box-shadow:0 6px 20px rgba(0,0,0,.4);white-space:nowrap;
+}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{text-align:center;padding:30px 16px 10px;color:#5f6a65;font-size:12px;line-height:1.7}
+
+/* 복사 실패 시 직접 고르기 창 */
+.sheet{position:fixed;inset:0;z-index:95;display:none;background:rgba(0,0,0,.75);padding:20px}
+.sheet.on{display:flex;align-items:center;justify-content:center}
+.sheet-box{background:#131a1d;border:1px solid rgba(216,178,106,.4);border-radius:16px;padding:18px;width:min(94vw,420px)}
+.sheet-box p{margin:0 0 10px;font-size:14.5px;color:#cfd6d1;line-height:1.55}
+.sheet-box textarea{
+  width:100%;height:96px;border-radius:10px;border:1px solid #33403c;background:#0b1113;color:#f2f0ea;
+  font:inherit;font-size:16px;padding:10px;resize:none;
+}
+.sheet-box button{
+  margin-top:10px;width:100%;appearance:none;border:0;border-radius:12px;min-height:48px;
+  background:#d8b26a;color:#14100a;font:inherit;font-size:16px;font-weight:900;cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="eyebrow">JAPAN MART BOX &middot; GOODCYCLE</p>
+    <h1>재팬마트박스 · 굿사이클<br><em>로고 시안 68종</em></h1>
+    <p class="lead">마음에 드는 로고를 <b>선택</b>하고 아래 <b>복사</b> 버튼을 누르면 번호가 복사됩니다. 사진을 누르면 크게 볼 수 있어요.</p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="로고 종류 선택"><button class="tab on" type="button" data-filter="ALL">전체 <b>68</b></button><button class="tab" type="button" data-filter="GC">GC <b>7</b></button><button class="tab" type="button" data-filter="JM">JM <b>35</b></button><button class="tab" type="button" data-filter="JB">JB <b>26</b></button></nav>
+
+<main class="wrap"><h2 class="sec" data-brand="GC">굿사이클 GC <span class="secn">7종</span></h2>
+<div class="grid" data-brand="GC">
+<article class="card" data-code="GC-01" data-brand="GC" id="card-GC-01"><button class="pic" type="button" aria-label="GC-01 크게 보기"><img src="img/thumb/GC-01.jpg" width="300" height="300" loading="lazy" decoding="async" alt="GC-01 로고 시안"></button><div class="meta"><span class="code">GC-01</span><button class="pick" type="button" aria-pressed="false" aria-label="GC-01 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="GC-02" data-brand="GC" id="card-GC-02"><button class="pic" type="button" aria-label="GC-02 크게 보기"><img src="img/thumb/GC-02.jpg" width="300" height="300" loading="lazy" decoding="async" alt="GC-02 로고 시안"></button><div class="meta"><span class="code">GC-02</span><button class="pick" type="button" aria-pressed="false" aria-label="GC-02 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="GC-03" data-brand="GC" id="card-GC-03"><button class="pic" type="button" aria-label="GC-03 크게 보기"><img src="img/thumb/GC-03.jpg" width="300" height="300" loading="lazy" decoding="async" alt="GC-03 로고 시안"></button><div class="meta"><span class="code">GC-03</span><button class="pick" type="button" aria-pressed="false" aria-label="GC-03 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="GC-04" data-brand="GC" id="card-GC-04"><button class="pic" type="button" aria-label="GC-04 크게 보기"><img src="img/thumb/GC-04.jpg" width="300" height="300" loading="lazy" decoding="async" alt="GC-04 로고 시안"></button><div class="meta"><span class="code">GC-04</span><button class="pick" type="button" aria-pressed="false" aria-label="GC-04 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="GC-05" data-brand="GC" id="card-GC-05"><button class="pic" type="button" aria-label="GC-05 크게 보기"><img src="img/thumb/GC-05.jpg" width="300" height="300" loading="lazy" decoding="async" alt="GC-05 로고 시안"></button><div class="meta"><span class="code">GC-05</span><button class="pick" type="button" aria-pressed="false" aria-label="GC-05 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="GC-06" data-brand="GC" id="card-GC-06"><button class="pic" type="button" aria-label="GC-06 크게 보기"><img src="img/thumb/GC-06.jpg" width="300" height="300" loading="lazy" decoding="async" alt="GC-06 로고 시안"></button><div class="meta"><span class="code">GC-06</span><button class="pick" type="button" aria-pressed="false" aria-label="GC-06 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="GC-07" data-brand="GC" id="card-GC-07"><button class="pic" type="button" aria-label="GC-07 크게 보기"><img src="img/thumb/GC-07.jpg" width="300" height="300" loading="lazy" decoding="async" alt="GC-07 로고 시안"></button><div class="meta"><span class="code">GC-07</span><button class="pick" type="button" aria-pressed="false" aria-label="GC-07 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+</div>
+<h2 class="sec" data-brand="JB">재팬마트박스 JB · 독창 원형 <span class="secn">11종</span></h2>
+<div class="grid" data-brand="JB">
+<article class="card" data-code="JB-01" data-brand="JB" id="card-JB-01"><button class="pic" type="button" aria-label="JB-01 크게 보기"><img src="img/thumb/JB-01.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-01 로고 시안"></button><div class="meta"><span class="code">JB-01</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-01 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-02" data-brand="JB" id="card-JB-02"><button class="pic" type="button" aria-label="JB-02 크게 보기"><img src="img/thumb/JB-02.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-02 로고 시안"></button><div class="meta"><span class="code">JB-02</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-02 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-03" data-brand="JB" id="card-JB-03"><button class="pic" type="button" aria-label="JB-03 크게 보기"><img src="img/thumb/JB-03.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-03 로고 시안"></button><div class="meta"><span class="code">JB-03</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-03 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-04" data-brand="JB" id="card-JB-04"><button class="pic" type="button" aria-label="JB-04 크게 보기"><img src="img/thumb/JB-04.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-04 로고 시안"></button><div class="meta"><span class="code">JB-04</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-04 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-05" data-brand="JB" id="card-JB-05"><button class="pic" type="button" aria-label="JB-05 크게 보기"><img src="img/thumb/JB-05.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-05 로고 시안"></button><div class="meta"><span class="code">JB-05</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-05 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-06" data-brand="JB" id="card-JB-06"><button class="pic" type="button" aria-label="JB-06 크게 보기"><img src="img/thumb/JB-06.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-06 로고 시안"></button><div class="meta"><span class="code">JB-06</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-06 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-07" data-brand="JB" id="card-JB-07"><button class="pic" type="button" aria-label="JB-07 크게 보기"><img src="img/thumb/JB-07.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-07 로고 시안"></button><div class="meta"><span class="code">JB-07</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-07 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-08" data-brand="JB" id="card-JB-08"><button class="pic" type="button" aria-label="JB-08 크게 보기"><img src="img/thumb/JB-08.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-08 로고 시안"></button><div class="meta"><span class="code">JB-08</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-08 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-09" data-brand="JB" id="card-JB-09"><button class="pic" type="button" aria-label="JB-09 크게 보기"><img src="img/thumb/JB-09.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-09 로고 시안"></button><div class="meta"><span class="code">JB-09</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-09 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-10" data-brand="JB" id="card-JB-10"><button class="pic" type="button" aria-label="JB-10 크게 보기"><img src="img/thumb/JB-10.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-10 로고 시안"></button><div class="meta"><span class="code">JB-10</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-10 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-11" data-brand="JB" id="card-JB-11"><button class="pic" type="button" aria-label="JB-11 크게 보기"><img src="img/thumb/JB-11.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-11 로고 시안"></button><div class="meta"><span class="code">JB-11</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-11 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+</div>
+<h2 class="sec" data-brand="JB">재팬마트박스 JB · 클래식 원형 프레임 <span class="secn">15종</span></h2>
+<div class="grid" data-brand="JB">
+<article class="card" data-code="JB-12" data-brand="JB" id="card-JB-12"><button class="pic" type="button" aria-label="JB-12 크게 보기"><img src="img/thumb/JB-12.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-12 로고 시안"></button><div class="meta"><span class="code">JB-12</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-12 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-13" data-brand="JB" id="card-JB-13"><button class="pic" type="button" aria-label="JB-13 크게 보기"><img src="img/thumb/JB-13.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-13 로고 시안"></button><div class="meta"><span class="code">JB-13</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-13 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-14" data-brand="JB" id="card-JB-14"><button class="pic" type="button" aria-label="JB-14 크게 보기"><img src="img/thumb/JB-14.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-14 로고 시안"></button><div class="meta"><span class="code">JB-14</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-14 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-15" data-brand="JB" id="card-JB-15"><button class="pic" type="button" aria-label="JB-15 크게 보기"><img src="img/thumb/JB-15.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-15 로고 시안"></button><div class="meta"><span class="code">JB-15</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-15 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-16" data-brand="JB" id="card-JB-16"><button class="pic" type="button" aria-label="JB-16 크게 보기"><img src="img/thumb/JB-16.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-16 로고 시안"></button><div class="meta"><span class="code">JB-16</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-16 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-17" data-brand="JB" id="card-JB-17"><button class="pic" type="button" aria-label="JB-17 크게 보기"><img src="img/thumb/JB-17.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-17 로고 시안"></button><div class="meta"><span class="code">JB-17</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-17 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-18" data-brand="JB" id="card-JB-18"><button class="pic" type="button" aria-label="JB-18 크게 보기"><img src="img/thumb/JB-18.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-18 로고 시안"></button><div class="meta"><span class="code">JB-18</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-18 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-19" data-brand="JB" id="card-JB-19"><button class="pic" type="button" aria-label="JB-19 크게 보기"><img src="img/thumb/JB-19.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-19 로고 시안"></button><div class="meta"><span class="code">JB-19</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-19 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-20" data-brand="JB" id="card-JB-20"><button class="pic" type="button" aria-label="JB-20 크게 보기"><img src="img/thumb/JB-20.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-20 로고 시안"></button><div class="meta"><span class="code">JB-20</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-20 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-21" data-brand="JB" id="card-JB-21"><button class="pic" type="button" aria-label="JB-21 크게 보기"><img src="img/thumb/JB-21.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-21 로고 시안"></button><div class="meta"><span class="code">JB-21</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-21 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-22" data-brand="JB" id="card-JB-22"><button class="pic" type="button" aria-label="JB-22 크게 보기"><img src="img/thumb/JB-22.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-22 로고 시안"></button><div class="meta"><span class="code">JB-22</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-22 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-23" data-brand="JB" id="card-JB-23"><button class="pic" type="button" aria-label="JB-23 크게 보기"><img src="img/thumb/JB-23.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-23 로고 시안"></button><div class="meta"><span class="code">JB-23</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-23 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-24" data-brand="JB" id="card-JB-24"><button class="pic" type="button" aria-label="JB-24 크게 보기"><img src="img/thumb/JB-24.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-24 로고 시안"></button><div class="meta"><span class="code">JB-24</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-24 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-25" data-brand="JB" id="card-JB-25"><button class="pic" type="button" aria-label="JB-25 크게 보기"><img src="img/thumb/JB-25.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-25 로고 시안"></button><div class="meta"><span class="code">JB-25</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-25 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JB-26" data-brand="JB" id="card-JB-26"><button class="pic" type="button" aria-label="JB-26 크게 보기"><img src="img/thumb/JB-26.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JB-26 로고 시안"></button><div class="meta"><span class="code">JB-26</span><button class="pick" type="button" aria-pressed="false" aria-label="JB-26 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+</div>
+<h2 class="sec" data-brand="JM">재팬마트박스 JM · 독창 원형 <span class="secn">11종</span></h2>
+<div class="grid" data-brand="JM">
+<article class="card" data-code="JM-01" data-brand="JM" id="card-JM-01"><button class="pic" type="button" aria-label="JM-01 크게 보기"><img src="img/thumb/JM-01.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-01 로고 시안"></button><div class="meta"><span class="code">JM-01</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-01 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-02" data-brand="JM" id="card-JM-02"><button class="pic" type="button" aria-label="JM-02 크게 보기"><img src="img/thumb/JM-02.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-02 로고 시안"></button><div class="meta"><span class="code">JM-02</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-02 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-03" data-brand="JM" id="card-JM-03"><button class="pic" type="button" aria-label="JM-03 크게 보기"><img src="img/thumb/JM-03.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-03 로고 시안"></button><div class="meta"><span class="code">JM-03</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-03 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-04" data-brand="JM" id="card-JM-04"><button class="pic" type="button" aria-label="JM-04 크게 보기"><img src="img/thumb/JM-04.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-04 로고 시안"></button><div class="meta"><span class="code">JM-04</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-04 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-05" data-brand="JM" id="card-JM-05"><button class="pic" type="button" aria-label="JM-05 크게 보기"><img src="img/thumb/JM-05.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-05 로고 시안"></button><div class="meta"><span class="code">JM-05</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-05 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-06" data-brand="JM" id="card-JM-06"><button class="pic" type="button" aria-label="JM-06 크게 보기"><img src="img/thumb/JM-06.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-06 로고 시안"></button><div class="meta"><span class="code">JM-06</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-06 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-07" data-brand="JM" id="card-JM-07"><button class="pic" type="button" aria-label="JM-07 크게 보기"><img src="img/thumb/JM-07.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-07 로고 시안"></button><div class="meta"><span class="code">JM-07</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-07 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-08" data-brand="JM" id="card-JM-08"><button class="pic" type="button" aria-label="JM-08 크게 보기"><img src="img/thumb/JM-08.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-08 로고 시안"></button><div class="meta"><span class="code">JM-08</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-08 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-09" data-brand="JM" id="card-JM-09"><button class="pic" type="button" aria-label="JM-09 크게 보기"><img src="img/thumb/JM-09.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-09 로고 시안"></button><div class="meta"><span class="code">JM-09</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-09 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-10" data-brand="JM" id="card-JM-10"><button class="pic" type="button" aria-label="JM-10 크게 보기"><img src="img/thumb/JM-10.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-10 로고 시안"></button><div class="meta"><span class="code">JM-10</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-10 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-11" data-brand="JM" id="card-JM-11"><button class="pic" type="button" aria-label="JM-11 크게 보기"><img src="img/thumb/JM-11.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-11 로고 시안"></button><div class="meta"><span class="code">JM-11</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-11 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+</div>
+<h2 class="sec" data-brand="JM">재팬마트박스 JM · 매끈 질감 프레임 <span class="secn">14종</span></h2>
+<div class="grid" data-brand="JM">
+<article class="card" data-code="JM-12" data-brand="JM" id="card-JM-12"><button class="pic" type="button" aria-label="JM-12 크게 보기"><img src="img/thumb/JM-12.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-12 로고 시안"></button><div class="meta"><span class="code">JM-12</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-12 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-13" data-brand="JM" id="card-JM-13"><button class="pic" type="button" aria-label="JM-13 크게 보기"><img src="img/thumb/JM-13.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-13 로고 시안"></button><div class="meta"><span class="code">JM-13</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-13 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-14" data-brand="JM" id="card-JM-14"><button class="pic" type="button" aria-label="JM-14 크게 보기"><img src="img/thumb/JM-14.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-14 로고 시안"></button><div class="meta"><span class="code">JM-14</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-14 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-15" data-brand="JM" id="card-JM-15"><button class="pic" type="button" aria-label="JM-15 크게 보기"><img src="img/thumb/JM-15.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-15 로고 시안"></button><div class="meta"><span class="code">JM-15</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-15 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-16" data-brand="JM" id="card-JM-16"><button class="pic" type="button" aria-label="JM-16 크게 보기"><img src="img/thumb/JM-16.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-16 로고 시안"></button><div class="meta"><span class="code">JM-16</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-16 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-17" data-brand="JM" id="card-JM-17"><button class="pic" type="button" aria-label="JM-17 크게 보기"><img src="img/thumb/JM-17.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-17 로고 시안"></button><div class="meta"><span class="code">JM-17</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-17 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-18" data-brand="JM" id="card-JM-18"><button class="pic" type="button" aria-label="JM-18 크게 보기"><img src="img/thumb/JM-18.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-18 로고 시안"></button><div class="meta"><span class="code">JM-18</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-18 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-19" data-brand="JM" id="card-JM-19"><button class="pic" type="button" aria-label="JM-19 크게 보기"><img src="img/thumb/JM-19.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-19 로고 시안"></button><div class="meta"><span class="code">JM-19</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-19 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-20" data-brand="JM" id="card-JM-20"><button class="pic" type="button" aria-label="JM-20 크게 보기"><img src="img/thumb/JM-20.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-20 로고 시안"></button><div class="meta"><span class="code">JM-20</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-20 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-21" data-brand="JM" id="card-JM-21"><button class="pic" type="button" aria-label="JM-21 크게 보기"><img src="img/thumb/JM-21.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-21 로고 시안"></button><div class="meta"><span class="code">JM-21</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-21 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-22" data-brand="JM" id="card-JM-22"><button class="pic" type="button" aria-label="JM-22 크게 보기"><img src="img/thumb/JM-22.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-22 로고 시안"></button><div class="meta"><span class="code">JM-22</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-22 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-23" data-brand="JM" id="card-JM-23"><button class="pic" type="button" aria-label="JM-23 크게 보기"><img src="img/thumb/JM-23.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-23 로고 시안"></button><div class="meta"><span class="code">JM-23</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-23 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-24" data-brand="JM" id="card-JM-24"><button class="pic" type="button" aria-label="JM-24 크게 보기"><img src="img/thumb/JM-24.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-24 로고 시안"></button><div class="meta"><span class="code">JM-24</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-24 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-25" data-brand="JM" id="card-JM-25"><button class="pic" type="button" aria-label="JM-25 크게 보기"><img src="img/thumb/JM-25.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-25 로고 시안"></button><div class="meta"><span class="code">JM-25</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-25 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+</div>
+<h2 class="sec" data-brand="JM">재팬마트박스 JM · 클래식 원형 <span class="secn">10종</span></h2>
+<div class="grid" data-brand="JM">
+<article class="card" data-code="JM-26" data-brand="JM" id="card-JM-26"><button class="pic" type="button" aria-label="JM-26 크게 보기"><img src="img/thumb/JM-26.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-26 로고 시안"></button><div class="meta"><span class="code">JM-26</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-26 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-27" data-brand="JM" id="card-JM-27"><button class="pic" type="button" aria-label="JM-27 크게 보기"><img src="img/thumb/JM-27.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-27 로고 시안"></button><div class="meta"><span class="code">JM-27</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-27 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-28" data-brand="JM" id="card-JM-28"><button class="pic" type="button" aria-label="JM-28 크게 보기"><img src="img/thumb/JM-28.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-28 로고 시안"></button><div class="meta"><span class="code">JM-28</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-28 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-29" data-brand="JM" id="card-JM-29"><button class="pic" type="button" aria-label="JM-29 크게 보기"><img src="img/thumb/JM-29.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-29 로고 시안"></button><div class="meta"><span class="code">JM-29</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-29 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-30" data-brand="JM" id="card-JM-30"><button class="pic" type="button" aria-label="JM-30 크게 보기"><img src="img/thumb/JM-30.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-30 로고 시안"></button><div class="meta"><span class="code">JM-30</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-30 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-31" data-brand="JM" id="card-JM-31"><button class="pic" type="button" aria-label="JM-31 크게 보기"><img src="img/thumb/JM-31.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-31 로고 시안"></button><div class="meta"><span class="code">JM-31</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-31 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-32" data-brand="JM" id="card-JM-32"><button class="pic" type="button" aria-label="JM-32 크게 보기"><img src="img/thumb/JM-32.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-32 로고 시안"></button><div class="meta"><span class="code">JM-32</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-32 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-33" data-brand="JM" id="card-JM-33"><button class="pic" type="button" aria-label="JM-33 크게 보기"><img src="img/thumb/JM-33.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-33 로고 시안"></button><div class="meta"><span class="code">JM-33</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-33 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-34" data-brand="JM" id="card-JM-34"><button class="pic" type="button" aria-label="JM-34 크게 보기"><img src="img/thumb/JM-34.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-34 로고 시안"></button><div class="meta"><span class="code">JM-34</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-34 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+<article class="card" data-code="JM-35" data-brand="JM" id="card-JM-35"><button class="pic" type="button" aria-label="JM-35 크게 보기"><img src="img/thumb/JM-35.jpg" width="300" height="300" loading="lazy" decoding="async" alt="JM-35 로고 시안"></button><div class="meta"><span class="code">JM-35</span><button class="pick" type="button" aria-pressed="false" aria-label="JM-35 선택"><span class="tick">+</span><span class="pt">선택</span></button></div></article>
+</div></main>
+
+<div class="bar">
+  <div class="bar-in">
+    <div class="selrow">
+      <span class="lab">선택</span>
+      <span class="seltext none" id="selText">아직 고른 로고가 없습니다</span>
+    </div>
+    <div class="btnrow">
+      <button class="copy" id="copyBtn" type="button" disabled>선택 번호 복사</button>
+      <button class="clear" id="clearBtn" type="button">전체 해제</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="로고 크게 보기">
+  <div class="mtop"><span class="mcode" id="mCode">-</span></div>
+  <img class="mimg" id="mImg" alt="">
+  <div class="mnav">
+    <button class="arrow" id="prevBtn" type="button" aria-label="이전 로고">&#8249;</button>
+    <button class="mpick" id="mPick" type="button">이 로고 선택</button>
+    <button class="arrow" id="nextBtn" type="button" aria-label="다음 로고">&#8250;</button>
+  </div>
+  <button class="mclose" id="mClose" type="button">닫기</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="sheet" id="sheet">
+  <div class="sheet-box">
+    <p>아래 내용을 길게 눌러 <b>전체 선택 &rarr; 복사</b> 해 주세요.</p>
+    <textarea id="sheetText" readonly></textarea>
+    <button id="sheetClose" type="button">닫기</button>
+  </div>
+</div>
+
+<footer>재팬마트박스 &middot; 굿사이클 로고 시안 68종</footer>
+
+<script>
+(function(){
+  var CODES = ['GC-01','GC-02','GC-03','GC-04','GC-05','GC-06','GC-07','JB-01','JB-02','JB-03','JB-04','JB-05','JB-06','JB-07','JB-08','JB-09','JB-10','JB-11','JB-12','JB-13','JB-14','JB-15','JB-16','JB-17','JB-18','JB-19','JB-20','JB-21','JB-22','JB-23','JB-24','JB-25','JB-26','JM-01','JM-02','JM-03','JM-04','JM-05','JM-06','JM-07','JM-08','JM-09','JM-10','JM-11','JM-12','JM-13','JM-14','JM-15','JM-16','JM-17','JM-18','JM-19','JM-20','JM-21','JM-22','JM-23','JM-24','JM-25','JM-26','JM-27','JM-28','JM-29','JM-30','JM-31','JM-32','JM-33','JM-34','JM-35'];
+  var picks = [];
+  var KEY = 'jmb_logo_picks_v1';
+  var cur = null;
+
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+    if (Array.isArray(saved)) picks = saved.filter(function(c){ return CODES.indexOf(c) > -1; });
+  } catch(e) {}
+
+  var selText = document.getElementById('selText');
+  var copyBtn = document.getElementById('copyBtn');
+  var clearBtn = document.getElementById('clearBtn');
+  var toast = document.getElementById('toast');
+  var toastT = null;
+
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(picks)); }catch(e){} }
+  function sortedPicks(){
+    return picks.slice().sort(function(a,b){ return CODES.indexOf(a) - CODES.indexOf(b); });
+  }
+  function render(){
+    var list = sortedPicks();
+    var cards = document.querySelectorAll('.card');
+    for (var i=0;i<cards.length;i++){
+      var c = cards[i], on = picks.indexOf(c.getAttribute('data-code')) > -1;
+      c.classList.toggle('sel', on);
+      var b = c.querySelector('.pick');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.querySelector('.tick').textContent = on ? '✓' : '+';
+      b.querySelector('.pt').textContent = on ? '선택됨' : '선택';
+      if (!c.querySelector('.badge')){
+        var bd = document.createElement('span'); bd.className='badge'; bd.textContent='✓';
+        c.querySelector('.pic').appendChild(bd);
+      }
+    }
+    if (list.length){
+      selText.textContent = list.join(', ');
+      selText.classList.remove('none');
+      copyBtn.disabled = false;
+      copyBtn.textContent = '선택 번호 복사 (' + list.length + ')';
+    } else {
+      selText.textContent = '아직 고른 로고가 없습니다';
+      selText.classList.add('none');
+      copyBtn.disabled = true;
+      copyBtn.textContent = '선택 번호 복사';
+    }
+    if (cur) syncModal();
+    save();
+  }
+  function toggle(code){
+    var i = picks.indexOf(code);
+    if (i > -1) picks.splice(i,1); else picks.push(code);
+    render();
+  }
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toast.classList.remove('on'); }, 1700);
+  }
+
+  // 필터
+  var tabs = document.querySelectorAll('.tab');
+  for (var t=0;t<tabs.length;t++){
+    tabs[t].addEventListener('click', function(){
+      var f = this.getAttribute('data-filter');
+      for (var k=0;k<tabs.length;k++) tabs[k].classList.toggle('on', tabs[k]===this);
+      var blocks = document.querySelectorAll('[data-brand]');
+      for (var j=0;j<blocks.length;j++){
+        var el = blocks[j];
+        if (el.tagName === 'H2' || el.classList.contains('grid')){
+          el.style.display = (f === 'ALL' || el.getAttribute('data-brand') === f) ? '' : 'none';
+        }
+      }
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  }
+
+  // 선택 버튼 / 사진 열기
+  var cards = document.querySelectorAll('.card');
+  for (var i=0;i<cards.length;i++){
+    (function(card){
+      card.querySelector('.pick').addEventListener('click', function(e){
+        e.stopPropagation(); toggle(card.getAttribute('data-code'));
+      });
+      card.querySelector('.pic').addEventListener('click', function(){
+        openModal(card.getAttribute('data-code'));
+      });
+    })(cards[i]);
+  }
+
+  // 모달
+  var modal = document.getElementById('modal');
+  var mImg = document.getElementById('mImg');
+  var mCode = document.getElementById('mCode');
+  var mPick = document.getElementById('mPick');
+
+  function visibleCodes(){
+    var out = [];
+    var grids = document.querySelectorAll('.grid');
+    for (var i=0;i<grids.length;i++){
+      if (grids[i].style.display === 'none') continue;
+      var cs = grids[i].querySelectorAll('.card');
+      for (var j=0;j<cs.length;j++) out.push(cs[j].getAttribute('data-code'));
+    }
+    return out.length ? out : CODES;
+  }
+  function openModal(code){
+    cur = code;
+    mImg.src = 'img/' + code + '.jpg';
+    mImg.alt = code + ' 로고 크게 보기';
+    modal.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    syncModal();
+  }
+  function syncModal(){
+    mCode.textContent = cur;
+    var on = picks.indexOf(cur) > -1;
+    modal.classList.toggle('sel-on', on);
+    mPick.textContent = on ? '✓ 선택 해제' : '이 로고 선택';
+  }
+  function closeModal(){
+    modal.classList.remove('on');
+    document.body.style.overflow = '';
+    cur = null;
+    mImg.removeAttribute('src');
+  }
+  function step(d){
+    var list = visibleCodes();
+    var i = list.indexOf(cur);
+    if (i < 0) i = 0;
+    var n = (i + d + list.length) % list.length;
+    cur = list[n];
+    mImg.src = 'img/' + cur + '.jpg';
+    mImg.alt = cur + ' 로고 크게 보기';
+    syncModal();
+  }
+  mPick.addEventListener('click', function(){ if (cur) toggle(cur); });
+  document.getElementById('mClose').addEventListener('click', closeModal);
+  document.getElementById('prevBtn').addEventListener('click', function(){ step(-1); });
+  document.getElementById('nextBtn').addEventListener('click', function(){ step(1); });
+  modal.addEventListener('click', function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', function(e){
+    if (!cur) return;
+    if (e.key === 'Escape') closeModal();
+    if (e.key === 'ArrowLeft') step(-1);
+    if (e.key === 'ArrowRight') step(1);
+  });
+  // 좌우 스와이프
+  var sx = null;
+  modal.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive:true});
+  modal.addEventListener('touchend', function(e){
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    sx = null;
+    if (Math.abs(dx) > 50) step(dx > 0 ? -1 : 1);
+  }, {passive:true});
+
+  // 복사
+  var sheet = document.getElementById('sheet');
+  var sheetText = document.getElementById('sheetText');
+  function copyText(text){
+    var done = false;
+    return new Promise(function(resolve){
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(function(){ resolve(true); }, function(){ resolve(false); });
+      } else resolve(false);
+    }).then(function(ok){
+      if (ok) return true;
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly','');
+        ta.style.position = 'fixed';
+        ta.style.top = '-1000px';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        done = document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch(e){ done = false; }
+      return done;
+    });
+  }
+  copyBtn.addEventListener('click', function(){
+    var list = sortedPicks();
+    if (!list.length) return;
+    var text = '추천 로고: ' + list.join(', ');
+    copyText(text).then(function(ok){
+      if (ok) showToast('복사되었습니다: ' + list.length + '개');
+      else {
+        sheetText.value = text;
+        sheet.classList.add('on');
+        setTimeout(function(){ sheetText.focus(); sheetText.select(); }, 60);
+      }
+    });
+  });
+  document.getElementById('sheetClose').addEventListener('click', function(){ sheet.classList.remove('on'); });
+  clearBtn.addEventListener('click', function(){
+    if (!picks.length) return;
+    picks = [];
+    render();
+    showToast('선택을 모두 해제했습니다');
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

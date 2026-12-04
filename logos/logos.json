@@ -1,0 +1,478 @@
+[
+ {
+  "code": "GC-01",
+  "brand": "GC",
+  "section": "굿사이클 GC",
+  "file": "01_GC_굿사이클/gc_logo_1_navy_gold.png",
+  "name": "gc_logo_1_navy_gold"
+ },
+ {
+  "code": "GC-02",
+  "brand": "GC",
+  "section": "굿사이클 GC",
+  "file": "01_GC_굿사이클/gc_logo_2_white_modern.png",
+  "name": "gc_logo_2_white_modern"
+ },
+ {
+  "code": "GC-03",
+  "brand": "GC",
+  "section": "굿사이클 GC",
+  "file": "01_GC_굿사이클/gc_logo_3_green_emblem.png",
+  "name": "gc_logo_3_green_emblem"
+ },
+ {
+  "code": "GC-04",
+  "brand": "GC",
+  "section": "굿사이클 GC",
+  "file": "01_GC_굿사이클/gc_logo_3a_black_gold.png",
+  "name": "gc_logo_3a_black_gold"
+ },
+ {
+  "code": "GC-05",
+  "brand": "GC",
+  "section": "굿사이클 GC",
+  "file": "01_GC_굿사이클/gc_logo_3b_navy_gold.png",
+  "name": "gc_logo_3b_navy_gold"
+ },
+ {
+  "code": "GC-06",
+  "brand": "GC",
+  "section": "굿사이클 GC",
+  "file": "01_GC_굿사이클/gc_logo_3c_burgundy_gold.png",
+  "name": "gc_logo_3c_burgundy_gold"
+ },
+ {
+  "code": "GC-07",
+  "brand": "GC",
+  "section": "굿사이클 GC",
+  "file": "01_GC_굿사이클/gc_logo_3d_teal_gold.png",
+  "name": "gc_logo_3d_teal_gold"
+ },
+ {
+  "code": "JB-01",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 독창 원형",
+  "file": "05_JB_독창원형_대표/jb_logo_teal_gold.png",
+  "name": "jb_logo_teal_gold"
+ },
+ {
+  "code": "JB-02",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 독창 원형",
+  "file": "05_JB_독창원형_대표/jb_u01_artdeco.png",
+  "name": "jb_u01_artdeco"
+ },
+ {
+  "code": "JB-03",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 독창 원형",
+  "file": "05_JB_독창원형_대표/jb_u02_ribbon.png",
+  "name": "jb_u02_ribbon"
+ },
+ {
+  "code": "JB-04",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 독창 원형",
+  "file": "05_JB_독창원형_대표/jb_u03_knot.png",
+  "name": "jb_u03_knot"
+ },
+ {
+  "code": "JB-05",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 독창 원형",
+  "file": "05_JB_독창원형_대표/jb_u04_wave.png",
+  "name": "jb_u04_wave"
+ },
+ {
+  "code": "JB-06",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 독창 원형",
+  "file": "05_JB_독창원형_대표/jb_u05_faceted.png",
+  "name": "jb_u05_faceted"
+ },
+ {
+  "code": "JB-07",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 독창 원형",
+  "file": "05_JB_독창원형_대표/jb_u06_gear.png",
+  "name": "jb_u06_gear"
+ },
+ {
+  "code": "JB-08",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 독창 원형",
+  "file": "05_JB_독창원형_대표/jb_u07_camellia.png",
+  "name": "jb_u07_camellia"
+ },
+ {
+  "code": "JB-09",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 독창 원형",
+  "file": "05_JB_독창원형_대표/jb_u08_bauhaus.png",
+  "name": "jb_u08_bauhaus"
+ },
+ {
+  "code": "JB-10",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 독창 원형",
+  "file": "05_JB_독창원형_대표/jb_u09_waxseal.png",
+  "name": "jb_u09_waxseal"
+ },
+ {
+  "code": "JB-11",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 독창 원형",
+  "file": "05_JB_독창원형_대표/jb_u10_halo.png",
+  "name": "jb_u10_halo"
+ },
+ {
+  "code": "JB-12",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 클래식 원형 프레임",
+  "file": "06_JB_클래식원형_프레임/jb_c01_laurel.png",
+  "name": "jb_c01_laurel"
+ },
+ {
+  "code": "JB-13",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 클래식 원형 프레임",
+  "file": "06_JB_클래식원형_프레임/jb_c02_rope.png",
+  "name": "jb_c02_rope"
+ },
+ {
+  "code": "JB-14",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 클래식 원형 프레임",
+  "file": "06_JB_클래식원형_프레임/jb_c03_bezel.png",
+  "name": "jb_c03_bezel"
+ },
+ {
+  "code": "JB-15",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 클래식 원형 프레임",
+  "file": "06_JB_클래식원형_프레임/jb_c04_sunburst.png",
+  "name": "jb_c04_sunburst"
+ },
+ {
+  "code": "JB-16",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 클래식 원형 프레임",
+  "file": "06_JB_클래식원형_프레임/jb_c05_beaded.png",
+  "name": "jb_c05_beaded"
+ },
+ {
+  "code": "JB-17",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 클래식 원형 프레임",
+  "file": "06_JB_클래식원형_프레임/jb_c06_compass.png",
+  "name": "jb_c06_compass"
+ },
+ {
+  "code": "JB-18",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 클래식 원형 프레임",
+  "file": "06_JB_클래식원형_프레임/jb_c07_coin.png",
+  "name": "jb_c07_coin"
+ },
+ {
+  "code": "JB-19",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 클래식 원형 프레임",
+  "file": "06_JB_클래식원형_프레임/jb_c08_opencut.png",
+  "name": "jb_c08_opencut"
+ },
+ {
+  "code": "JB-20",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 클래식 원형 프레임",
+  "file": "06_JB_클래식원형_프레임/jb_c09_filigree.png",
+  "name": "jb_c09_filigree"
+ },
+ {
+  "code": "JB-21",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 클래식 원형 프레임",
+  "file": "06_JB_클래식원형_프레임/jb_c10_crown.png",
+  "name": "jb_c10_crown"
+ },
+ {
+  "code": "JB-22",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 클래식 원형 프레임",
+  "file": "06_JB_클래식원형_프레임/jb_opt1_bold_hex.png",
+  "name": "jb_opt1_bold_hex"
+ },
+ {
+  "code": "JB-23",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 클래식 원형 프레임",
+  "file": "06_JB_클래식원형_프레임/jb_opt2_script_shield.png",
+  "name": "jb_opt2_script_shield"
+ },
+ {
+  "code": "JB-24",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 클래식 원형 프레임",
+  "file": "06_JB_클래식원형_프레임/jb_opt3_modern_diamond.png",
+  "name": "jb_opt3_modern_diamond"
+ },
+ {
+  "code": "JB-25",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 클래식 원형 프레임",
+  "file": "06_JB_클래식원형_프레임/jb_opt4_serif_oval.png",
+  "name": "jb_opt4_serif_oval"
+ },
+ {
+  "code": "JB-26",
+  "brand": "JB",
+  "section": "재팬마트박스 JB · 클래식 원형 프레임",
+  "file": "06_JB_클래식원형_프레임/jb_opt5_emblem_square.png",
+  "name": "jb_opt5_emblem_square"
+ },
+ {
+  "code": "JM-01",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 독창 원형",
+  "file": "02_JM_독창원형_대표/jm_logo_final_crescent.png",
+  "name": "jm_logo_final_crescent"
+ },
+ {
+  "code": "JM-02",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 독창 원형",
+  "file": "02_JM_독창원형_대표/jm_logo_teal_gold.png",
+  "name": "jm_logo_teal_gold"
+ },
+ {
+  "code": "JM-03",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 독창 원형",
+  "file": "02_JM_독창원형_대표/jm_u02_orbit.png",
+  "name": "jm_u02_orbit"
+ },
+ {
+  "code": "JM-04",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 독창 원형",
+  "file": "02_JM_독창원형_대표/jm_u03_stencil.png",
+  "name": "jm_u03_stencil"
+ },
+ {
+  "code": "JM-05",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 독창 원형",
+  "file": "02_JM_독창원형_대표/jm_u04_artnouveau.png",
+  "name": "jm_u04_artnouveau"
+ },
+ {
+  "code": "JM-06",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 독창 원형",
+  "file": "02_JM_독창원형_대표/jm_u05_infinity.png",
+  "name": "jm_u05_infinity"
+ },
+ {
+  "code": "JM-07",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 독창 원형",
+  "file": "02_JM_독창원형_대표/jm_u06_hankoseal.png",
+  "name": "jm_u06_hankoseal"
+ },
+ {
+  "code": "JM-08",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 독창 원형",
+  "file": "02_JM_독창원형_대표/jm_u07_stacked.png",
+  "name": "jm_u07_stacked"
+ },
+ {
+  "code": "JM-09",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 독창 원형",
+  "file": "02_JM_독창원형_대표/jm_u08_segmented.png",
+  "name": "jm_u08_segmented"
+ },
+ {
+  "code": "JM-10",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 독창 원형",
+  "file": "02_JM_독창원형_대표/jm_u09_acanthus.png",
+  "name": "jm_u09_acanthus"
+ },
+ {
+  "code": "JM-11",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 독창 원형",
+  "file": "02_JM_독창원형_대표/jm_u10_cutout.png",
+  "name": "jm_u10_cutout"
+ },
+ {
+  "code": "JM-12",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 매끈 질감 프레임",
+  "file": "03_JM_매끈_질감_프레임/jm_frame1_hex.png",
+  "name": "jm_frame1_hex"
+ },
+ {
+  "code": "JM-13",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 매끈 질감 프레임",
+  "file": "03_JM_매끈_질감_프레임/jm_frame2_shield.png",
+  "name": "jm_frame2_shield"
+ },
+ {
+  "code": "JM-14",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 매끈 질감 프레임",
+  "file": "03_JM_매끈_질감_프레임/jm_frame3_diamond.png",
+  "name": "jm_frame3_diamond"
+ },
+ {
+  "code": "JM-15",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 매끈 질감 프레임",
+  "file": "03_JM_매끈_질감_프레임/jm_frame4_oval.png",
+  "name": "jm_frame4_oval"
+ },
+ {
+  "code": "JM-16",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 매끈 질감 프레임",
+  "file": "03_JM_매끈_질감_프레임/jm_frame5_bold.png",
+  "name": "jm_frame5_bold"
+ },
+ {
+  "code": "JM-17",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 매끈 질감 프레임",
+  "file": "03_JM_매끈_질감_프레임/jm_opt1_intertwined.png",
+  "name": "jm_opt1_intertwined"
+ },
+ {
+  "code": "JM-18",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 매끈 질감 프레임",
+  "file": "03_JM_매끈_질감_프레임/jm_opt2_script.png",
+  "name": "jm_opt2_script"
+ },
+ {
+  "code": "JM-19",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 매끈 질감 프레임",
+  "file": "03_JM_매끈_질감_프레임/jm_opt3_crest.png",
+  "name": "jm_opt3_crest"
+ },
+ {
+  "code": "JM-20",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 매끈 질감 프레임",
+  "file": "03_JM_매끈_질감_프레임/jm_opt4_seal.png",
+  "name": "jm_opt4_seal"
+ },
+ {
+  "code": "JM-21",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 매끈 질감 프레임",
+  "file": "03_JM_매끈_질감_프레임/jm_opt5_foil.png",
+  "name": "jm_opt5_foil"
+ },
+ {
+  "code": "JM-22",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 매끈 질감 프레임",
+  "file": "03_JM_매끈_질감_프레임/jm_smooth1_script.png",
+  "name": "jm_smooth1_script"
+ },
+ {
+  "code": "JM-23",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 매끈 질감 프레임",
+  "file": "03_JM_매끈_질감_프레임/jm_smooth2_crest.png",
+  "name": "jm_smooth2_crest"
+ },
+ {
+  "code": "JM-24",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 매끈 질감 프레임",
+  "file": "03_JM_매끈_질감_프레임/jm_smooth3_monogram.png",
+  "name": "jm_smooth3_monogram"
+ },
+ {
+  "code": "JM-25",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 매끈 질감 프레임",
+  "file": "03_JM_매끈_질감_프레임/jm_smooth4_crown.png",
+  "name": "jm_smooth4_crown"
+ },
+ {
+  "code": "JM-26",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 클래식 원형",
+  "file": "04_JM_클래식원형/jm_c01_laurel.png",
+  "name": "jm_c01_laurel"
+ },
+ {
+  "code": "JM-27",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 클래식 원형",
+  "file": "04_JM_클래식원형/jm_c02_rope.png",
+  "name": "jm_c02_rope"
+ },
+ {
+  "code": "JM-28",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 클래식 원형",
+  "file": "04_JM_클래식원형/jm_c03_bezel.png",
+  "name": "jm_c03_bezel"
+ },
+ {
+  "code": "JM-29",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 클래식 원형",
+  "file": "04_JM_클래식원형/jm_c04_sunburst.png",
+  "name": "jm_c04_sunburst"
+ },
+ {
+  "code": "JM-30",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 클래식 원형",
+  "file": "04_JM_클래식원형/jm_c05_beaded.png",
+  "name": "jm_c05_beaded"
+ },
+ {
+  "code": "JM-31",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 클래식 원형",
+  "file": "04_JM_클래식원형/jm_c06_compass.png",
+  "name": "jm_c06_compass"
+ },
+ {
+  "code": "JM-32",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 클래식 원형",
+  "file": "04_JM_클래식원형/jm_c07_coin.png",
+  "name": "jm_c07_coin"
+ },
+ {
+  "code": "JM-33",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 클래식 원형",
+  "file": "04_JM_클래식원형/jm_c08_opencut.png",
+  "name": "jm_c08_opencut"
+ },
+ {
+  "code": "JM-34",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 클래식 원형",
+  "file": "04_JM_클래식원형/jm_c09_filigree.png",
+  "name": "jm_c09_filigree"
+ },
+ {
+  "code": "JM-35",
+  "brand": "JM",
+  "section": "재팬마트박스 JM · 클래식 원형",
+  "file": "04_JM_클래식원형/jm_c10_crown.png",
+  "name": "jm_c10_crown"
+ }
+]
