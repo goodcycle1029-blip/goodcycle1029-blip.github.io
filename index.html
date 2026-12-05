@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fcf9f4">
 <title>재팬마트박스 | 일본 현지 구매대행 공식몰</title>
-<meta name="description" content="재팬마트박스는 일본 현지에서 직접 구매해 검수한 뒤 보내드리는 구매대행 브랜드입니다. 대표 상품 여섯 가지를 한 화면에서 보고, 스마트스토어·G마켓·옥션에서 바로 구매하세요.">
+<meta name="description" content="재팬마트박스는 일본 현지에서 직접 구매해 검수한 뒤 보내드리는 구매대행 브랜드입니다. 대표 상품 여섯 가지를 한 화면에서 보고, 스마트스토어·G마켓·옥션에서 바로 구매하세요. 찾으시는 상품이 없으면 1:1 견적 요청서로 정품 확인과 국내 최저가 비교 견적을 받아 보세요.">
 <meta property="og:title" content="재팬마트박스 | 일본 현지 구매대행">
 <meta property="og:description" content="일본에서 고른 물건을, 한국 문 앞까지. 일본 현지 구매 · 검수 후 발송 · 관부가세 안내.">
 <meta property="og:type" content="website">
@@ -219,6 +219,34 @@ a.mk:hover{border-color:var(--ink);background:#fffdfa}
 .mk .ar{font-family:var(--num);font-size:12px;color:var(--label)}
 a.mk:hover .ar{color:var(--ink)}
 
+/* ── 1:1 견적 요청 ───────────────────────────────────── */
+.hero-quote{margin:14px 0 0;font-size:13px;line-height:1.6}
+.hero-quote a{display:inline-flex;align-items:center;gap:6px;font-weight:650;color:var(--acc);border-bottom:1px solid rgba(176,47,26,.4);padding-bottom:2px}
+.hero-quote a .ar{font-family:var(--num);font-size:12px}
+.quote{background:var(--ink);color:#f3eee4;padding:44px 0 46px;border-bottom:1px solid var(--ink-black)}
+.quote .wrap{display:grid;gap:20px}
+.quote .eyebrow{color:#e7a893;margin-bottom:10px}
+.quote h2{margin:0;color:#fff;font-size:clamp(25px,6.6vw,38px);line-height:1.24;letter-spacing:-.035em;font-weight:700;word-break:keep-all}
+.quote p.lead{margin:12px 0 0;max-width:34em;font-size:15px;line-height:1.72;color:#d9d3c7;word-break:keep-all}
+.quote p.lead b{color:#fff;font-weight:650}
+.facts{list-style:none;margin:0;padding:19px 0 0;border-top:1px solid rgba(255,255,255,.16);display:grid;gap:15px}
+.facts li{display:flex;gap:12px;font-size:14.5px;line-height:1.62;color:#e9e3d7;word-break:keep-all}
+.facts li .n{flex:none;font-family:var(--num);font-size:12px;font-weight:700;color:#e7a893;padding-top:4px;letter-spacing:.02em}
+.facts li b{display:block;color:#fff;font-weight:650;font-size:16px;letter-spacing:-.02em}
+.facts li .fx{display:block}
+.facts li .d{display:block;margin-top:3px}
+.cta-big{
+  display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;
+  padding:0 20px;border-radius:14px;background:var(--acc);color:#fff;
+  font-size:clamp(17px,4.7vw,20px);font-weight:700;letter-spacing:-.025em;text-align:center;word-break:keep-all;
+  box-shadow:0 12px 26px rgba(110,24,10,.34);transition:background .18s,transform .15s,box-shadow .18s
+}
+.cta-big:hover{background:#96200f;box-shadow:0 14px 30px rgba(110,24,10,.42)}
+.cta-big:active{transform:scale(.99)}
+.cta-big .ar{font-family:var(--num);font-size:16px;line-height:1}
+.quote-note{margin:13px 0 0;text-align:center;font-size:12.5px;line-height:1.6;color:#b9b3a7;word-break:keep-all}
+.quote-note a{color:#f0e7d9;text-decoration:underline;text-underline-offset:3px}
+
 /* ── 문의 / 푸터 ──────────────────────────────────────── */
 .contact{padding:32px 0;border-bottom:1px solid var(--line);text-align:center}
 .contact h2{margin:0 0 8px;font-size:clamp(19px,4.8vw,26px);letter-spacing:-.03em;color:var(--ink-black);font-weight:700}
@@ -232,6 +260,14 @@ a.mk:hover .ar{color:var(--ink)}
   box-shadow:0 6px 18px rgba(0,0,0,.14);transition:transform .15s ease,background .15s ease
 }
 .contact .mail:hover{background:#1e293b;transform:translateY(-1px)}
+.contact .quote-link{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;margin:14px 0 0;padding:16px 24px;border-radius:12px;
+  background:var(--acc);color:#fff;font-size:clamp(16px,4.4vw,19px);font-weight:700;letter-spacing:-.02em;
+  word-break:keep-all;box-shadow:0 8px 20px rgba(110,24,10,.24);transition:background .18s,transform .15s
+}
+.contact .quote-link:hover{background:#96200f;transform:translateY(-1px)}
+.contact .quote-link .ar{font-family:var(--num);font-size:15px}
+.contact .mail{margin-top:12px}
 .foot{padding:22px 0 26px}
 .foot .top{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
 .foot .wm{font-family:var(--num);font-size:10.5px;font-weight:700;letter-spacing:.16em;color:var(--ink)}
@@ -282,6 +318,13 @@ a.mk:hover .ar{color:var(--ink)}
   .steps span{font-size:16px;line-height:1.68}
   .trust{gap:9px;margin-top:24px}
   .trust em{font-size:13px;padding:7px 14px}
+  .quote{padding:64px 0 66px}
+  .quote .wrap{grid-template-columns:1.04fr 1fr;column-gap:56px;align-items:start}
+  .quote .quote-act{grid-column:1/-1;margin-top:6px}
+  .quote p.lead{font-size:15.5px}
+  .facts li{font-size:15px}
+  .quote .cta-big{width:auto;min-width:min(100%,440px);padding:0 34px}
+  .quote-note{text-align:left;margin-left:2px}
   .card .nm{font-size:14px}
   .card .pr{font-size:17px}
   .band .cap{padding:14px 40px}
@@ -314,6 +357,7 @@ a.mk:hover .ar{color:var(--ink)}
     </a>
     <nav class="nav" aria-label="주요 메뉴">
       <a href="#selected">대표 상품</a>
+      <a href="#quote">1:1 견적</a>
       <a href="#guide">구매 안내</a>
       <a href="#markets">입점 마켓</a>
       <a href="#contact">문의</a>
@@ -347,6 +391,7 @@ a.mk:hover .ar{color:var(--ink)}
           <a class="btn ghost" href="https://minishop.gmarket.co.kr/jpmartbox" target="_blank" rel="noopener noreferrer">G마켓<span class="ar" aria-hidden="true">↗</span></a>
           <a class="btn ghost" href="https://stores.auction.co.kr/jpmartbox" target="_blank" rel="noopener noreferrer">옥션<span class="ar" aria-hidden="true">↗</span></a>
         </div>
+        <p class="hero-quote"><a href="#quote">찾으시는 일본 정품이 없나요? 1:1 최저가 비교 견적<span class="ar" aria-hidden="true">→</span></a></p>
         <dl class="stats">
           <div><dt>취급 품목</dt><dd><span data-count="2613">2,613</span><small>종</small></dd></div>
           <div><dt>입점 마켓</dt><dd><span data-count="4">4</span><small>곳</small></dd></div>
@@ -454,6 +499,25 @@ a.mk:hover .ar{color:var(--ink)}
     </div>
   </section>
 
+  <section class="quote" id="quote" aria-labelledby="quoteTitle">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">02 — Made to order</p>
+        <h2 id="quoteTitle">찾으시는 일본 정품이<br>없으신가요?</h2>
+        <p class="lead">상품명과 모델명만 알려 주세요. 일본 현지 정규 판매처에서 <b>정품</b>인지 확인하고, <b>국내 최저가와 비교한 1:1 견적</b>을 보내 드립니다. 견적을 받아 보신 뒤 마음에 드시면 그대로 구매대행까지 이어집니다.</p>
+      </div>
+      <ul class="facts">
+        <li><span class="n">01</span><span class="fx"><b>정품 확인</b><span class="d">일본 현지 정규 판매처에서 파는 정품인지, 모델명과 구성이 맞는지 먼저 확인합니다.</span></span></li>
+        <li><span class="n">02</span><span class="fx"><b>국내 최저가 비교 견적</b><span class="d">같은 상품의 국내 판매가와 나란히 놓고, 배송비와 관부가세까지 넣은 금액을 알려 드립니다.</span></span></li>
+        <li><span class="n">03</span><span class="fx"><b>받지 않는 품목</b><span class="d">의약품·건강기능식품, 도검·총포류, 100V 전용 전자제품 등 통관 금지·제한 품목은 취급하지 않습니다.</span></span></li>
+      </ul>
+      <div class="quote-act">
+        <a class="cta-big" href="https://docs.google.com/forms/d/e/1FAIpQLSdVB2WKEBim6QFU9KNi3qOaUlTOYKcQz85rklBaLGHSm5coew/viewform" target="_blank" rel="noopener noreferrer">1:1 최저가 비교 견적 요청하기<span class="ar" aria-hidden="true">→</span></a>
+        <p class="quote-note">영업일 기준 1~2일 안에 답변 · 이메일 문의 <a href="mailto:goodcycle1029@gmail.com">goodcycle1029@gmail.com</a></p>
+      </div>
+    </div>
+  </section>
+
   <section class="band" aria-label="재팬마트박스 브랜드 이미지">
     <img src="./assets/band_atelier.jpg?v=4" width="1400" height="636" alt="한지 위에 겹쳐 놓은 청자와 백자 접시" loading="lazy">
     <div class="cap">
@@ -465,7 +529,7 @@ a.mk:hover .ar{color:var(--ink)}
   <section class="sec" id="guide" aria-labelledby="guideTitle">
     <div class="wrap guide">
       <div class="sec-head">
-        <p class="eyebrow">02 — How it works</p>
+        <p class="eyebrow">03 — How it works</p>
         <h2 id="guideTitle">주문은 세 단계</h2>
         <p>주문이 들어오면 일본 현지에서 실제로 사고, 확인하고, 통관해 보냅니다.</p>
       </div>
@@ -494,7 +558,7 @@ a.mk:hover .ar{color:var(--ink)}
   <section class="sec" id="markets" aria-labelledby="marketsTitle">
     <div class="wrap">
       <div class="sec-head">
-        <p class="eyebrow">03 — Where to buy</p>
+        <p class="eyebrow">04 — Where to buy</p>
         <h2 id="marketsTitle">공식 입점 마켓</h2>
         <p>같은 상품을 아래 마켓에서도 판매하고 있습니다. 마켓별 배송·결제 조건은 각 판매처 안내를 따르고, 준비 중인 마켓은 오픈 후 안내드립니다.</p>
       </div>
@@ -522,7 +586,9 @@ a.mk:hover .ar{color:var(--ink)}
   <section class="contact" id="contact" aria-labelledby="contactTitle">
     <div class="wrap">
       <h2 id="contactTitle">찾는 상품이 있으신가요?</h2>
-      <p>상품명이나 일본 판매처 주소를 알려 주시면 구매 가능 여부와 예상 금액을 확인해 드립니다.</p>
+      <p>상품명이나 일본 판매처 주소를 알려 주시면 구매 가능 여부와 예상 금액을 확인해 드립니다. 견적 요청서에 남겨 주시면 정품 확인과 국내 최저가 비교 견적을 영업일 1~2일 안에 보내 드립니다.</p>
+      <a class="quote-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdVB2WKEBim6QFU9KNi3qOaUlTOYKcQz85rklBaLGHSm5coew/viewform" target="_blank" rel="noopener noreferrer">1:1 견적 요청서 작성하기<span class="ar" aria-hidden="true">→</span></a>
+      <br>
       <a class="mail" href="mailto:goodcycle1029@gmail.com?subject=%5B%EC%9E%AC%ED%8C%AC%EB%A7%88%ED%8A%B8%EB%B0%95%EC%8A%A4%5D%20%EC%83%81%ED%92%88%20%EB%AC%B8%EC%9D%98">goodcycle1029@gmail.com</a>
     </div>
   </section>
