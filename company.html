@@ -511,9 +511,16 @@
   <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" tabindex="0">
 
     <h2 class="sec">🗣️ 나미에게 바로 시키기</h2>
-    <p class="fine">문구를 누르면 복사됩니다. 피클 앱을 열어 붙여넣거나 그대로 말하면 바로 시작합니다.</p>
+    <p class="fine">첫 번째 버튼(<b>실행</b>)은 누르면 나미에게 바로 전달됩니다. 나머지 문구는 누르면 복사됩니다.</p>
     <div class="ask" id="askList">
-      <button type="button" class="askbtn" data-ask="오늘 5대 마켓 주문 확인하고 발주해 줘"><span class="ic" aria-hidden="true">🛒</span><span class="tx">오늘 5대 마켓 주문 확인하고 발주해 줘</span><span class="go">복사</span></button>
+      <button type="button" class="askbtn" id="execOrderBtn" data-exec="오늘 5대 마켓 주문 확인하고 발주해 줘"><span class="ic" aria-hidden="true">🛒</span><span class="tx">오늘 5대 마켓 주문 확인하고 발주해 줘</span><span class="go">실행</span></button>
+      <div id="cmdPinBox" style="display:none;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(143,240,192,.25);margin:-2px 0 4px">
+        <div style="font-size:13.5px;font-weight:700;margin-bottom:8px;color:#cfe7db">처음 한 번만 숫자 4자리 PIN을 입력해 주세요 (이 폰에만 저장)</div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input id="cmdPinInput" type="password" inputmode="numeric" maxlength="4" placeholder="4자리 숫자" style="flex:1;min-height:46px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:#0f1722;color:#fff;font-size:18px;font-weight:800;letter-spacing:6px;text-align:center">
+          <button type="button" id="cmdPinSave" class="askbtn" style="min-height:46px;padding:0 18px;justify-content:center;background:#16794c;color:#fff;font-weight:800;border-radius:12px">저장 후 실행</button>
+        </div>
+      </div>
       <button type="button" class="askbtn" data-ask="다음 차수 상품 등록 이어서 진행해 줘"><span class="ic" aria-hidden="true">📦</span><span class="tx">다음 차수 상품 등록 이어서 진행해 줘</span><span class="go">복사</span></button>
       <button type="button" class="askbtn" data-ask="역마진 상품 있으면 바로 빼 줘"><span class="ic" aria-hidden="true">🧮</span><span class="tx">역마진 상품 있으면 바로 빼 줘</span><span class="go">복사</span></button>
       <button type="button" class="askbtn" data-ask="지금 전체 현황 정리해서 보고해 줘"><span class="ic" aria-hidden="true">📊</span><span class="tx">지금 전체 현황 정리해서 보고해 줘</span><span class="go">복사</span></button>
@@ -1655,12 +1662,66 @@
     });
   });
 
-  /* ---------------- 빠른 지시 복사 ---------------- */
+  /* ---------------- 빠른 지시 복사 & 즉시 실행 ---------------- */
   [].forEach.call(document.querySelectorAll('[data-ask]'), function(b){
     b.addEventListener('click', function(){
       copyText(b.getAttribute('data-ask'), function(){ toast('복사됨 — 피클 앱에 붙여넣으세요'); });
     });
   });
+
+  (function(){
+    var PKEY = 'gc.cmd.pin.v1';
+    var btn = document.getElementById('execOrderBtn');
+    var box = document.getElementById('cmdPinBox');
+    var inp = document.getElementById('cmdPinInput');
+    var save = document.getElementById('cmdPinSave');
+    if (!btn) return;
+    function sha256Hex(str){
+      var enc = new TextEncoder().encode(str);
+      return crypto.subtle.digest('SHA-256', enc).then(function(buf){
+        return [].map.call(new Uint8Array(buf), function(b){ return ('00' + b.toString(16)).slice(-2); }).join('');
+      });
+    }
+    function sendExec(pin, cmd){
+      var go = btn.querySelector('.go');
+      if (go) go.textContent = '전송 중…';
+      btn.disabled = true;
+      return sha256Hex('goodcycle-2026-pin:' + pin).then(function(hex){
+        var topic = 'gcu-cmd-' + hex.slice(0, 24);
+        return fetch('https://ntfy.sh/' + topic, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+          body: JSON.stringify({ at: new Date().toISOString(), cmd: cmd, source: 'company.html' })
+        });
+      }).then(function(r){
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        toast('나미에게 주문 확인 실행 요청 보냈어요!');
+        if (go) go.textContent = '요청됨';
+        setTimeout(function(){ if (go) go.textContent = '실행'; btn.disabled = false; }, 4000);
+      }).catch(function(){
+        toast('전송 실패 — 인터넷 연결 확인 후 다시 눌러 주세요');
+        if (go) go.textContent = '실행';
+        btn.disabled = false;
+      });
+    }
+    btn.addEventListener('click', function(){
+      var pin = '';
+      try { pin = localStorage.getItem(PKEY) || ''; } catch(e){}
+      if (!/^\d{4}$/.test(pin)){
+        if (box) box.style.display = 'block';
+        if (inp) inp.focus();
+        return;
+      }
+      sendExec(pin, btn.getAttribute('data-exec'));
+    });
+    if (save) save.addEventListener('click', function(){
+      var v = (inp && inp.value || '').trim();
+      if (!/^\d{4}$/.test(v)){ toast('숫자 4자리를 입력해 주세요'); return; }
+      try { localStorage.setItem(PKEY, v); } catch(e){}
+      if (box) box.style.display = 'none';
+      sendExec(v, btn.getAttribute('data-exec'));
+    });
+  })();
 
   /* ---------------- 오늘 점검 체크리스트 ---------------- */
   var CKEY = 'gc.company.check.v2';
