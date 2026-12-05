@@ -12,8 +12,10 @@ company.html 은 status.json 의 `ceo.server` 를 읽어 「🛰️ 서울 클�
 company.html 이 CEO 브리프 아래 「🧠 서울 일 AI 소견」·「🗼 도쿄 이 AI 소견」 카드로 나란히 그린다.
 
 주문 진행은 `orders_progress` 칸으로 따로 담는다 — `state/seen_orders.json`·`ready_for_payment_orders.json`
-에서 1~4단계(접수·상품준비중·재고/마진·통관부호)를 매시간 다시 매기고, 5~6단계(일본 결제·엘덱스 접수/출고)는
-현장에서 확인한 사실을 `../company_site_state/orders_progress.json`(공개 저장소 밖 비공개 파일)에 적어 두면 이어 받는다.
+에서 1~3단계(접수·상품준비중·재고/마진)와 4단계 발주 전 관문(통관부호 검증)을 매시간 다시 매기고,
+4~8단계(일본 발주·배대지 결제/신청·일본 출고·국내배송·수령완료)는 현장에서 확인한 사실을
+`../company_site_state/orders_progress.json`(공개 저장소 밖 비공개 파일)에 적어 두면 이어 받는다.
+8단계(수령완료)를 다 채워야만 `완료`로 표시한다 — 일본 출고(6단계)만으로는 완료가 아니다.
 IP·계정·키·메일주소는 물론 고객 이름·주소·연락처·주문번호·통관부호·원가/마진 금액도 공개 페이지에 넣지 않는다.
 """
 from __future__ import annotations
@@ -318,17 +320,21 @@ def day_label(at: str) -> str:
     return "오늘" if day == datetime.now().date() else day.strftime("%m/%d")
 
 
-# ---------------------------------------------------------------- 주문 진행 6단계
+# ---------------------------------------------------------------- 주문 진행 8단계
 # 공개 화면에 나가는 값만 만든다: 상품명·마켓·단계·시각·설명.
 # 고객 이름·주소·연락처·주문번호·통관부호·원가/마진 금액은 절대 담지 않는다.
-STAGE_NAMES = ["주문 접수", "상품준비중 전환", "재고·마진 심사",
-               "개인통관고유부호(PCCC) 검증", "일본 구매처 결제", "엘덱스 접수·출고"]
+# 접수 → 확인 → 재고 → 발주 → 배대지 결제 → 일본 출고 → 국내배송 → 수령완료.
+# 6단계(일본 출고)까지만 된 주문은 완료가 아니다 — 8단계 수령완료까지 가야 `완료`다.
+STAGE_NAMES = ["주문 접수", "상품준비중 전환", "재고·마진 심사", "일본 판매처 발주",
+               "배대지 결제·신청", "일본 수출창고 출고", "국내배송(통관·택배)", "수령완료(배달완료 확인)"]
+STAGE_TOTAL = len(STAGE_NAMES)          # 8
 STAGE_ICON = {"done": "✅", "now": "🔄", "hold": "⏸", "wait": "⬜"}
-STATE_LABEL = {"running": "진행 중", "hold": "보류", "waiting": "대기", "finished": "완료"}
+STATE_LABEL = {"running": "진행 중", "hold": "보류", "waiting": "대기", "finished": "완료",
+               "canceled": "취소완료"}
 MAX_ORDERS = 8          # 화면에 남기는 주문 수(최근 순)
 KEEP_DAYS = 21          # 서버 목록에서 빠진 주문을 마지막 확인값으로 보여 주는 기간
 
-# 5·6단계(일본 결제·엘덱스 접수/출고)는 서울 서버 파일에 없다.
+# 4단계 이후(일본 발주·배대지 결제/신청·일본 출고·국내배송·수령완료)는 서울 서버 파일에 없다.
 # 현장에서 확인한 사실을 이 비공개 파일에 적어 두면 다음 동기화부터 화면에 반영된다.
 #   work/company_site_state/orders_progress.json  (공개 저장소 밖)
 PROGRESS_STATE = os.environ.get("GCU_COMPANY_STATE"
@@ -379,7 +385,7 @@ def _step(no: int, state: str, at: str = "", note: str = "") -> dict:
 
 
 def _auto_steps(rec: dict) -> dict:
-    """서울 서버 실측으로 매길 수 있는 1~4단계."""
+    """서울 서버 실측으로 매길 수 있는 1~3단계와 4단계 발주 전 관문."""
     flags = rec.get("flags") or []
     st = {}
     at1 = _short_time(rec.get("paid_at") or rec.get("order_at"))
@@ -400,14 +406,16 @@ def _auto_steps(rec: dict) -> dict:
                        {1: "원가·마진 확인 — 통과", 0: "마진 0원 — 보류", -1: "역마진 — 발주 보류"}.get(sgn, ""))
     else:
         st[3] = _step(3, "now", "", "재고·원가 확인 중")
+    # 발주(4단계)는 통관부호가 검증돼야 넘어간다 — PCCC 검증은 따로 세우지 않고 발주 전 관문으로 남긴다.
+    # 실제 일본 판매처 주문·트래킹은 현장 기록(orders_progress.json)이 있으면 그 값이 이 단계를 덮어쓴다.
     if rec.get("pccc_ok") and str(rec.get("pccc_verify") or "").upper() == "VALID":
-        st[4] = _step(4, "done", "", "유니패스 검증 통과 · 엘덱스 신청서와 일치")
+        st[4] = _step(4, "now", "", "개인통관고유부호(PCCC) 유니패스 검증 통과 — 일본 판매처 발주 대기")
     elif "NO_PCCC" in flags or not rec.get("pccc_ok"):
-        st[4] = _step(4, "hold", "", "통관부호가 없거나 형식이 달라 구매자 확인이 필요")
+        st[4] = _step(4, "hold", "", "통관부호가 없거나 형식이 달라 구매자 확인이 필요 — 발주 전 확인")
     else:
-        st[4] = _step(4, "now", "", "통관부호 확인 중")
-    st[5] = _step(5, "wait", "", "중간 단계가 풀리면 바로 결제")
-    st[6] = _step(6, "wait", "")
+        st[4] = _step(4, "now", "", "통관부호 확인 중 — 발주 전 관문")
+    for n in range(5, STAGE_TOTAL + 1):
+        st[n] = _step(n, "wait", "")
     return st
 
 
@@ -420,14 +428,22 @@ def _load_progress_state() -> dict:
 
 
 def _entry(product, market, market_key, received, steps: dict, extra: dict) -> dict:
-    """6단계를 묶어 화면용 주문 한 건으로 만든다."""
+    """8단계를 묶어 화면용 주문 한 건으로 만든다."""
     order_steps = [steps[i] for i in sorted(steps)]
     done = [s for s in order_steps if s["state"] == "done"]
     holds = [s for s in order_steps if s["state"] == "hold"]
     nows = [s for s in order_steps if s["state"] == "now"]
+    canceled = extra.get("state") == "canceled"
+    # 끊김 없이 done 이 이어진 다음 단계가 있으면 그 단계를 '진행 중'으로 보여 준다.
+    # (출고까지 끝났는데 국내배송이 회색으로 멈춰 있는 일을 막는다 — 수령완료 전에는 완료가 아니다.)
+    if not canceled and len(done) < STAGE_TOTAL and not holds and not nows:
+        pend_stage = next((s for s in order_steps if s["state"] == "wait"), None)
+        if pend_stage and all(s["state"] == "done" for s in order_steps if s["no"] < pend_stage["no"]):
+            pend_stage["state"] = "now"
+            nows = [pend_stage]
     if extra.get("state"):
         state = extra["state"]
-    elif len(done) == 6:
+    elif len(done) == STAGE_TOTAL:
         state = "finished"
     elif holds:
         state = "hold"
@@ -438,7 +454,9 @@ def _entry(product, market, market_key, received, steps: dict, extra: dict) -> d
     if extra.get("summary"):
         summary = str(extra["summary"])
     elif state == "finished":
-        summary = "6단계 모두 완료" + (" — " + order_steps[-1]["note"] if order_steps[-1].get("note") else "")
+        summary = f"{STAGE_TOTAL}단계 모두 완료" + (" — " + order_steps[-1]["note"] if order_steps[-1].get("note") else "")
+    elif state == "canceled":
+        summary = "취소 완료 — 진행을 멈췄습니다"
     elif holds:
         summary = f"{len(done)}단계까지 완료 · {holds[0]['no']}단계 보류 — {holds[0].get('note') or '확인 필요'}"
     elif nows:
@@ -446,6 +464,8 @@ def _entry(product, market, market_key, received, steps: dict, extra: dict) -> d
     else:
         summary = f"{len(done)}단계까지 완료 · 다음 단계 대기"
     nxt = extra.get("next")
+    if not nxt and state == "canceled":
+        nxt = "종료 (취소완료)"
     if not nxt:
         pend = next((s for s in order_steps if s["state"] in ("hold", "now", "wait")), None)
         nxt = (f"{pend['label']} — {pend.get('note')}" if pend and pend.get("note") else (pend["label"] if pend else ""))
@@ -457,7 +477,7 @@ def _entry(product, market, market_key, received, steps: dict, extra: dict) -> d
     return {
         "product": product, "market": market, "market_key": market_key,
         "received": received, "state": state, "state_label": STATE_LABEL.get(state, ""),
-        "done": len(done), "total": 6, "summary": summary, "next": nxt,
+        "done": len(done), "total": STAGE_TOTAL, "summary": summary, "next": nxt,
         "steps": order_steps,
         "last_seen": datetime.now().strftime("%Y-%m-%d %H:%M"),
     }
@@ -472,13 +492,13 @@ def _age_days(at: str) -> float:
 
 
 def _card_order(o: dict) -> dict:
-    """마켓 카드 안의 진행 박스 — 6단계를 한 줄씩."""
+    """마켓 카드 안의 진행 박스 — 8단계를 한 줄씩."""
     steps = [{"time": STAGE_ICON.get(s["state"], "⬜"),
               "text": s["label"] + (f" · {s['at']}" if s.get("at") else "")}
              for s in o.get("steps") or []]
     tone = "sale" if o.get("state") == "finished" else ("hold" if o.get("state") == "hold" else "run")
     return {"tag": "주문 진행",
-            "value": f"{o.get('done', 0)}/6단계 · {o.get('state_label', '')}",
+            "value": f"{o.get('done', 0)}/{STAGE_TOTAL}단계 · {o.get('state_label', '')}",
             "note": o.get("summary", ""), "steps": steps, "tone": tone}
 
 
@@ -520,7 +540,7 @@ def sync_orders(st: dict, d: dict) -> None:
     for key, extra in extras.items():            # 서버 목록에 더 이상 없는 과거 주문
         if key in used or extra.get("show") is False:
             continue
-        steps = {i: _step(i, "wait") for i in range(1, 7)}
+        steps = {i: _step(i, "wait") for i in range(1, STAGE_TOTAL + 1)}
         for n, ov in (extra.get("stages") or {}).items():
             try:
                 i = int(n)
@@ -539,7 +559,7 @@ def sync_orders(st: dict, d: dict) -> None:
         if sig in have or _age_days(p.get("last_seen")) > KEEP_DAYS:
             continue
         steps = {int(s["no"]): dict(s) for s in (p.get("steps") or []) if isinstance(s, dict) and s.get("no")}
-        if len(steps) != 6:
+        if len(steps) != STAGE_TOTAL:
             continue
         q = dict(p)
         q["steps"] = [steps[i] for i in sorted(steps)]
@@ -582,11 +602,11 @@ def sync_orders(st: dict, d: dict) -> None:
         o.pop("_sort", None)
         o.pop("seq", None)
 
-    cnt = {k: 0 for k in ("running", "hold", "waiting", "finished")}
+    cnt = {k: 0 for k in ("running", "hold", "waiting", "finished", "canceled")}
     for o in built:
         cnt[o.get("state") or "running"] = cnt.get(o.get("state") or "running", 0) + 1
-    bits = [f"{STATE_LABEL[k]} {cnt[k]}건" for k in ("running", "hold", "waiting", "finished") if cnt.get(k)]
-    head = " · ".join(bits) + (" — 6단계(접수 → 출고) 중 어디까지 왔는지 바로 보입니다" if built else "")
+    bits = [f"{STATE_LABEL[k]} {cnt[k]}건" for k in ("running", "hold", "waiting", "finished", "canceled") if cnt.get(k)]
+    head = " · ".join(bits) + (" — 8단계(접수 → 수령완료) 중 어디까지 왔는지 바로 보입니다" if built else "")
     if cnt.get("hold"):
         head += " · 보류 건은 아래 「지금 막힌 곳」에도 올렸습니다"
     st["orders_progress"] = {
@@ -614,7 +634,7 @@ def sync_orders(st: dict, d: dict) -> None:
                        "s": "done" if s["state"] == "done" else "next",
                        "n": " · ".join(x for x in (s.get("at"), s.get("note")) if x) or "아직"}
                       for s in act.get("steps") or []],
-            "note": ("고객 이름·주소·통관부호·주문번호·금액 없이 상품명과 6단계만 보여 줍니다. "
+            "note": ("고객 이름·주소·통관부호·주문번호·금액 없이 상품명과 8단계만 보여 줍니다. "
                      "단계는 서울 서버 기록과 현장에서 확정한 사실로 매시간 자동 갱신됩니다."),
         }
 
@@ -624,10 +644,10 @@ def sync_orders(st: dict, d: dict) -> None:
         if not any(x in lab for x in ("첫 주문", "주문 진행")) and (t.get("d") or {}).get("ref") != "order":
             continue
         if not act:
-            t.update({"label": "주문 진행", "value": "0/6", "sub": "아직 주문 없음", "tone": "reg"})
+            t.update({"label": "주문 진행", "value": "0/8", "sub": "아직 주문 없음", "tone": "reg"})
             continue
         t["label"] = "주문 진행"
-        t["value"] = f"{act.get('done')}/6"
+        t["value"] = f"{act.get('done')}/8"
         t["sub"] = f"{act.get('no')} {act.get('product')} — {act.get('state_label')}"
         t["tone"] = "bad" if act.get("state") == "hold" else ("sale" if act.get("state") == "finished" else "wait")
         t.setdefault("d", {})["ref"] = "order"
@@ -640,7 +660,7 @@ def sync_orders(st: dict, d: dict) -> None:
         holds = [s for s in o.get("steps") or [] if s["state"] == "hold"]
         blocked.insert(0, {
             "icon": "📦",
-            "title": f"{o.get('no')} 주문 {o.get('product')} — {o.get('done')}/6단계에서 멈춤",
+            "title": f"{o.get('no')} 주문 {o.get('product')} — {o.get('done')}/8단계에서 멈춤",
             "detail": " / ".join(f"{s['no']}단계 {s['label']}: {s.get('note')}" for s in holds)[:300],
             "impact": "이 주문은 일본 결제로 넘어가지 못했습니다 — 확인 후 다시 진행" if holds else "",
             "owner": "나미",
@@ -988,7 +1008,7 @@ def main() -> int:
         print("[orders]", op.get("head") or "주문 없음")
         for o in op.get("orders") or []:
             print("   -", o.get("no"), o.get("market"), o.get("product"),
-                  f"{o.get('done')}/6", o.get("state"), "|", o.get("summary"))
+                  f"{o.get('done')}/8", o.get("state"), "|", o.get("summary"))
     except Exception as e:  # noqa: BLE001 — 주문 칸 때문에 동기화 전체를 멈추지 않는다
         print("[orders] 주문 진행 갱신 건너뜀:", str(e)[:160])
 

@@ -438,7 +438,7 @@
     <h2 class="sec" id="secTeam">🧑‍💼 누가 무엇을 하나 <em>누르면 자세히 펼쳐집니다</em></h2>
     <div class="team" id="team" aria-live="polite"></div>
 
-    <h2 class="sec" id="secOrders">📦 주문 진행 <em>접수 → 출고 6단계</em></h2>
+    <h2 class="sec" id="secOrders">📦 주문 진행 <em>접수 → 수령완료 8단계</em></h2>
     <div class="orders" id="orders" aria-live="polite"></div>
     <p class="fine" id="ordersAt"></p>
 
@@ -532,7 +532,7 @@
         <div class="steps">
           <div class="step"><b>1. 🔎 소싱 — 도쿄 이</b><span>일본 전문몰 고마진(30%+) · 칼·중고·위험품 자동 차단</span></div>
           <div class="step"><b>2. 📝 등록 — 표준 틀 v2.2</b><span>생활 연출컷 4장 · 큰 글씨 · 150달러 관부가세 분기</span></div>
-          <div class="step"><b>3. 🛒 주문 — 서울 일 5분</b><span>결제완료 즉시 상품준비중 · 개인통관부호(PCCC) 검증 · 6단계 표시</span></div>
+          <div class="step"><b>3. 🛒 주문 — 서울 일 5분</b><span>결제완료 즉시 상품준비중 · 개인통관부호(PCCC) 검증 · 8단계 표시</span></div>
           <div class="step"><b>4. 🧾 재고·대체처 마무리 — 나미 (부재 시 일·이 대행)</b><span>흑자는 결제 직전까지 / 품절·역마진은 판매중지</span></div>
           <div class="step"><b>5. 🔁 피드백 순환 — 일·이·나미</b><span>잘된 점·막힌 점으로 계속 보완</span></div>
         </div>
@@ -541,7 +541,7 @@
           <div class="acc-b">
             <p><b>1 소싱 · 도쿄 이</b> — 일본 전문몰·고마진(30%+) 중심 발굴, 규제·위험품 자동 차단</p>
             <p><b>2 등록 · 표준 틀 v2.2</b> — 순백 여백+생활 연출컷 4장, 큰 글씨, 150달러 관부가세 자동 분기, 제주/도서산간 배송비</p>
-            <p><b>3 주문 · 서울 일 5분</b> — 결제완료 즉시 상품준비중 전환 + PCCC(개인통관고유부호) 검증 + 6단계 실시간 표시</p>
+            <p><b>3 주문 · 서울 일 5분</b> — 결제완료 즉시 상품준비중 전환 + PCCC(개인통관고유부호) 검증 + 8단계 실시간 표시</p>
             <p><b>4 재고·대체처 → 마무리 · 나미 (부재 시 일·이 대행)</b></p>
             <p>└ <b>도쿄 이</b> — 일본 원몰 실시간 재고·엔화가 재확인(일본 IP, 1회 8건). 품절이면 다른 판매처 URL·옵션·원가 후보 올림 — 마진 판정은 서울 몫</p>
             <p>└ <b>서울 일</b> — 흑자면 상품준비중 + 결제 직전 파일, 품절·역마진이면 쿠팡·ESM·스마트스토어 판매중지 + 고객 안내 문안, 끝나면 폰 알림</p>
@@ -1122,11 +1122,13 @@
     var orders = op.orders || [];
     var totalOrders = (typeof op.total === 'number') ? op.total : orders.length;
     var doneOrders = orders.filter(function(o){ return o.state === 'finished'; }).length;
-    var runOrders = totalOrders - doneOrders;
+    var cancelOrders = orders.filter(function(o){ return o.state === 'canceled'; }).length;
+    var runOrders = totalOrders - doneOrders - cancelOrders;
     var todayOrders = '';
     (d.overview || []).forEach(function(x){ if (!todayOrders && String(x.label || '').indexOf('오늘 주문') >= 0) todayOrders = String(x.value || ''); });
     var oSub = [];
     oSub.push('완료 ' + doneOrders);
+    if (cancelOrders) oSub.push('취소완료 ' + cancelOrders);
     if (todayOrders) oSub.push('오늘 새 주문 ' + todayOrders);
     setKpi('kOrder', (runOrders > 0 ? num(runOrders) : '0') + '건', totalOrders ? oSub.join(' · ') : '아직 주문 없음');
 
@@ -1280,17 +1282,17 @@
     if (at) at.textContent = op && op.updated_at ? '확인 ' + op.updated_at + (op.head ? ' · ' + op.head : '') : '';
     var list = (op && op.orders) || [];
     if (!list.length){
-      box.innerHTML = '<div class="empty">지금 진행 중인 주문이 없습니다. 새 주문이 들어오면 6단계로 바로 뜹니다.</div>';
+      box.innerHTML = '<div class="empty">지금 진행 중인 주문이 없습니다. 새 주문이 들어오면 8단계로 바로 뜹니다.</div>';
       return;
     }
-    var running = list.filter(function(o){ return o.state !== 'finished'; });
-    var finished = list.filter(function(o){ return o.state === 'finished'; });
+    var running = list.filter(function(o){ return o.state !== 'finished' && o.state !== 'canceled'; });
+    var finished = list.filter(function(o){ return o.state === 'finished' || o.state === 'canceled'; });
     var h = '';
 
     running.forEach(function(o, i){ h += orderCardHTML(o, i, false); });
 
     if (finished.length){
-      h += '<p class="fine" style="margin:6px 0 0">✅ 끝난 주문 ' + finished.length + '건 — 누르면 6단계가 펼쳐집니다</p>';
+      h += '<p class="fine" style="margin:6px 0 0">✅ 끝난 주문 ' + finished.length + '건 — 누르면 8단계가 펼쳐집니다</p>';
       finished.forEach(function(o, i){ h += orderCardHTML(o, i, true); });
     }
     box.innerHTML = h;
@@ -1299,8 +1301,8 @@
   function orderCardHTML(o, i, compact){
     var steps = o.steps || [];
     var done = 0; steps.forEach(function(s){ if (s.state === 'done') done++; });
-    var tot = o.total || steps.length || 6;
-    var cls = o.state === 'finished' ? 'done' : (o.state === 'hold' ? 'hold' : 'run');
+    var tot = o.total || steps.length || 8;
+    var cls = (o.state === 'finished' || o.state === 'canceled') ? 'done' : (o.state === 'hold' ? 'hold' : 'run');
     var lb = o.state_label || (cls === 'done' ? '완료' : (cls === 'hold' ? '보류' : '진행 중'));
     var chip = chipFor(lb + ' ' + done + '/' + tot, cls);
 
@@ -1314,7 +1316,7 @@
     if (o.summary) body += '<p class="osum">' + esc(o.summary) + '</p>';
     if (o.next) body += '<p class="onext">다음 · ' + esc(o.next) + '</p>';
     if (steps.length){
-      body += '<details><summary>6단계 자세히</summary><ul class="steps6">';
+      body += '<details><summary>8단계 자세히</summary><ul class="steps6">';
       steps.forEach(function(st){
         var ic = st.state === 'done' ? '✅' : (st.state === 'now' ? '🔄' : (st.state === 'hold' ? '⏸' : '⬜'));
         body += '<li><b>' + ic + ' ' + esc(st.label || '') + '</b><span>' + (st.at ? esc(st.at) + ' · ' : '') + esc(st.note || '') + '</span></li>';
