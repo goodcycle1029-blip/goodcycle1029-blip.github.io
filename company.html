@@ -142,6 +142,12 @@
     background:#0f1722;color:#fff;font-size:20px;font-weight:900;letter-spacing:8px;text-align:center}
   .pinbox button{flex:none;min-height:54px;padding:0 18px;border-radius:12px;border:0;background:#16794c;color:#fff;
     font-size:16px;font-weight:900;cursor:pointer;white-space:nowrap}
+  .execresult{margin:10px 0 0;padding:12px 13px;border-radius:14px;font-size:16px;font-weight:800;line-height:1.5;word-break:keep-all}
+  .execresult.info{background:rgba(126,224,255,.10);border:1px solid rgba(126,224,255,.45);color:#dff5ff}
+  .execresult.ok{background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.45);color:#d8ffe9}
+  .execresult.wait{background:rgba(255,255,255,.06);border:1px solid var(--line);color:#cfdcf3}
+  .execresult.bad{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.42);color:#ffd7d7}
+  .execresult b{font-weight:900}
   .execlog,.tlog{list-style:none;margin:11px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
   .execlog:empty,.tlog:empty{display:none}
   .execlog li,.tlog li{font-size:15.5px;font-weight:800;line-height:1.45;padding:10px 12px;border-radius:11px;
@@ -592,6 +598,7 @@
           <button type="button" id="cmdPinSaveTop">저장 후 실행</button>
         </div>
       </div>
+      <div class="execresult" id="execResult" hidden></div>
       <ul class="execlog" id="execLog" aria-live="polite"></ul>
 
       <button type="button" class="rsub" id="jumpOrdersTop" data-view="p2">
@@ -607,24 +614,7 @@
       <p class="fine" style="margin:10px 0 0">이 화면은 공개 주소입니다 — 고객 이름·주소·개인통관고유부호·주문번호·금액은 표시하지 않습니다.</p>
     </section>
 
-<h2 class="sec">🗣️ 나미에게 바로 시키기</h2>
-    <p class="fine">첫 번째 버튼(<b>실행</b>)은 누르면 나미에게 바로 전달됩니다. 나머지 문구는 누르면 복사됩니다.</p>
-    <div class="ask" id="askList">
-      <button type="button" class="askbtn" id="execOrderBtn" data-exec="오늘 5대 마켓 주문 확인하고 발주해 줘"><span class="ic" aria-hidden="true">🛒</span><span class="tx">오늘 5대 마켓 주문 확인하고 발주해 줘</span><span class="go">실행</span></button>
-      <div id="cmdPinBox" class="pinbox" hidden style="margin:-2px 0 6px">
-        <div class="pt">처음 한 번만 숫자 4자리 PIN을 입력해 주세요 (이 폰에만 저장)</div>
-        <div class="prow">
-          <input id="cmdPinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4자리">
-          <button type="button" id="cmdPinSave">저장 후 실행</button>
-        </div>
-      </div>
-      <ul class="execlog" id="execLogTab" aria-live="polite"></ul>
-      <button type="button" class="askbtn" data-ask="다음 차수 상품 등록 이어서 진행해 줘"><span class="ic" aria-hidden="true">📦</span><span class="tx">다음 차수 상품 등록 이어서 진행해 줘</span><span class="go">복사</span></button>
-      <button type="button" class="askbtn" data-ask="역마진 상품 있으면 바로 빼 줘"><span class="ic" aria-hidden="true">🧮</span><span class="tx">역마진 상품 있으면 바로 빼 줘</span><span class="go">복사</span></button>
-      <button type="button" class="askbtn" data-ask="지금 전체 현황 정리해서 보고해 줘"><span class="ic" aria-hidden="true">📊</span><span class="tx">지금 전체 현황 정리해서 보고해 줘</span><span class="go">복사</span></button>
-    </div>
-
-    <section class="test" id="demoTest" aria-labelledby="demoTitle">
+<section class="test" id="demoTest" aria-labelledby="demoTitle">
       <div class="tbadge">[시연용 모의 테스트 · 실제 결제/마켓 변경 없음]</div>
       <h2 class="sec" id="demoTitle">🧪 실사 시연용 모의 주문 흐름</h2>
       <p class="fine">아래 버튼을 누르면 실제 주문이 들어왔을 때처럼 한 단계씩 진행됩니다. 실제 주문·결제·마켓 변경은 전혀 일어나지 않습니다.</p>
@@ -737,6 +727,15 @@
   <!-- ================= 🛠 자세히·매뉴얼 ================= -->
   <section class="panel" id="p5" role="tabpanel" aria-labelledby="t5" tabindex="0">
 <p class="fine">점검 내역과 매뉴얼입니다. 필요한 항목만 눌러 펼쳐 보세요.</p>
+
+    <h2 class="sec">🗣️ 말로 시키기 — 문구 복사 <em>나머지 빠른 지시</em></h2>
+    <p class="fine">문구를 누르면 복사됩니다. 피클 앱에 붙여넣어 말로 시키면 됩니다.</p>
+    <div class="ask" id="askList">
+      <button type="button" class="askbtn" data-ask="다음 차수 상품 등록 이어서 진행해 줘"><span class="ic" aria-hidden="true">📦</span><span class="tx">다음 차수 상품 등록 이어서 진행해 줘</span><span class="go">복사</span></button>
+      <button type="button" class="askbtn" data-ask="역마진 상품 있으면 바로 빼 줘"><span class="ic" aria-hidden="true">🧮</span><span class="tx">역마진 상품 있으면 바로 빼 줘</span><span class="go">복사</span></button>
+      <button type="button" class="askbtn" data-ask="지금 전체 현황 정리해서 보고해 줘"><span class="ic" aria-hidden="true">📊</span><span class="tx">지금 전체 현황 정리해서 보고해 줘</span><span class="go">복사</span></button>
+    </div>
+
 
     <details class="fold" data-k="ai">
       <summary><span aria-hidden="true">🧠</span>서버 AI 소견 <span class="cnt" id="aiCnt"></span><span class="cx" aria-hidden="true">▾</span></summary>
@@ -2132,6 +2131,46 @@
         while (ul.children.length > 6) ul.removeChild(ul.lastChild);
       });
     }
+    function readResult(){
+      var boxes = [].slice.call(document.querySelectorAll('.execresult'));
+      if (!boxes.length) return function(){};
+      function paint(html, tone){
+        boxes.forEach(function(b){ b.className = 'execresult ' + (tone || 'info'); b.hidden = false; b.innerHTML = html; });
+      }
+      paint('⏳ 확인 결과 불러오는 중…', 'wait');
+      return fetch('status.json?_=' + Date.now(), { cache: 'no-store' })
+        .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(function(d){
+          var op = (d && d.orders_progress) || {};
+          var list = op.orders || [];
+          var total = (typeof op.total === 'number') ? op.total : list.length;
+          var done = list.filter(function(o){ return o.state === 'finished'; }).length;
+          var cancel = list.filter(function(o){ return o.state === 'canceled'; }).length;
+          var run = Math.max(0, total - done - cancel);
+          var today = 0;
+          (d && d.overview || []).forEach(function(x){
+            if (String(x.label || '').indexOf('오늘 주문') >= 0){
+              var m = String(x.value || '').replace(/[^0-9]/g, '');
+              if (m) today = Number(m);
+            }
+          });
+          var now = hhmmss(new Date());
+          if (today > 0){
+            var names = list.filter(function(o){ return o.state !== 'finished' && o.state !== 'canceled'; }).slice(0, 3).map(function(o){
+              return (o.no ? o.no + ' · ' : '') + (o.product || '-') + (o.state_label ? ' — ' + o.state_label : '');
+            });
+            paint('🔔 <b>확인 결과 (' + now + ')</b> · 오늘 새 주문 ' + today + '건' +
+              (names.length ? '<br>' + names.join('<br>') : '') +
+              '<br>서버로 확인·발주 요청을 보냈습니다.', 'ok');
+          } else {
+            paint('ℹ️ <b>확인 결과 (' + now + ')</b> · 새로 들어온 주문 내역이 없습니다. ' +
+              '(실제 발주·결제 진행 없음 · 진행 중 주문 ' + run + '건)', 'info');
+          }
+        })
+        .catch(function(){
+          paint('⚠️ 확인 결과를 불러오지 못했습니다 — 인터넷 연결을 확인한 뒤 🔄 새로고침을 눌러 주세요.', 'bad');
+        });
+    }
     function setGo(txt, busy){
       pairs.forEach(function(p){
         var go = p.btnEl.querySelector('.rgo') || p.btnEl.querySelector('.go');
@@ -2167,6 +2206,8 @@
         logLine(false, '전송 실패 — 인터넷 연결 확인 후 다시 눌러 주세요');
         toast('전송 실패 — 인터넷 연결 확인 후 다시 눌러 주세요');
         setGo('실행', false);
+      }).then(function(){
+        readResult();
       });
     }
     pairs.forEach(function(p){
