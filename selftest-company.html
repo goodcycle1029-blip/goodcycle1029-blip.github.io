@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a0f1c">
-<title>굳사이클 본사 · 한눈에</title>
+<title>굳사이클 본사 자체점검</title>
 <meta name="description" content="굳사이클 AI 컴퍼니 본사 현황판 — 오늘 주문·5대 마켓 판매중·나미와 서버 3대 상태·지금 확인할 일만 한 화면에. 자세한 점검과 매뉴얼은 눌러서 펼칩니다.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="manifest" href="./company-manifest.json">
@@ -142,11 +142,78 @@
     background:#0f1722;color:#fff;font-size:20px;font-weight:900;letter-spacing:8px;text-align:center}
   .pinbox button{flex:none;min-height:54px;padding:0 18px;border-radius:12px;border:0;background:#16794c;color:#fff;
     font-size:16px;font-weight:900;cursor:pointer;white-space:nowrap}
-  .execlog{list-style:none;margin:11px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-  .execlog:empty{display:none}
-  .execlog li{font-size:15.5px;font-weight:800;line-height:1.45;padding:10px 12px;border-radius:11px;
+  .execlog,.tlog{list-style:none;margin:11px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .execlog:empty,.tlog:empty{display:none}
+  .execlog li,.tlog li{font-size:15.5px;font-weight:800;line-height:1.45;padding:10px 12px;border-radius:11px;
     background:rgba(52,211,153,.13);border:1px solid rgba(52,211,153,.38);color:#d8ffe9}
-  .execlog li.bad{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.42);color:#ffd7d7}
+  .execlog li.bad,.tlog li.bad{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.42);color:#ffd7d7}
+  .rsub.rlink{text-decoration:none;color:inherit;margin-top:10px;border-color:rgba(255,217,138,.6);background:rgba(255,217,138,.10)}
+  .rsub.rlink .rgo{color:#ffe9b8}
+
+  /* ---------- 3단계 처리 흐름 ---------- */
+  .flowq{margin:12px 0 8px;font-size:17px;font-weight:900;color:#ffe9b8;line-height:1.4}
+  .flow{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px}
+  .flow li{display:grid;grid-template-columns:36px 1fr;gap:11px;align-items:start;padding:11px 12px;border-radius:14px;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.13)}
+  .flow .fn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:17px;font-weight:900;background:#ffd98a;color:#3b2a00}
+  .flow .fx b{display:block;font-size:17px;font-weight:900;line-height:1.35}
+  .flow .fx span{display:block;font-size:15.5px;font-weight:700;color:#dfe8fb;line-height:1.45;margin-top:3px}
+
+  /* ---------- B2B 현장주문 탭 ---------- */
+  .b2bhero{display:flex;gap:12px;align-items:flex-start;padding:15px;border-radius:20px;margin:6px 0 12px;
+    border:1px solid rgba(255,217,138,.45);background:linear-gradient(150deg,rgba(255,217,138,.13),rgba(255,255,255,.03))}
+  .b2bhero .bh-e{font-size:30px;line-height:1}
+  .b2bhero .bh-t b{display:block;font-size:20px;font-weight:900;letter-spacing:-.02em}
+  .b2bhero .bh-t i{font-style:normal;display:block;margin-top:4px;font-size:15.5px;font-weight:700;color:#e4ecfd;line-height:1.5}
+  .b2bopen{display:flex;align-items:center;gap:12px;min-height:72px;padding:12px 15px;border-radius:18px;text-decoration:none;color:#fff;
+    border:2px solid #34d399;background:linear-gradient(150deg,#0f7a4d,#0b5a3a);box-shadow:0 10px 24px -12px rgba(52,211,153,.85)}
+  .b2bopen:active{transform:scale(.985)}
+  .b2bopen .bo-e{font-size:26px}
+  .b2bopen b{flex:1;font-size:18.5px;font-weight:900;letter-spacing:-.02em}
+  .b2bopen .bo-go{flex:none;font-size:15px;font-weight:900;background:rgba(255,255,255,.2);border-radius:999px;padding:7px 13px}
+
+  /* ---------- 실사 시연용 모의 테스트 ---------- */
+  .test{margin:20px 0 4px;padding:15px 14px;border-radius:20px;border:1px dashed rgba(126,224,255,.6);background:rgba(126,224,255,.06)}
+  .tbadge{display:inline-block;font-size:13.5px;font-weight:900;color:#062f45;background:#7ee0ff;border-radius:999px;padding:5px 11px;margin-bottom:6px}
+  .tstart{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:66px;margin:10px 0 6px;
+    border-radius:16px;border:2px solid #7ee0ff;background:rgba(126,224,255,.16);color:#eaffff;font-size:18.5px;font-weight:900;cursor:pointer}
+  .tstart:active{transform:scale(.99)}
+  .tstart[disabled]{opacity:.55}
+  .tsteps{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .tsteps>li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start;padding:11px 12px;border-radius:14px;
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);opacity:.55}
+  .tsteps>li>b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);font-size:16px;font-weight:900}
+  .tsteps>li strong{display:block;font-size:16.5px;font-weight:900;line-height:1.35}
+  .tsteps>li i{font-style:normal;display:block;font-size:14.5px;font-weight:700;color:#cfdcf3;margin-top:2px;line-height:1.45}
+  .tsteps>li.on{opacity:1;border-color:rgba(126,224,255,.65);background:rgba(126,224,255,.12)}
+  .tsteps>li.on>b{background:#7ee0ff;color:#06283a}
+  .tsteps>li.ok{opacity:1;border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.10)}
+  .tsteps>li.ok>b{background:#34d399;color:#03301f}
+  .tsub{list-style:none;margin:8px 0 0;padding:0}
+  .tsub li{font-size:14.5px;font-weight:700;color:#93a6c4;padding:3px 0 3px 22px;position:relative;line-height:1.4}
+  .tsub li:before{content:'○';position:absolute;left:4px;color:#7c8fb0}
+  .tsub li.ok{color:#c8f5df}
+  .tsub li.ok:before{content:'✓';color:#34d399;font-weight:900}
+  .tphone{margin:12px 0 0;padding:12px 13px;border-radius:16px;background:#12203a;border:1px solid rgba(126,224,255,.45);
+    box-shadow:0 12px 28px -16px rgba(0,0,0,.9)}
+  .tphone .ph{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:900;color:#bfeaff;margin-bottom:7px}
+  .tphone b{display:block;font-size:16.5px;font-weight:900;line-height:1.35}
+  .tphone p{margin:5px 0 0;font-size:15px;font-weight:700;color:#dfe8fb;line-height:1.5}
+  .tconfirm{display:block;width:100%;min-height:66px;margin:12px 0 0;border-radius:16px;border:0;background:#16794c;color:#fff;
+    font-size:18px;font-weight:900;cursor:pointer}
+  .tconfirm:active{transform:scale(.99)}
+  .tbar{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin:12px 0 0}
+  .tbar i{height:12px;border-radius:99px;background:rgba(255,255,255,.14)}
+  .tbar i.done{background:#34d399}
+  .tbar i.now{background:#ffd98a}
+  .tbar-lbl{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:#9fb2d0;margin:6px 0 0}
+  .treset{display:block;width:100%;min-height:56px;margin:14px 0 0;border-radius:14px;border:1px solid var(--line);
+    background:rgba(255,255,255,.06);color:#dfe8fb;font-size:16px;font-weight:900;cursor:pointer}
+  .notibanner{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translate(-50%,-150%);z-index:70;
+    width:min(94vw,560px);padding:13px 15px;border-radius:16px;background:#0d3b2c;border:1px solid rgba(52,211,153,.7);
+    color:#eafff5;font-size:16px;font-weight:900;line-height:1.45;box-shadow:0 16px 40px rgba(0,0,0,.55);transition:.25s}
+  .notibanner.on{transform:translate(-50%,0)}
+  .notibanner small{display:block;font-size:13.5px;font-weight:800;color:#a9f0cf;margin-top:3px}
 
   /* ---------- 제목 ---------- */
   .sec{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:19.5px;font-weight:900;letter-spacing:-.02em;
@@ -454,17 +521,19 @@
   </header>
 
   <nav class="tabs" role="tablist" aria-label="본사 화면 고르기">
-    <button class="tab" role="tab" id="t0" aria-controls="p0" aria-selected="true" data-p="p0"><em>📌</em><b>한눈에</b></button>
-    <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="false" data-p="p1" tabindex="-1"><em>🔎</em><b>자세히</b></button>
-    <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" data-p="p2" tabindex="-1"><em>🛠</em><b>시키기·매뉴얼</b></button>
+    <button class="tab" role="tab" id="t0" aria-controls="p0" aria-selected="true" data-p="p0"><em>📊</em><b>현 상황</b></button>
+    <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="false" data-p="p1" tabindex="-1"><em>🛒</em><b>주문·발주 실행</b></button>
+    <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" data-p="p2" tabindex="-1"><em>📦</em><b>어디쯤 왔나</b></button>
+    <button class="tab" role="tab" id="t3" aria-controls="p3" aria-selected="false" data-p="p3" tabindex="-1"><em>🏬</em><b>5대 마켓</b></button>
+    <button class="tab" role="tab" id="t4" aria-controls="p4" aria-selected="false" data-p="p4" tabindex="-1"><em>🏭</em><b>B2B 현장주문</b></button>
+    <button class="tab" role="tab" id="t5" aria-controls="p5" aria-selected="false" data-p="p5" tabindex="-1"><em>🛠</em><b>자세히·매뉴얼</b></button>
   </nav>
 
   <main>
 
-  <!-- ================= 📌 한눈에 ================= -->
+  <!-- ================= 📊 현 상황 ================= -->
   <section class="panel on" id="p0" role="tabpanel" aria-labelledby="t0" tabindex="0">
-
-    <div class="livebar" id="livebar">
+<div class="livebar" id="livebar">
       <span class="dot" aria-hidden="true"></span>
       <span class="lt">
         <b id="liveTitle">현황을 불러오는 중…</b>
@@ -476,18 +545,44 @@
     <button type="button" class="briefmore" id="briefMore" hidden aria-expanded="false">브리프 전체 보기 ▾</button>
 
     <div class="kpis" id="kpis" aria-label="지금 회사 핵심 숫자">
-      <button type="button" class="kpi" data-scroll="secOrders"><span class="ke" aria-hidden="true">📦</span><b id="kOrder">-</b><i>진행 중 주문</i><small id="kOrderSub">-</small></button>
-      <button type="button" class="kpi sale" data-scroll="secMarkets"><span class="ke" aria-hidden="true">🛒</span><b id="kSale">-</b><i>5대 마켓 판매중</i><small id="kSaleSub">-</small></button>
-      <button type="button" class="kpi" data-scroll="secTeam"><span class="ke" aria-hidden="true">🖥️</span><b id="kTeam">-</b><i>가동 중</i><small id="kTeamSub">-</small></button>
+      <button type="button" class="kpi" data-view="p2"><span class="ke" aria-hidden="true">📦</span><b id="kOrder">-</b><i>진행 중 주문</i><small id="kOrderSub">-</small></button>
+      <button type="button" class="kpi sale" data-view="p3"><span class="ke" aria-hidden="true">🛒</span><b id="kSale">-</b><i>5대 마켓 판매중</i><small id="kSaleSub">-</small></button>
+      <button type="button" class="kpi" data-view="p5" data-scroll="secTeam"><span class="ke" aria-hidden="true">🖥️</span><b id="kTeam">-</b><i>가동 중</i><small id="kTeamSub">-</small></button>
       <button type="button" class="kpi wait" data-scroll="secTodo"><span class="ke" aria-hidden="true">⚠️</span><b id="kTodo">-</b><i>확인할 일</i><small id="kTodoSub">-</small></button>
     </div>
 
+<h2 class="sec" id="secTodo">⚠️ 지금 확인할 일 <em id="todoCount"></em></h2>
+    <div class="todos" id="todoList" aria-live="polite"><div class="empty">불러오는 중…</div></div>
+
+    <h2 class="sec" id="secTeam">🧑‍💼 누가 무엇을 하나 <em>누르면 자세히 펼쳐집니다</em></h2>
+    <div class="team" id="team" aria-live="polite"></div>
+
+<details class="fold" data-k="work">
+      <summary><span aria-hidden="true">📅</span>오늘 한 일 <span class="cnt" id="workCnt"></span><span class="cx" aria-hidden="true">▾</span></summary>
+      <div class="fbody" id="workBox"></div>
+    </details>
+
+<p class="foot">
+      <b>🔒 여기에 없는 것</b> — 이 화면은 누구나 열 수 있는 공개 주소입니다. 고객 이름·주소·통관부호·주문번호, 서버 주소·계정, 원가·마진 금액은 넣지 않고 <b>상품명과 진행 단계</b>만 보여 줍니다.
+    <p class="fine" id="footNote"></p>
+  </section>
+
+  <!-- ================= 🛒 주문·발주 실행 ================= -->
+  <section class="panel" id="p1" role="tabpanel" aria-labelledby="t1" tabindex="0">
     <section class="remote" id="secRemote" aria-labelledby="remoteTitle">
       <div class="rtop"><span class="re" aria-hidden="true">📱</span><b id="remoteTitle">밖에서도 1인 원격 주문·발주</b></div>
-      <p class="rhint">폰에서 한 번 누르면 <b>나미·서울 일 서버</b>가 5대 마켓 주문을 확인하고 발주 준비까지 진행합니다. 밖에 있어도 이 버튼 하나로 됩니다.</p>
+      <p class="rhint">밖에 있어도 폰에서 버튼 한 번이면 주문 확인부터 발주 준비까지 끝납니다.</p>
+
+      <div class="flowq">지금 누르면 실제로 어떻게 처리되나요?</div>
+      <ol class="flow">
+        <li><span class="fn" aria-hidden="true">1</span><span class="fx"><b>버튼을 한 번 누릅니다</b><span>4자리 숫자 PIN은 처음 한 번만 넣으면 이 폰에 저장됩니다.</span></span></li>
+        <li><span class="fn" aria-hidden="true">2</span><span class="fx"><b>5대 마켓을 자동으로 점검합니다</b><span>신규 주문·재고·개인통관고유부호(PCCC)를 서울 일 서버가 5분마다 확인합니다.</span></span></li>
+        <li><span class="fn" aria-hidden="true">3</span><span class="fx"><b>발주·배송으로 이어지고 알림이 옵니다</b><span>이익이 남으면 발주 준비까지 진행하고, 끝나면 대표님 폰으로 알림을 보냅니다.</span></span></li>
+      </ol>
+
       <button type="button" class="rbig" id="execOrderBtnTop" data-exec="오늘 5대 마켓 주문 확인하고 발주해 줘">
         <span class="rel" aria-hidden="true">🛒</span>
-        <span class="rtx"><b>지금 5대 마켓 주문 확인·발주 실행</b><i>누르면 바로 전달되고, 아래에 기록이 남습니다</i></span>
+        <span class="rtx"><b>지금 5대 마켓 주문 확인·발주 실행</b><i>누르면 바로 전송되고, 바로 아래에 실행 기록이 남습니다</i></span>
         <span class="rgo">실행</span>
       </button>
       <div class="pinbox" id="cmdPinBoxTop" hidden>
@@ -497,51 +592,155 @@
           <button type="button" id="cmdPinSaveTop">저장 후 실행</button>
         </div>
       </div>
-      <button type="button" class="rsub" id="jumpOrdersTop" data-scroll="secOrders">
+      <ul class="execlog" id="execLog" aria-live="polite"></ul>
+
+      <button type="button" class="rsub" id="jumpOrdersTop" data-view="p2">
         <span class="rel" aria-hidden="true">📦</span>
-        <span class="rtx"><b>주문·배송 8단계 바로 보기</b><i>접수 → 수령완료, 지금 어디까지 왔는지</i></span>
+        <span class="rtx"><b>주문·배송 8단계 바로 보기</b><i>접수부터 수령완료까지 지금 몇 단계인지 보여 줍니다</i></span>
         <span class="rgo">보기 →</span>
       </button>
-      <ul class="execlog" id="execLog" aria-live="polite"></ul>
+      <a class="rsub rlink" href="b2b-order.html" target="_blank" rel="noopener">
+        <span class="rel" aria-hidden="true">🏭</span>
+        <span class="rtx"><b>B2B 현장 납품 주문 앱</b><i>장애인기업 인증 뒤 플랜트 현장 자재·소모품을 받는 주문 앱입니다</i></span>
+        <span class="rgo">열기 →</span>
+      </a>
+      <p class="fine" style="margin:10px 0 0">이 화면은 공개 주소입니다 — 고객 이름·주소·개인통관고유부호·주문번호·금액은 표시하지 않습니다.</p>
     </section>
 
-    <h2 class="sec" id="secTodo">⚠️ 지금 확인할 일 <em id="todoCount"></em></h2>
-    <div class="todos" id="todoList" aria-live="polite"><div class="empty">불러오는 중…</div></div>
+<h2 class="sec">🗣️ 나미에게 바로 시키기</h2>
+    <p class="fine">첫 번째 버튼(<b>실행</b>)은 누르면 나미에게 바로 전달됩니다. 나머지 문구는 누르면 복사됩니다.</p>
+    <div class="ask" id="askList">
+      <button type="button" class="askbtn" id="execOrderBtn" data-exec="오늘 5대 마켓 주문 확인하고 발주해 줘"><span class="ic" aria-hidden="true">🛒</span><span class="tx">오늘 5대 마켓 주문 확인하고 발주해 줘</span><span class="go">실행</span></button>
+      <div id="cmdPinBox" class="pinbox" hidden style="margin:-2px 0 6px">
+        <div class="pt">처음 한 번만 숫자 4자리 PIN을 입력해 주세요 (이 폰에만 저장)</div>
+        <div class="prow">
+          <input id="cmdPinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4자리">
+          <button type="button" id="cmdPinSave">저장 후 실행</button>
+        </div>
+      </div>
+      <ul class="execlog" id="execLogTab" aria-live="polite"></ul>
+      <button type="button" class="askbtn" data-ask="다음 차수 상품 등록 이어서 진행해 줘"><span class="ic" aria-hidden="true">📦</span><span class="tx">다음 차수 상품 등록 이어서 진행해 줘</span><span class="go">복사</span></button>
+      <button type="button" class="askbtn" data-ask="역마진 상품 있으면 바로 빼 줘"><span class="ic" aria-hidden="true">🧮</span><span class="tx">역마진 상품 있으면 바로 빼 줘</span><span class="go">복사</span></button>
+      <button type="button" class="askbtn" data-ask="지금 전체 현황 정리해서 보고해 줘"><span class="ic" aria-hidden="true">📊</span><span class="tx">지금 전체 현황 정리해서 보고해 줘</span><span class="go">복사</span></button>
+    </div>
 
-    <h2 class="sec" id="secTeam">🧑‍💼 누가 무엇을 하나 <em>누르면 자세히 펼쳐집니다</em></h2>
-    <div class="team" id="team" aria-live="polite"></div>
+    <section class="test" id="demoTest" aria-labelledby="demoTitle">
+      <div class="tbadge">[시연용 모의 테스트 · 실제 결제/마켓 변경 없음]</div>
+      <h2 class="sec" id="demoTitle">🧪 실사 시연용 모의 주문 흐름</h2>
+      <p class="fine">아래 버튼을 누르면 실제 주문이 들어왔을 때처럼 한 단계씩 진행됩니다. 실제 주문·결제·마켓 변경은 전혀 일어나지 않습니다.</p>
 
-    <h2 class="sec" id="secOrders">📦 주문 진행 <em>접수 → 수령완료 8단계</em></h2>
+      <button type="button" class="tstart" id="demoStart"><span aria-hidden="true">▶</span> 테스트 시작</button>
+      <label class="chk" style="border:0;padding:2px 0 6px">
+        <input type="checkbox" id="demoAuto">
+        <span>부재중 자동 위임 — 확인 없이 2초 뒤 결제·발주까지 자동 진행</span>
+      </label>
+
+      <ol class="tsteps" id="demoSteps">
+        <li id="demoS1"><b>1</b><div>
+          <strong>주문 감지 · 대표님 알림 발송</strong>
+          <i id="demoS1State">대기 중 — 새 주문을 5분마다 확인합니다</i>
+          <ul class="tsub" id="demoS1Sub" hidden>
+            <li data-s="new">결제완료 주문 확인 (모의 주문)</li>
+            <li data-s="noti">대표님 폰으로 알림 발송</li>
+          </ul>
+        </div></li>
+        <li id="demoS2"><b>2</b><div>
+          <strong>자동 검증 · 결제 직전 세팅</strong>
+          <i id="demoS2State">대기 중 — 상품준비중 전환부터 시작합니다</i>
+          <ul class="tsub" id="demoS2Sub" hidden>
+            <li data-s="ready">상품준비중으로 자동 전환</li>
+            <li data-s="stock">일본 원몰 재고 확인</li>
+            <li data-s="margin">세후 순이익 확인</li>
+            <li data-s="pccc">개인통관고유부호(PCCC) · 배송지 검증</li>
+            <li data-s="prepay">일본 원몰 · 배대지 결제 직전까지 자동 입력</li>
+          </ul>
+        </div></li>
+        <li id="demoS3"><b>3</b><div>
+          <strong>대표님 원터치 확인 · 자동 결제·발주 완료</strong>
+          <i id="demoS3State">대기 중 — 2단계가 끝나면 확인 버튼이 나타납니다</i>
+          <ul class="tsub" id="demoS3Sub" hidden>
+            <li data-s="pay">확인 한 번으로 자동 결제</li>
+            <li data-s="order">일본 발주 완료</li>
+            <li data-s="daeraeji">배대지 접수 완료</li>
+          </ul>
+        </div></li>
+      </ol>
+
+      <div class="tphone" id="demoPhone" hidden>
+        <div class="ph"><span aria-hidden="true">📱</span> 대표님 폰으로 가는 알림 (미리보기)</div>
+        <b>굳사이클 본사 · 새 주문이 들어왔습니다</b>
+        <p>모의 주문 #DEMO-0001 · 일본 주방용품 1건<br>결제완료 → 상품준비중 자동 전환 중</p>
+      </div>
+
+      <button type="button" class="tconfirm" id="demoConfirm" hidden>✅ 확인 · 자동 결제·발주 진행</button>
+
+      <div id="demoBarWrap" hidden>
+        <div class="tbar" id="demoBar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="tbar-lbl"><span>접수</span><span id="demoBarText">0 / 8</span><span>수령완료</span></p>
+      </div>
+
+      <ul class="tlog" id="demoLog" aria-live="polite"></ul>
+
+      <button type="button" class="treset" id="demoReset">🔄 테스트 초기화 — 처음부터 다시</button>
+    </section>
+  </section>
+
+  <!-- ================= 📦 어디쯤 왔나 ================= -->
+  <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" tabindex="0">
+    <p class="fine">주문마다 접수 → 수령완료 8단계 중 지금 어디에 있는지 보여 줍니다. 끝난 주문은 눌러서 8단계를 펼쳐 볼 수 있습니다.</p>
+<h2 class="sec" id="secOrders">📦 주문 진행 <em>접수 → 수령완료 8단계</em></h2>
     <div class="orders" id="orders" aria-live="polite"></div>
     <p class="fine" id="ordersAt"></p>
+  </section>
 
-    <h2 class="sec" id="secMarkets">🛒 마켓 판매중 <em>한도 사용률</em></h2>
+  <!-- ================= 🏬 5대 마켓 ================= -->
+  <section class="panel" id="p3" role="tabpanel" aria-labelledby="t3" tabindex="0">
+    <p class="fine">스마트스토어·쿠팡·톡스토어·G마켓·옥션에 지금 몇 건이 판매 중인지, 등록 한도는 얼마나 남았는지 봅니다.</p>
+<h2 class="sec" id="secMarkets">🛒 마켓 판매중 <em>한도 사용률</em></h2>
     <div class="mk" id="markets" aria-live="polite"></div>
     <p class="mknote" id="mkNote"></p>
 
-    <details class="fold" data-k="work">
-      <summary><span aria-hidden="true">📅</span>오늘 한 일 <span class="cnt" id="workCnt"></span><span class="cx" aria-hidden="true">▾</span></summary>
-      <div class="fbody" id="workBox"></div>
+<details class="fold" data-k="mkd">
+      <summary><span aria-hidden="true">🛒</span>마켓별 상세 점검 <span class="cnt" id="mkdCnt"></span><span class="cx" aria-hidden="true">▾</span></summary>
+      <div class="fbody" id="mkdBox"></div>
     </details>
-
-    <p class="foot">
-      <b>🔒 여기에 없는 것</b> — 이 화면은 누구나 열 수 있는 공개 주소입니다. 고객 이름·주소·통관부호·주문번호, 서버 주소·계정, 원가·마진 금액은 넣지 않고 <b>상품명과 진행 단계</b>만 보여 줍니다.
-    </p>
-    <p class="fine" id="footNote"></p>
   </section>
 
-  <!-- ================= 🔎 자세히 ================= -->
-  <section class="panel" id="p1" role="tabpanel" aria-labelledby="t1" tabindex="0">
-    <p class="fine">한눈에 화면에서 접은 점검 내역입니다. 필요한 것만 펼쳐 보세요.</p>
+  <!-- ================= 🏭 B2B 현장주문 ================= -->
+  <section class="panel" id="p4" role="tabpanel" aria-labelledby="t4" tabindex="0">
+
+    <div class="b2bhero">
+      <span class="bh-e" aria-hidden="true">🏭</span>
+      <span class="bh-t"><b>B2B 현장 납품 주문 앱</b><i>플랜트 현장에서 장갑·소모품·음료를 골라 도매처 직배송으로 주문하는 앱입니다.</i></span>
+    </div>
+
+    <a class="b2bopen" href="b2b-order.html" target="_blank" rel="noopener">
+      <span class="bo-e" aria-hidden="true">🏭</span>
+      <b>B2B 현장주문 앱 열기</b>
+      <span class="bo-go">열기 →</span>
+    </a>
+    <p class="fine">새 화면으로 열립니다. 폰 브라우저 메뉴에서 “홈 화면에 추가”를 고르면 이 본사 앱과 나란히 아이콘으로 설치됩니다.</p>
+
+    <h2 class="sec">이 앱은 무엇을 하나요 <em>세 단계</em></h2>
+    <div class="steps">
+      <div class="step"><b>1. 현장에서 바로 고릅니다</b><span>장갑·마스크·라면·커피·생수 같은 현장 소모품을 이름이나 초성(예: ㄱㅈ)으로 찾아 담습니다.</span></div>
+      <div class="step"><b>2. 배달지와 정산을 고릅니다</b><span>온산·매암동 같은 현장 위치와 “오전 8시 전 도착” 요청, 현장 계좌이체·월말 정산을 고릅니다.</span></div>
+      <div class="step"><b>3. 주문을 담아 둡니다</b><span>담은 주문은 내역에 남고, 그 내용을 나미에게 그대로 전하면 도매처 직배송 발주로 이어집니다.</span></div>
+    </div>
+
+    <div class="box">
+      <p><b>왜 준비했나요</b> — 장애인기업 확인서를 받으면 플랜트 현장에 공구·안전용품·소모품을 공급하는 B2B 사업으로 넓힐 수 있습니다. 이 앱은 그 현장 주문을 폰으로 받기 위한 화면입니다.</p>
+      <p><b>지금은 시험용</b> — 담은 품목과 주문 내역은 이 폰(브라우저)에만 저장되고, 실제 결제는 일어나지 않습니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 🛠 자세히·매뉴얼 ================= -->
+  <section class="panel" id="p5" role="tabpanel" aria-labelledby="t5" tabindex="0">
+<p class="fine">점검 내역과 매뉴얼입니다. 필요한 항목만 눌러 펼쳐 보세요.</p>
 
     <details class="fold" data-k="ai">
       <summary><span aria-hidden="true">🧠</span>서버 AI 소견 <span class="cnt" id="aiCnt"></span><span class="cx" aria-hidden="true">▾</span></summary>
       <div class="fbody" id="aiBox"></div>
-    </details>
-
-    <details class="fold" data-k="mkd">
-      <summary><span aria-hidden="true">🛒</span>마켓별 상세 점검 <span class="cnt" id="mkdCnt"></span><span class="cx" aria-hidden="true">▾</span></summary>
-      <div class="fbody" id="mkdBox"></div>
     </details>
 
     <details class="fold" data-k="iss">
@@ -578,29 +777,8 @@
       <summary><span aria-hidden="true">📝</span>브리프 전문 · 오늘 체크포인트 <span class="cx" aria-hidden="true">▾</span></summary>
       <div class="fbody" id="ceoBox"></div>
     </details>
-  </section>
 
-  <!-- ================= 🛠 시키기·매뉴얼 ================= -->
-  <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" tabindex="0">
-
-    <h2 class="sec">🗣️ 나미에게 바로 시키기</h2>
-    <p class="fine">첫 번째 버튼(<b>실행</b>)은 누르면 나미에게 바로 전달됩니다. 나머지 문구는 누르면 복사됩니다.</p>
-    <div class="ask" id="askList">
-      <button type="button" class="askbtn" id="execOrderBtn" data-exec="오늘 5대 마켓 주문 확인하고 발주해 줘"><span class="ic" aria-hidden="true">🛒</span><span class="tx">오늘 5대 마켓 주문 확인하고 발주해 줘</span><span class="go">실행</span></button>
-      <div id="cmdPinBox" class="pinbox" hidden style="margin:-2px 0 6px">
-        <div class="pt">처음 한 번만 숫자 4자리 PIN을 입력해 주세요 (이 폰에만 저장)</div>
-        <div class="prow">
-          <input id="cmdPinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4자리">
-          <button type="button" id="cmdPinSave">저장 후 실행</button>
-        </div>
-      </div>
-      <ul class="execlog" id="execLogTab" aria-live="polite"></ul>
-      <button type="button" class="askbtn" data-ask="다음 차수 상품 등록 이어서 진행해 줘"><span class="ic" aria-hidden="true">📦</span><span class="tx">다음 차수 상품 등록 이어서 진행해 줘</span><span class="go">복사</span></button>
-      <button type="button" class="askbtn" data-ask="역마진 상품 있으면 바로 빼 줘"><span class="ic" aria-hidden="true">🧮</span><span class="tx">역마진 상품 있으면 바로 빼 줘</span><span class="go">복사</span></button>
-      <button type="button" class="askbtn" data-ask="지금 전체 현황 정리해서 보고해 줘"><span class="ic" aria-hidden="true">📊</span><span class="tx">지금 전체 현황 정리해서 보고해 줘</span><span class="go">복사</span></button>
-    </div>
-
-    <details class="fold" data-k="ops" id="fold-ops">
+<details class="fold" data-k="ops" id="fold-ops">
       <summary><span aria-hidden="true">⚙️</span>운영 기본 틀 — 5단계 <span class="cnt">v1.1</span><span class="cx" aria-hidden="true">▾</span></summary>
       <div class="fbody">
         <div class="steps">
@@ -965,19 +1143,19 @@
     </div>
       </div>
     </details>
-
   </section>
 
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="notibanner" id="demoBanner" role="status" aria-live="assertive"></div>
 </div>
 
 <script src="./handover.js?v=20261204"></script>
 <script>
 (function(){
   'use strict';
-  var TKEY = 'gc.company.tab.v2';
+  var TKEY = 'gc.company.tab.v3';
 
   /* ---------------- 기본 도구 ---------------- */
   function esc(s){
@@ -1052,7 +1230,7 @@
   /* ---------------- 탭 ---------------- */
   var tabs = [].slice.call(document.querySelectorAll('.tab'));
   var panels = [].slice.call(document.querySelectorAll('.panel'));
-  var legacy = {p6:'p0', p0:'p0', p1:'p2', p2:'p2', p3:'p2', p4:'p2', p5:'p2', p7:'p0'};
+  var legacy = {p6:'p0', p7:'p0', p8:'p5'};
   function show(id, save){
     if (!document.getElementById(id)) id = 'p0';
     panels.forEach(function(p){ p.classList.toggle('on', p.id === id); });
@@ -1077,7 +1255,7 @@
   (function(){
     var h = (location.hash || '').replace('#', '').trim();
     if (!h) { try { h = localStorage.getItem(TKEY) || ''; } catch(e){} }
-    var id = legacy[h] || (/^p[0-2]$/.test(h) ? h : '');
+    var id = legacy[h] || (/^p[0-5]$/.test(h) ? h : '');
     if (id) show(id, false);
     if (h) { try { history.replaceState(null, '', location.pathname + location.search); } catch(e){} }
   })();
@@ -1091,12 +1269,17 @@
   document.addEventListener('click', function(e){
     var t = e.target, b = null;
     while (t && t !== document.body){
-      if (t.getAttribute && t.getAttribute('data-scroll')){ b = t; break; }
+      if (t.getAttribute && (t.getAttribute('data-view') || t.getAttribute('data-scroll'))){ b = t; break; }
       t = t.parentNode;
     }
     if (!b) return;
-    var el = document.getElementById(b.getAttribute('data-scroll'));
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var v = b.getAttribute('data-view');
+    if (v) show(v, true);
+    var sid = b.getAttribute('data-scroll');
+    if (sid) setTimeout(function(){
+      var el = document.getElementById(sid);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 40);
   });
 
   /* AI 소견 전체 보기 → 자세히 탭의 소견 칸을 펼침 */
@@ -1107,7 +1290,7 @@
       t = t.parentNode;
     }
     if (!b) return;
-    show('p1', true);
+    show('p5', true);
     var d = document.getElementById('fold-ai');
     if (d){ d.open = true; setTimeout(function(){ d.scrollIntoView({behavior:'smooth', block:'start'}); }, 30); }
   });
@@ -1121,8 +1304,184 @@
     }
     if (!b) return;
     var d = document.getElementById(b.getAttribute('data-open'));
-    if (d){ show('p2', true); d.open = true; setTimeout(function(){ d.scrollIntoView({behavior:'smooth', block:'start'}); }, 30); }
+    if (d){ show('p5', true); d.open = true; setTimeout(function(){ d.scrollIntoView({behavior:'smooth', block:'start'}); }, 30); }
   });
+
+
+  /* ---------------- 실사 시연용 모의 주문 테스트 ---------------- */
+  (function(){
+    var startBtn = document.getElementById('demoStart');
+    if (!startBtn) return;
+    var autoChk = document.getElementById('demoAuto');
+    var S1 = document.getElementById('demoS1'), S2 = document.getElementById('demoS2'), S3 = document.getElementById('demoS3');
+    var S1s = document.getElementById('demoS1State'), S2s = document.getElementById('demoS2State'), S3s = document.getElementById('demoS3State');
+    var L1 = document.getElementById('demoS1Sub'), L2 = document.getElementById('demoS2Sub'), L3 = document.getElementById('demoS3Sub');
+    var phone = document.getElementById('demoPhone'), confirmBtn = document.getElementById('demoConfirm');
+    var barWrap = document.getElementById('demoBarWrap'), bar = document.getElementById('demoBar'), barText = document.getElementById('demoBarText');
+    var logBox = document.getElementById('demoLog'), resetBtn = document.getElementById('demoReset');
+    var banner = document.getElementById('demoBanner');
+    var timers = [], running = false;
+
+    var IDLE1 = '대기 중 — 새 주문을 5분마다 확인합니다';
+    var IDLE2 = '대기 중 — 상품준비중 전환부터 시작합니다';
+    var IDLE3 = '대기 중 — 2단계가 끝나면 확인 버튼이 나타납니다';
+
+    function later(fn, ms){ timers.push(setTimeout(fn, ms)); }
+    function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
+    function p2(n){ return (n < 10 ? '0' : '') + n; }
+    function clock(){ var d = new Date(); return p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()); }
+    function dlog(ok, txt){
+      var li = document.createElement('li');
+      if (!ok) li.className = 'bad';
+      li.textContent = (ok ? '✅ ' : '⚠️ ') + clock() + ' · ' + txt;
+      logBox.insertBefore(li, logBox.firstChild);
+      while (logBox.children.length > 12) logBox.removeChild(logBox.lastChild);
+    }
+    function setBar(n){
+      [].forEach.call(bar.children, function(el, i){ el.className = (i < n ? 'done' : ''); });
+      barText.textContent = n + ' / 8';
+    }
+    function mark(ul, key){ var li = ul.querySelector('[data-s="' + key + '"]'); if (li) li.classList.add('ok'); }
+
+    function fireNotification(){
+      try {
+        if (!('Notification' in window)) return;
+        var show = function(){
+          try {
+            new Notification('굳사이클 본사 · 새 주문', {
+              body: '모의 주문 #DEMO-0001 · 일본 주방용품 1건 — 결제완료',
+              icon: './icon-company-192.png', tag: 'gcu-demo-order'
+            });
+          } catch (e) {}
+        };
+        if (Notification.permission === 'granted') show();
+        else if (Notification.permission === 'default'){
+          Notification.requestPermission().then(function(p){ if (p === 'granted') show(); }).catch(function(){});
+        }
+      } catch (e) {}
+    }
+
+    function resetQuiet(){
+      clearTimers();
+      [S1, S2, S3].forEach(function(el){ el.classList.remove('on', 'ok'); });
+      [L1, L2, L3].forEach(function(ul){ ul.hidden = true; [].forEach.call(ul.children, function(li){ li.classList.remove('ok'); }); });
+      S1s.textContent = IDLE1; S2s.textContent = IDLE2; S3s.textContent = IDLE3;
+      phone.hidden = true; confirmBtn.hidden = true; barWrap.hidden = true;
+      setBar(0); logBox.innerHTML = '';
+      if (banner) banner.classList.remove('on');
+      running = false;
+      startBtn.disabled = false;
+      startBtn.innerHTML = '<span aria-hidden="true">▶</span> 테스트 시작';
+    }
+
+    function finishDemo(){
+      running = false;
+      startBtn.disabled = false;
+      startBtn.innerHTML = '<span aria-hidden="true">🔁</span> 다시 시연하기';
+    }
+
+    function stage3(autoMode){
+      confirmBtn.hidden = true;
+      L3.hidden = false;
+      S3.classList.add('on');
+      S3s.textContent = '진행 중 — 자동 결제부터 차례로 진행합니다';
+      later(function(){
+        mark(L3, 'pay');
+        dlog(true, '대표님 확인 — ' + (autoMode ? '부재중 자동 위임으로 자동 결제' : '자동 결제 진행'));
+        setBar(5);
+      }, 500);
+      later(function(){
+        mark(L3, 'order');
+        dlog(true, '일본 발주 완료 — 일본 원몰 주문 접수');
+        setBar(6);
+      }, 1300);
+      later(function(){
+        mark(L3, 'daeraeji');
+        dlog(true, '배대지 접수 완료 — 배송 요청 등록');
+      }, 2000);
+      later(function(){
+        S3.classList.remove('on'); S3.classList.add('ok');
+        S3s.textContent = '완료 — 자동 결제 · 일본 발주 · 배대지 접수까지 끝났습니다';
+        dlog(true, '6단계까지 완료 — 남은 일본 출고 · 국내배송 · 수령완료는 자동 추적');
+        finishDemo();
+      }, 2900);
+    }
+
+    function beginDemo(){
+      resetQuiet();
+      running = true;
+      startBtn.disabled = true;
+      startBtn.innerHTML = '<span aria-hidden="true">⏳</span> 시연 진행 중…';
+      if ('Notification' in window && Notification.permission === 'default'){
+        try { Notification.requestPermission().catch(function(){}); } catch (e) {}
+      }
+
+      /* 1단계 — 주문 감지 + 대표님 알림 */
+      S1.classList.add('on');
+      L1.hidden = false;
+      S1s.textContent = '진행 중 — 새 주문을 확인하고 있습니다';
+      later(function(){
+        mark(L1, 'new');
+        dlog(true, '새 주문 감지 — 모의 주문 #DEMO-0001 (일본 주방용품)');
+        S1s.textContent = '주문 확인 완료 · 알림 보내는 중';
+        barWrap.hidden = false; setBar(1);
+      }, 500);
+      later(function(){
+        mark(L1, 'noti');
+        phone.hidden = false;
+        fireNotification();
+        if (banner){
+          banner.innerHTML = '🔔 새 주문이 들어왔습니다<small>모의 주문 #DEMO-0001 · 일본 주방용품 — 대표님 알림 발송 완료</small>';
+          banner.classList.add('on');
+          later(function(){ banner.classList.remove('on'); }, 7000);
+        }
+        S1.classList.remove('on'); S1.classList.add('ok');
+        S1s.textContent = '완료 — 주문 감지 + 대표님 알림 발송';
+        dlog(true, '대표님 폰으로 알림 발송 — 모의 주문 #DEMO-0001');
+      }, 1400);
+
+      /* 2단계 — 자동 검증 · 결제 직전 세팅 */
+      later(function(){
+        S2.classList.add('on');
+        L2.hidden = false;
+        S2s.textContent = '진행 중 — 상품준비중 전환부터 차례로 확인합니다';
+      }, 2200);
+      var subs = [
+        ['ready',  '상품준비중으로 자동 전환'],
+        ['stock',  '일본 원몰 재고 확인 — 재고 있음'],
+        ['margin', '세후 순이익 확인 — 목표 마진 통과'],
+        ['pccc',   '개인통관고유부호(PCCC) · 배송지 검증 — 정상'],
+        ['prepay', '일본 원몰 · 배대지 결제 직전까지 자동 입력 완료']
+      ];
+      subs.forEach(function(pair, i){
+        later(function(){
+          mark(L2, pair[0]);
+          dlog(true, pair[1]);
+          if (i >= 1) setBar(2 + i);
+        }, 2700 + i * 700);
+      });
+      later(function(){
+        S2.classList.remove('on'); S2.classList.add('ok');
+        S2s.textContent = '완료 — 결제 직전 세팅까지 자동 완료';
+        setBar(4);
+        dlog(true, '4단계까지 완료 — 대표님 확인만 남았습니다');
+        if (autoChk && autoChk.checked){
+          S3.classList.add('on');
+          S3s.textContent = '부재중 자동 위임 — 2초 뒤 자동으로 결제 · 발주합니다';
+          dlog(true, '부재중 자동 위임 켜짐 — 확인 없이 자동 진행');
+          later(function(){ stage3(true); }, 2000);
+        } else {
+          S3s.textContent = '대표님 확인 대기 — 아래 버튼을 눌러 주세요';
+          confirmBtn.hidden = false;
+        }
+      }, 2700 + subs.length * 700 + 300);
+    }
+
+    startBtn.addEventListener('click', beginDemo);
+    if (confirmBtn) confirmBtn.addEventListener('click', function(){ stage3(false); });
+    if (resetBtn) resetBtn.addEventListener('click', function(){ resetQuiet(); });
+    resetQuiet();
+  })();
 
   /* ---------------- 현황 불러오기 ---------------- */
   var busy = false, lastData = null;
