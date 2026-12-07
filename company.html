@@ -219,8 +219,9 @@
     background:rgba(255,255,255,.06);color:#dfe8fb;font-size:16px;font-weight:900;cursor:pointer}
   .notibanner{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top));transform:translate(-50%,-150%);z-index:70;
     width:min(94vw,560px);padding:13px 15px;border-radius:16px;background:#0d3b2c;border:1px solid rgba(52,211,153,.7);
-    color:#eafff5;font-size:16px;font-weight:900;line-height:1.45;box-shadow:0 16px 40px rgba(0,0,0,.55);transition:.25s}
-  .notibanner.on{transform:translate(-50%,0)}
+    color:#eafff5;font-size:16px;font-weight:900;line-height:1.45;box-shadow:0 16px 40px rgba(0,0,0,.55);transition:.25s;
+    visibility:hidden;pointer-events:none}
+  .notibanner.on{transform:translate(-50%,0);visibility:visible}
   .notibanner small{display:block;font-size:13.5px;font-weight:800;color:#a9f0cf;margin-top:3px}
 
   /* ---------- 제목 ---------- */
@@ -1369,7 +1370,7 @@
       S1s.textContent = IDLE1; S2s.textContent = IDLE2; S3s.textContent = IDLE3;
       phone.hidden = true; confirmBtn.hidden = true; barWrap.hidden = true;
       setBar(0); logBox.innerHTML = '';
-      if (banner) banner.classList.remove('on');
+      if (banner){ banner.classList.remove('on'); banner.innerHTML = ''; }
       running = false;
       startBtn.disabled = false;
       startBtn.innerHTML = '<span aria-hidden="true">▶</span> 테스트 시작';
