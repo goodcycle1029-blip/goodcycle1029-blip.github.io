@@ -1485,21 +1485,68 @@
     resetQuiet();
   })();
 
-  /* ---------------- 현황 불러오기 ---------------- */
+  /* ---------------- 현황 불러오기 ----------------
+     서울 일 서버의 실시간 주소를 먼저 부르고(3.5초 안에 안 오면 포기),
+     안 되면 지금까지처럼 status.json 정적 파일로 넘어갑니다. 두 곳 다 실패할 때만 안내 문구. */
   var busy = false, lastData = null;
+  /* 실시간 주소 기본값 — status.json 의 live_url 값이 있으면 그것으로 자동 교체됩니다 */
+  var LIVE_URL_FALLBACK = 'https://webcams-recipes-shoulder-refine.trycloudflare.com/live/status.json';
+  var LIVE_KEY = 'gc.live.url.v2';
   function clockNow(){
     var d = new Date();
     function p2(n){ return (n < 10 ? '0' : '') + n; }
     return p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds());
+  }
+  function liveUrl(){
+    try { return localStorage.getItem(LIVE_KEY) || LIVE_URL_FALLBACK; } catch(e){ return LIVE_URL_FALLBACK; }
+  }
+  function setLiveUrl(u){
+    if (!u || typeof u !== 'string' || u.indexOf('https://') !== 0) return;
+    try { if (localStorage.getItem(LIVE_KEY) !== u) localStorage.setItem(LIVE_KEY, u); } catch(e){}
+  }
+  function fetchT(url, ms){
+    var opt = { cache: 'no-store' }, ctl = null, timer = null;
+    if (window.AbortController){ ctl = new AbortController(); opt.signal = ctl.signal; }
+    var p = fetch(url, opt);
+    if (ctl) timer = setTimeout(function(){ try { ctl.abort(); } catch(e){} }, ms || 4000);
+    return p.then(function(r){
+      if (timer) clearTimeout(timer);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }, function(e){ if (timer) clearTimeout(timer); throw e; });
+  }
+  function fetchLive(ms){
+    return fetchT(liveUrl(), ms || 3500).then(function(d){
+      if (!d || d.offline || !d.live) throw new Error('실시간 아님');
+      return d;
+    });
+  }
+  function fetchStatic(){
+    return fetchT('status.json?_=' + Date.now(), 9000).then(function(d){
+      if (!d || d.offline) throw new Error('offline');
+      return d;
+    });
+  }
+  /* 실시간 → (실패하면) 정적 파일 → (그 안에 새 주소가 있으면) 실시간 한 번 더 */
+  function statusOnce(){
+    return fetchLive(3500).catch(function(){
+      return fetchStatic().then(function(d){
+        var before = liveUrl();
+        if (d.live_url) setLiveUrl(d.live_url);
+        if (d.live_url && d.live_url !== before){
+          return fetchLive(3000).catch(function(){ return d; });
+        }
+        return d;
+      });
+    });
   }
   function loadStatus(){
     if (busy) return;
     busy = true;
     var rf = document.getElementById('rf');
     if (rf){ rf.disabled = true; rf.textContent = '⏳ 확인 중'; }
-    fetch('status.json?_=' + Date.now(), { cache:'no-store' })
-      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-      .then(function(d){ if (!d || d.offline) throw new Error('offline'); lastData = d; render(d); })
+    statusOnce()
+      .then(function(d){ lastData = d; render(d); })
       .catch(function(){
         var lt = document.getElementById('liveTitle'), ls = document.getElementById('liveSub');
         if (lt) lt.textContent = '현황을 못 불러왔어요';
@@ -1528,7 +1575,9 @@
   function render(d){
     var c = d.ceo || {};
     var bd = document.getElementById('brandDate');
-    if (bd) bd.textContent = d.updated_at ? '기준 ' + d.updated_at : '본사 대시보드';
+    var isLive = !!d.live && !!d.updated_at_sec;
+    var hms = isLive ? String(d.updated_at_sec).split(' ')[1] : '';
+    if (bd) bd.textContent = isLive ? ('기준 ' + hms) : (d.updated_at ? '기준 ' + d.updated_at : '본사 대시보드');
 
     /* 상태 줄 */
     var lb = document.getElementById('livebar');
@@ -1537,7 +1586,18 @@
     var ok = st.indexOf('정상') >= 0;
     if (lb) lb.classList.toggle('off', !ok);
     if (lt) lt.textContent = ok ? '지금 회사는 정상 가동 중' : (st || '상태 확인 필요');
-    if (ls) ls.textContent = '기준 ' + (d.updated_at || '-') + ' · 마지막 화면 확인 ' + clockNow() + ' (자동 갱신 60초)';
+    if (ls){
+      if (isLive){
+        var li = d.live_info || {};
+        var bits = ['기준 ' + hms, '서울 일 실시간'];
+        if (li.uptime) bits.push('가동 ' + li.uptime);
+        if (d.data_as_of) bits.push('숫자 발행 ' + d.data_as_of);
+        bits.push('자동 갱신 60초');
+        ls.textContent = bits.join(' · ');
+      } else {
+        ls.textContent = '기준 ' + (d.updated_at || '-') + ' · 마지막 화면 확인 ' + clockNow() + ' (자동 갱신 60초)';
+      }
+    }
 
     /* 한 줄 브리핑 */
     var br = document.getElementById('briefText');
@@ -2141,8 +2201,7 @@
         boxes.forEach(function(b){ b.className = 'execresult ' + (tone || 'info'); b.hidden = false; b.innerHTML = html; });
       }
       paint('⏳ 확인 결과 불러오는 중…', 'wait');
-      return fetch('status.json?_=' + Date.now(), { cache: 'no-store' })
-        .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      return statusOnce()
         .then(function(d){
           var op = (d && d.orders_progress) || {};
           var list = op.orders || [];
