@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a0f1c">
-<title>굳사이클 본사 · 한눈에</title>
-<meta name="description" content="굳사이클 AI 컴퍼니 본사 현황판 — 오늘 주문·5대 마켓 판매중·나미와 서버 3대 상태·지금 확인할 일만 한 화면에. 자세한 점검과 매뉴얼은 눌러서 펼칩니다.">
+<title>굳사이클 통합 주문·운영 시스템</title>
+<meta name="description" content="굳사이클 통합 주문·운영 시스템 — 오늘 주문·5대 마켓 판매중·나미와 서버 3대 상태·지금 확인할 일만 한 화면에. 자세한 점검과 매뉴얼은 눌러서 펼칩니다.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="manifest" href="./company-manifest.json">
 <link rel="apple-touch-icon" href="./icon-company-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-company-192.png">
-<meta name="application-name" content="굳사이클 본사">
+<meta name="application-name" content="굳사이클 통합 주문·운영 시스템">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="굳사이클 본사">
+<meta name="apple-mobile-web-app-title" content="굳사이클 주문운영">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <style>
   :root{
@@ -47,7 +47,8 @@
   .bico{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:22px;
     background:linear-gradient(140deg,rgba(143,240,192,.30),rgba(179,160,255,.30));border:1px solid rgba(255,255,255,.2)}
   .btx{display:flex;flex-direction:column;flex:1 1 150px;min-width:0}
-  .btx b{font-size:19px;font-weight:900;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+  .btx b{font-size:19px;font-weight:900;letter-spacing:-.02em;line-height:1.22;word-break:keep-all}
+  @media (max-width:520px){ .btx b{font-size:17.5px} }
   .btx i{font-style:normal;font-size:13.5px;font-weight:700;color:var(--dim2);white-space:nowrap}
   .top-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
   .rf{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--line);
@@ -517,7 +518,7 @@
   <header class="top">
     <span class="bico" aria-hidden="true">🏢</span>
     <span class="btx">
-      <b>굳사이클 본사</b>
+      <b>굳사이클 통합 주문·운영 시스템</b>
       <i id="brandDate">현황 불러오는 중…</i>
     </span>
     <div class="top-actions">
@@ -658,7 +659,7 @@
 
       <div class="tphone" id="demoPhone" hidden>
         <div class="ph"><span aria-hidden="true">📱</span> 대표님 폰으로 가는 알림 (미리보기)</div>
-        <b>굳사이클 본사 · 새 주문이 들어왔습니다</b>
+        <b>굳사이클 통합 주문·운영 시스템 · 새 주문이 들어왔습니다</b>
         <p>모의 주문 #DEMO-0001 · 일본 주방용품 1건<br>결제완료 → 상품준비중 자동 전환 중</p>
       </div>
 
@@ -1347,7 +1348,7 @@
         if (!('Notification' in window)) return;
         var show = function(){
           try {
-            new Notification('굳사이클 본사 · 새 주문', {
+            new Notification('굳사이클 통합 주문·운영 시스템 · 새 주문', {
               body: '모의 주문 #DEMO-0001 · 일본 주방용품 1건 — 결제완료',
               icon: './icon-company-192.png', tag: 'gcu-demo-order'
             });
