@@ -1591,7 +1591,7 @@
         var li = d.live_info || {};
         var bits = ['기준 ' + hms, '서울 일 실시간'];
         if (li.uptime) bits.push('가동 ' + li.uptime);
-        if (d.data_as_of) bits.push('숫자 발행 ' + d.data_as_of);
+        if (d.data_as_of) bits.push('숫자 ' + String(d.data_as_of).split(' ').slice(-1)[0]);
         bits.push('자동 갱신 60초');
         ls.textContent = bits.join(' · ');
       } else {
