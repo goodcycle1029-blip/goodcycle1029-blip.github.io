@@ -1498,10 +1498,19 @@
     return p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds());
   }
   function liveUrl(){
-    try { return localStorage.getItem(LIVE_KEY) || LIVE_URL_FALLBACK; } catch(e){ return LIVE_URL_FALLBACK; }
+    var u;
+    try { u = localStorage.getItem(LIVE_KEY) || LIVE_URL_FALLBACK; } catch(e){ u = LIVE_URL_FALLBACK; }
+    return normLive(u);
+  }
+  function normLive(u){
+    if (!u || typeof u !== 'string') return LIVE_URL_FALLBACK;
+    if (u.indexOf('https://') !== 0) return LIVE_URL_FALLBACK;
+    if (u.indexOf('/live/') < 0) u = u.replace(/\/+$/, '') + '/live/status.json';
+    return u;
   }
   function setLiveUrl(u){
-    if (!u || typeof u !== 'string' || u.indexOf('https://') !== 0) return;
+    u = normLive(u);
+    if (u.indexOf('https://') !== 0) return;
     try { if (localStorage.getItem(LIVE_KEY) !== u) localStorage.setItem(LIVE_KEY, u); } catch(e){}
   }
   function fetchT(url, ms){
@@ -1533,7 +1542,7 @@
       return fetchStatic().then(function(d){
         var before = liveUrl();
         if (d.live_url) setLiveUrl(d.live_url);
-        if (d.live_url && d.live_url !== before){
+        if (d.live_url && liveUrl() !== before){
           return fetchLive(3000).catch(function(){ return d; });
         }
         return d;
