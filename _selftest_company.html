@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a0f1c">
+<title>굳사이클 본사 · 한눈에</title>
+<meta name="description" content="굳사이클 AI 컴퍼니 본사 현황판 — 오늘 주문·5대 마켓 판매중·나미와 서버 3대 상태·지금 확인할 일만 한 화면에. 자세한 점검과 매뉴얼은 눌러서 펼칩니다.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="./company-manifest.json">
+<link rel="apple-touch-icon" href="./icon-company-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-company-192.png">
+<meta name="application-name" content="굳사이클 본사">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="굳사이클 본사">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+  :root{
+    --ink:#eef3ff; --dim:#a7b6d4; --dim2:#8698bd;
+    --line:rgba(255,255,255,.14); --card:rgba(255,255,255,.055); --card2:rgba(255,255,255,.09);
+    --mn:#8ff0c0; --gd:#ffd98a; --cy:#7ee0ff; --vi:#b3a0ff;
+    --run:#10b981; --run2:#34d399; --hold:#f59e0b; --bad:#ef4444; --done:#94a3b8;
+    --r:20px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{background:#0a0f1c;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:#0a0f1c;color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+    font-size:18px;line-height:1.62;font-weight:500;-webkit-font-smoothing:antialiased;
+    padding:0 0 calc(30px + env(safe-area-inset-bottom));overflow-x:hidden;
+  }
+  body::before{
+    content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(48% 24% at 8% -6%, rgba(143,240,192,.15), transparent 70%),
+      radial-gradient(42% 22% at 96% 0%, rgba(179,160,255,.15), transparent 72%);
+  }
+  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 15px}
+  a{color:var(--cy)}
+  button{font:inherit;color:inherit}
+
+  /* ---------- 머리 ---------- */
+  .top{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:calc(12px + env(safe-area-inset-top)) 0 8px}
+  .bico{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:22px;
+    background:linear-gradient(140deg,rgba(143,240,192,.30),rgba(179,160,255,.30));border:1px solid rgba(255,255,255,.2)}
+  .btx{display:flex;flex-direction:column;flex:1 1 150px;min-width:0}
+  .btx b{font-size:19px;font-weight:900;letter-spacing:-.02em;line-height:1.2;white-space:nowrap}
+  .btx i{font-style:normal;font-size:13.5px;font-weight:700;color:var(--dim2);white-space:nowrap}
+  .top-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex:none}
+  .rf{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--line);
+    background:rgba(255,255,255,.08);font-size:14.5px;font-weight:900;cursor:pointer;white-space:nowrap;text-decoration:none;color:inherit}
+  .rf.shop{background:rgba(143,240,192,.14);border-color:rgba(143,240,192,.45)}
+  @media (max-width:520px){
+    .top-actions{width:100%;margin-left:0}
+    .top-actions .rf{flex:1}
+  }
+  .rf:active{transform:scale(.97)}
+  .rf[disabled]{opacity:.6}
+
+  /* ---------- 탭 ---------- */
+  .tabs{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+    padding:8px 0;margin:0 0 6px;background:#0a0f1c;
+    box-shadow:0 10px 18px -10px rgba(0,0,0,.9),0 1px 0 rgba(255,255,255,.06)}
+  .tab{-webkit-appearance:none;appearance:none;cursor:pointer;min-height:58px;border-radius:15px;
+    border:1px solid var(--line);background:rgba(255,255,255,.05);color:#cdd9f2;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 3px;line-height:1.15}
+  .tab em{font-style:normal;font-size:19px;line-height:1}
+  .tab b{font-size:15px;font-weight:900;letter-spacing:-.03em;text-align:center;word-break:keep-all}
+  .tab:active{transform:scale(.97)}
+  .tab[aria-selected="true"]{background:linear-gradient(140deg,rgba(143,240,192,.26),rgba(179,160,255,.22));
+    border-color:rgba(143,240,192,.62);color:#fff}
+  .tab:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+
+  /* ---------- 패널 ---------- */
+  .panel{display:none}
+  .panel.on{display:block;animation:fade .18s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  /* ---------- 상태 줄 ---------- */
+  .livebar{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;
+    border:1px solid rgba(143,240,192,.35);background:linear-gradient(135deg,rgba(143,240,192,.13),rgba(126,224,255,.08));margin:2px 0 10px}
+  .livebar.off{border-color:rgba(245,158,11,.5);background:linear-gradient(135deg,rgba(245,158,11,.14),rgba(239,68,68,.08))}
+  .dot{width:12px;height:12px;border-radius:50%;flex:none;background:var(--run2);box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+  .livebar.off .dot{background:var(--hold);box-shadow:0 0 0 4px rgba(245,158,11,.18)}
+  .lt{display:flex;flex-direction:column;min-width:0}
+  .lt b{font-size:17px;font-weight:900;letter-spacing:-.01em}
+  .lt i{font-style:normal;font-size:13px;font-weight:700;color:#c6d5ee}
+
+  .brief{margin:0 0 6px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.045);
+    font-size:16px;font-weight:700;color:#dfe8fb;line-height:1.5}
+  .brief.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .briefmore{display:block;width:100%;text-align:left;margin:0 0 10px;padding:4px 6px;border:0;background:none;
+    color:var(--cy);font-size:13.5px;font-weight:900;cursor:pointer;min-height:34px}
+
+  /* ---------- 큰 숫자 4칸 ---------- */
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 4px}
+  .kpi{-webkit-appearance:none;appearance:none;cursor:pointer;text-align:left;padding:13px 14px;min-height:116px;
+    border-radius:18px;border:1px solid var(--line);background:linear-gradient(150deg,rgba(255,255,255,.075),rgba(255,255,255,.03));
+    display:flex;flex-direction:column;gap:1px}
+  .kpi:active{transform:scale(.985)}
+  .kpi .ke{font-size:22px;line-height:1.15}
+  .kpi b{font-size:31px;font-weight:900;letter-spacing:-.03em;line-height:1.15;margin-top:2px}
+  .kpi i{font-style:normal;font-size:13.5px;font-weight:800;color:#c4d2ea;line-height:1.35}
+  .kpi small{font-size:12.5px;font-weight:700;color:var(--dim2);line-height:1.35;margin-top:1px}
+  .kpi.sale b{color:var(--run2)} .kpi.wait b{color:var(--gd)} .kpi.bad b{color:#f87171}
+
+  /* ---------- 원격 실행 (한눈에) ---------- */
+  .remote{margin:12px 0 4px;padding:15px 14px;border-radius:20px;
+    border:1px solid rgba(255,217,138,.45);background:linear-gradient(150deg,rgba(255,217,138,.13),rgba(255,255,255,.03))}
+  .remote .rtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .remote .rtop .re{font-size:23px;line-height:1.1}
+  .remote .rtop b{font-size:19.5px;font-weight:900;letter-spacing:-.02em;line-height:1.3}
+  .remote .rhint{margin:6px 0 12px;font-size:16px;font-weight:700;color:#e4ecfd;line-height:1.5}
+  .remote .rhint b{color:#ffe9b8;font-weight:900}
+  .rbig{-webkit-appearance:none;appearance:none;display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    min-height:80px;padding:13px 15px;border-radius:18px;cursor:pointer;margin:0 0 10px;
+    border:2px solid #34d399;background:linear-gradient(150deg,#0f7a4d,#0b5a3a);color:#fff;
+    box-shadow:0 10px 24px -12px rgba(52,211,153,.85)}
+  .rbig:active{transform:scale(.985)}
+  .rbig[disabled]{opacity:.72}
+  .rbig .rel{font-size:28px;line-height:1;flex:none}
+  .rbig .rtx{flex:1;min-width:0;display:flex;flex-direction:column}
+  .rbig .rtx b{font-size:18.5px;font-weight:900;letter-spacing:-.02em;line-height:1.3;word-break:keep-all}
+  .rbig .rtx i{font-style:normal;font-size:13.5px;font-weight:800;color:#c8f5df;margin-top:3px;line-height:1.35}
+  .rbig .rgo{flex:none;font-size:15px;font-weight:900;background:rgba(255,255,255,.2);border-radius:999px;padding:7px 13px;white-space:nowrap}
+  .rsub{-webkit-appearance:none;appearance:none;display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    min-height:68px;padding:11px 15px;border-radius:16px;cursor:pointer;
+    border:1px solid rgba(126,224,255,.55);background:rgba(126,224,255,.10)}
+  .rsub:active{transform:scale(.99)}
+  .rsub .rel{font-size:23px;line-height:1;flex:none}
+  .rsub .rtx{flex:1;min-width:0;display:flex;flex-direction:column}
+  .rsub .rtx b{font-size:17.5px;font-weight:900;letter-spacing:-.02em;line-height:1.3;word-break:keep-all}
+  .rsub .rtx i{font-style:normal;font-size:13.5px;font-weight:800;color:#bfeaff;margin-top:2px}
+  .rsub .rgo{flex:none;font-size:14px;font-weight:900;color:#bfeaff;white-space:nowrap}
+  .pinbox{margin:0 0 10px;padding:12px;border-radius:15px;background:rgba(255,255,255,.06);border:1px solid rgba(255,217,138,.5)}
+  .pinbox .pt{font-size:15px;font-weight:900;color:#ffe9b8;margin-bottom:9px;line-height:1.4}
+  .pinbox .prow{display:flex;gap:8px;align-items:center}
+  .pinbox input{flex:1;min-width:0;min-height:54px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.22);
+    background:#0f1722;color:#fff;font-size:20px;font-weight:900;letter-spacing:8px;text-align:center}
+  .pinbox button{flex:none;min-height:54px;padding:0 18px;border-radius:12px;border:0;background:#16794c;color:#fff;
+    font-size:16px;font-weight:900;cursor:pointer;white-space:nowrap}
+  .execlog{list-style:none;margin:11px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .execlog:empty{display:none}
+  .execlog li{font-size:15.5px;font-weight:800;line-height:1.45;padding:10px 12px;border-radius:11px;
+    background:rgba(52,211,153,.13);border:1px solid rgba(52,211,153,.38);color:#d8ffe9}
+  .execlog li.bad{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.42);color:#ffd7d7}
+
+  /* ---------- 제목 ---------- */
+  .sec{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:19.5px;font-weight:900;letter-spacing:-.02em;
+    margin:24px 0 10px;line-height:1.3}
+  .sec em{font-style:normal;font-size:14px;font-weight:800;color:var(--dim);letter-spacing:0}
+  .fine{font-size:13.5px;color:var(--dim2);line-height:1.55;margin:6px 0}
+
+  /* ---------- 확인할 일 ---------- */
+  .todos{display:flex;flex-direction:column;gap:9px}
+  .td{padding:0;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.05);overflow:hidden}
+  .td>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:26px 1fr auto 16px;gap:8px;
+    align-items:center;padding:12px 13px;min-height:58px}
+  .td>summary::-webkit-details-marker{display:none}
+  .td .tt{font-size:16.5px;font-weight:900;line-height:1.38;letter-spacing:-.01em}
+  .td .cx{color:var(--mn);font-size:16px;line-height:1;transition:transform .15s}
+  .td[open] .cx{transform:rotate(180deg)}
+  .tdb{padding:0 13px 13px;border-top:1px solid rgba(255,255,255,.08)}
+  .tdb p{margin:9px 0 0;font-size:14.5px;color:#cfdcf3;line-height:1.55;font-weight:600}
+  .td.s-bad{border-color:rgba(239,68,68,.45);background:linear-gradient(150deg,rgba(239,68,68,.12),rgba(255,255,255,.03))}
+  .td.s-hold{border-color:rgba(245,158,11,.42);background:linear-gradient(150deg,rgba(245,158,11,.10),rgba(255,255,255,.03))}
+  .tdh{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+  .tdh .e{font-size:19px;line-height:1.3}
+  .tdh b{flex:1;min-width:180px;font-size:16.5px;font-weight:900;line-height:1.4;letter-spacing:-.01em}
+  .td p{margin:6px 0 0;font-size:14.5px;color:#cfdcf3;line-height:1.55;font-weight:600}
+  .tdm{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .tdm span{font-size:12.5px;font-weight:800;color:#b8c8e4;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);
+    border-radius:999px;padding:3px 9px}
+  .empty{padding:14px;border-radius:14px;border:1px dashed var(--line);color:var(--dim);font-size:15px;font-weight:700}
+
+  /* ---------- 구성원 카드 ---------- */
+  .team{display:flex;flex-direction:column;gap:9px}
+  .mem{border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.05);overflow:hidden}
+  .mem>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:44px 1fr auto 20px;gap:9px;align-items:center;
+    padding:12px 13px;min-height:64px}
+  .mem>summary::-webkit-details-marker{display:none}
+  .mem .me{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+  .mem .mt{display:flex;flex-direction:column;min-width:0}
+  .mem .mt b{font-size:17.5px;font-weight:900;letter-spacing:-.01em}
+  .mem .mt i{font-style:normal;font-size:13px;font-weight:700;color:var(--dim)}
+  .mem .one{grid-column:1 / -1;font-size:14.5px;font-weight:700;color:#d5e0f5;line-height:1.45;margin:2px 0 0;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .mem .cv{color:var(--mn);font-size:17px;line-height:1;transition:transform .15s}
+  .mem[open] .cv{transform:rotate(180deg)}
+  .mem .mb{padding:0 14px 14px;border-top:1px solid rgba(255,255,255,.08);margin-top:2px}
+  .mem .mdet{margin:10px 0 0;font-size:14.5px;color:#cfdcf3;line-height:1.55;font-weight:600}
+  .mem .aiq{margin:10px 0 0;padding:11px 12px;border-radius:12px;background:rgba(126,224,255,.07);border:1px solid rgba(126,224,255,.25)}
+  .mem .aiq>b{display:block;font-size:13.5px;font-weight:900;color:#bfeaff;margin-bottom:4px}
+  .mem .aiq ul{margin:0;padding-left:18px}
+  .mem .aiq li{font-size:14px;color:#d6e6fb;line-height:1.5;margin:2px 0}
+  .tik{display:inline-flex;align-items:center;min-height:40px;margin-top:6px;padding:0 11px;border-radius:10px;
+    border:1px solid rgba(126,224,255,.45);background:rgba(126,224,255,.1);color:#d8f4ff;font-size:13px;font-weight:900;cursor:pointer}
+
+  /* ---------- 칩 ---------- */
+  .chip{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:900;border-radius:999px;
+    padding:4px 10px;white-space:nowrap;border:1px solid transparent}
+  .chip.run{background:rgba(16,185,129,.18);border-color:rgba(16,185,129,.45);color:#8ff0c0}
+  .chip.hold{background:rgba(245,158,11,.16);border-color:rgba(245,158,11,.42);color:#ffd98a}
+  .chip.bad{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.42);color:#fca5a5}
+  .chip.done{background:rgba(148,163,184,.16);border-color:rgba(148,163,184,.35);color:#cbd5e1}
+  .chip.wait{background:rgba(148,163,184,.12);border-color:rgba(148,163,184,.3);color:#b8c8e4}
+
+  /* ---------- 주문 ---------- */
+  .orders{display:flex;flex-direction:column;gap:9px}
+  .op{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.05);padding:13px 14px}
+  .op.bad{border-color:rgba(239,68,68,.4)}
+  .op.foldop{padding:0;overflow:hidden}
+  .op.foldop>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:max-content 1fr auto 18px;gap:8px;
+    align-items:center;padding:11px 13px;min-height:56px}
+  .op.foldop>summary::-webkit-details-marker{display:none}
+  .op.foldop .onm{font-size:15.5px;line-height:1.35}
+  .op.foldop .cx{color:var(--mn);font-size:16px;line-height:1;transition:transform .15s}
+  .op.foldop[open] .cx{transform:rotate(180deg)}
+  .op .opb{padding:0 13px 13px;border-top:1px solid rgba(255,255,255,.08)}
+  .oph{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap}
+  .op .no{font-size:13px;font-weight:900;color:#b9c8e0;background:rgba(255,255,255,.08);border-radius:8px;padding:2px 8px;white-space:nowrap}
+  .op .onm{flex:1;min-width:170px;font-size:16px;font-weight:900;line-height:1.4;letter-spacing:-.01em}
+  .dots{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:10px 0 0}
+  .dots i{height:9px;border-radius:99px;background:rgba(255,255,255,.14)}
+  .dots i.done{background:var(--run)}
+  .dots i.now{background:var(--gd)}
+  .dots i.hold{background:var(--hold)}
+  .op .osum{margin:8px 0 0;font-size:14px;color:#cfdcf3;line-height:1.5;font-weight:600}
+  .op .onext{margin:6px 0 0;font-size:13.5px;color:#ffd98a;font-weight:800;line-height:1.5}
+  .op details{margin-top:8px}
+  .op summary{font-size:13.5px;font-weight:800;color:var(--cy);min-height:34px;cursor:pointer}
+  .op .steps6{margin:6px 0 0;padding:0;list-style:none}
+  .op .steps6 li{display:flex;gap:8px;padding:5px 0;border-top:1px solid rgba(255,255,255,.07);font-size:13.5px;color:#cbd8ef;line-height:1.45}
+  .op .steps6 li:first-child{border-top:0}
+  .op .steps6 b{font-weight:800;color:#e6eeff;flex:none}
+
+  /* ---------- 마켓 ---------- */
+  .mk{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .mkr{padding:12px 13px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+  .mkh{display:flex;align-items:center;gap:6px}
+  .mkh .e{font-size:17px}
+  .mkh b{font-size:15px;font-weight:900;letter-spacing:-.01em}
+  .mkh .mn{margin-left:auto;font-size:22px;font-weight:900;color:#9ff2c8;letter-spacing:-.03em}
+  .mkr .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);margin:8px 0 6px;overflow:hidden}
+  .mkr .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#34d399,#7ee0ff)}
+  .mkr .sub{font-size:12.5px;font-weight:700;color:var(--dim2);line-height:1.4}
+  .mkr.wait .mn{color:#c4d2ea;font-size:15px}
+  .mknote{margin:9px 0 0;font-size:13px;color:var(--dim2)}
+
+  /* ---------- 접이식 큰 단추 ---------- */
+  details.fold{border:1px solid var(--line);border-radius:17px;background:rgba(255,255,255,.045);margin:10px 0;overflow:hidden}
+  details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:15px 14px;min-height:60px;
+    font-size:16.5px;font-weight:900;letter-spacing:-.01em}
+  details.fold>summary::-webkit-details-marker{display:none}
+  details.fold>summary .cx{margin-left:auto;font-size:17px;line-height:1;color:var(--mn);transition:transform .15s}
+  details.fold[open]>summary .cx{transform:rotate(180deg)}
+  details.fold>summary .cnt{font-size:13px;font-weight:800;color:var(--dim);background:rgba(255,255,255,.08);
+    border-radius:999px;padding:2px 8px}
+  .fbody{padding:0 14px 15px;border-top:1px solid rgba(255,255,255,.07)}
+
+  /* ---------- 안쪽 접이식(매뉴얼) ---------- */
+  details.acc{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;margin:8px 0;overflow:hidden}
+  details.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:13px 14px;
+    font-weight:800;font-size:16px;min-height:52px;line-height:1.4}
+  details.acc>summary::-webkit-details-marker{display:none}
+  .sm-x{margin-left:auto;color:var(--dim);font-size:13px;transition:transform .15s}
+  details.acc[open]>summary .sm-x{transform:rotate(180deg)}
+  .acc-b{padding:0 14px 14px;border-top:1px solid rgba(255,255,255,.06)}
+  .steps{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+  .step{padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07)}
+  .step b{display:block;font-size:15px;font-weight:900}
+  .step span{display:block;font-size:14px;color:#cfdcf3;line-height:1.55;margin-top:2px}
+  .kv{margin:8px 0 0}
+  .kv .row{display:flex;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.07)}
+  .kv .row:first-child{border-top:0}
+  .kv .k{flex:0 0 40%;font-weight:800;color:#dbe6ff;font-size:14px;line-height:1.45}
+  .kv .v{flex:1;color:#c7d4ee;font-size:14px;line-height:1.5}
+  .mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.9em;background:rgba(255,255,255,.08);padding:1px 5px;border-radius:6px;word-break:break-all}
+  .hint{margin:12px 0;padding:12px 14px;border-radius:14px;border:1px solid rgba(126,224,255,.3);background:rgba(126,224,255,.07)}
+  .hint b{display:block;font-size:15px;font-weight:900;color:#bfeaff;margin-bottom:4px}
+  .hint p,.hint li{font-size:14px;color:#d6e6fb;line-height:1.55}
+  .hint ol,.hint ul{margin:4px 0 0;padding-left:20px}
+  .box{margin:10px 0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.045)}
+  .box p{font-size:14px;color:#d3dff4;line-height:1.6;margin:4px 0}
+  .tag{display:inline-block;font-size:12px;font-weight:900;border-radius:999px;padding:2px 8px;background:rgba(255,255,255,.1);color:#d7e2f6}
+  .loc{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+  .lcard{padding:11px 10px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);text-align:center}
+  .lcard .le{font-size:22px;display:block}
+  .lcard .lt{display:block;margin-top:3px}
+  .lcard .lt b{font-size:14px;font-weight:900;display:block}
+  .lcard .lt i{font-style:normal;font-size:11.5px;color:var(--dim2);font-weight:700;line-height:1.3;display:block}
+  pre.tree{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.6;background:rgba(0,0,0,.3);
+    border:1px solid var(--line);border-radius:12px;padding:10px 12px;overflow:auto;color:#cfe0f5}
+  .chk-wrap{margin:10px 0 0;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.04)}
+  .chk{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(255,255,255,.07);font-size:15px;font-weight:700;cursor:pointer}
+  .chk:first-child{border-top:0}
+  .chk input{width:24px;height:24px;flex:none;accent-color:#34d399}
+  .chk-foot{display:flex;align-items:center;gap:10px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.1)}
+  .chk-foot small{font-size:14px;font-weight:900;color:#9ff2c8}
+  .chk-foot button{margin-left:auto;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);
+    background:rgba(255,255,255,.07);font-size:14px;font-weight:800;cursor:pointer}
+  .ho-jump{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 13px;border-radius:14px;
+    border:1px solid rgba(143,240,192,.4);background:rgba(143,240,192,.08);cursor:pointer;margin:10px 0}
+  .ho-jump .hj-i{font-size:20px}
+  .ho-jump .hj-t{flex:1;min-width:0}
+  .ho-jump .hj-t b{display:block;font-size:15px;font-weight:900}
+  .ho-jump .hj-t i{font-style:normal;font-size:12.5px;color:var(--dim);font-weight:700}
+  .ho-jump .hj-go{font-size:13px;font-weight:900;color:#9ff2c8}
+
+  /* ---------- 시키기 ---------- */
+  .ask{display:grid;grid-template-columns:1fr;gap:8px}
+  .askbtn{display:flex;align-items:center;gap:10px;text-align:left;min-height:58px;padding:10px 13px;border-radius:15px;
+    border:1px solid var(--line);background:rgba(255,255,255,.05);cursor:pointer}
+  .askbtn:active{transform:scale(.99)}
+  .askbtn .ic{font-size:20px}
+  .askbtn .tx{flex:1;font-size:15.5px;font-weight:800;line-height:1.4}
+  .askbtn .go{font-size:12.5px;font-weight:900;color:#9ff2c8;background:rgba(143,240,192,.12);border-radius:999px;padding:3px 9px}
+
+  /* ---------- 인수인계 카드 ---------- */
+  .modebtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+  .mbtn{min-height:52px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.05);
+    font-size:14.5px;font-weight:900;cursor:pointer;line-height:1.25}
+  .mbtn.on{background:linear-gradient(140deg,rgba(143,240,192,.24),rgba(179,160,255,.2));border-color:rgba(143,240,192,.6)}
+  .hcards{display:flex;flex-direction:column;gap:9px}
+  .hcard{padding:12px 13px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.045)}
+  .hcard .hh{display:flex;align-items:center;gap:8px}
+  .hcard .hh .e{font-size:19px}
+  .hcard .hh b{font-size:16px;font-weight:900}
+  .hcard .hh i{font-style:normal;font-size:12.5px;color:var(--dim);font-weight:700}
+  .hcard .when{margin:6px 0 0;font-size:13.5px;color:#cfdcf3;line-height:1.5}
+  .hcard .hb{display:flex;gap:8px;margin-top:9px}
+  .hcard .hb button{flex:1;min-height:46px;border-radius:12px;border:1px solid rgba(143,240,192,.5);
+    background:rgba(143,240,192,.12);font-size:14px;font-weight:900;cursor:pointer}
+  .hcard .hb button.gem{border-color:rgba(126,224,255,.5);background:rgba(126,224,255,.1)}
+  .gem-key{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+  .gem-key input{flex:1;min-width:180px;min-height:46px;border-radius:11px;border:1px solid var(--line);
+    background:rgba(0,0,0,.28);color:var(--ink);padding:0 12px;font-size:15px}
+  .gem-key button{min-height:46px;padding:0 12px;border-radius:11px;border:1px solid var(--line);background:rgba(255,255,255,.08);
+    font-size:14px;font-weight:900;cursor:pointer}
+  .gem-state{font-size:13px;color:var(--dim);margin:6px 0 0;font-weight:700}
+  .gem-role{width:100%;min-height:48px;border-radius:11px;border:1px solid var(--line);background:#101a2e;color:var(--ink);
+    font-size:15px;font-weight:800;padding:0 10px;margin:8px 0}
+  .gem-ta{width:100%;min-height:86px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--ink);
+    padding:11px 12px;font:inherit;font-size:16px;resize:vertical}
+  .gem-log{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+  .gm{padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05)}
+  .gm pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:15px;line-height:1.6}
+  .gm-model{border-color:rgba(126,224,255,.4);background:rgba(126,224,255,.08)}
+  .gm-err{border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.1);font-size:14px}
+
+  /* ---------- 자세히 탭 ---------- */
+  .dcard{padding:12px 13px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.045);margin:9px 0}
+  .dcard h3{margin:0 0 2px;font-size:17px;font-weight:900;display:flex;align-items:center;gap:7px}
+  .dcard .hl{font-size:14px;color:#cfdcf3;font-weight:700;line-height:1.5}
+  .dcard .hl b{font-size:20px;color:#9ff2c8;letter-spacing:-.02em}
+  .mtr{margin:9px 0 4px}
+  .mtr .top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--dim);margin-bottom:4px}
+  .mtr .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+  .mtr .bar i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#7ee0ff)}
+  .stgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px;margin:9px 0}
+  .stgrid div{padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07)}
+  .stgrid i{display:block;font-style:normal;font-size:11.5px;font-weight:800;color:var(--dim2)}
+  .stgrid b{font-size:15.5px;font-weight:900}
+  .iss{border:1px solid var(--line);border-radius:12px;margin:7px 0;background:rgba(255,255,255,.04);overflow:hidden}
+  .iss>summary{list-style:none;cursor:pointer;padding:11px 12px;font-size:14.5px;font-weight:800;line-height:1.45;min-height:48px;
+    display:flex;gap:8px;align-items:flex-start}
+  .iss>summary::-webkit-details-marker{display:none}
+  .iss>summary .d{width:9px;height:9px;border-radius:50%;background:var(--hold);flex:none;margin-top:7px}
+  .iss.ok>summary .d{background:var(--run)}
+  .iss.bad>summary .d{background:var(--bad)}
+  .iss .ib{padding:0 12px 12px;font-size:14px;color:#cfdcf3;line-height:1.55}
+  .iss .ib .ip{margin:6px 0}
+  .iss .ib b{color:#fff}
+  .iss .ib ul{margin:4px 0;padding-left:18px}
+  .iss .nx{color:#ffd98a;font-weight:800}
+  .aiop{padding:12px 13px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.045);margin:9px 0}
+  .aiop.alert{border-color:rgba(245,158,11,.4)}
+  .aiop .ah{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .aiop .ah b{font-size:16px;font-weight:900}
+  .aiop .ab{font-size:12px;font-weight:900;border-radius:999px;padding:3px 9px;background:rgba(245,158,11,.18);color:#ffd98a}
+  .aiop .at{font-size:12.5px;color:var(--dim);font-weight:700;margin:5px 0}
+  .aiop ul{margin:6px 0;padding-left:19px}
+  .aiop li{font-size:14px;color:#d6e6fb;line-height:1.55;margin:2px 0}
+  .aiop .af{font-size:12px;color:var(--dim2);margin:8px 0 0}
+  .yt-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+  .yt-stat{padding:9px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);text-align:center}
+  .yt-stat .n{display:block;font-size:20px;font-weight:900;color:#9ff2c8}
+  .yt-stat .l{display:block;font-size:11.5px;font-weight:800;color:var(--dim2)}
+  .yt-row{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid rgba(255,255,255,.07);
+    text-decoration:none;color:inherit;font-size:14px}
+  .yt-row .rk{width:22px;flex:none;text-align:center;font-weight:900;color:var(--dim)}
+  .yt-row .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+  .yt-row .vv{flex:none;font-weight:900;color:#9ff2c8}
+  .proj{padding:12px 13px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.045);margin:9px 0}
+  .proj .ph{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .proj .ph b{font-size:16px;font-weight:900}
+  .proj .psum{font-size:14px;color:#cfdcf3;line-height:1.55;margin:6px 0}
+  .proj .pgo{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:11px;margin-top:6px;
+    background:rgba(143,240,192,.12);border:1px solid rgba(143,240,192,.4);text-decoration:none;font-weight:900;font-size:14px}
+  .emocard{padding:11px 12px;border-radius:13px;border:1px solid var(--line);background:rgba(255,255,255,.045);margin:7px 0}
+  .emocard .eh{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .emocard b{font-size:15px;font-weight:900}
+  .emocard p{font-size:13.5px;color:#cfdcf3;margin:4px 0 0}
+  .emocard .ebar{height:7px;border-radius:99px;background:rgba(255,255,255,.12);margin-top:7px;overflow:hidden}
+  .emocard .ebar i{display:block;height:100%;background:linear-gradient(90deg,#34d399,#7ee0ff)}
+  .tline .tl{display:flex;gap:9px;padding:8px 0;border-top:1px solid rgba(255,255,255,.07)}
+  .tline .tl:first-child{border-top:0}
+  .tline .tt{flex:none;width:52px;font-weight:900;font-size:13.5px;color:#9ff2c8}
+  .tline .tx b{display:block;font-size:14.5px;font-weight:800}
+  .tline .tx span{font-size:13px;color:var(--dim)}
+
+  /* ---------- 토스트 ---------- */
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+    max-width:min(92vw,560px);padding:12px 16px;border-radius:14px;background:#12203a;border:1px solid rgba(143,240,192,.5);
+    color:#eafff5;font-size:14.5px;font-weight:800;line-height:1.45;opacity:0;pointer-events:none;transition:.2s;z-index:60;
+    box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .lead{font-size:15.5px;font-weight:800;color:#dfe8fb;margin:2px 0 10px;line-height:1.55}
+  details.fold .sec{font-size:16.5px;margin:16px 0 8px}
+  details.fold .sec em{font-size:12.5px}
+  .foot{margin:26px 0 4px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.03);
+    font-size:12.5px;color:var(--dim2);line-height:1.6}
+  .foot b{color:#cbd8ef}
+  @media (max-width:560px){
+    .kv .row{display:block}
+    .kv .k{display:block;flex:none;font-size:12.5px;font-weight:800;color:#9db0d0;margin-bottom:1px}
+    .kv .v{display:block}
+  }
+  @media (max-width:380px){
+    .kpi b{font-size:27px}
+    .mk{grid-template-columns:1fr}
+    .loc{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <span class="bico" aria-hidden="true">🏢</span>
+    <span class="btx">
+      <b>굳사이클 본사</b>
+      <i id="brandDate">현황 불러오는 중…</i>
+    </span>
+    <div class="top-actions">
+      <a href="index.html" target="_blank" rel="noopener" class="rf shop">🛒 재팬마트박스</a>
+      <button type="button" class="rf" id="rf">🔄 새로고침</button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="본사 화면 고르기">
+    <button class="tab" role="tab" id="t0" aria-controls="p0" aria-selected="true" data-p="p0"><em>📌</em><b>한눈에</b></button>
+    <button class="tab" role="tab" id="t1" aria-controls="p1" aria-selected="false" data-p="p1" tabindex="-1"><em>🔎</em><b>자세히</b></button>
+    <button class="tab" role="tab" id="t2" aria-controls="p2" aria-selected="false" data-p="p2" tabindex="-1"><em>🛠</em><b>시키기·매뉴얼</b></button>
+  </nav>
+
+  <main>
+
+  <!-- ================= 📌 한눈에 ================= -->
+  <section class="panel on" id="p0" role="tabpanel" aria-labelledby="t0" tabindex="0">
+
+    <div class="livebar" id="livebar">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="lt">
+        <b id="liveTitle">현황을 불러오는 중…</b>
+        <i id="liveSub">잠시만 기다려 주세요</i>
+      </span>
+    </div>
+
+    <p class="brief clamp" id="briefText" hidden></p>
+    <button type="button" class="briefmore" id="briefMore" hidden aria-expanded="false">브리프 전체 보기 ▾</button>
+
+    <div class="kpis" id="kpis" aria-label="지금 회사 핵심 숫자">
+      <button type="button" class="kpi" data-scroll="secOrders"><span class="ke" aria-hidden="true">📦</span><b id="kOrder">-</b><i>진행 중 주문</i><small id="kOrderSub">-</small></button>
+      <button type="button" class="kpi sale" data-scroll="secMarkets"><span class="ke" aria-hidden="true">🛒</span><b id="kSale">-</b><i>5대 마켓 판매중</i><small id="kSaleSub">-</small></button>
+      <button type="button" class="kpi" data-scroll="secTeam"><span class="ke" aria-hidden="true">🖥️</span><b id="kTeam">-</b><i>가동 중</i><small id="kTeamSub">-</small></button>
+      <button type="button" class="kpi wait" data-scroll="secTodo"><span class="ke" aria-hidden="true">⚠️</span><b id="kTodo">-</b><i>확인할 일</i><small id="kTodoSub">-</small></button>
+    </div>
+
+    <section class="remote" id="secRemote" aria-labelledby="remoteTitle">
+      <div class="rtop"><span class="re" aria-hidden="true">📱</span><b id="remoteTitle">밖에서도 1인 원격 주문·발주</b></div>
+      <p class="rhint">폰에서 한 번 누르면 <b>나미·서울 일 서버</b>가 5대 마켓 주문을 확인하고 발주 준비까지 진행합니다. 밖에 있어도 이 버튼 하나로 됩니다.</p>
+      <button type="button" class="rbig" id="execOrderBtnTop" data-exec="오늘 5대 마켓 주문 확인하고 발주해 줘">
+        <span class="rel" aria-hidden="true">🛒</span>
+        <span class="rtx"><b>지금 5대 마켓 주문 확인·발주 실행</b><i>누르면 바로 전달되고, 아래에 기록이 남습니다</i></span>
+        <span class="rgo">실행</span>
+      </button>
+      <div class="pinbox" id="cmdPinBoxTop" hidden>
+        <div class="pt">처음 한 번만 숫자 4자리 PIN을 입력해 주세요 (이 폰에만 저장)</div>
+        <div class="prow">
+          <input id="cmdPinInputTop" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4자리">
+          <button type="button" id="cmdPinSaveTop">저장 후 실행</button>
+        </div>
+      </div>
+      <button type="button" class="rsub" id="jumpOrdersTop" data-scroll="secOrders">
+        <span class="rel" aria-hidden="true">📦</span>
+        <span class="rtx"><b>주문·배송 8단계 바로 보기</b><i>접수 → 수령완료, 지금 어디까지 왔는지</i></span>
+        <span class="rgo">보기 →</span>
+      </button>
+      <ul class="execlog" id="execLog" aria-live="polite"></ul>
+    </section>
+
+    <h2 class="sec" id="secTodo">⚠️ 지금 확인할 일 <em id="todoCount"></em></h2>
+    <div class="todos" id="todoList" aria-live="polite"><div class="empty">불러오는 중…</div></div>
+
+    <h2 class="sec" id="secTeam">🧑‍💼 누가 무엇을 하나 <em>누르면 자세히 펼쳐집니다</em></h2>
+    <div class="team" id="team" aria-live="polite"></div>
+
+    <h2 class="sec" id="secOrders">📦 주문 진행 <em>접수 → 수령완료 8단계</em></h2>
+    <div class="orders" id="orders" aria-live="polite"></div>
+    <p class="fine" id="ordersAt"></p>
+
+    <h2 class="sec" id="secMarkets">🛒 마켓 판매중 <em>한도 사용률</em></h2>
+    <div class="mk" id="markets" aria-live="polite"></div>
+    <p class="mknote" id="mkNote"></p>
+
+    <details class="fold" data-k="work">
+      <summary><span aria-hidden="true">📅</span>오늘 한 일 <span class="cnt" id="workCnt"></span><span class="cx" aria-hidden="true">▾</span></summary>
+      <div class="fbody" id="workBox"></div>
+    </details>
+
+    <p class="foot">
+      <b>🔒 여기에 없는 것</b> — 이 화면은 누구나 열 수 있는 공개 주소입니다. 고객 이름·주소·통관부호·주문번호, 서버 주소·계정, 원가·마진 금액은 넣지 않고 <b>상품명과 진행 단계</b>만 보여 줍니다.
+    </p>
+    <p class="fine" id="footNote"></p>
+  </section>
+
+  <!-- ================= 🔎 자세히 ================= -->
+  <section class="panel" id="p1" role="tabpanel" aria-labelledby="t1" tabindex="0">
+    <p class="fine">한눈에 화면에서 접은 점검 내역입니다. 필요한 것만 펼쳐 보세요.</p>
+
+    <details class="fold" data-k="ai">
+      <summary><span aria-hidden="true">🧠</span>서버 AI 소견 <span class="cnt" id="aiCnt"></span><span class="cx" aria-hidden="true">▾</span></summary>
+      <div class="fbody" id="aiBox"></div>
+    </details>
+
+    <details class="fold" data-k="mkd">
+      <summary><span aria-hidden="true">🛒</span>마켓별 상세 점검 <span class="cnt" id="mkdCnt"></span><span class="cx" aria-hidden="true">▾</span></summary>
+      <div class="fbody" id="mkdBox"></div>
+    </details>
+
+    <details class="fold" data-k="iss">
+      <summary><span aria-hidden="true">🚩</span>손볼 곳 전체 <span class="cnt" id="issCnt"></span><span class="cx" aria-hidden="true">▾</span></summary>
+      <div class="fbody" id="issBox"></div>
+    </details>
+
+    <details class="fold" data-k="srv">
+      <summary><span aria-hidden="true">🛰️</span>서울 일 점검표 <span class="cx" aria-hidden="true">▾</span></summary>
+      <div class="fbody" id="srvBox"></div>
+    </details>
+
+    <details class="fold" data-k="proj">
+      <summary><span aria-hidden="true">🚀</span>진행 중인 프로젝트 <span class="cx" aria-hidden="true">▾</span></summary>
+      <div class="fbody" id="projBox"></div>
+    </details>
+
+    <details class="fold" data-k="emo">
+      <summary><span aria-hidden="true">🎨</span>이모티콘 <span class="cx" aria-hidden="true">▾</span></summary>
+      <div class="fbody" id="emoBox"></div>
+    </details>
+
+    <details class="fold" data-k="yt">
+      <summary><span aria-hidden="true">📺</span>PALETTE 유튜브 <span class="cx" aria-hidden="true">▾</span></summary>
+      <div class="fbody" id="ytBox"></div>
+    </details>
+
+    <details class="fold" data-k="tr">
+      <summary><span aria-hidden="true">👀</span>방문·조회·찜 <span class="cx" aria-hidden="true">▾</span></summary>
+      <div class="fbody" id="trBox"></div>
+    </details>
+
+    <details class="fold" data-k="ceo">
+      <summary><span aria-hidden="true">📝</span>브리프 전문 · 오늘 체크포인트 <span class="cx" aria-hidden="true">▾</span></summary>
+      <div class="fbody" id="ceoBox"></div>
+    </details>
+  </section>
+
+  <!-- ================= 🛠 시키기·매뉴얼 ================= -->
+  <section class="panel" id="p2" role="tabpanel" aria-labelledby="t2" tabindex="0">
+
+    <h2 class="sec">🗣️ 나미에게 바로 시키기</h2>
+    <p class="fine">첫 번째 버튼(<b>실행</b>)은 누르면 나미에게 바로 전달됩니다. 나머지 문구는 누르면 복사됩니다.</p>
+    <div class="ask" id="askList">
+      <button type="button" class="askbtn" id="execOrderBtn" data-exec="오늘 5대 마켓 주문 확인하고 발주해 줘"><span class="ic" aria-hidden="true">🛒</span><span class="tx">오늘 5대 마켓 주문 확인하고 발주해 줘</span><span class="go">실행</span></button>
+      <div id="cmdPinBox" class="pinbox" hidden style="margin:-2px 0 6px">
+        <div class="pt">처음 한 번만 숫자 4자리 PIN을 입력해 주세요 (이 폰에만 저장)</div>
+        <div class="prow">
+          <input id="cmdPinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4자리">
+          <button type="button" id="cmdPinSave">저장 후 실행</button>
+        </div>
+      </div>
+      <ul class="execlog" id="execLogTab" aria-live="polite"></ul>
+      <button type="button" class="askbtn" data-ask="다음 차수 상품 등록 이어서 진행해 줘"><span class="ic" aria-hidden="true">📦</span><span class="tx">다음 차수 상품 등록 이어서 진행해 줘</span><span class="go">복사</span></button>
+      <button type="button" class="askbtn" data-ask="역마진 상품 있으면 바로 빼 줘"><span class="ic" aria-hidden="true">🧮</span><span class="tx">역마진 상품 있으면 바로 빼 줘</span><span class="go">복사</span></button>
+      <button type="button" class="askbtn" data-ask="지금 전체 현황 정리해서 보고해 줘"><span class="ic" aria-hidden="true">📊</span><span class="tx">지금 전체 현황 정리해서 보고해 줘</span><span class="go">복사</span></button>
+    </div>
+
+    <details class="fold" data-k="ops" id="fold-ops">
+      <summary><span aria-hidden="true">⚙️</span>운영 기본 틀 — 5단계 <span class="cnt">v1.1</span><span class="cx" aria-hidden="true">▾</span></summary>
+      <div class="fbody">
+        <div class="steps">
+          <div class="step"><b>1. 🔎 소싱 — 도쿄 이</b><span>일본 전문몰 고마진(30%+) · 칼·중고·위험품 자동 차단</span></div>
+          <div class="step"><b>2. 📝 등록 — 표준 틀 v2.2</b><span>생활 연출컷 4장 · 큰 글씨 · 150달러 관부가세 분기</span></div>
+          <div class="step"><b>3. 🛒 주문 — 서울 일 5분</b><span>결제완료 즉시 상품준비중 · 개인통관부호(PCCC) 검증 · 8단계 표시</span></div>
+          <div class="step"><b>4. 🧾 재고·대체처 마무리 — 나미 (부재 시 일·이 대행)</b><span>흑자는 결제 직전까지 / 품절·역마진은 판매중지</span></div>
+          <div class="step"><b>5. 🔁 피드백 순환 — 일·이·나미</b><span>잘된 점·막힌 점으로 계속 보완</span></div>
+        </div>
+        <details class="acc">
+          <summary>5단계 전체 규칙 보기<span class="sm-x" aria-hidden="true">▾</span></summary>
+          <div class="acc-b">
+            <p><b>1 소싱 · 도쿄 이</b> — 일본 전문몰·고마진(30%+) 중심 발굴, 규제·위험품 자동 차단</p>
+            <p><b>2 등록 · 표준 틀 v2.2</b> — 순백 여백+생활 연출컷 4장, 큰 글씨, 150달러 관부가세 자동 분기, 제주/도서산간 배송비</p>
+            <p><b>3 주문 · 서울 일 5분</b> — 결제완료 즉시 상품준비중 전환 + PCCC(개인통관고유부호) 검증 + 8단계 실시간 표시</p>
+            <p><b>4 재고·대체처 → 마무리 · 나미 (부재 시 일·이 대행)</b></p>
+            <p>└ <b>도쿄 이</b> — 일본 원몰 실시간 재고·엔화가 재확인(일본 IP, 1회 8건). 품절이면 다른 판매처 URL·옵션·원가 후보 올림 — 마진 판정은 서울 몫</p>
+            <p>└ <b>서울 일</b> — 흑자면 상품준비중 + 결제 직전 파일, 품절·역마진이면 쿠팡·ESM·스마트스토어 판매중지 + 고객 안내 문안, 끝나면 폰 알림</p>
+            <p>└ <b>서버가 못 하는 것</b> — 카드 3D·OTP 결제, 엘덱스 자동 접수, 주문 취소 집행, ESM 세션 없을 때 지마켓·옥션 → 이때만 대표님 호출</p>
+            <p>└ PCCC 오류·주소 불일치·고객 클레임도 대표님 판단</p>
+            <p><b>5 피드백 순환 · 일·이·나미</b> — 실전에서 잘된 점·막힌 점을 데이터로 짚어 기본 틀을 계속 보완</p>
+          </div>
+        </details>
+      </div>
+    </details>
+
+    <details class="fold" data-k="emg" id="fold-emg">
+      <summary><span aria-hidden="true">🚨</span>비상 대처 — 문제 생겼을 때 <span class="cx" aria-hidden="true">▾</span></summary>
+      <div class="fbody">
+<p class="lead">문제가 생겼을 때 <b>당황하지 않고 순서대로</b> 보는 곳입니다. 대부분은 여기 있는 다섯 가지 중 하나입니다.</p>
+<h2 class="sec">실장이 연결되지 않을 때</h2>
+    <div class="steps">
+      <div class="step"><b>앱을 닫았다 다시 열기</b><span>그래도 안 되면 1~2분 기다렸다가 다시 말을 겁니다.</span></div>
+      <div class="step"><b>맡은 일을 직접 시키기</b><span>“서울 일, 오늘 주문 확인해 줘”처럼 <b>이름을 불러</b> 말합니다. 대외 연락 초안은 “문의 메일 초안 만들어 줘”라고 하면 됩니다.</span></div>
+      <div class="step"><b>노트북에서 직접</b><span><span class="mono">굳사이클_실행.bat</span> 더블클릭 → 엑셀 검수 → 마켓에 업로드. 이 세 동작이면 오늘 등록은 됩니다.</span></div>
+      <div class="step"><b>그래도 오늘 일은 계속</b><span><b>🆘 나미 없을 때</b> 칸에서 갈래별 <b>지시서를 복사</b>해 외부 AI(Manus Studio·Gemini·ChatGPT)에 붙여넣으면 그 일이 바로 이어집니다.</span></div>
+    </div>
+    <button type="button" class="ho-jump" data-open="fold-handover" style="margin-top:6px">
+      <span class="hj-i" aria-hidden="true">🆘</span>
+      <span class="hj-t"><b>비상 인수인계 지시서 열기</b><i>총괄(나미 대체) + 갈래별 지시서 · 구매대행용 · 모든 업무용</i></span>
+      <span class="hj-go">열기 →</span>
+    </button>
+
+    <h2 class="sec">4번 재고·대체처 — 나미가 없을 때 누가 하나</h2>
+    <p class="fine" style="margin:-2px 0 8px">대표님 지시(2026-11-27)로 4번은 나미 부재 시 <b>서울 일</b>과 <b>도쿄 이</b>가 나눠 대행합니다. 되는 것과 안 되는 것을 사실대로 적었습니다.</p>
+    <div class="kv box">
+      <div class="row"><div class="k">🗼 도쿄 이</div><div class="v"><b>재확인·후보</b> — 일본 원몰의 <b>지금 재고·엔화가</b>를 일본 IP로 다시 읽습니다(1회 8건). 품절이면 다른 일본 판매처의 <b>URL·옵션·원가</b> 후보를 올립니다. 마진 판정은 하지 않습니다(서울 몫).</div></div>
+      <div class="row"><div class="k">🛰️ 서울 일</div><div class="v"><b>판정·방어·보고</b> — 후보 원가로 순익을 따져 흑자면 <b>상품준비중 + 결제 직전 상태</b>까지, 품절·역마진이면 <b>쿠팡·지마켓·옥션·스마트스토어 판매중지</b> + 고객 안내 문안까지 마치고 <b>폰 알림(ntfy)</b>을 쏩니다.</div></div>
+      <div class="row"><div class="k">👤 대표님</div><div class="v"><b>실제 결제·주문 취소</b>만 하시면 됩니다. 카드 3D·OTP·본인인증과 엘덱스 결제는 서버가 대신 못 하므로, 알림이 오면 <b>결제 직전 1건</b>이 서 있는 상태입니다. 지마켓·옥션은 서버에 로그인 세션이 없어 아직 판매중지가 안 됩니다.</div></div>
+    </div>
+
+    <h2 class="sec">마켓에 안 올라갈 때 (반려 5가지)</h2>
+
+    <details class="acc">
+      <summary><span class="sm-e" aria-hidden="true">1️⃣</span>카테고리가 비어 있다고 나올 때<span class="sm-x" aria-hidden="true">▾</span></summary>
+      <div class="acc-b">
+        <p>상품명으로 카테고리를 못 찾은 경우입니다. 프로그램이 <b>표준 키워드</b>를 추천해 주니 그중 하나를 골라 넣고 다시 검사하세요. 그래도 비면 마켓 카테고리 코드를 직접 넣습니다.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="sm-e" aria-hidden="true">2️⃣</span>상품명이 100바이트를 넘는다고 할 때 (지마켓·옥션)<span class="sm-x" aria-hidden="true">▾</span></summary>
+      <div class="acc-b">
+        <p>지마켓·옥션은 상품명을 <b>한글 50자(100바이트)</b>까지만 받습니다. 홍보 문구(<span class="mono">국내정품</span>·<span class="mono">무료배송</span> 같은 말)를 빼고 <b>품목 이름은 남기세요</b>. 프로그램이 자동으로 줄이고, 무엇을 뺐는지 결과표에 적어 줍니다.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="sm-e" aria-hidden="true">3️⃣</span>옵션값 25자·콤마 오류<span class="sm-x" aria-hidden="true">▾</span></summary>
+      <div class="acc-b">
+        <p>옵션값은 <b>24자 이하</b>로 줄이고, 한 칸 안의 쉼표(,)는 마켓이 옵션 구분자로 읽습니다. 검수할 때 자동으로 <span class="mono">/</span>로 바꿔 줍니다. 직접 고칠 때도 쉼표 대신 <span class="mono">/</span>를 쓰세요.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="sm-e" aria-hidden="true">4️⃣</span>옵션가가 빨갛게 뜰 때<span class="sm-x" aria-hidden="true">▾</span></summary>
+      <div class="acc-b">
+        <p>같은 상품의 옵션 가격 차이가 마켓 허용 범위를 넘은 것입니다(대표가 대비 너무 비싼 옵션). 프로그램이 넘는 옵션을 빼고 <b>“단품 분리 권장”</b>이라고 알려 줍니다. 그 옵션은 따로 상품으로 올리면 됩니다.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="sm-e" aria-hidden="true">5️⃣</span>이미지 오류가 날 때<span class="sm-x" aria-hidden="true">▾</span></summary>
+      <div class="acc-b">
+        <p>대표 이미지가 <span class="mono">webp</span>면 거부하는 마켓이 있습니다. <b>jpg·png</b>로 바꿔 다시 올리세요. 이미지가 너무 작아도 반려됩니다.</p>
+      </div>
+    </details>
+
+    <h2 class="sec">돈·가격이 이상할 때</h2>
+    <div class="kv box">
+      <div class="row"><div class="k">팔수록 손해</div><div class="v">원가·국제배송·수수료·부가세를 다 넣은 <b>실제 마진</b>으로 봐야 합니다. 검수 결과표의 마진이 마이너스면 그 마켓에서 빼세요.</div></div>
+      <div class="row"><div class="k">관부가세</div><div class="v">일본 <b>$150</b>(미국 $200)이 넘으면 관부가세가 붙습니다. 상품 안내에 “관부가세 별도”를 꼭 적습니다.</div></div>
+      <div class="row"><div class="k">환율이 올랐을 때</div><div class="v">이미 올린 상품은 그대로 두고, <b>새로 올리는 상품</b>부터 적용하세요. 한꺼번에 바꾸면 노출이 흔들립니다.</div></div>
+      <div class="row"><div class="k">정산이 안 들어올 때</div><div class="v">마켓마다 정산일이 다릅니다. 먼저 셀러센터 <b>정산 내역</b>에서 ‘지급 예정’인지 확인하고, 계좌 정보가 맞는지 봅니다.</div></div>
+    </div>
+
+    <h2 class="sec">배송·배대지가 막혔을 때</h2>
+    <div class="box">
+      <p><b>일본 배대지(엘덱스)</b> — 입고 확인 → 배송 요청 → 국제송장. 사서함 번호는 금고에 있고 이 화면에는 적지 않습니다.</p>
+      <p><b>송장 등록이 안 될 때</b> — 택배사를 <b>LX판토스(범한판토스)</b>로 골라야 연동됩니다. 다른 택배사로 넣으면 “운송장 번호 오류”가 납니다.</p>
+      <p><b>식품이 반송될 때</b> — 엘덱스는 식품 구매대행을 받지 않습니다. 상온 가공식품은 다른 경로로 보내야 합니다.</p>
+      <p><b>물건이 안 보일 때</b> — 배대지 입고 목록에서 주문번호로 먼저 찾고, 없으면 구매처에 발송 확인을 요청합니다.</p>
+    </div>
+
+    <h2 class="sec">오늘 점검 (눌러서 체크)</h2>
+    <div class="chk-wrap" id="chkBox">
+      <label class="chk"><input type="checkbox" data-k="k1"><span>5대 마켓 새 주문 확인했나</span></label>
+      <label class="chk"><input type="checkbox" data-k="k2"><span>발주 안 한 주문 없나</span></label>
+      <label class="chk"><input type="checkbox" data-k="k3"><span>반려·보류 메일 확인했나</span></label>
+      <label class="chk"><input type="checkbox" data-k="k4"><span>오늘 등록 건수 적어 뒀나</span></label>
+      <label class="chk"><input type="checkbox" data-k="k5"><span>손해 보는 상품(역마진) 없나</span></label>
+      <label class="chk"><input type="checkbox" data-k="k6"><span>내일 올릴 후보 3개 적었나</span></label>
+      <div class="chk-foot">
+        <small id="chkCount">0 / 6</small>
+        <button type="button" id="chkClear">모두 지우기</button>
+      </div>
+    </div>
+      </div>
+    </details>
+
+    <details class="fold" data-k="ho" id="fold-handover">
+      <summary><span aria-hidden="true">🆘</span>나미 없을 때 — 외부 AI 인수인계 <span class="cx" aria-hidden="true">▾</span></summary>
+      <div class="fbody">
+        <div class="box">
+          <p><b>서버는 계속 돕니다</b> — 나미가 멈춰도 도쿄 이가 원몰 재고·가격을 다시 확인하고, 서울 일이 순익 판정·전 마켓 판매중지·폰 알림까지 합니다. <b>실제 결제·주문 취소만 대표님</b> 몫입니다.</p>
+        </div>
+        <p class="fine">지시서는 갈래별 8개입니다 — 지금 나미와 서버 3대가 나눠 하는 일을 갈래별로 풀어 적은 것입니다.</p>
+        <div class="steps">
+          <div class="step"><b>1. 외부 AI를 연다</b><span>Gemini · ChatGPT · Manus Studio 중 아무거나</span></div>
+          <div class="step"><b>2. 갈래를 고르고 지시서를 복사한다</b><span>먼저 총괄(나미 대체)부터 하면 편합니다</span></div>
+          <div class="step"><b>3. 붙여넣고 “오늘 업무 시작해”</b><span>AI가 질문 1~2개만 하고 바로 시작합니다</span></div>
+        </div>
+        <div class="modebtns" role="tablist" aria-label="업무 종류">
+          <button type="button" class="mbtn on" role="tab" aria-selected="true" data-mode="buy">🛒 구매대행 업무용</button>
+          <button type="button" class="mbtn" role="tab" aria-selected="false" data-mode="all">🌐 모든 업무·새 프로젝트</button>
+        </div>
+        <div class="hcards" id="hoCards"></div>
+
+        <details class="acc">
+          <summary>💬 이 화면에서 바로 대화하기 (Gemini 키) — 하루 한도 있음<span class="sm-x" aria-hidden="true">▾</span></summary>
+          <div class="acc-b">
+            <p class="gem-state" id="gemState">키를 넣지 않았습니다 — 위 복사 버튼으로 외부 AI를 쓰셔도 됩니다.</p>
+            <div class="gem-key">
+              <input type="password" id="gemKey" autocomplete="off" spellcheck="false" placeholder="Gemini API 키 (AIza…)" aria-label="Gemini API 키">
+              <button type="button" id="gemKeySave">저장</button>
+              <button type="button" id="gemKeyDel">지우기</button>
+            </div>
+            <div id="gemOn" hidden>
+              <select class="gem-role" id="gemRole" aria-label="역할 고르기"></select>
+              <textarea class="gem-ta" id="gemMsg" placeholder="할 일이나 궁금한 것을 적어 주세요. 비워 두고 보내면 역할 지시서대로 시작합니다." aria-label="보낼 말"></textarea>
+              <button type="button" class="askbtn" id="gemSend" style="margin-top:8px;justify-content:center"><span class="ic" aria-hidden="true">💬</span><span class="tx" style="flex:0">보내기</span></button>
+              <div class="gem-log" id="gemLog" aria-live="polite"></div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </details>
+
+    <details class="fold" data-k="loc">
+      <summary><span aria-hidden="true">📦</span>회사 물건 보관 위치 <span class="cx" aria-hidden="true">▾</span></summary>
+      <div class="fbody">
+<p class="lead">회사 물건은 <b>세 곳</b>에만 있습니다. 노트북(프로그램·설정) · 구글 드라이브(서류·엑셀·도구) · 공개 홈페이지(게임·여행앱).</p>
+<div class="loc">
+      <div class="lcard">
+        <span class="le" aria-hidden="true">💻</span>
+        <span class="lt"><b>노트북</b><i>프로그램·설정·등록 기록</i></span>
+      </div>
+      <div class="lcard">
+        <span class="le" aria-hidden="true">☁️</span>
+        <span class="lt"><b>구글 드라이브</b><i>서류·장부·엑셀·도구 파일</i></span>
+      </div>
+      <div class="lcard">
+        <span class="le" aria-hidden="true">🌐</span>
+        <span class="lt"><b>공개 홈페이지</b><i>게임·여행앱·이 안내판</i></span>
+      </div>
+    </div>
+
+    <h2 class="sec">1 · 노트북 (프로그램과 설정)</h2>
+
+    <details class="acc">
+      <summary><span class="sm-e" aria-hidden="true">💻</span>프로그램 폴더 구조 <span class="tag">gcu</span><span class="sm-x" aria-hidden="true">▾</span></summary>
+      <div class="acc-b">
+        <p><b>굳사이클_실행.bat</b> — 이걸 더블클릭하면 버튼 창이 뜹니다. <b>gcu.py</b>는 검수·변환 본체, <b>gcu_gui.pyw</b>는 버튼 창입니다.</p>
+        <p>프로그램은 압축을 푼 폴더 하나에 다 들어 있습니다(예: <span class="mono">C:\Goodcycle\goodcycle_uploader\</span>).</p>
+        <pre class="tree">goodcycle_uploader\
+├─ 굳사이클_실행.bat
+├─ gcu.py
+├─ gcu_gui.pyw
+├─ config\    ← AI·마켓 키
+├─ state\     ← 등록 이력
+├─ runs\      ← 결과 파일
+├─ templates\
+├─ samples\
+└─ assets\</pre>
+        <p><b>새 버전으로 바꿀 때</b> — 압축을 <b>같은 폴더 위에 덮어쓰기</b> 하세요. <span class="mono">config\</span>와 <span class="mono">state\</span>는 그대로 남습니다(새 압축 파일에는 키 파일이 들어 있지 않습니다).</p>
+        <p><b>절대 지우면 안 되는 것</b> — <span class="mono">config\</span>(키), <span class="mono">state\</span>(등록 이력·중복 방지 목록). 지우면 같은 상품을 다시 올리게 됩니다.</p>
+        <p><b>키·비밀번호</b> — 이 화면에는 적지 않습니다. 금고와 노트북 <span class="mono">config\</span>에만 있습니다.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="sm-e" aria-hidden="true">🔑</span>프로그램에 넣는 키는 어디서 바꾸나<span class="sm-x" aria-hidden="true">▾</span></summary>
+      <div class="acc-b">
+        <p>버튼 창 위쪽 <b>[🔑 AI 키 넣기/바꾸기]</b> → 키 붙여넣기 → <b>[💾 저장]</b> → <b>[🔌 연결 확인]</b>.</p>
+        <p>마켓 키(스마트스토어·쿠팡)는 <span class="mono">config\</span> 안의 마켓 키 설정 파일에 있습니다. 값은 금고에 보관돼 있고, 화면에는 표시하지 않습니다.</p>
+      </div>
+    </details>
+
+    <h2 class="sec">2 · 구글 드라이브 (회사 사업 계정)</h2>
+
+    <details class="acc" open>
+      <summary><span class="sm-e" aria-hidden="true">☁️</span>드라이브 맨 위 폴더 7개<span class="sm-x" aria-hidden="true">▾</span></summary>
+      <div class="acc-b">
+        <div class="kv">
+          <div class="row"><div class="k">01_인허가·신고</div><div class="v">사업자등록증, 통신판매업·건강기능식품 신고증, 수입식품 구매대행 관련</div></div>
+          <div class="row"><div class="k">02_증명서·교육</div><div class="v">납세증명서, 중소기업확인서, 위생교육 수료증 — <b>유효기간 확인</b></div></div>
+          <div class="row"><div class="k">03_상세페이지·디자인</div><div class="v">상세페이지, 배너, 로고, 프로필 이미지</div></div>
+          <div class="row"><div class="k">04_소송·산재</div><div class="v">소송·산재 자료 (지금은 비어 있음)</div></div>
+          <div class="row"><div class="k">05_투트랙_강의·소싱자료</div><div class="v">강의 자료·정리본, 소싱 참고 자료</div></div>
+          <div class="row"><div class="k">📦_투플렉스_직접등록용</div><div class="v">투플렉스에 직접 올릴 <b>차수별 엑셀</b>과 결과 안내문</div></div>
+          <div class="row"><div class="k">투플렉스_연동폴더</div><div class="v">노트북과 자동으로 맞춰지는 작업 폴더 (아래 12칸)</div></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="sm-e" aria-hidden="true">🗂️</span>투플렉스_연동폴더 12칸<span class="sm-x" aria-hidden="true">▾</span></summary>
+      <div class="acc-b">
+        <p>노트북 드라이브 앱과 자동으로 맞춰지는 폴더입니다. 파일은 <b>번호 칸</b>에만 넣으면 됩니다.</p>
+        <div class="kv">
+          <div class="row"><div class="k">00_안내</div><div class="v">작업 순서·규칙 안내</div></div>
+          <div class="row"><div class="k">01_쿠팡</div><div class="v">쿠팡 업로드 파일</div></div>
+          <div class="row"><div class="k">02_스마트스토어</div><div class="v">스마트스토어 업로드 파일</div></div>
+          <div class="row"><div class="k">03_지마켓·옥션</div><div class="v">ESM(지마켓·옥션) 업로드 파일</div></div>
+          <div class="row"><div class="k">04_11번가</div><div class="v">11번가 관련 파일</div></div>
+          <div class="row"><div class="k">05_홍보_쇼츠·인스타</div><div class="v">쇼츠·인스타 콘텐츠</div></div>
+          <div class="row"><div class="k">06_소싱_참고자료</div><div class="v">상품 조사 참고 자료</div></div>
+          <div class="row"><div class="k">07_서류_가이드</div><div class="v">서류·절차 안내</div></div>
+          <div class="row"><div class="k">08_신규구매처_소싱·등록</div><div class="v">새 구매처에서 찾은 상품과 등록 파일</div></div>
+          <div class="row"><div class="k">09_부가세·강의영상</div><div class="v">부가세 장부·강의 영상</div></div>
+          <div class="row"><div class="k">10_도구_프로그램</div><div class="v"><b>프로그램 압축 파일</b> — 여기서 새 버전을 받습니다</div></div>
+          <div class="row"><div class="k">11_캡처·문의자료</div><div class="v">오류 화면 캡처, 문의한 내용</div></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="sm-e" aria-hidden="true">⬇️</span>프로그램 새 버전은 어디서 받나<span class="sm-x" aria-hidden="true">▾</span></summary>
+      <div class="acc-b">
+        <p><b>☁️ 드라이브 → 투플렉스_연동폴더 → 10_도구_프로그램</b></p>
+        <ul>
+          <li><span class="mono">gcu_쉬운버튼버전_…zip</span> — 사장님이 쓰는 검수·등록 프로그램</li>
+          <li><span class="mono">셀픽_SellPick_…zip</span> — 수강생 배포용 체험판(별도 판매용)</li>
+          <li><span class="mono">install_deps.bat</span> — 처음 설치할 때 한 번</li>
+        </ul>
+        <p>받은 압축은 <b>지금 쓰는 폴더에 덮어쓰기</b>. <span class="mono">config\</span>·<span class="mono">state\</span>는 그대로 남습니다.</p>
+      </div>
+    </details>
+
+    <h2 class="sec">3 · 공개 홈페이지</h2>
+
+    <details class="acc">
+      <summary><span class="sm-e" aria-hidden="true">🌐</span>게임·여행앱·본사 안내판 주소<span class="sm-x" aria-hidden="true">▾</span></summary>
+      <div class="acc-b">
+        <p>주소: <span class="mono">goodcycle1029-blip.github.io</span></p>
+        <ul>
+          <li><b>공식 홈페이지(index.html)</b> — <a href="index.html" target="_blank" rel="noopener">재팬마트박스 공식 웹사이트 바로가기</a></li>
+          <li><b>company.html</b> — 지금 보고 있는 이 본사 안내판</li>
+          <li><b>market-board.html</b> — <a href="market-board.html" target="_blank" rel="noopener">내 마켓 현황판(셀러 배포용)</a> — 다른 셀러분들도 각자 폰에서 무료로 쓰는 화면 (v1.5)</li>
+          <li><b>market-board.html?preset=goodcycle</b> — <a href="market-board.html?preset=goodcycle" target="_blank" rel="noopener">대표님 실제 수치로 바로 열기</a> — status.json의 지금 숫자가 그대로 뜨는 화면</li>
+        </ul>
+        <p>공개 페이지라서 <b>전화번호·메일·사서함번호·사업자번호·비밀번호·키는 한 글자도 넣지 않았습니다.</b> 그런 내용은 드라이브 안쪽과 금고에만 있습니다.</p>
+      </div>
+    </details>
+
+    <h2 class="sec">“이건 어디 있지?” — 한 줄 찾기</h2>
+    <div class="kv box">
+      <div class="row"><div class="k">등록용 엑셀</div><div class="v">연동폴더 <b>01_쿠팡 · 02_스마트스토어 · 03_지마켓·옥션</b>, 투플렉스 직접등록분은 <b>📦_투플렉스_직접등록용</b></div></div>
+      <div class="row"><div class="k">프로그램</div><div class="v">노트북 폴더 · 드라이브 <b>10_도구_프로그램</b></div></div>
+      <div class="row"><div class="k">사업 서류</div><div class="v"><b>01_인허가·신고</b>, <b>02_증명서·교육</b></div></div>
+      <div class="row"><div class="k">부가세 장부</div><div class="v"><b>09_부가세·강의영상</b></div></div>
+      <div class="row"><div class="k">새 구매처·상품</div><div class="v"><b>08_신규구매처_소싱·등록</b>, <b>06_소싱_참고자료</b></div></div>
+      <div class="row"><div class="k">홍보물</div><div class="v"><b>05_홍보_쇼츠·인스타</b>, <b>03_상세페이지·디자인</b></div></div>
+      <div class="row"><div class="k">오류 화면 캡처</div><div class="v"><b>11_캡처·문의자료</b></div></div>
+    </div>
+      </div>
+    </details>
+
+    <details class="fold" data-k="solo">
+      <summary><span aria-hidden="true">🖐️</span>혼자 운영 매뉴얼 <span class="cx" aria-hidden="true">▾</span></summary>
+      <div class="fbody">
+<p class="lead">실장이 없어도 하루는 돌아가야 합니다. <b>아침 10분 → 상품 올리기 → 저녁 5분</b>, 이 세 가지만 하면 됩니다.</p>
+<details class="acc" open>
+      <summary><span class="sm-e" aria-hidden="true">🌅</span>① 아침 10분 — 주문·메일·문의<span class="sm-x" aria-hidden="true">▾</span></summary>
+      <div class="acc-b">
+        <div class="steps">
+          <div class="step"><b>5대 마켓 주문 확인</b><span>스마트스토어 센터 · 쿠팡 윙 · 톡스토어 · ESM(지마켓·옥션) · 11번가 셀러오피스에서 <b>새 주문</b>만 봅니다.</span></div>
+          <div class="step"><b>주문을 구매처에 발주</b><span>일본 사이트에서 사서 배대지 주소로 보냅니다. 이미 발주된 건은 건너뜁니다.</span></div>
+          <div class="step"><b>메일 한 번에 훑기</b><span>마켓 공지·반려·정산 메일만 확인. 제목에 <b>반려·보류·정산</b>이 있으면 먼저 엽니다.</span></div>
+          <div class="step"><b>고객 문의 답변</b><span>배송·통관 문의는 “일본 출고 후 7~10일” 기준으로 답합니다.</span></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="sm-e" aria-hidden="true">📦</span>② 상품 올리기 — 노트북 5단계<span class="sm-x" aria-hidden="true">▾</span></summary>
+      <div class="acc-b">
+        <p>프로그램 폴더에서 <b><span class="mono">굳사이클_실행.bat</span></b>을 더블클릭하면 버튼 창이 뜹니다(까만 창 안 뜸).</p>
+        <div class="steps">
+          <div class="step"><b>🔍 상품 찾기</b><span>카테고리 6개 중 하나를 고르고 <b>[상품 찾기 시작]</b>. 후보 상품과 투플렉스 9열 엑셀이 만들어집니다.</span></div>
+          <div class="step"><b>🛡️ 엑셀 검수</b><span><b>[엑셀 파일 고르기]</b>를 누르고 그 엑셀을 선택 — 고르는 순간 검사가 시작됩니다.</span></div>
+          <div class="step"><b>결과 확인</b><span><b>✅ 통과 · ⚠️ 확인 필요 · ⛔ 판매 차단</b> 세 가지로 나옵니다. ⛔는 손대지 말고 빼면 됩니다.</span></div>
+          <div class="step"><b>투플렉스·마켓에 올리기</b><span><b>[결과 폴더 열기]</b> → 마켓별 파일을 투플렉스나 마켓 일괄등록 화면에 넣습니다.</span></div>
+          <div class="step"><b>올린 뒤 확인</b><span>마켓에 <b>판매중</b>으로 바뀌었는지 보고, 실패한 행은 사유를 읽고 고쳐 다시 올립니다.</span></div>
+        </div>
+        <p><b>최소 마진 칸</b> — 숫자를 바꾸면 그 값보다 마진이 낮은 상품은 그 마켓에서 자동으로 빠집니다. 계속 쓰려면 <b>[💾 이 값 저장]</b>.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="sm-e" aria-hidden="true">🌙</span>③ 저녁 5분 — 마감<span class="sm-x" aria-hidden="true">▾</span></summary>
+      <div class="acc-b">
+        <div class="steps">
+          <div class="step"><b>오늘 등록 건수 세기</b><span>마켓별 판매중 개수를 적어 둡니다(그 숫자가 챌린지 인증 근거).</span></div>
+          <div class="step"><b>실패·반려 확인</b><span>반려된 행은 사유를 <b>11_캡처·문의자료</b>에 캡처해 두면 다음에 빨리 풉니다.</span></div>
+          <div class="step"><b>내일 올릴 후보 3개 적기</b><span>메모 한 줄이면 충분합니다.</span></div>
+        </div>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="sm-e" aria-hidden="true">📅</span>④ 일주일 리듬<span class="sm-x" aria-hidden="true">▾</span></summary>
+      <div class="acc-b">
+        <ul>
+          <li><b>월·수·금</b> — 홍보(쇼츠·인스타) 올리기</li>
+          <li><b>수요일</b> — 지마켓·옥션 중복 상품 점검</li>
+          <li><b>금요일</b> — 장부 정리, 드라이브 폴더 정리</li>
+          <li><b>월요일</b> — 증명서 유효기간 확인(납세증명서 등)</li>
+          <li><b>매달 10일 전</b> — 부가세 준비물 모으기</li>
+        </ul>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary><span class="sm-e" aria-hidden="true">📱</span>⑤ 폰으로 되는 일 / 노트북이 필요한 일<span class="sm-x" aria-hidden="true">▾</span></summary>
+      <div class="acc-b">
+        <div class="kv">
+          <div class="row"><div class="k ok">폰으로 OK</div><div class="v">주문·문의 확인, 메일 읽기, 마켓 셀러센터 접속, 이 안내판 보기, 사장님 말로 지시하기</div></div>
+          <div class="row"><div class="k warn">노트북 필요</div><div class="v">상품 검수·엑셀 만들기(<span class="mono">gcu</span>), 대량 일괄등록, 투플렉스 작업, 파일 정리</div></div>
+        </div>
+        <p>폰만 있는 날은 <b>확인·답변·발주</b>까지만 하고, 등록은 노트북 앞에 앉았을 때 몰아서 하면 됩니다. 한 번에 150건도 한 번에 처리됩니다.</p>
+      </div>
+    </details>
+
+    <div class="hint">
+      <b>🗣️ 제일 쉬운 방법 — 말로 시키기</b>
+      <ol>
+        <li>피클 앱을 열고 <b>“오늘 주문 확인해 줘”</b>처럼 말합니다</li>
+        <li>나미가 나눠 처리하고 <b>결과만</b> 보고합니다</li>
+        <li>애매하면 <b>“알아서 판단해서 해 줘”</b>라고 덧붙이면 됩니다</li>
+      </ol>
+    </div>
+      </div>
+    </details>
+
+  </section>
+
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="./handover.js?v=20261204"></script>
+<script>
+(function(){
+  'use strict';
+  var TKEY = 'gc.company.tab.v2';
+
+  /* ---------------- 기본 도구 ---------------- */
+  function esc(s){
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function num(n){
+    if (n === null || n === undefined || n === '') return '-';
+    var v = Number(n);
+    if (isNaN(v)) return esc(n);
+    return v.toLocaleString('ko-KR');
+  }
+  var toastEl = document.getElementById('toast'), toastT = null;
+  function toast(msg){
+    if (!toastEl) return;
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(function(){ toastEl.classList.remove('show'); }, 2600);
+  }
+  function fallbackCopy(t, done){
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, t.length);
+    try { document.execCommand('copy'); } catch(e){}
+    document.body.removeChild(ta);
+    done();
+  }
+  function copyText(t, done){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(t).then(done, function(){ fallbackCopy(t, done); });
+    } else { fallbackCopy(t, done); }
+  }
+
+  /* 접은 상태 기억 — 자동 새로 고침으로 다시 그려도 펼친 곳은 그대로 */
+  var openKeys = {};
+  document.addEventListener('toggle', function(e){
+    var d = e.target;
+    if (d && d.tagName === 'DETAILS'){
+      var k = d.getAttribute('data-k');
+      if (k) openKeys[k] = d.open;
+    }
+  }, true);
+
+  /* ---------------- 상태 이름 ---------------- */
+  var STATE = {
+    working:{cls:'run', label:'진행 중'}, error:{cls:'hold', label:'확인 필요'}, bad:{cls:'bad', label:'막힘'},
+    idle:{cls:'done', label:'대기'},
+    '진행중':{cls:'run', label:'진행 중'}, '작업중':{cls:'run', label:'작업 중'}, '대기':{cls:'wait', label:'대기'},
+    '완료':{cls:'done', label:'완료'}, '방금 완료':{cls:'done', label:'방금 완료'},
+    '확인필요':{cls:'hold', label:'확인 필요'}, '확인 필요':{cls:'hold', label:'확인 필요'},
+    '막힘':{cls:'bad', label:'막힘'}, '대기중':{cls:'wait', label:'대기 중'}
+  };
+  function chipFor(label, fallbackCls){
+    return '<span class="chip ' + (fallbackCls || 'done') + '">' + esc(label) + '</span>';
+  }
+
+  function agoText(min){
+    if (min === null || min === undefined || isNaN(min)) return '';
+    min = Math.max(0, Math.round(min));
+    if (min < 1) return '방금';
+    if (min < 60) return min + '분 전';
+    var h = Math.floor(min / 60), m = min % 60;
+    if (h < 24) return m ? h + '시간 ' + m + '분 전' : h + '시간 전';
+    var d = Math.floor(h / 24), hh = h % 24;
+    return hh ? d + '일 ' + hh + '시간 전' : d + '일 전';
+  }
+
+  /* ---------------- 탭 ---------------- */
+  var tabs = [].slice.call(document.querySelectorAll('.tab'));
+  var panels = [].slice.call(document.querySelectorAll('.panel'));
+  var legacy = {p6:'p0', p0:'p0', p1:'p2', p2:'p2', p3:'p2', p4:'p2', p5:'p2', p7:'p0'};
+  function show(id, save){
+    if (!document.getElementById(id)) id = 'p0';
+    panels.forEach(function(p){ p.classList.toggle('on', p.id === id); });
+    tabs.forEach(function(t){
+      var on = t.getAttribute('data-p') === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    try { if (save) localStorage.setItem(TKEY, id); } catch(e){}
+    window.scrollTo(0, 0);
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ show(t.getAttribute('data-p'), true); });
+    t.addEventListener('keydown', function(e){
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      e.preventDefault();
+      var n = tabs[(i + d + tabs.length) % tabs.length];
+      n.focus(); show(n.getAttribute('data-p'), true);
+    });
+  });
+  (function(){
+    var h = (location.hash || '').replace('#', '').trim();
+    if (!h) { try { h = localStorage.getItem(TKEY) || ''; } catch(e){} }
+    var id = legacy[h] || (/^p[0-2]$/.test(h) ? h : '');
+    if (id) show(id, false);
+    if (h) { try { history.replaceState(null, '', location.pathname + location.search); } catch(e){} }
+  })();
+  window.addEventListener('hashchange', function(){
+    var h = (location.hash || '').replace('#', '').trim();
+    var id = legacy[h] || (/^p[0-2]$/.test(h) ? h : '');
+    if (id) show(id, false);
+  });
+
+  /* 큰 숫자 카드 → 해당 칸으로 */
+  document.addEventListener('click', function(e){
+    var t = e.target, b = null;
+    while (t && t !== document.body){
+      if (t.getAttribute && t.getAttribute('data-scroll')){ b = t; break; }
+      t = t.parentNode;
+    }
+    if (!b) return;
+    var el = document.getElementById(b.getAttribute('data-scroll'));
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* AI 소견 전체 보기 → 자세히 탭의 소견 칸을 펼침 */
+  document.addEventListener('click', function(e){
+    var t = e.target, b = null;
+    while (t && t !== document.body){
+      if (t.getAttribute && t.getAttribute('data-ai')){ b = t; break; }
+      t = t.parentNode;
+    }
+    if (!b) return;
+    show('p1', true);
+    var d = document.getElementById('fold-ai');
+    if (d){ d.open = true; setTimeout(function(){ d.scrollIntoView({behavior:'smooth', block:'start'}); }, 30); }
+  });
+
+  /* 묶음 단추 → 매뉴얼 칸 펼치기 */
+  document.addEventListener('click', function(e){
+    var t = e.target, b = null;
+    while (t && t !== document.body){
+      if (t.getAttribute && t.getAttribute('data-open')){ b = t; break; }
+      t = t.parentNode;
+    }
+    if (!b) return;
+    var d = document.getElementById(b.getAttribute('data-open'));
+    if (d){ show('p2', true); d.open = true; setTimeout(function(){ d.scrollIntoView({behavior:'smooth', block:'start'}); }, 30); }
+  });
+
+  /* ---------------- 현황 불러오기 ---------------- */
+  var busy = false, lastData = null;
+  function clockNow(){
+    var d = new Date();
+    function p2(n){ return (n < 10 ? '0' : '') + n; }
+    return p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds());
+  }
+  function loadStatus(){
+    if (busy) return;
+    busy = true;
+    var rf = document.getElementById('rf');
+    if (rf){ rf.disabled = true; rf.textContent = '⏳ 확인 중'; }
+    fetch('status.json?_=' + Date.now(), { cache:'no-store' })
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(d){ if (!d || d.offline) throw new Error('offline'); lastData = d; render(d); })
+      .catch(function(){
+        var lt = document.getElementById('liveTitle'), ls = document.getElementById('liveSub');
+        if (lt) lt.textContent = '현황을 못 불러왔어요';
+        if (ls) ls.textContent = '잠시 뒤 🔄 새로고침을 눌러 주세요';
+        var lb = document.getElementById('livebar'); if (lb) lb.classList.add('off');
+      })
+      .then(function(){
+        busy = false;
+        if (rf){ rf.disabled = false; rf.textContent = '🔄 새로고침'; }
+      });
+  }
+  document.getElementById('rf').addEventListener('click', loadStatus);
+  (function(){
+    var bm = document.getElementById('briefMore'), br = document.getElementById('briefText');
+    if (!bm || !br) return;
+    bm.addEventListener('click', function(){
+      var full = br.dataset.full || br.textContent;
+      var open = bm.getAttribute('aria-expanded') === 'true';
+      br.textContent = open ? shortBrief(full) : full;
+      bm.textContent = open ? '브리프 전체 보기 ▾' : '접기 ▴';
+      bm.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+  })();
+
+  /* ---------------- 그리기 ---------------- */
+  function render(d){
+    var c = d.ceo || {};
+    var bd = document.getElementById('brandDate');
+    if (bd) bd.textContent = d.updated_at ? '기준 ' + d.updated_at : '본사 대시보드';
+
+    /* 상태 줄 */
+    var lb = document.getElementById('livebar');
+    var lt = document.getElementById('liveTitle'), ls = document.getElementById('liveSub');
+    var st = (c.server && c.server.state) || '';
+    var ok = st.indexOf('정상') >= 0;
+    if (lb) lb.classList.toggle('off', !ok);
+    if (lt) lt.textContent = ok ? '지금 회사는 정상 가동 중' : (st || '상태 확인 필요');
+    if (ls) ls.textContent = '기준 ' + (d.updated_at || '-') + ' · 마지막 화면 확인 ' + clockNow() + ' (자동 갱신 60초)';
+
+    /* 한 줄 브리핑 */
+    var br = document.getElementById('briefText');
+    var bm = document.getElementById('briefMore');
+    if (br){
+      var brief = c.headline || d.headline || '';
+      if (brief){
+        br.dataset.full = brief;
+        br.hidden = false;
+        var long = brief.length > 90;
+        br.textContent = long ? shortBrief(brief) : brief;
+        if (bm){
+          bm.hidden = !long;
+          bm.setAttribute('aria-expanded', 'false');
+          bm.textContent = '브리프 전체 보기 ▾';
+        }
+      } else { br.hidden = true; if (bm) bm.hidden = true; }
+    }
+
+    /* 큰 숫자 */
+    var op = d.orders_progress || {};
+    var orders = op.orders || [];
+    var totalOrders = (typeof op.total === 'number') ? op.total : orders.length;
+    var doneOrders = orders.filter(function(o){ return o.state === 'finished'; }).length;
+    var cancelOrders = orders.filter(function(o){ return o.state === 'canceled'; }).length;
+    var runOrders = totalOrders - doneOrders - cancelOrders;
+    var todayOrders = '';
+    (d.overview || []).forEach(function(x){ if (!todayOrders && String(x.label || '').indexOf('오늘 주문') >= 0) todayOrders = String(x.value || ''); });
+    var oSub = [];
+    oSub.push('완료 ' + doneOrders);
+    if (cancelOrders) oSub.push('취소완료 ' + cancelOrders);
+    if (todayOrders) oSub.push('오늘 새 주문 ' + todayOrders);
+    setKpi('kOrder', (runOrders > 0 ? num(runOrders) : '0') + '건', totalOrders ? oSub.join(' · ') : '아직 주문 없음');
+
+    var act = ['스마트스토어','쿠팡','톡스토어','G마켓','옥션'];
+    var mk = (d.markets || []).filter(function(m){ return act.indexOf(m.name) >= 0; })
+      .sort(function(a, b){ return act.indexOf(a.name) - act.indexOf(b.name); });
+    var sum = mk.reduce(function(a, m){ return a + (Number(m.on_sale) || 0); }, 0);
+    setKpi('kSale', num(sum) + '개', mk.map(function(m){
+      return shortName(m.name) + ' ' + num(m.on_sale);
+    }).join(' · '));
+
+    var staff = d.staff || [];
+    var live = staff.filter(function(s){ return !(s.state === 'idle' || s.state === '대기'); });
+    setKpi('kTeam', live.length + ' / ' + staff.length, staff.filter(function(s){
+      return s.state === 'idle' || s.state === '대기';
+    }).map(function(s){ return s.name + ' ' + (s.state_label || '대기'); }).join(' · ') || '모두 정상');
+
+    var blocked = d.blocked || [];
+    var badN = blocked.filter(function(b){ return b.state === '막힘'; }).length;
+    var holdN = blocked.filter(function(b){ return b.state === '확인 필요'; }).length;
+    var waitN = blocked.length - badN - holdN;
+    setKpi('kTodo', num(blocked.length) + '건', [badN ? '막힘 ' + badN : '', holdN ? '확인 ' + holdN : '', waitN ? '대기 ' + waitN : ''].filter(Boolean).join(' · ') || '없음');
+
+    renderTodos(blocked);
+    renderTeam(staff, d, c);
+    renderOrders(op);
+    renderMarkets(d.markets || []);
+    renderWork(d.work || []);
+
+    renderAI(d);
+    renderMarketDetail(d);
+    renderIssues(c.issues || []);
+    renderServer(c.server);
+    renderProjects(c.projects || []);
+    renderEmoticon(c.emoticon || []);
+    renderYoutube(d.youtube);
+    renderTraffic(d.traffic);
+    renderCeoBrief(c);
+    renderHandover(d);
+
+    var fn = document.getElementById('footNote');
+    if (fn) fn.textContent = c.footnote || '';
+    var wt = document.getElementById('workCnt');
+    if (wt) wt.textContent = (d.work || []).length ? (d.work || []).length + '건' : '';
+  }
+  function shortBrief(t){
+    var parts = String(t).split(' · ');
+    var s = parts[0] || '';
+    if (s.length < 24 && parts[1]) s += ' · ' + parts[1];
+    if (s.length > 74) s = s.slice(0, 74).replace(/[\s,]+$/, '');
+    return s + ' …';
+  }
+  function shortName(n){
+    return n === '스마트스토어' ? '스마트' : n;
+  }
+  function setKpi(id, val, sub){
+    var b = document.getElementById(id), s = document.getElementById(id + 'Sub');
+    if (b) b.textContent = val;
+    if (s) s.textContent = sub || '';
+  }
+
+  function renderTodos(list){
+    var box = document.getElementById('todoList');
+    var cnt = document.getElementById('todoCount');
+    if (!box) return;
+    if (cnt) cnt.textContent = list.length ? list.length + '건' : '';
+    if (!list.length){
+      box.innerHTML = '<div class="empty">지금 대표님이 결정하실 일은 없습니다 — 서버와 나미가 처리 중입니다.</div>';
+      return;
+    }
+    var order = {'막힘':0, '확인 필요':1, '대기':2};
+    list = list.slice().sort(function(a, b){ return (order[a.state] == null ? 3 : order[a.state]) - (order[b.state] == null ? 3 : order[b.state]); });
+    var h = '';
+    list.forEach(function(b, i){
+      var s = b.state || '대기';
+      var cls = s === '막힘' ? 's-bad' : (s === '확인 필요' ? 's-hold' : '');
+      var chip = s === '막힘' ? 'bad' : (s === '확인 필요' ? 'hold' : 'wait');
+      var k = 'todo-' + i;
+      h += '<details class="td ' + cls + '" data-k="' + k + '"' + (openKeys[k] ? ' open' : '') + '>';
+      h += '<summary><span aria-hidden="true">' + esc(b.icon || '⚠️') + '</span><span class="tt">' + esc(b.title || '') + '</span>' + chipFor(s, chip) + '<span class="cx" aria-hidden="true">▾</span></summary>';
+      h += '<div class="tdb">';
+      if (b.detail) h += '<p>' + esc(b.detail) + '</p>';
+      var meta = [];
+      if (b.owner) meta.push('담당 ' + b.owner);
+      if (b.impact) meta.push(b.impact);
+      if (meta.length) h += '<div class="tdm">' + meta.map(function(x){ return '<span>' + esc(x) + '</span>'; }).join('') + '</div>';
+      h += '</div></details>';
+    });
+    box.innerHTML = h;
+  }
+
+  function findOpinion(d, kind, name){
+    if (kind === 'seoul' && d.hanul_opinion) return d.hanul_opinion;
+    if (kind === 'tokyo' && d.gaon_opinion) return d.gaon_opinion;
+    return null;
+  }
+  function renderTeam(staff, d, c){
+    var box = document.getElementById('team');
+    if (!box) return;
+    var h = '';
+    staff.forEach(function(s){
+      var m = STATE[s.state] || {cls:'done', label:s.state_label || '대기'};
+      var chipCls = m.cls;
+      var name = String(s.name || '');
+      var kind = name.indexOf('서울') >= 0 ? 'seoul' : (name.indexOf('도쿄') >= 0 ? 'tokyo' : (name.indexOf('오라클') >= 0 ? 'oracle' : 'nami'));
+      var key = 'mem-' + kind;
+      var open = !!openKeys[key];
+      var op = findOpinion(d, kind, name);
+      var tile = null;
+      (c.tiles || []).forEach(function(t){ if (!tile && t.label && name && t.label.indexOf(name) >= 0) tile = t; });
+
+      h += '<details class="mem" data-k="' + key + '"' + (open ? ' open' : '') + '>';
+      h += '<summary>';
+      h += '<span class="me" aria-hidden="true">' + esc(s.emoji || '🤖') + '</span>';
+      h += '<span class="mt"><b>' + esc(name) + '</b><i>' + esc(s.role || '') + '</i></span>';
+      h += '<span class="chip ' + chipCls + '">' + esc(s.state_label || m.label) + '</span>';
+      h += '<span class="cv" aria-hidden="true">▾</span>';
+      h += '<span class="one">' + esc(s.current_task || s.task || '') + '</span>';
+      h += '</summary>';
+      h += '<div class="mb">';
+      if (s.detail) h += '<p class="mdet">' + esc(s.detail) + '</p>';
+      if (op && op.lines && op.lines.length){
+        h += '<div class="aiq"><b>' + (kind === 'seoul' ? '🧠 서울 일 AI 소견' : '🗼 도쿄 이 AI 소견') + ' · ' + esc(op.at || '') +
+             (op.badge ? ' · ' + esc(op.badge) : '') + '</b><ul>';
+        op.lines.slice(0, 2).forEach(function(x){ h += '<li>' + esc(x) + '</li>'; });
+        h += '</ul><button type="button" class="tik" data-ai="1">🔎 자세히 탭에서 전체 소견 보기</button></div>';
+      }
+      if (tile && tile.d && tile.d.rows && tile.d.rows.length){
+        h += '<div class="kv">';
+        tile.d.rows.slice(0, 5).forEach(function(r){
+          h += '<div class="row"><span class="k">' + esc(r.k) + '</span><span class="v">' + esc(r.v) + '</span></div>';
+        });
+        h += '</div>';
+      }
+      if (kind === 'nami' && c.todo && c.todo.length){
+        h += '<div class="kv">';
+        c.todo.slice(0, 4).forEach(function(x){
+          h += '<div class="row"><span class="k">' + esc(x.time) + '</span><span class="v"><b>' + esc(x.t) + '</b>' + (x.n ? '<br>' + esc(x.n) : '') + '</span></div>';
+        });
+        h += '</div>';
+      }
+      h += '</div></details>';
+    });
+    box.innerHTML = h || '<div class="empty">구성원 정보가 아직 없습니다.</div>';
+  }
+
+  function renderOrders(op){
+    var box = document.getElementById('orders');
+    var at = document.getElementById('ordersAt');
+    if (!box) return;
+    if (at) at.textContent = op && op.updated_at ? '확인 ' + op.updated_at + (op.head ? ' · ' + op.head : '') : '';
+    var list = (op && op.orders) || [];
+    if (!list.length){
+      box.innerHTML = '<div class="empty">지금 진행 중인 주문이 없습니다. 새 주문이 들어오면 8단계로 바로 뜹니다.</div>';
+      return;
+    }
+    var running = list.filter(function(o){ return o.state !== 'finished' && o.state !== 'canceled'; });
+    var finished = list.filter(function(o){ return o.state === 'finished' || o.state === 'canceled'; });
+    var h = '';
+
+    running.forEach(function(o, i){ h += orderCardHTML(o, i, false); });
+
+    if (finished.length){
+      h += '<p class="fine" style="margin:6px 0 0">✅ 끝난 주문 ' + finished.length + '건 — 누르면 8단계가 펼쳐집니다</p>';
+      finished.forEach(function(o, i){ h += orderCardHTML(o, i, true); });
+    }
+    box.innerHTML = h;
+  }
+
+  function orderCardHTML(o, i, compact){
+    var steps = o.steps || [];
+    var done = 0; steps.forEach(function(s){ if (s.state === 'done') done++; });
+    var tot = o.total || steps.length || 8;
+    var cls = (o.state === 'finished' || o.state === 'canceled') ? 'done' : (o.state === 'hold' ? 'hold' : 'run');
+    var lb = o.state_label || (cls === 'done' ? '완료' : (cls === 'hold' ? '보류' : '진행 중'));
+    var chip = chipFor(lb + ' ' + done + '/' + tot, cls);
+
+    var body = '';
+    body += '<div class="dots" aria-hidden="true">';
+    for (var k = 0; k < tot; k++){
+      var st = steps[k];
+      body += '<i class="' + (st ? esc(st.state || 'wait') : 'wait') + '"></i>';
+    }
+    body += '</div>';
+    if (o.summary) body += '<p class="osum">' + esc(o.summary) + '</p>';
+    if (o.next) body += '<p class="onext">다음 · ' + esc(o.next) + '</p>';
+    if (steps.length){
+      body += '<details><summary>8단계 자세히</summary><ul class="steps6">';
+      steps.forEach(function(st){
+        var ic = st.state === 'done' ? '✅' : (st.state === 'now' ? '🔄' : (st.state === 'hold' ? '⏸' : '⬜'));
+        body += '<li><b>' + ic + ' ' + esc(st.label || '') + '</b><span>' + (st.at ? esc(st.at) + ' · ' : '') + esc(st.note || '') + '</span></li>';
+      });
+      body += '</ul></details>';
+    }
+
+    if (compact){
+      var key = 'ord-' + (o.no || i);
+      var h = '<details class="op foldop" data-k="' + esc(key) + '"' + (openKeys[key] ? ' open' : '') + '>';
+      h += '<summary><span class="no">' + esc(o.no || (i + 1) + '호') + '</span><span class="onm">' + esc(o.product || '상품명 확인 중') + '</span>' + chip + '<span class="cx" aria-hidden="true">▾</span></summary>';
+      h += '<div class="opb">' + body + '</div></details>';
+      return h;
+    }
+    var h2 = '<article class="op' + (o.state === 'blocked' ? ' bad' : '') + '">';
+    h2 += '<div class="oph"><span class="no">' + esc(o.no || (i + 1) + '호') + '</span><span class="onm">' + esc(o.product || '상품명 확인 중') + '</span>' + chip + '</div>';
+    h2 += body;
+    return h2 + '</article>';
+  }
+
+  function renderMarkets(list){
+    var box = document.getElementById('markets');
+    var note = document.getElementById('mkNote');
+    if (!box) return;
+    var act = ['스마트스토어','쿠팡','톡스토어','G마켓','옥션'];
+    var main = list.filter(function(m){ return act.indexOf(m.name) >= 0; })
+      .sort(function(a, b){ return act.indexOf(a.name) - act.indexOf(b.name); });
+    var soon = list.filter(function(m){ return act.indexOf(m.name) < 0; });
+    var h = '';
+    main.forEach(function(m){
+      var on = Number(m.on_sale) || 0;
+      var lim = Number(m.limit) || 0;
+      var pct = lim ? Math.max(0, Math.min(100, Math.round(on / lim * 1000) / 10)) : 0;
+      h += '<article class="mkr"><div class="mkh"><span class="e" aria-hidden="true">' + esc(m.icon || '🛒') + '</span><b>' + esc(m.name) + '</b><span class="mn">' + num(on) + '</span></div>';
+      if (lim) h += '<div class="bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>';
+      var sub = [];
+      if (lim) sub.push('한도 ' + num(lim));
+      if (m.total != null) sub.push('전체 ' + num(m.total));
+      if (m.off != null && m.off !== '') sub.push('중지 ' + num(m.off));
+      h += '<span class="sub">' + esc(sub.join(' · ') || (m.note || '')) + '</span></article>';
+    });
+    box.innerHTML = h || '<div class="empty">마켓 숫자가 아직 없습니다.</div>';
+    if (note){
+      note.textContent = soon.length ? soon.map(function(m){ return m.name + ' — ' + (m.status_label || '준비 중'); }).join(' · ') : '';
+    }
+  }
+
+  function renderWork(list){
+    var box = document.getElementById('workBox');
+    if (!box) return;
+    if (!list.length){ box.innerHTML = '<div class="empty">오늘 기록이 아직 없습니다.</div>'; return; }
+    var h = '';
+    list.forEach(function(w){
+      h += '<div class="tl" style="display:flex;gap:9px;padding:8px 0;border-top:1px solid rgba(255,255,255,.07)">';
+      h += '<span style="flex:none;width:52px;font-weight:900;font-size:13.5px;color:#9ff2c8">' + esc(w.time || '') + '</span>';
+      h += '<span style="flex:1"><b style="display:block;font-size:14.5px;font-weight:800">' + esc(w.title || '') + '</b>';
+      if (w.note) h += '<span style="font-size:13px;color:var(--dim)">' + esc(w.note) + '</span>';
+      h += '</span></div>';
+    });
+    box.innerHTML = h;
+  }
+
+  function aiopHTML(op, title, emoji){
+    if (!op || !op.lines || !op.lines.length) return '';
+    var v = op.verdict === 'alert' ? 'alert' : (op.verdict === 'warn' ? 'warn' : 'ok');
+    var h = '<div class="aiop ' + v + '">';
+    h += '<div class="ah"><span aria-hidden="true">' + emoji + '</span><b>' + esc(title) + '</b><span class="ab">' + esc(op.badge || (v === 'alert' ? '경보' : v === 'warn' ? '확인 필요' : '정상')) + '</span></div>';
+    var when = [];
+    if (op.at) when.push(op.at + ' 점검');
+    if (op.next_at) when.push('다음 ' + op.next_at);
+    if (op.at_iso){ var t0 = Date.parse(op.at_iso); if (!isNaN(t0)) when.push(agoText((Date.now() - t0) / 60000) + ' 소견'); }
+    if (when.length) h += '<p class="at">' + esc(when.join(' · ')) + '</p>';
+    h += '<ul>';
+    op.lines.forEach(function(x){ h += '<li>' + esc(x) + '</li>'; });
+    h += '</ul>';
+    if (op.impact) h += '<p class="at">📌 새 소식 영향: ' + esc(op.impact) + '</p>';
+    if (op.ideas && op.ideas.length){
+      h += '<p class="at">💡 다음에 해볼 제안</p><ul>';
+      op.ideas.forEach(function(it){
+        h += '<li><b>' + esc((it.kind ? '[' + it.kind + '] ' : '') + (it.title || '')) + '</b>' + (it.action ? ' — ' + esc(it.action) : '') + '</li>';
+      });
+      h += '</ul>';
+    }
+    if (op.checks && op.checks.length){
+      h += '<details class="acc"><summary>점검 항목 ' + op.checks.length + '개 보기<span class="sm-x" aria-hidden="true">▾</span></summary><div class="acc-b"><div class="kv">';
+      op.checks.forEach(function(r){ h += '<div class="row"><span class="k">' + esc(r.k || '') + '</span><span class="v">' + esc(r.v || '') + '</span></div>'; });
+      h += '</div></div></details>';
+    }
+    if (op.model) h += '<p class="af">' + esc(String(op.model).indexOf('규칙') >= 0 ? '규칙 기반 요약' : 'AI ' + op.model) + ' · 읽기 전용</p>';
+    return h + '</div>';
+  }
+  function renderAI(d){
+    var box = document.getElementById('aiBox');
+    var cnt = document.getElementById('aiCnt');
+    if (!box) return;
+    var h = aiopHTML(d.hanul_opinion, '서울 일 AI 소견', '🧠') + aiopHTML(d.gaon_opinion, '도쿄 이 AI 소견', '🗼');
+    box.innerHTML = h || '<div class="empty">아직 AI 소견이 없습니다.</div>';
+    if (cnt){
+      var n = 0;
+      if (d.hanul_opinion && d.hanul_opinion.lines) n++;
+      if (d.gaon_opinion && d.gaon_opinion.lines) n++;
+      cnt.textContent = n ? n + '개' : '';
+    }
+  }
+
+  function statTone(s){
+    var label = String(s.label || ''), v = String(s.value == null ? '' : s.value);
+    if (/반려|오류|품절|실패/.test(label)) return 'bad';
+    if (/주문|발송|배송|매출/.test(label) && !/^0/.test(v)) return 'sale';
+    return '';
+  }
+  function renderMarketDetail(d){
+    var box = document.getElementById('mkdBox');
+    var cnt = document.getElementById('mkdCnt');
+    if (!box) return;
+    var list = d.markets_detail || [];
+    if (!list.length){ box.innerHTML = '<div class="empty">마켓 상세가 아직 없습니다.</div>'; if (cnt) cnt.textContent=''; return; }
+    if (cnt) cnt.textContent = list.length + '곳';
+    var h = '';
+    list.forEach(function(m){
+      h += '<div class="dcard"><h3><span aria-hidden="true">' + esc(m.icon || '🛒') + '</span>' + esc(m.name) + '</h3>';
+      var hl = m.headline || {};
+      if (hl.value != null || hl.label) h += '<p class="hl"><b>' + esc(hl.value || hl.label || '') + '</b> ' + esc(hl.value ? (hl.label || '') : '') + (hl.sub ? ' · ' + esc(hl.sub) : '') + '</p>';
+      if (m.meter){
+        var pct = Math.max(0, Math.min(100, Math.round((Number(m.meter.pct) || 0) * 10) / 10));
+        h += '<div class="mtr"><div class="top"><span>' + esc(m.meter.label || '') + '</span><b>' + esc(m.meter.text || '') + '</b></div><div class="bar"><i style="width:' + pct + '%"></i></div></div>';
+      }
+      if (m.stats && m.stats.length){
+        var seen = {}, uniq = [];
+        m.stats.forEach(function(s){
+          var k = String(s.label || '').trim();
+          if (!k) return;
+          if (seen[k] != null) uniq[seen[k]] = s;   /* 같은 이름은 가장 최근 값으로 */
+          else { seen[k] = uniq.length; uniq.push(s); }
+        });
+        h += '<div class="stgrid">';
+        uniq.forEach(function(s){ h += '<div><i>' + esc(s.label) + '</i><b>' + esc(s.value) + '</b></div>'; });
+        h += '</div>';
+      }
+      if (m.order && (m.order.value || m.order.note)){
+        h += '<p class="hl" style="margin-top:6px">📦 ' + esc(m.order.tag || '주문') + ' — <b style="font-size:15px">' + esc(m.order.value || '') + '</b>' + (m.order.note ? '<br>' + esc(m.order.note) : '') + '</p>';
+      }
+      if (m.issues && m.issues.length){
+        var live = [], past = [], seenIss = {};
+        m.issues.forEach(function(it){
+          var key = String(it.text || '').replace(/\s+/g, ' ').trim();
+          if (!key || seenIss[key]) return;
+          seenIss[key] = 1;
+          var t = String(it.tone || '');
+          if (t === 'ok' || t === 'done') past.push(it); else live.push(it);
+        });
+        var shown = live.concat(past).slice(0, 4);
+        var rest = live.concat(past).slice(4);
+        shown.forEach(function(it){ h += issCard(it); });
+        if (rest.length){
+          h += '<details class="acc"><summary>지난 점검 기록 ' + rest.length + '건 더 보기<span class="sm-x" aria-hidden="true">▾</span></summary><div class="acc-b">';
+          rest.forEach(function(it){ h += issCard(it); });
+          h += '</div></details>';
+        }
+      }
+      if (m.checked) h += '<p class="fine">🕒 마지막 점검 ' + esc(m.checked) + '</p>';
+      h += '</div>';
+    });
+    box.innerHTML = h;
+  }
+
+  function issCard(it){
+    var tone = it.tone === 'bad' ? 'bad' : (it.tone === 'ok' || it.tone === 'done' ? 'ok' : '');
+    var dd = it.d || {};
+    var h = '<details class="iss ' + tone + '"><summary><span class="d" aria-hidden="true"></span><span>' + esc(it.text || '') + '</span></summary><div class="ib">';
+    if (dd.why) h += '<div class="ip">' + esc(dd.why) + '</div>';
+    if (dd.count) h += '<div class="ip"><b>대상</b> ' + esc(dd.count) + '</div>';
+    if (dd.examples && dd.examples.length){ h += '<ul>'; dd.examples.forEach(function(x){ h += '<li>' + esc(x) + '</li>'; }); h += '</ul>'; }
+    if (dd.state) h += '<div class="ip">상태 · ' + esc(dd.state) + (dd.owner ? ' · 담당 ' + esc(dd.owner) : '') + '</div>';
+    if (dd.next) h += '<div class="ip nx">다음 · ' + esc(dd.next) + '</div>';
+    return h + '</div></details>';
+  }
+
+  function renderIssues(list){
+    var box = document.getElementById('issBox');
+    var cnt = document.getElementById('issCnt');
+    if (!box) return;
+    if (cnt) cnt.textContent = list.length ? list.length + '건' : '';
+    if (!list.length){ box.innerHTML = '<div class="empty">손볼 곳이 없습니다.</div>'; return; }
+    var h = '';
+    list.forEach(function(it){
+      var tone = it.tone === 'bad' ? 'bad' : (it.tone === 'ok' || it.tone === 'done' ? 'ok' : '');
+      var dd = it.d || {};
+      h += '<details class="iss ' + tone + '"><summary><span class="d" aria-hidden="true"></span><span>' + esc(it.text || '') + '</span></summary><div class="ib">';
+      if (dd.why) h += '<div class="ip"><b>왜 문제인가</b> ' + esc(dd.why) + '</div>';
+      if (dd.count) h += '<div class="ip"><b>대상</b> ' + esc(dd.count) + '</div>';
+      if (dd.examples && dd.examples.length){ h += '<ul>'; dd.examples.forEach(function(x){ h += '<li>' + esc(x) + '</li>'; }); h += '</ul>'; }
+      if (dd.state) h += '<div class="ip">상태 · ' + esc(dd.state) + (dd.owner ? ' · 담당 ' + esc(dd.owner) : '') + '</div>';
+      if (dd.next) h += '<div class="ip nx">다음 · ' + esc(dd.next) + '</div>';
+      h += '</div></details>';
+    });
+    box.innerHTML = h;
+  }
+
+  function renderServer(sv){
+    var box = document.getElementById('srvBox');
+    if (!box) return;
+    if (!sv){ box.innerHTML = '<div class="empty">서버 점검표가 아직 없습니다.</div>'; return; }
+    var h = '<p class="hl"><b>' + esc(sv.state || '') + '</b>' + (sv.head ? ' · ' + esc(sv.head) : '') + '</p>';
+    h += '<div class="kv">';
+    (sv.rows || []).forEach(function(r){ h += '<div class="row"><span class="k">' + esc(r.k) + '</span><span class="v">' + esc(r.v) + '</span></div>'; });
+    h += '</div>';
+    if (sv.note) h += '<p class="fine">' + esc(sv.note) + '</p>';
+    box.innerHTML = h;
+  }
+
+  function renderProjects(list){
+    var box = document.getElementById('projBox');
+    if (!box) return;
+    if (!list.length){ box.innerHTML = '<div class="empty">진행 중인 프로젝트가 없습니다.</div>'; return; }
+    var h = '';
+    list.forEach(function(p){
+      h += '<div class="proj"><div class="ph"><span aria-hidden="true">' + esc(p.icon || '🚀') + '</span><b>' + esc(p.name || '') + '</b>' + (p.state ? chipFor(p.state, p.chip === 'run' ? 'run' : 'done') : '') + '</div>';
+      if (p.tag) h += '<p class="fine">' + esc(p.tag) + '</p>';
+      if (p.sum) h += '<p class="psum">' + esc(p.sum) + '</p>';
+      if (p.rows && p.rows.length){
+        h += '<div class="kv">';
+        p.rows.forEach(function(r){ h += '<div class="row"><span class="k">' + esc(r.k) + '</span><span class="v">' + esc(r.v) + '</span></div>'; });
+        h += '</div>';
+      }
+      if (p.next && p.next.length){
+        h += '<div class="kv"><div class="row"><span class="k">다음에 손볼 곳</span><span class="v">' + p.next.map(function(n){ return '· ' + esc(n); }).join('<br>') + '</span></div></div>';
+      }
+      if (p.link) h += '<a class="pgo" href="' + esc(p.link) + '" target="_blank" rel="noopener">' + esc(p.linkText || '바로 열기') + ' →</a>';
+      h += '</div>';
+    });
+    box.innerHTML = h;
+  }
+
+  function renderEmoticon(list){
+    var box = document.getElementById('emoBox');
+    if (!box) return;
+    if (!list.length){ box.innerHTML = '<div class="empty">진행 중인 이모티콘이 없습니다.</div>'; return; }
+    var h = '';
+    list.forEach(function(e){
+      h += '<div class="emocard"><div class="eh"><span aria-hidden="true">' + esc(e.icon || '🎨') + '</span><b>' + esc(e.name || '') + '</b>' + (e.badge ? chipFor(e.badge, e.tone === 'sale' ? 'run' : 'hold') : '') + '</div>';
+      if (e.state) h += '<p>' + esc(e.state) + '</p>';
+      if (e.next) h += '<p style="color:#ffd98a;font-weight:800">다음 · ' + esc(e.next) + '</p>';
+      if (typeof e.pct === 'number') h += '<div class="ebar" aria-hidden="true"><i style="width:' + Math.max(0, Math.min(100, e.pct)) + '%"></i></div>';
+      h += '</div>';
+    });
+    box.innerHTML = h;
+  }
+
+  function renderYoutube(yt){
+    var box = document.getElementById('ytBox');
+    if (!box) return;
+    if (!yt){ box.innerHTML = '<div class="empty">유튜브 현황이 아직 없습니다.</div>'; return; }
+    var h = '<p class="fine">' + esc(yt.handle || '@palette_kr') + ' · ' + esc(yt.updated_at || '-') + ' 기준</p>';
+    h += '<div class="yt-stats">';
+    h += '<div class="yt-stat"><span class="n">' + esc(num(yt.subscribers)) + '</span><span class="l">구독자</span></div>';
+    h += '<div class="yt-stat"><span class="n">' + esc(num(yt.videos_public != null ? yt.videos_public : yt.shorts_public)) + '</span><span class="l">공개 영상</span></div>';
+    h += '<div class="yt-stat"><span class="n">' + esc(num(yt.total_views)) + '</span><span class="l">쇼츠 합산 조회</span></div>';
+    h += '</div>';
+    (yt.items || []).forEach(function(v){
+      var u = v.url || ('https://www.youtube.com/shorts/' + (v.id || ''));
+      h += '<a class="yt-row" href="' + esc(u) + '" target="_blank" rel="noopener"><span class="rk">' + esc(v.rank == null ? '' : v.rank) + '</span><span class="tt">' + esc(v.title || '') + '</span><span class="vv">' + esc(num(v.views)) + '회</span></a>';
+    });
+    if (yt.url) h += '<a class="pgo" href="' + esc(yt.url) + '" target="_blank" rel="noopener">▶ PALETTE 채널 열기</a>';
+    box.innerHTML = h;
+  }
+
+  function renderTraffic(tr){
+    var box = document.getElementById('trBox');
+    if (!box) return;
+    if (!tr || !tr.markets || !tr.markets.length){ box.innerHTML = '<div class="empty">방문·조회 자료가 아직 없습니다.</div>'; return; }
+    var h = '<p class="fine">' + esc(tr.window || '최근 7일') + ' · ' + esc(tr.updated_at || '-') + ' 기준</p>';
+    tr.markets.forEach(function(m){
+      h += '<div class="dcard"><h3><span aria-hidden="true">' + esc(m.icon || '•') + '</span>' + esc(m.name) + '</h3>';
+      if (m.headline) h += '<p class="hl"><b style="font-size:15px">' + esc(m.headline) + '</b>' + (m.period ? ' · ' + esc(m.period) : '') + '</p>';
+      h += '<div class="kv">';
+      (m.rows || []).forEach(function(r){ h += '<div class="row"><span class="k">' + esc(r.k) + '</span><span class="v">' + esc(r.v) + '</span></div>'; });
+      h += '</div></div>';
+    });
+    if (tr.note) h += '<p class="fine">' + esc(tr.note) + '</p>';
+    box.innerHTML = h;
+  }
+
+  function renderCeoBrief(c){
+    var box = document.getElementById('ceoBox');
+    if (!box) return;
+    var h = '';
+    if (c.headline) h += '<p class="psum" style="font-weight:800">' + esc(c.headline) + '</p>';
+    if (c.sub) String(c.sub).split(/\n+/).forEach(function(p){ if (p.trim()) h += '<p class="psum" style="margin-top:8px">' + esc(p.trim()) + '</p>'; });
+    if (c.todo && c.todo.length){
+      h += '<h3 style="font-size:16px;margin:14px 0 4px">📅 오늘 체크포인트</h3>';
+      c.todo.forEach(function(x){
+        h += '<div class="row" style="display:flex;gap:9px;padding:8px 0;border-top:1px solid rgba(255,255,255,.07)"><span style="flex:none;width:52px;font-weight:900;font-size:13.5px;color:#9ff2c8">' + esc(x.time) + '</span><span style="flex:1"><b style="display:block;font-size:14.5px">' + esc(x.t) + '</b><span style="font-size:13px;color:var(--dim)">' + esc(x.n || '') + '</span></span></div>';
+      });
+    }
+    box.innerHTML = h || '<div class="empty">브리프가 아직 없습니다.</div>';
+  }
+
+  /* ---------------- 인수인계 카드 ---------------- */
+  var hoMode = 'buy';
+  function renderHandover(d){
+    var box = document.getElementById('hoCards');
+    if (!box) return;
+    var list = (window.HANDOVER || []).filter(function(x){ return x.set === hoMode; });
+    var h = '';
+    list.forEach(function(x){
+      h += '<div class="hcard"><div class="hh"><span class="e" aria-hidden="true">' + esc(x.emoji) + '</span><b>' + esc(x.title) + '</b><i>' + esc(x.sub) + '</i></div>';
+      if (x.when) h += '<p class="when"><b>이럴 때</b> ' + esc(x.when) + '</p>';
+      h += '<div class="hb"><button type="button" data-ho="' + esc(x.id) + '">📋 지시서 복사</button>';
+      h += '<button type="button" class="gem" data-gem="' + esc(x.id) + '">💬 제미나이 열기</button></div></div>';
+    });
+    box.innerHTML = h || '<div class="empty">지시서를 불러오지 못했습니다.</div>';
+    fillRoles();
+  }
+  function hoById(id){
+    var list = window.HANDOVER || [];
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return null;
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (t && t.getAttribute && t.getAttribute('data-ho')){
+      var it = hoById(t.getAttribute('data-ho'));
+      if (!it) return;
+      copyText(it.text, function(){ toast('지시서 복사됨 · 외부 AI에 붙여넣고 "오늘 업무 시작해" 하세요'); });
+    }
+    if (t && t.getAttribute && t.getAttribute('data-gem')){
+      var g = hoById(t.getAttribute('data-gem'));
+      if (!g) return;
+      copyText(g.text, function(){
+        toast('지시서 복사됨 · 제미나이를 엽니다 — 붙여넣고 시작하세요');
+        window.open('https://gemini.google.com/app', '_blank', 'noopener');
+      });
+    }
+  });
+  [].forEach.call(document.querySelectorAll('.mbtn'), function(b){
+    b.addEventListener('click', function(){
+      hoMode = b.getAttribute('data-mode');
+      [].forEach.call(document.querySelectorAll('.mbtn'), function(x){
+        var on = x === b;
+        x.classList.toggle('on', on);
+        x.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      renderHandover(lastData || {});
+    });
+  });
+
+  /* ---------------- 빠른 지시 복사 & 즉시 실행 ---------------- */
+  [].forEach.call(document.querySelectorAll('[data-ask]'), function(b){
+    b.addEventListener('click', function(){
+      copyText(b.getAttribute('data-ask'), function(){ toast('복사됨 — 피클 앱에 붙여넣으세요'); });
+    });
+  });
+
+  (function(){
+    var PKEY = 'gc.cmd.pin.selftest.v1';
+    /* 한눈에 첫 화면 단추와 시키기 탭 단추가 같은 PIN·전송 기록을 함께 씁니다 */
+    var pairs = [
+      { btn:'execOrderBtnTop', box:'cmdPinBoxTop', inp:'cmdPinInputTop', save:'cmdPinSaveTop' },
+      { btn:'execOrderBtn',    box:'cmdPinBox',    inp:'cmdPinInput',    save:'cmdPinSave' }
+    ].map(function(p){
+      return { btnEl: document.getElementById(p.btn), boxEl: document.getElementById(p.box),
+               inpEl: document.getElementById(p.inp), saveEl: document.getElementById(p.save) };
+    }).filter(function(p){ return !!p.btnEl; });
+    if (!pairs.length) return;
+
+    function pad2(n){ return (n < 10 ? '0' : '') + n; }
+    function hhmmss(d){ return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds()); }
+    function logLine(ok, text){
+      [].forEach.call(document.querySelectorAll('.execlog'), function(ul){
+        var li = document.createElement('li');
+        li.className = ok ? '' : 'bad';
+        li.textContent = (ok ? '✅ ' : '⚠️ ') + hhmmss(new Date()) + ' · ' + text;
+        ul.insertBefore(li, ul.firstChild);
+        while (ul.children.length > 6) ul.removeChild(ul.lastChild);
+      });
+    }
+    function setGo(txt, busy){
+      pairs.forEach(function(p){
+        var go = p.btnEl.querySelector('.rgo') || p.btnEl.querySelector('.go');
+        if (go) go.textContent = txt;
+        p.btnEl.disabled = !!busy;
+      });
+    }
+    function hidePins(){
+      pairs.forEach(function(p){ if (p.boxEl) p.boxEl.hidden = true; });
+    }
+    function sha256Hex(str){
+      var enc = new TextEncoder().encode(str);
+      return crypto.subtle.digest('SHA-256', enc).then(function(buf){
+        return [].map.call(new Uint8Array(buf), function(b){ return ('00' + b.toString(16)).slice(-2); }).join('');
+      });
+    }
+    function sendExec(pin, cmd){
+      setGo('전송 중…', true);
+      return sha256Hex('goodcycle-2026-pin:' + pin).then(function(hex){
+        var topic = 'gcu-selftest-' + hex.slice(0, 24);
+        return fetch('https://ntfy.sh/' + topic, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+          body: JSON.stringify({ at: new Date().toISOString(), cmd: cmd, source: 'company.html' })
+        });
+      }).then(function(r){
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        logLine(true, '나미·서울 일 서버로 주문 확인 요청 전송됨');
+        toast('나미에게 주문 확인 실행 요청 보냈어요!');
+        setGo('요청됨', true);
+        setTimeout(function(){ setGo('실행', false); }, 4000);
+      }).catch(function(){
+        logLine(false, '전송 실패 — 인터넷 연결 확인 후 다시 눌러 주세요');
+        toast('전송 실패 — 인터넷 연결 확인 후 다시 눌러 주세요');
+        setGo('실행', false);
+      });
+    }
+    pairs.forEach(function(p){
+      p.btnEl.addEventListener('click', function(){
+        var pin = '';
+        try { pin = localStorage.getItem(PKEY) || ''; } catch(e){}
+        if (!/^\d{4}$/.test(pin)){
+          hidePins();
+          if (p.boxEl) p.boxEl.hidden = false;
+          if (p.inpEl) p.inpEl.focus();
+          return;
+        }
+        sendExec(pin, p.btnEl.getAttribute('data-exec'));
+      });
+      if (p.saveEl) p.saveEl.addEventListener('click', function(){
+        var v = (p.inpEl && p.inpEl.value || '').trim();
+        if (!/^\d{4}$/.test(v)){ toast('숫자 4자리를 입력해 주세요'); return; }
+        try { localStorage.setItem(PKEY, v); } catch(e){}
+        if (p.boxEl) p.boxEl.hidden = true;
+        if (p.inpEl) p.inpEl.value = '';
+        sendExec(v, p.btnEl.getAttribute('data-exec'));
+      });
+      if (p.inpEl) p.inpEl.addEventListener('keydown', function(e){
+        if (e.key === 'Enter' && p.saveEl) { e.preventDefault(); p.saveEl.click(); }
+      });
+    });
+  })();
+
+  /* ---------------- 오늘 점검 체크리스트 ---------------- */
+  var CKEY = 'gc.company.check.v2';
+  (function(){
+    var box = document.getElementById('chkBox');
+    if (!box) return;
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(CKEY) || '{}') || {}; } catch(e){ saved = {}; }
+    var inputs = [].slice.call(box.querySelectorAll('input[type=checkbox]'));
+    function paint(){
+      var n = 0;
+      inputs.forEach(function(i){ if (i.checked) n++; });
+      var c = document.getElementById('chkCount');
+      if (c) c.textContent = n + ' / ' + inputs.length;
+    }
+    inputs.forEach(function(i){
+      var k = i.getAttribute('data-k');
+      i.checked = !!saved[k];
+      i.addEventListener('change', function(){
+        saved[k] = i.checked;
+        try { localStorage.setItem(CKEY, JSON.stringify(saved)); } catch(e){}
+        paint();
+      });
+    });
+    var clr = document.getElementById('chkClear');
+    if (clr) clr.addEventListener('click', function(){
+      inputs.forEach(function(i){ i.checked = false; saved[i.getAttribute('data-k')] = false; });
+      try { localStorage.removeItem(CKEY); } catch(e){}
+      paint();
+    });
+    paint();
+  })();
+
+  /* ---------------- 비상 AI 직통 실행창 (Gemini 키) ---------------- */
+  var GK = 'gc.gem.key.v2';
+  var MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+  var gemHist = [];
+  function gGet(){ try { return localStorage.getItem(GK) || ''; } catch(e){ return ''; } }
+  function gPaint(){
+    var k = gGet();
+    var st = document.getElementById('gemState'), on = document.getElementById('gemOn'), inp = document.getElementById('gemKey');
+    if (!st || !on) return;
+    if (k){ st.textContent = '키 저장됨 (끝 ' + k.slice(-4) + ') · 이 브라우저에만 있습니다'; on.hidden = false; }
+    else { st.textContent = '키를 넣지 않았습니다 — 위 복사 버튼으로 외부 AI를 쓰셔도 됩니다.'; on.hidden = true; }
+    if (inp){ inp.value = ''; inp.placeholder = k ? '키 저장됨 · 바꾸려면 새 키를 넣고 저장' : 'Gemini API 키 (AIza…)'; }
+  }
+  function fillRoles(){
+    var sel = document.getElementById('gemRole');
+    if (!sel) return;
+    var keep = sel.value;
+    sel.innerHTML = '';
+    (window.HANDOVER || []).filter(function(x){ return x.set === hoMode; }).forEach(function(x){
+      var o = document.createElement('option');
+      o.value = x.id; o.textContent = x.title;
+      sel.appendChild(o);
+    });
+    if (keep && sel.querySelector('option[value="' + keep + '"]')) sel.value = keep;
+  }
+  function bubble(kind, text){
+    var log = document.getElementById('gemLog');
+    if (!log) return;
+    var d = document.createElement('div');
+    d.className = 'gm gm-' + kind;
+    var p = document.createElement('pre');
+    p.textContent = text;
+    d.appendChild(p);
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+  }
+  function errMsg(code, msg){
+    if (code === 400) return '키가 올바르지 않은 것 같습니다. (' + msg + ')';
+    if (code === 403) return '이 키로는 쓸 수 없습니다(권한·지역 제한).';
+    if (code === 429) return '잠시 쉬어야 합니다 — 무료 한도를 넘었습니다. 1~2분 뒤 다시 하거나 복사 방법을 쓰세요.';
+    if (code === 503) return '구글 쪽이 잠시 붐빕니다. 조금 뒤 다시 보내 주세요.';
+    return '답변을 받지 못했습니다 (HTTP ' + code + '). ' + msg;
+  }
+  function gemAsk(text, roleId){
+    var key = gGet();
+    if (!key){ toast('먼저 Gemini API 키를 넣어 주세요'); return; }
+    var role = hoById(roleId) || (window.HANDOVER || [])[0];
+    if (!role) return;
+    var sys = role.text + '\n\n대표는 손이 불편해서 타이핑이 어렵다. 질문은 한 번에 하나, 선택지로 묻고, 답은 결론 → 근거 → 다음 행동 순서로 짧게. 비밀번호·API 키·계좌·전화번호는 묻지도 쓰지도 않는다.';
+    var send = document.getElementById('gemSend');
+    if (send) send.disabled = true;
+    bubble('user', text);
+    gemHist.push({ role:'user', parts:[{ text:text }] });
+    if (gemHist.length > 14) gemHist = gemHist.slice(-14);
+    var i = 0;
+    function tryNext(lastErr){
+      if (i >= MODELS.length){
+        bubble('err', lastErr || '답변을 받지 못했습니다.');
+        if (send) send.disabled = false;
+        return;
+      }
+      var m = MODELS[i++];
+      fetch('https://generativelanguage.googleapis.com/v1beta/models/' + m + ':generateContent?key=' + encodeURIComponent(key), {
+        method:'POST', headers:{ 'Content-Type':'application/json' },
+        body: JSON.stringify({ systemInstruction:{ parts:[{ text: sys }] }, contents: gemHist, generationConfig:{ temperature:0.6, maxOutputTokens:2048 } })
+      }).then(function(r){
+        return r.json().catch(function(){ return null; }).then(function(d){
+          if (r.status === 404) return tryNext('이 모델을 쓸 수 없습니다.');
+          if (!r.ok) return tryNext(errMsg(r.status, (d && d.error && d.error.message) || ''));
+          var parts = (d && d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts) || [];
+          var out = parts.map(function(p){ return p.text || ''; }).join('').trim();
+          if (!out) return tryNext('빈 답변이 왔습니다. 다시 보내 주세요.');
+          gemHist.push({ role:'model', parts:[{ text: out }] });
+          bubble('model', out);
+          if (send) send.disabled = false;
+        });
+      }).catch(function(){ tryNext('연결에 실패했습니다 — 인터넷이나 키를 확인해 주세요.'); });
+    }
+    tryNext('');
+  }
+  (function(){
+    var save = document.getElementById('gemKeySave');
+    if (save) save.addEventListener('click', function(){
+      var inp = document.getElementById('gemKey');
+      var v = (inp.value || '').trim();
+      if (!v){ toast('키를 넣어 주세요'); return; }
+      if (v.length < 20){ toast('키가 너무 짧습니다 (AIza… 로 시작합니다)'); return; }
+      try { localStorage.setItem(GK, v); } catch(e){ toast('이 브라우저에서는 저장이 막혀 있습니다'); return; }
+      gPaint(); toast('내 브라우저에만 저장했어요');
+    });
+    var del = document.getElementById('gemKeyDel');
+    if (del) del.addEventListener('click', function(){
+      try { localStorage.removeItem(GK); } catch(e){}
+      gemHist = [];
+      var log = document.getElementById('gemLog'); if (log) log.innerHTML = '';
+      gPaint(); toast('키를 지웠어요');
+    });
+    var send = document.getElementById('gemSend');
+    if (send) send.addEventListener('click', function(){
+      var role = document.getElementById('gemRole');
+      var msg = document.getElementById('gemMsg');
+      var text = (msg && msg.value || '').trim();
+      if (!text){ var r = hoById(role && role.value); text = (r ? r.text.slice(0, 1200) : '') + '\n\n오늘 업무 시작해.'; }
+      gemAsk(text, role && role.value);
+      if (msg) msg.value = '';
+    });
+    gPaint();
+  })();
+
+  /* ---------------- 처음 불러오기 · 자동 새로 고침 ---------------- */
+  loadStatus();
+  setInterval(function(){
+    if (document.hidden) return;
+    loadStatus();
+  }, 60000);
+})();
+</script>
+</body>
+</html>
