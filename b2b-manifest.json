@@ -1,0 +1,45 @@
+{
+  "id": "./b2b-order.html",
+  "name": "굳사이클 현장주문",
+  "short_name": "현장주문",
+  "description": "플랜트 현장에서 장갑·소모품·음료를 골라 도매처 직배송으로 주문하는 굳사이클 B2B 현장 납품 주문 앱.",
+  "lang": "ko",
+  "start_url": "./b2b-order.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f7f9",
+  "theme_color": "#00b894",
+  "icons": [
+    {
+      "src": "./icon-market-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-market-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-market-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "주문하기",
+      "short_name": "주문",
+      "url": "./b2b-order.html"
+    },
+    {
+      "name": "내역 보기",
+      "short_name": "내역",
+      "url": "./b2b-order.html#hist"
+    }
+  ]
+}

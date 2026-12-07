@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="./b2b-manifest.json">
+<link rel="apple-touch-icon" href="./icon-market-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-market-192.png">
+<meta name="application-name" content="굳사이클 현장주문">
+<meta name="theme-color" content="#00b894">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="현장주문">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>굳사이클 현장주문</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --text: #111827;
+    --muted: #6b7280;
+    --line: #e5e7eb;
+    --accent: #00b894;
+    --accent-dark: #009477;
+    --accent-soft: #e6faf5;
+    --red: #ef4444;
+    --red-soft: #fee2e2;
+    --btn-bg: #f3f4f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --line: #334155;
+      --accent: #10b981;
+      --accent-dark: #059669;
+      --accent-soft: #064e3b;
+      --red: #f87171;
+      --red-soft: #450a0a;
+      --btn-bg: #334155;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding-bottom: calc(116px + env(safe-area-inset-bottom));
+  }
+  .top-sticky {
+    position: sticky; top: 0; z-index: 15;
+    background: var(--card); border-bottom: 1px solid var(--line);
+    padding: 12px 14px 10px;
+  }
+  .top-inner { max-width: 960px; margin: 0 auto; }
+  .addr-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px;
+  }
+  .addr-pill {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 16px; font-weight: 800; background: none; border: none;
+    color: var(--text); padding: 4px 0; cursor: pointer; text-align: left;
+  }
+  .addr-sub { font-size: 13px; color: var(--accent-dark); font-weight: 700; }
+  @media (prefers-color-scheme: dark) { .addr-sub { color: #6ee7b7; } }
+  .mode-tabs { display: flex; gap: 6px; }
+  .mode-btn {
+    height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--line);
+    background: var(--card); color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .mode-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+  .search-box {
+    width: 100%; height: 46px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--bg); color: var(--text); padding: 0 14px; font-size: 16px;
+    font-family: inherit; margin-bottom: 10px;
+  }
+  .cats {
+    display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none;
+  }
+  .cats::-webkit-scrollbar { display: none; }
+  .cat-btn {
+    flex: 0 0 auto; height: 38px; padding: 0 14px; border-radius: 999px;
+    border: 1.5px solid var(--line); background: var(--card); color: var(--text);
+    font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .cat-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  .wrap { max-width: 960px; margin: 0 auto; padding: 12px 14px; }
+
+  .reorder-banner {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: var(--accent-soft); border: 1.5px solid var(--accent);
+    border-radius: 16px; padding: 14px 16px; margin-bottom: 14px;
+  }
+  .reorder-txt { font-size: 15px; font-weight: 700; line-height: 1.35; }
+  .reorder-sub { font-size: 13px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+  .reorder-btn {
+    flex: 0 0 auto; height: 44px; padding: 0 14px; border-radius: 12px; border: none;
+    background: var(--accent); color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  @media (min-width: 680px) { .grid { grid-template-columns: 1fr 1fr; } }
+
+  .item-card {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 16px;
+    padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .item-card.selected { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .item-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+  .item-thumb {
+    width: 64px; height: 64px; border-radius: 14px; background: var(--bg);
+    display: flex; align-items: center; justify-content: center; font-size: 32px; flex-shrink: 0;
+  }
+  .item-info { flex: 1; min-width: 0; }
+  .disc-tag {
+    display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 7px;
+    border-radius: 6px; background: var(--red-soft); color: var(--red); margin-bottom: 4px;
+  }
+  .item-name { font-size: 17px; font-weight: 800; line-height: 1.25; }
+  .item-unit { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .item-price-row { display: flex; align-items: baseline; gap: 6px; margin-top: 4px; }
+  .item-price { font-size: 18px; font-weight: 900; }
+  .item-ref { font-size: 12px; color: var(--muted); text-decoration: line-through; }
+
+  .item-right { flex-shrink: 0; }
+  .add-pill {
+    height: 46px; padding: 0 16px; border-radius: 12px; border: 1.5px solid var(--accent);
+    background: var(--accent-soft); color: var(--accent-dark); font-size: 15px; font-weight: 800; cursor: pointer;
+  }
+  @media (prefers-color-scheme: dark) { .add-pill { color: #6ee7b7; } }
+  .qty-box {
+    display: flex; align-items: center; gap: 4px;
+    background: var(--accent); border-radius: 12px; padding: 3px;
+  }
+  .q-btn {
+    width: 40px; height: 40px; border-radius: 10px; border: none;
+    background: rgba(255,255,255,0.2); color: #fff; font-size: 20px; font-weight: 800; cursor: pointer;
+  }
+  .q-val { min-width: 28px; text-align: center; color: #fff; font-size: 17px; font-weight: 900; }
+
+  .bottom-bar {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: var(--card); border-top: 1.5px solid var(--line);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); z-index: 20;
+  }
+  .bottom-inner { max-width: 960px; margin: 0 auto; }
+  .save-strip {
+    text-align: center; font-size: 13px; font-weight: 800; color: var(--accent-dark);
+    margin-bottom: 6px;
+  }
+  @media (prefers-color-scheme: dark) { .save-strip { color: #6ee7b7; } }
+  .order-cta {
+    width: 100%; height: 54px; border-radius: 14px; border: none;
+    background: var(--accent); color: #fff; font-size: 18px; font-weight: 900;
+    display: flex; align-items: center; justify-content: space-between; padding: 0 18px; cursor: pointer;
+  }
+  .order-cta:disabled { opacity: 0.4; cursor: default; }
+  .cta-badge {
+    background: #fff; color: var(--accent-dark); border-radius: 999px;
+    padding: 3px 10px; font-size: 14px; font-weight: 900;
+  }
+
+  /* Sheet */
+  .sheet-backdrop {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+    z-index: 50; align-items: flex-end; justify-content: center;
+  }
+  .sheet-backdrop.open { display: flex; }
+  .sheet {
+    width: 100%; max-width: 640px; max-height: 92vh; overflow-y: auto;
+    background: var(--card); border-radius: 22px 22px 0 0;
+    padding: 20px 18px calc(24px + env(safe-area-inset-bottom));
+  }
+  @media (min-width: 680px) {
+    .sheet-backdrop { align-items: center; }
+    .sheet { border-radius: 22px; }
+  }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .sheet-title { font-size: 20px; font-weight: 900; }
+  .close-btn {
+    width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--line);
+    background: var(--btn-bg); color: var(--text); font-size: 18px; font-weight: 800; cursor: pointer;
+  }
+  .section-lbl { font-size: 15px; font-weight: 800; margin: 14px 0 8px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .chip {
+    min-height: 42px; padding: 8px 13px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--btn-bg); color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
+  @media (prefers-color-scheme: dark) { .chip.active { color: #6ee7b7; } }
+  input[type="text"] {
+    width: 100%; padding: 13px 14px; border-radius: 12px; border: 1.5px solid var(--line);
+    background: var(--bg); color: var(--text); font-size: 16px; font-family: inherit;
+  }
+  .summary-box {
+    background: var(--bg); border-radius: 14px; padding: 12px 14px; font-size: 15px; line-height: 1.6;
+  }
+  .consent-row {
+    display: flex; align-items: center; gap: 10px; margin: 14px 0;
+    padding: 12px; border-radius: 12px; border: 1.5px solid var(--line); cursor: pointer;
+  }
+  .consent-row input { width: 22px; height: 22px; accent-color: var(--accent); }
+  .submit-link {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; height: 56px; border-radius: 14px;
+    background: var(--accent); color: #fff; font-size: 18px; font-weight: 900;
+    text-decoration: none; cursor: pointer;
+  }
+  .submit-link.disabled { opacity: 0.4; pointer-events: none; }
+  .hist-card {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 16px;
+    padding: 16px; margin-bottom: 10px;
+  }
+  .hist-meta { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+  .hist-body { font-size: 16px; line-height: 1.5; font-weight: 700; }
+  .hist-re {
+    margin-top: 10px; height: 42px; padding: 0 14px; border-radius: 10px;
+    border: 1.5px solid var(--accent); background: var(--accent-soft); color: var(--accent-dark);
+    font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .empty-box {
+    text-align: center; padding: 48px 16px; color: var(--muted); font-size: 16px;
+    background: var(--card); border-radius: 16px; border: 1.5px dashed var(--line);
+  }
+  /* 본사로 돌아가기 (본사 현황판 앱과 오가기) */
+  .home-fab {
+    position: fixed; left: 12px; bottom: calc(126px + env(safe-area-inset-bottom)); z-index: 30;
+    display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 14px;
+    border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--text);
+    font-size: 15px; font-weight: 800; text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0,0,0,.14);
+  }
+  .home-fab:active { transform: scale(.97); }
+</style>
+</head>
+<body>
+<div class="top-sticky">
+  <div class="top-inner">
+    <div class="addr-bar">
+      <button class="addr-pill" onclick="openSheet()">
+        <span>📍</span>
+        <span id="topAddrText">울산 온산공단 현장</span>
+        <span class="addr-sub">변경 ▾</span>
+      </button>
+      <div class="mode-tabs">
+        <button class="mode-btn active" id="tabOrder" onclick="switchTab('order')">주문</button>
+        <button class="mode-btn" id="tabHist" onclick="switchTab('hist')">내역 <span id="histCount">0</span></button>
+      </div>
+    </div>
+    <div id="orderHeaderExtras">
+      <input class="search-box" id="searchInput" type="search" placeholder="🔍 초성·이름 검색 (예: ㅈㄱ, ㅅㄹㅁ, 커피)" oninput="renderItems()">
+      <div class="cats" id="catBar"></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div id="viewOrder">
+    <div id="reorderSlot"></div>
+    <div class="grid" id="itemGrid"></div>
+  </div>
+  <div id="viewHist" style="display:none;">
+    <div id="histList"></div>
+  </div>
+</div>
+
+<div class="bottom-bar" id="bottomBar">
+  <div class="bottom-inner">
+    <div class="save-strip" id="saveStrip" style="display:none;"></div>
+    <button class="order-cta" id="openSheetBtn" disabled onclick="openSheet()">
+      <span class="cta-badge" id="ctaBadge">0</span>
+      <span>주문하기</span>
+      <span id="ctaTotal">0원</span>
+    </button>
+  </div>
+</div>
+
+<div class="sheet-backdrop" id="sheetBackdrop" onclick="if(event.target===this)closeSheet()">
+  <div class="sheet">
+    <div class="sheet-head">
+      <span class="sheet-title">🚚 배달지 · 주문 확인</span>
+      <button class="close-btn" onclick="closeSheet()">✕</button>
+    </div>
+
+    <div class="section-lbl">1. 현장 주소</div>
+    <div class="chip-row" id="addrPresets"></div>
+    <input type="text" id="addrInput" placeholder="예: 울산 온산공단 ○○현장 정문 앞" oninput="syncOrderState()">
+
+    <div class="section-lbl">2. 도착 요청사항</div>
+    <div class="chip-row" id="notePresets"></div>
+    <input type="text" id="noteInput" placeholder="예: 오전 8시 전 도착 희망" oninput="syncOrderState()">
+
+    <div class="section-lbl">3. 정산 방식</div>
+    <div class="chip-row" id="payPresets"></div>
+
+    <div class="section-lbl">4. 담은 품목</div>
+    <div class="summary-box" id="orderSummary"></div>
+
+    <label class="consent-row">
+      <input type="checkbox" id="consentChk" checked onchange="syncOrderState()">
+      <span style="font-size:14px;font-weight:600;">도매처 직배송을 위해 수령인·현장 주소 전달에 동의합니다.</span>
+    </label>
+
+    <a id="sendOrderLink" class="submit-link" href="prompt:굳사이클 현장주문 앱에서 방금 작성한 주문을 확인하고 도매처 직배송 발주를 진행해 주세요." onclick="saveCurrentOrder()">
+      ✅ 이대로 주문 넣기
+    </a>
+  </div>
+</div>
+
+<script>
+const ITEMS = [
+  { id: "g1", cat: "안전·장갑", emoji: "🧤", name: "3M 슈퍼그립 장갑", unit: "1묶음 (10켤레)", price: 18500, ref: 24000 },
+  { id: "g2", cat: "안전·장갑", emoji: "🧤", name: "반코팅 목장갑", unit: "1박스 (50켤레)", price: 19000, ref: 25000 },
+  { id: "g3", cat: "안전·장갑", emoji: "🔥", name: "용접용 가죽 장갑", unit: "1묶음 (10켤레)", price: 29000, ref: 38000 },
+  { id: "f1", cat: "라면·음료", emoji: "🍜", name: "신라면 큰사발", unit: "1박스 (16개입)", price: 15800, ref: 19200 },
+  { id: "f2", cat: "라면·음료", emoji: "🍜", name: "진라면 매운맛 큰사발", unit: "1박스 (16개입)", price: 14200, ref: 17600 },
+  { id: "f3", cat: "라면·음료", emoji: "☕", name: "맥심 모카골드 믹스", unit: "1박스 (100T)", price: 13900, ref: 16500 },
+  { id: "f4", cat: "라면·음료", emoji: "💧", name: "생수 500ml", unit: "2묶음 (40병)", price: 9800, ref: 13000 },
+  { id: "s1", cat: "현장 소모품", emoji: "🥤", name: "종이컵 (195ml)", unit: "1박스 (1,000개)", price: 12500, ref: 16000 }
+];
+
+const ADDR_PRESETS = ["울산 온산공단 현장 (한진전설)", "울산 남구 매암동 현장", "청량·용연 공단 현장"];
+const NOTE_PRESETS = ["오전 8시 전 도착 희망", "정문 경비실 앞 보관", "도착 전 소장님 전화"];
+const PAY_PRESETS = ["현장 계좌이체", "월말 정산", "선입금"];
+
+let activeCat = "전체";
+let cart = {};
+let payMethod = localStorage.getItem("b2b_pay_method") || PAY_PRESETS[0];
+try {
+  const saved = localStorage.getItem("b2b_cart");
+  if (saved) cart = JSON.parse(saved);
+} catch (e) {}
+
+function getHistory() {
+  try { return JSON.parse(localStorage.getItem("b2b_order_history") || "[]"); } catch (e) { return []; }
+}
+function saveCart() {
+  try { localStorage.setItem("b2b_cart", JSON.stringify(cart)); } catch (e) {}
+}
+
+function changeQty(id, delta) {
+  const next = Math.max(0, (cart[id] || 0) + delta);
+  if (next === 0) delete cart[id]; else cart[id] = next;
+  saveCart(); renderItems(); renderBottom();
+}
+
+function reorderIndex(idx) {
+  const hist = getHistory();
+  const target = hist[idx];
+  if (!target) return;
+  cart = {};
+  target.items.forEach(it => {
+    const found = ITEMS.find(x => x.name === it.name);
+    if (found) cart[found.id] = it.qty;
+  });
+  saveCart();
+  switchTab("order");
+  renderItems(); renderBottom();
+}
+
+function renderReorderBanner() {
+  const hist = getHistory();
+  const slot = document.getElementById("reorderSlot");
+  if (!hist.length) { slot.innerHTML = ""; return; }
+  const last = hist[0];
+  const summary = last.items.map(i => `${i.name} ${i.qty}개`).slice(0, 2).join(", ") + (last.items.length > 2 ? ` 외 ${last.items.length - 2}건` : "");
+  slot.innerHTML = `
+    <div class="reorder-banner">
+      <div>
+        <div class="reorder-txt">🔁 지난번 주문 그대로 다시 담기</div>
+        <div class="reorder-sub">${summary} (${last.total.toLocaleString()}원)</div>
+      </div>
+      <button class="reorder-btn" onclick="reorderIndex(0)">1초 담기</button>
+    </div>
+  `;
+}
+
+function renderCats() {
+  const cats = ["전체", "안전·장갑", "라면·음료", "현장 소모품"];
+  document.getElementById("catBar").innerHTML = cats.map(c =>
+    `<button class="cat-btn ${c === activeCat ? "active" : ""}" onclick="activeCat='${c}';renderCats();renderItems();">${c}</button>`
+  ).join("");
+}
+
+const CHO = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+function toChosung(str) {
+  let out = "";
+  for (let i = 0; i < str.length; i++) {
+    const code = str.charCodeAt(i) - 44032;
+    if (code >= 0 && code <= 11171) out += CHO[Math.floor(code / 588)];
+    else out += str[i];
+  }
+  return out;
+}
+function matchQuery(text, q) {
+  if (!q) return true;
+  const low = text.toLowerCase();
+  const qLow = q.toLowerCase();
+  if (low.includes(qLow)) return true;
+  return toChosung(low).replace(/\s+/g, "").includes(qLow.replace(/\s+/g, ""));
+}
+
+function renderItems() {
+  const qText = (document.getElementById("searchInput").value || "").trim();
+  const list = ITEMS.filter(x => (activeCat === "전체" || x.cat === activeCat) && (matchQuery(x.name, qText) || matchQuery(x.cat, qText)));
+  document.getElementById("itemGrid").innerHTML = list.map(item => {
+    const q = cart[item.id] || 0;
+    const disc = Math.round((1 - item.price / item.ref) * 100);
+    return `
+      <div class="item-card ${q > 0 ? "selected" : ""}">
+        <div class="item-left">
+          <div class="item-thumb">${item.emoji}</div>
+          <div class="item-info">
+            <span class="disc-tag">시중가 대비 ${disc}%↓</span>
+            <div class="item-name">${item.name}</div>
+            <div class="item-unit">${item.unit}</div>
+            <div class="item-price-row">
+              <span class="item-price">${item.price.toLocaleString()}원</span>
+              <span class="item-ref">${item.ref.toLocaleString()}원</span>
+            </div>
+          </div>
+        </div>
+        <div class="item-right">
+          ${q === 0
+            ? `<button class="add-pill" onclick="changeQty('${item.id}', 1)">+ 담기</button>`
+            : `<div class="qty-box">
+                 <button class="q-btn" onclick="changeQty('${item.id}', -1)">−</button>
+                 <span class="q-val">${q}</span>
+                 <button class="q-btn" onclick="changeQty('${item.id}', 1)">+</button>
+               </div>`
+          }
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderBottom() {
+  let count = 0, total = 0, saved = 0;
+  ITEMS.forEach(item => {
+    const q = cart[item.id] || 0;
+    if (q > 0) {
+      count += q;
+      total += q * item.price;
+      saved += q * (item.ref - item.price);
+    }
+  });
+  document.getElementById("ctaBadge").textContent = count;
+  document.getElementById("ctaTotal").textContent = `${total.toLocaleString()}원`;
+  document.getElementById("openSheetBtn").disabled = count === 0;
+  const strip = document.getElementById("saveStrip");
+  if (count > 0 && saved > 0) {
+    strip.style.display = "block";
+    strip.textContent = `🎉 시중가보다 총 ${saved.toLocaleString()}원 아꼈어요!`;
+  } else {
+    strip.style.display = "none";
+  }
+  document.getElementById("topAddrText").textContent = localStorage.getItem("b2b_last_addr") || ADDR_PRESETS[0];
+}
+
+function renderPresets() {
+  const addrEl = document.getElementById("addrInput");
+  if (!addrEl.value) addrEl.value = localStorage.getItem("b2b_last_addr") || ADDR_PRESETS[0];
+  document.getElementById("addrPresets").innerHTML = ADDR_PRESETS.map(a =>
+    `<button class="chip ${addrEl.value === a ? "active" : ""}" onclick="document.getElementById('addrInput').value='${a}';renderPresets();syncOrderState();">${a}</button>`
+  ).join("");
+
+  const noteEl = document.getElementById("noteInput");
+  if (!noteEl.value) noteEl.value = localStorage.getItem("b2b_last_note") || NOTE_PRESETS[0];
+  document.getElementById("notePresets").innerHTML = NOTE_PRESETS.map(n =>
+    `<button class="chip ${noteEl.value === n ? "active" : ""}" onclick="document.getElementById('noteInput').value='${n}';renderPresets();syncOrderState();">${n}</button>`
+  ).join("");
+
+  document.getElementById("payPresets").innerHTML = PAY_PRESETS.map(p =>
+    `<button class="chip ${payMethod === p ? "active" : ""}" onclick="payMethod='${p}';localStorage.setItem('b2b_pay_method','${p}');renderPresets();syncOrderState();">${p}</button>`
+  ).join("");
+}
+
+function openSheet() { renderPresets(); syncOrderState(); document.getElementById("sheetBackdrop").classList.add("open"); }
+function closeSheet() { document.getElementById("sheetBackdrop").classList.remove("open"); }
+
+function syncOrderState() {
+  const lines = [];
+  let total = 0;
+  ITEMS.forEach(item => {
+    const q = cart[item.id] || 0;
+    if (q > 0) {
+      total += q * item.price;
+      lines.push(`• ${item.name} × ${q} (${(q * item.price).toLocaleString()}원)`);
+    }
+  });
+  const addr = document.getElementById("addrInput").value.trim() || "미입력";
+  const note = document.getElementById("noteInput").value.trim() || "없음";
+  document.getElementById("orderSummary").innerHTML = lines.length
+    ? lines.join("<br>") + `<br><br><strong>합계: ${total.toLocaleString()}원</strong> · ${payMethod}<br>배송지: ${addr}<br>요청: ${note}`
+    : "아직 담은 품목이 없어. 품목을 먼저 담아 줘!";
+  const ok = lines.length > 0 && addr !== "미입력" && document.getElementById("consentChk").checked;
+  document.getElementById("sendOrderLink").classList.toggle("disabled", !ok);
+}
+
+function saveCurrentOrder() {
+  const items = [];
+  let total = 0;
+  ITEMS.forEach(item => {
+    const q = cart[item.id] || 0;
+    if (q > 0) { items.push({ name: item.name, unit: item.unit, qty: q, subtotal: q * item.price }); total += q * item.price; }
+  });
+  const addr = document.getElementById("addrInput").value.trim();
+  const note = document.getElementById("noteInput").value.trim();
+  const now = new Date();
+  const timeStr = `${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  const orderObj = { time: timeStr, address: addr, note: note, payMethod: payMethod, total: total, items: items, status: "주문 접수 요청" };
+  try {
+    localStorage.setItem("b2b_last_addr", addr);
+    localStorage.setItem("b2b_last_note", note);
+    localStorage.setItem("b2b_latest_order", JSON.stringify(orderObj));
+    const hist = getHistory();
+    hist.unshift(orderObj);
+    localStorage.setItem("b2b_order_history", JSON.stringify(hist.slice(0, 30)));
+    cart = {}; saveCart();
+  } catch (e) {}
+  setTimeout(() => { closeSheet(); renderReorderBanner(); renderItems(); renderBottom(); renderHistory(); }, 150);
+}
+
+function renderHistory() {
+  const hist = getHistory();
+  document.getElementById("histCount").textContent = hist.length;
+  const el = document.getElementById("histList");
+  if (!hist.length) {
+    el.innerHTML = `<div class="empty-box">아직 넣은 주문이 없어.<br>'주문' 탭에서 품목을 담아 봐!</div>`;
+    return;
+  }
+  el.innerHTML = hist.map((o, idx) => `
+    <div class="hist-card">
+      <div class="hist-meta">${o.time} · ${o.payMethod || "현장 계좌이체"} · ${o.status || "접수"}</div>
+      <div class="hist-body">
+        ${o.items.map(i => `${i.name} × ${i.qty}`).join(", ")}<br>
+        <span style="color:var(--accent-dark);font-weight:900;">${o.total.toLocaleString()}원</span> · ${o.address}
+      </div>
+      <button class="hist-re" onclick="reorderIndex(${idx})">🔁 이 주문 다시 담기</button>
+    </div>
+  `).join("");
+}
+
+function switchTab(tab) {
+  const isOrder = tab === "order";
+  document.getElementById("tabOrder").classList.toggle("active", isOrder);
+  document.getElementById("tabHist").classList.toggle("active", !isOrder);
+  document.getElementById("viewOrder").style.display = isOrder ? "block" : "none";
+  document.getElementById("viewHist").style.display = isOrder ? "none" : "block";
+  document.getElementById("orderHeaderExtras").style.display = isOrder ? "block" : "none";
+  document.getElementById("bottomBar").style.display = isOrder ? "block" : "none";
+  if (isOrder) renderReorderBanner(); else renderHistory();
+}
+
+renderReorderBanner();
+renderCats();
+renderItems();
+renderBottom();
+renderHistory();
+</script>
+<a class="home-fab" href="./company.html" title="굳사이클 본사 현황판으로">🏢 본사</a>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./b2b-sw.js', { scope: './b2b-order.html' }).catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

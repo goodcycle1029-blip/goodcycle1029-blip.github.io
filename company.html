@@ -147,6 +147,8 @@
   .execlog li{font-size:15.5px;font-weight:800;line-height:1.45;padding:10px 12px;border-radius:11px;
     background:rgba(52,211,153,.13);border:1px solid rgba(52,211,153,.38);color:#d8ffe9}
   .execlog li.bad{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.42);color:#ffd7d7}
+  .rsub.rlink{text-decoration:none;color:inherit;margin-top:10px;border-color:rgba(255,217,138,.6);background:rgba(255,217,138,.10)}
+  .rsub.rlink .rgo{color:#ffe9b8}
 
   /* ---------- 제목 ---------- */
   .sec{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:19.5px;font-weight:900;letter-spacing:-.02em;
@@ -503,6 +505,11 @@
         <span class="rgo">보기 →</span>
       </button>
       <ul class="execlog" id="execLog" aria-live="polite"></ul>
+      <a class="rsub rlink" href="b2b-order.html" target="_blank" rel="noopener">
+        <span class="rel" aria-hidden="true">🏭</span>
+        <span class="rtx"><b>B2B 현장 납품 주문 앱</b><i>장애인기업 인증 후 플랜트 현장 자재·소모품 직배송 주문용</i></span>
+        <span class="rgo">열기 →</span>
+      </a>
     </section>
 
     <h2 class="sec" id="secTodo">⚠️ 지금 확인할 일 <em id="todoCount"></em></h2>
