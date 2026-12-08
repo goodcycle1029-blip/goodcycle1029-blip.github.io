@@ -74,54 +74,83 @@
   }
   h2{ font-size:19px; line-height:1.3; margin:0; font-weight:900; letter-spacing:-.01em; }
 
-  /* 1단계 사이트 줄 */
-  .siterow{ display:flex; align-items:center; gap:7px; margin-bottom:7px; }
-  .siterow-label{
-    flex:0 0 auto; width:54px; font-size:13px; font-weight:900; color:#4b5563;
-    letter-spacing:-.02em;
+  /* 1단계 사이트 고르기 — 눌러서 아래로 펼치는 목록 */
+  .pickers{ display:grid; gap:9px; }
+  .picker{
+    border:1.5px solid #d8dee6; border-radius:15px; background:#fff;
+    transition:border-color .15s, box-shadow .15s;
   }
-  .chips{
-    flex:0 1 auto; min-width:0; display:flex; gap:5px; align-items:center;
-    overflow-x:auto; overflow-y:hidden; padding:2px 0 6px;
-    scrollbar-width:none; -webkit-overflow-scrolling:touch;
-    scroll-snap-type:x proximity;
+  .picker.open{ border-color:var(--accent); box-shadow:0 0 0 3px rgba(0,184,148,.13); }
+  .pick-bar{
+    display:flex; align-items:center; gap:9px; width:100%;
+    min-height:60px; padding:9px 11px;
+    border:none; border-radius:15px; background:#fff; color:var(--text);
+    font-family:inherit; text-align:left;
   }
-  .chips::-webkit-scrollbar{ display:none; }
-  .chips.can-scroll{
-    -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 40px),rgba(0,0,0,0) 100%);
-    mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 40px),rgba(0,0,0,0) 100%);
+  .picker.open .pick-bar{ border-radius:15px 15px 0 0; }
+  .pick-label{
+    flex:0 0 auto; width:72px;
+    font-size:13px; font-weight:900; color:#5b6672; letter-spacing:-.03em; line-height:1.25;
   }
-  .chips.at-end{ -webkit-mask-image:none; mask-image:none; }
-  .chip{
-    flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
-    height:44px; padding:0 13px; border-radius:999px;
-    border:1.5px solid #d7dde5; background:#fff; color:#374151;
-    font-family:inherit; font-size:14.5px; font-weight:800; white-space:nowrap;
+  .pick-value{
+    flex:1 1 auto; min-width:0;
+    font-size:19px; font-weight:900; letter-spacing:-.02em; line-height:1.25;
+    overflow-wrap:anywhere;
+  }
+  .pick-value.empty{ color:#9aa3ad; font-size:16.5px; font-weight:800; }
+  .pick-chev{
+    flex:0 0 auto; width:32px; height:32px; border-radius:50%;
+    display:grid; place-items:center; font-size:13px; color:#6b7280;
+    background:#f1f4f7; transition:transform .2s, background-color .2s, color .2s;
+  }
+  .picker.open .pick-chev{ transform:rotate(180deg); background:var(--soft); color:var(--deep); }
+
+  .pick-panel{
+    padding:2px 9px 11px; background:#fbfdfc;
+    border-top:1px solid var(--line); border-radius:0 0 15px 15px;
+    animation:pickDrop .2s ease-out;
+  }
+  .pick-panel[hidden]{ display:none; }
+  @keyframes pickDrop{
+    from{ opacity:0; transform:translateY(-7px); }
+    to{ opacity:1; transform:none; }
+  }
+
+  .pick-list{ display:grid; gap:6px; margin-top:9px; }
+  @media (min-width:600px){ .pick-list{ grid-template-columns:1fr 1fr; } }
+  .pick-row{ display:flex; align-items:stretch; }
+  .pick-item{
+    display:flex; align-items:center; gap:8px; flex:1 1 auto; min-width:0;
+    min-height:48px; padding:7px 12px;
+    border:1.5px solid #dde3ea; border-radius:11px; background:#fff;
+    color:#374151; font-family:inherit; font-size:15.5px; font-weight:800;
+    line-height:1.3; text-align:left;
     transition:background-color .12s, border-color .12s, color .12s;
-    scroll-snap-align:start;
   }
-  .chip[aria-checked="true"]{
-    background:var(--deep); border-color:var(--deep); color:#fff;
-    box-shadow:0 2px 8px rgba(0,128,95,.24);
+  .pick-item:active{ background:#f2f7f5; }
+  .pick-item .pi-name{ flex:1 1 auto; min-width:0; overflow-wrap:anywhere; }
+  .pick-item .pi-check{ flex:0 0 auto; font-size:15px; font-weight:900; color:transparent; }
+  .pick-item[aria-checked="true"]{ background:var(--soft); border-color:var(--accent); color:#065f46; }
+  .pick-item[aria-checked="true"] .pi-check{ color:var(--deep); }
+  .pick-row .pick-item{ border-top-right-radius:0; border-bottom-right-radius:0; }
+  .pick-del{
+    flex:0 0 auto; width:44px;
+    border:1.5px solid #dde3ea; border-left:none; border-radius:0 11px 11px 0;
+    background:#fff; color:#9aa3ad; font-family:inherit; font-size:13px; font-weight:900;
   }
-  .chipgroup{ flex:0 0 auto; display:inline-flex; align-items:center; }
-  .chipgroup .chip{ border-top-right-radius:0; border-bottom-right-radius:0; padding-right:9px; }
-  .chip-del{
-    flex:0 0 auto; height:44px; padding:0 10px 0 8px;
-    border:1.5px solid #d7dde5; border-left:none; border-radius:0 999px 999px 0;
-    background:#fff; color:#9aa3ad; font-family:inherit; font-size:12px; font-weight:900;
+  .pick-del:active{ background:#f3f4f6; }
+  .pick-row.sel .pick-del{ border-color:var(--accent); background:var(--soft); color:#0aa17f; }
+
+  .pick-add{
+    display:block; width:100%; margin-top:7px; min-height:46px;
+    border:1.5px dashed #b9c3cf; border-radius:11px; background:#fff;
+    color:#374151; font-family:inherit; font-size:14.5px; font-weight:900;
   }
-  .chipgroup.sel .chip{ background:var(--deep); border-color:var(--deep); color:#fff; }
-  .chipgroup.sel .chip-del{ background:var(--deep); border-color:var(--deep); color:#c9f2e6; }
-  .chip-add{
-    flex:0 0 auto; height:44px; padding:0 12px; border-radius:999px;
-    border:1.5px dashed #b9c3cf; background:#fff; color:#4b5563;
-    font-family:inherit; font-size:13px; font-weight:900;
-  }
-  .chip-add:active{ background:#f3f4f6; }
+  .pick-add:active{ background:#f3f4f6; }
+  .pick-add[hidden]{ display:none; }
 
   .addform{
-    display:grid; gap:7px; margin:2px 0 9px; padding:10px;
+    display:grid; gap:7px; margin:7px 0 2px; padding:10px;
     background:#f8fafb; border:1.5px dashed #cfd7e0; border-radius:13px;
   }
   .addform[hidden]{ display:none; }
@@ -338,9 +367,10 @@
     h1{ font-size:20px; }
     .howto li{ font-size:14px; padding:8px 10px; }
     .vnum strong{ font-size:26px; }
-    .siterow-label{ width:50px; font-size:12.5px; }
-    .chip{ padding:0 11px; font-size:14px; }
-    .chip-add{ padding:0 11px; font-size:12.5px; }
+    .pick-label{ width:64px; font-size:12.5px; }
+    .pick-value{ font-size:18px; }
+    .pick-value.empty{ font-size:16px; }
+    .pick-item{ font-size:15px; padding:7px 10px; }
   }
 </style>
 </head>
@@ -364,47 +394,67 @@
   <section class="card" id="step1">
     <div class="cardtop"><span class="num">1</span><h2>사이트 고르기</h2></div>
 
-    <div class="siterow">
-      <span class="siterow-label">오픈마켓</span>
-      <div class="chips" id="marketChips" role="radiogroup" aria-label="오픈마켓 선택"></div>
-      <button type="button" class="chip-add" id="marketAddOpen" aria-expanded="false" aria-controls="marketAdd">+ 추가</button>
-    </div>
-    <form class="addform" id="marketAdd" hidden>
-      <input class="inp" id="marketName" type="text" maxlength="24" placeholder="사이트 이름 (예: 내 스마트스토어)" autocomplete="off" aria-label="오픈마켓 이름">
-      <input class="inp" id="marketUrl" type="text" inputmode="url" placeholder="주소 (예: https://sell.smartstore.naver.com)" autocomplete="off" aria-label="오픈마켓 주소">
-      <div class="addbtns">
-        <button type="submit" class="btn btn-accent">저장</button>
-        <button type="button" class="btn btn-ghost" data-close="marketAdd">취소</button>
+    <div class="pickers">
+      <div class="picker" id="marketPicker">
+        <button type="button" class="pick-bar" id="marketBar" aria-expanded="false" aria-controls="marketPanel">
+          <span class="pick-label">오픈마켓</span>
+          <span class="pick-value empty" id="marketValue">고르세요</span>
+          <span class="pick-chev" aria-hidden="true">▼</span>
+        </button>
+        <div class="pick-panel" id="marketPanel" hidden>
+          <div class="pick-list" id="marketList" role="radiogroup" aria-label="오픈마켓 선택"></div>
+          <button type="button" class="pick-add" id="marketAddOpen" aria-expanded="false" aria-controls="marketAdd">+ 직접 추가하기</button>
+          <form class="addform" id="marketAdd" hidden>
+            <input class="inp" id="marketName" type="text" maxlength="24" placeholder="사이트 이름 (예: 내 스마트스토어)" autocomplete="off" aria-label="오픈마켓 이름">
+            <input class="inp" id="marketUrl" type="text" inputmode="url" placeholder="주소 (예: https://sell.smartstore.naver.com)" autocomplete="off" aria-label="오픈마켓 주소">
+            <div class="addbtns">
+              <button type="submit" class="btn btn-accent">저장</button>
+              <button type="button" class="btn btn-ghost" data-close="marketAdd">취소</button>
+            </div>
+          </form>
+        </div>
       </div>
-    </form>
 
-    <div class="siterow">
-      <span class="siterow-label">일본</span>
-      <div class="chips" id="japanChips" role="radiogroup" aria-label="일본 구매처 선택"></div>
-      <button type="button" class="chip-add" id="japanAddOpen" aria-expanded="false" aria-controls="japanAdd">+ 추가</button>
-    </div>
-    <form class="addform" id="japanAdd" hidden>
-      <input class="inp" id="japanName" type="text" maxlength="24" placeholder="사이트 이름 (예: 라쿠텐 글로벌)" autocomplete="off" aria-label="일본 사이트 이름">
-      <input class="inp" id="japanUrl" type="text" inputmode="url" placeholder="주소 (예: https://global.rakuten.com)" autocomplete="off" aria-label="일본 사이트 주소">
-      <div class="addbtns">
-        <button type="submit" class="btn btn-accent">저장</button>
-        <button type="button" class="btn btn-ghost" data-close="japanAdd">취소</button>
+      <div class="picker" id="japanPicker">
+        <button type="button" class="pick-bar" id="japanBar" aria-expanded="false" aria-controls="japanPanel">
+          <span class="pick-label">일본 구매처</span>
+          <span class="pick-value empty" id="japanValue">고르세요</span>
+          <span class="pick-chev" aria-hidden="true">▼</span>
+        </button>
+        <div class="pick-panel" id="japanPanel" hidden>
+          <div class="pick-list" id="japanList" role="radiogroup" aria-label="일본 구매처 선택"></div>
+          <button type="button" class="pick-add" id="japanAddOpen" aria-expanded="false" aria-controls="japanAdd">+ 직접 추가하기</button>
+          <form class="addform" id="japanAdd" hidden>
+            <input class="inp" id="japanName" type="text" maxlength="24" placeholder="사이트 이름 (예: 라쿠텐 글로벌)" autocomplete="off" aria-label="일본 사이트 이름">
+            <input class="inp" id="japanUrl" type="text" inputmode="url" placeholder="주소 (예: https://global.rakuten.com)" autocomplete="off" aria-label="일본 사이트 주소">
+            <div class="addbtns">
+              <button type="submit" class="btn btn-accent">저장</button>
+              <button type="button" class="btn btn-ghost" data-close="japanAdd">취소</button>
+            </div>
+          </form>
+        </div>
       </div>
-    </form>
 
-    <div class="siterow">
-      <span class="siterow-label">배대지</span>
-      <div class="chips" id="fwdChips" role="radiogroup" aria-label="배대지 선택"></div>
-      <button type="button" class="chip-add" id="fwdAddOpen" aria-expanded="false" aria-controls="fwdAdd">+ 추가</button>
-    </div>
-    <form class="addform" id="fwdAdd" hidden>
-      <input class="inp" id="fwdName" type="text" maxlength="24" placeholder="사이트 이름 (예: 내 배대지)" autocomplete="off" aria-label="배대지 이름">
-      <input class="inp" id="fwdUrl" type="text" inputmode="url" placeholder="주소 (예: https://www.eldex.co.kr)" autocomplete="off" aria-label="배대지 주소">
-      <div class="addbtns">
-        <button type="submit" class="btn btn-accent">저장</button>
-        <button type="button" class="btn btn-ghost" data-close="fwdAdd">취소</button>
+      <div class="picker" id="fwdPicker">
+        <button type="button" class="pick-bar" id="fwdBar" aria-expanded="false" aria-controls="fwdPanel">
+          <span class="pick-label">배대지</span>
+          <span class="pick-value empty" id="fwdValue">고르세요</span>
+          <span class="pick-chev" aria-hidden="true">▼</span>
+        </button>
+        <div class="pick-panel" id="fwdPanel" hidden>
+          <div class="pick-list" id="fwdList" role="radiogroup" aria-label="배대지 선택"></div>
+          <button type="button" class="pick-add" id="fwdAddOpen" aria-expanded="false" aria-controls="fwdAdd">+ 직접 추가하기</button>
+          <form class="addform" id="fwdAdd" hidden>
+            <input class="inp" id="fwdName" type="text" maxlength="24" placeholder="사이트 이름 (예: 내 배대지)" autocomplete="off" aria-label="배대지 이름">
+            <input class="inp" id="fwdUrl" type="text" inputmode="url" placeholder="주소 (예: https://www.eldex.co.kr)" autocomplete="off" aria-label="배대지 주소">
+            <div class="addbtns">
+              <button type="submit" class="btn btn-accent">저장</button>
+              <button type="button" class="btn btn-ghost" data-close="fwdAdd">취소</button>
+            </div>
+          </form>
+        </div>
       </div>
-    </form>
+    </div>
   </section>
 
   <!-- ② 주문 붙여넣고 확인 -->
@@ -594,7 +644,7 @@
 
   var KINDS = {
     market:{ sel:'market', custom:'market', label:'오픈마켓' },
-    japan: { sel:'japan',  custom:'japan',  label:'일본 사이트' },
+    japan: { sel:'japan',  custom:'japan',  label:'일본 구매처' },
     fwd:   { sel:'fwd',    custom:'fwd',    label:'배대지' }
   };
 
@@ -715,61 +765,106 @@
     return state.custom[kind].some(function(s){ return s.id === id; });
   }
 
-  function updateScrollHint(kind){
-    var box = el[kind + 'Chips'];
-    var more = (box.scrollWidth - box.clientWidth) > 8;
-    box.classList.toggle('can-scroll', more);
-    box.classList.toggle('at-end', !more || box.scrollLeft + box.clientWidth >= box.scrollWidth - 10);
+  var openKind = null;
+
+  function updateBar(kind){
+    var site = findSite(kind, state.selected[kind]);
+    var val = el[kind + 'Value'];
+    if(val){
+      val.textContent = site ? site.name : '고르세요';
+      val.classList.toggle('empty', !site);
+    }
+    var bar = el[kind + 'Bar'];
+    if(bar){
+      bar.setAttribute('aria-label', KINDS[kind].label + ' 선택: ' + (site ? site.name : '아직 안 골랐습니다') + ' · 눌러서 목록 펼치기');
+    }
   }
 
-  function renderChips(kind){
-    var box = el[kind + 'Chips'];
+  function renderPicker(kind){
+    var box = el[kind + 'List'];
     box.innerHTML = '';
     allOf(kind).forEach(function(site){
       var custom = isCustomId(kind, site.id);
-      var nameBtn = document.createElement('button');
-      nameBtn.type = 'button';
-      nameBtn.className = 'chip';
-      nameBtn.setAttribute('role','radio');
-      nameBtn.setAttribute('aria-checked', state.selected[kind] === site.id ? 'true' : 'false');
-      nameBtn.setAttribute('data-id', site.id);
-      nameBtn.title = site.url;
-      nameBtn.textContent = site.name;
-      nameBtn.addEventListener('click', function(){ selectSite(kind, site.id); });
+      var on = state.selected[kind] === site.id;
+
+      var item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'pick-item';
+      item.setAttribute('role','radio');
+      item.setAttribute('aria-checked', on ? 'true' : 'false');
+      item.setAttribute('data-id', site.id);
+      item.title = site.url;
+      var nm = document.createElement('span');
+      nm.className = 'pi-name';
+      nm.textContent = site.name;
+      var ck = document.createElement('span');
+      ck.className = 'pi-check';
+      ck.setAttribute('aria-hidden','true');
+      ck.textContent = '\u2713';
+      item.appendChild(nm);
+      item.appendChild(ck);
+      item.addEventListener('click', function(){
+        selectSite(kind, site.id);
+        closePanels();
+      });
 
       if(custom){
-        var group = document.createElement('span');
-        group.className = 'chipgroup' + (state.selected[kind] === site.id ? ' sel' : '');
-        group.setAttribute('data-gid', site.id);
+        var row = document.createElement('div');
+        row.className = 'pick-row' + (on ? ' sel' : '');
         var del = document.createElement('button');
         del.type = 'button';
-        del.className = 'chip-del';
+        del.className = 'pick-del';
         del.setAttribute('aria-label', site.name + ' 목록에서 지우기');
-        del.textContent = '✕';
+        del.textContent = '\u2715';
         del.addEventListener('click', function(ev){
           ev.stopPropagation();
           removeCustom(kind, site);
         });
-        group.appendChild(nameBtn);
-        group.appendChild(del);
-        box.appendChild(group);
+        row.appendChild(item);
+        row.appendChild(del);
+        box.appendChild(row);
       }else{
-        box.appendChild(nameBtn);
+        box.appendChild(item);
       }
     });
-    updateScrollHint(kind);
+    updateBar(kind);
   }
 
   function paintSelection(kind){
-    var box = el[kind + 'Chips'];
+    var box = el[kind + 'List'];
     Array.prototype.forEach.call(box.querySelectorAll('[data-id]'), function(node){
       var on = node.getAttribute('data-id') === state.selected[kind];
       node.setAttribute('aria-checked', on ? 'true' : 'false');
       var group = node.parentNode;
-      if(group && group.classList && group.classList.contains('chipgroup')){
+      if(group && group.classList && group.classList.contains('pick-row')){
         group.classList.toggle('sel', on);
       }
     });
+    updateBar(kind);
+  }
+
+  function openPanel(kind){
+    Object.keys(KINDS).forEach(function(k){
+      var on = (k === kind);
+      el[k + 'Panel'].hidden = !on;
+      el[k + 'Bar'].setAttribute('aria-expanded', on ? 'true' : 'false');
+      el[k + 'Picker'].classList.toggle('open', on);
+      if(!on) toggleForm(k, false);
+    });
+    openKind = kind || null;
+  }
+  function closePanels(){ openPanel(null); }
+
+  function togglePanel(kind){
+    if(openKind === kind){ closePanels(); return; }
+    openPanel(kind);
+    setTimeout(function(){
+      var r = el[kind + 'Bar'].getBoundingClientRect();
+      if(r.top < 8 || r.top > window.innerHeight - 90){
+        try{ el[kind + 'Picker'].scrollIntoView({ behavior:'smooth', block:'start' }); }
+        catch(e){ el[kind + 'Picker'].scrollIntoView(); }
+      }
+    }, 40);
   }
 
   function selectSite(kind, id, opts){
@@ -781,31 +876,27 @@
     updateExecSubs();
     saveDraft();
     if(opts.notify) toast(site.name + ' 자동 선택');
-    scrollChipIntoView(kind, id);
-  }
-
-  function scrollChipIntoView(kind, id){
-    var box = el[kind + 'Chips'];
-    var node = box.querySelector('[data-id="' + id + '"]');
-    if(!node) return;
-    var target = node.offsetLeft - (box.clientWidth - node.offsetWidth) / 2;
-    if(Math.abs(box.scrollLeft - target) > 8){
-      try{ box.scrollTo({ left: Math.max(0, target), behavior:'smooth' }); }
-      catch(e){ box.scrollLeft = Math.max(0, target); }
-      setTimeout(function(){ updateScrollHint(kind); }, 260);
-    }
   }
 
   function toggleForm(kind, show){
     var form = el[kind + 'Add'];
-    var btn = el[kind + 'AddOpen'];
+    if(!form) return;
     var next = (typeof show === 'boolean') ? show : form.hidden;
     form.hidden = !next;
-    if(btn) btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+    var btn = el[kind + 'AddOpen'];
+    if(btn){
+      btn.hidden = next;
+      btn.setAttribute('aria-expanded', next ? 'true' : 'false');
+    }
     if(next){
       el[kind + 'Name'].value = '';
       el[kind + 'Url'].value = '';
-      el[kind + 'Name'].focus();
+      setTimeout(function(){
+        try{
+          form.scrollIntoView({ behavior:'smooth', block:'center' });
+          el[kind + 'Name'].focus({ preventScroll:true });
+        }catch(e){ el[kind + 'Name'].focus(); }
+      }, 220);
     }
   }
 
@@ -823,9 +914,10 @@
     var site = { id:'c' + Date.now().toString(36), name:name, url:url };
     state.custom[kind].push(site);
     write(LS[kind], state.custom[kind]);
-    renderChips(kind);
+    renderPicker(kind);
     selectSite(kind, site.id);
     toggleForm(kind, false);
+    closePanels();
     toast('추가했습니다: ' + name);
   }
 
@@ -834,7 +926,7 @@
     state.custom[kind] = state.custom[kind].filter(function(s){ return s.id !== site.id; });
     write(LS[kind], state.custom[kind]);
     if(state.selected[kind] === site.id) state.selected[kind] = '';
-    renderChips(kind);
+    renderPicker(kind);
     updateExecSubs();
     saveDraft();
     toast('목록에서 지웠습니다.');
@@ -1624,7 +1716,11 @@
     };
     FIELDS.forEach(function(id){ el[id] = $(id); });
     ['market','japan','fwd'].forEach(function(kind){
-      el[kind + 'Chips'] = $(kind + 'Chips');
+      el[kind + 'Picker'] = $(kind + 'Picker');
+      el[kind + 'Bar'] = $(kind + 'Bar');
+      el[kind + 'Value'] = $(kind + 'Value');
+      el[kind + 'Panel'] = $(kind + 'Panel');
+      el[kind + 'List'] = $(kind + 'List');
       el[kind + 'AddOpen'] = $(kind + 'AddOpen');
       el[kind + 'Add'] = $(kind + 'Add');
       el[kind + 'Name'] = $(kind + 'Name');
@@ -1640,7 +1736,7 @@
     if(!Array.isArray(state.custom.fwd)) state.custom.fwd = [];
     if(!Array.isArray(state.orders)) state.orders = [];
 
-    ['market','japan','fwd'].forEach(function(kind){ renderChips(kind); });
+    ['market','japan','fwd'].forEach(function(kind){ renderPicker(kind); });
 
     // 저장해 둔 초안 복원
     var draft = read(LS.draft, null);
@@ -1661,15 +1757,18 @@
 
     // 사이트 선택 · 추가
     Object.keys(KINDS).forEach(function(kind){
-      el[kind + 'AddOpen'].addEventListener('click', function(){ toggleForm(kind); });
+      el[kind + 'Bar'].addEventListener('click', function(){ togglePanel(kind); });
+      el[kind + 'AddOpen'].addEventListener('click', function(){
+        if(openKind !== kind) openPanel(kind);
+        toggleForm(kind, true);
+      });
       el[kind + 'Add'].addEventListener('submit', function(e){
         e.preventDefault();
         addCustom(kind);
       });
-      el[kind + 'Chips'].addEventListener('scroll', function(){ updateScrollHint(kind); }, { passive:true });
     });
-    window.addEventListener('resize', function(){
-      Object.keys(KINDS).forEach(updateScrollHint);
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape' && openKind) closePanels();
     });
     Array.prototype.forEach.call(document.querySelectorAll('[data-close]'), function(btn){
       btn.addEventListener('click', function(){ toggleForm(btn.getAttribute('data-close').replace('Add',''), false); });
