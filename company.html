@@ -364,8 +364,8 @@
   .hcard .hh b{font-size:16px;font-weight:900}
   .hcard .hh i{font-style:normal;font-size:12.5px;color:var(--dim);font-weight:700}
   .hcard .when{margin:6px 0 0;font-size:13.5px;color:#cfdcf3;line-height:1.5}
-  .hcard .hb{display:flex;gap:8px;margin-top:9px}
-  .hcard .hb button{flex:1;min-height:46px;border-radius:12px;border:1px solid rgba(143,240,192,.5);
+  .hcard .hb{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+  .hcard .hb button{flex:1 1 110px;min-height:46px;border-radius:12px;border:1px solid rgba(143,240,192,.5);
     background:rgba(143,240,192,.12);font-size:14px;font-weight:900;cursor:pointer}
   .hcard .hb button.gem{border-color:rgba(126,224,255,.5);background:rgba(126,224,255,.1)}
   .gem-key{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
@@ -1854,7 +1854,8 @@
       h += '<div class="hcard"><div class="hh"><span class="e" aria-hidden="true">' + esc(x.emoji) + '</span><b>' + esc(x.title) + '</b><i>' + esc(x.sub) + '</i></div>';
       if (x.when) h += '<p class="when"><b>이럴 때</b> ' + esc(x.when) + '</p>';
       h += '<div class="hb"><button type="button" data-ho="' + esc(x.id) + '">📋 지시서 복사</button>';
-      h += '<button type="button" class="gem" data-gem="' + esc(x.id) + '">💬 제미나이 열기</button></div></div>';
+      h += '<button type="button" class="gem" data-claude="' + esc(x.id) + '">🧠 클로드 열기</button>';
+      h += '<button type="button" class="gem" data-gpt="' + esc(x.id) + '">🤖 ChatGPT 열기</button></div></div>';
     });
     box.innerHTML = h || '<div class="empty">지시서를 불러오지 못했습니다.</div>';
     fillRoles();
@@ -1871,12 +1872,20 @@
       if (!it) return;
       copyText(it.text, function(){ toast('지시서 복사됨 · 외부 AI에 붙여넣고 "오늘 업무 시작해" 하세요'); });
     }
-    if (t && t.getAttribute && t.getAttribute('data-gem')){
-      var g = hoById(t.getAttribute('data-gem'));
+    if (t && t.getAttribute && t.getAttribute('data-claude')){
+      var g = hoById(t.getAttribute('data-claude'));
       if (!g) return;
       copyText(g.text, function(){
-        toast('지시서 복사됨 · 제미나이를 엽니다 — 붙여넣고 시작하세요');
-        window.open('https://gemini.google.com/app', '_blank', 'noopener');
+        toast('지시서 복사됨 · 클로드를 엽니다 — 붙여넣고 시작하세요');
+        window.open('https://claude.ai/new', '_blank', 'noopener');
+      });
+    }
+    if (t && t.getAttribute && t.getAttribute('data-gpt')){
+      var g2 = hoById(t.getAttribute('data-gpt'));
+      if (!g2) return;
+      copyText(g2.text, function(){
+        toast('지시서 복사됨 · ChatGPT를 엽니다 — 붙여넣고 시작하세요');
+        window.open('https://chatgpt.com/', '_blank', 'noopener');
       });
     }
   });
