@@ -229,6 +229,7 @@
   .vbadge.bad{ background:#ffdbe3; color:#be123c; }
   .vbadge.warn{ background:#fdecc0; color:var(--amber); }
   .pccc-note{ margin:6px 1px 0; font-size:12.5px; font-weight:800; color:#be123c; line-height:1.4; min-height:0; }
+  .pccc-note.info{ color:var(--muted); font-weight:700; }
   .pccc-note:empty{ display:none; }
 
   .field{ margin-top:12px; }
@@ -381,7 +382,7 @@
     <h1>🚨 긴급 수동 발주 도우미</h1>
     <ol class="howto">
       <li><b>①</b><span>일본 상품 주소(URL) + 마켓 주문 내용 통째로 붙여넣기 → 일본 사이트·통관번호 자동 인식</span></li>
-      <li><b>②</b><span>순이익 <em>흑자</em> · 통관번호 <em>정상</em> 확인</span></li>
+      <li><b>②</b><span>순이익 <em>흑자</em> · 통관번호 <em>자리수(P+12자리)</em> 확인</span></li>
       <li><b>③</b><span>아래 버튼 3개 순서대로 눌러 바로 처리</span></li>
     </ol>
     <p class="privacy">입력한 주문 정보는 <b>이 기기의 브라우저에만</b> 저장되고, 어디로도 보내지 않습니다.</p>
@@ -1109,6 +1110,7 @@
     if(v.length > 13) v = v.slice(0, 13);
     if(rewrite && v !== raw) input.value = v;
     input.classList.remove('good','bad');
+    el.pcccNote.classList.remove('info');
     el.pcccNote.textContent = '';
 
     if(!v){
@@ -1116,11 +1118,13 @@
       return;
     }
     if(/^P\d{12}$/.test(v)){
-      setBadge(el.pcccBadge, 'ok', '✓ 통관번호 정상');
+      setBadge(el.pcccBadge, 'ok', '✓ P+12자리 형식 맞음');
       input.classList.add('good');
+      el.pcccNote.classList.add('info');
+      el.pcccNote.textContent = '자리수 형식만 확인됩니다. 수취인 실명·전화번호 일치는 배대지나 관세청에서 확인하세요.';
       return;
     }
-    setBadge(el.pcccBadge, 'bad', '⚠ 통관번호 오류');
+    setBadge(el.pcccBadge, 'bad', '⚠ P+12자리 형식 오류');
     input.classList.add('bad');
     if(v.charAt(0) !== 'P'){
       el.pcccNote.textContent = 'P로 시작해야 합니다. (지금 ' + v.length + '자리)';
