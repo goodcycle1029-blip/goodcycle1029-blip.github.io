@@ -4352,17 +4352,17 @@
     ]
   },
   "youtube": {
-    "updated_at": "2026-12-05 10:25",
+    "updated_at": "2026-12-08 10:35",
     "name": "PALETTE",
     "handle": "@palette_kr",
     "url": "https://www.youtube.com/@palette_kr",
     "subscribers": 6,
-    "videos_public": 15,
+    "videos_public": 16,
     "shorts_public": 12,
-    "total_views": 2251,
+    "total_views": 2261,
     "average_views": 188,
-    "headline": "구독자 6명 · 공개 영상 15편(쇼츠 12 + 풀버전 3) · 쇼츠 합산 조회 2,251회 · 풀버전 11/29·12/02·12/05 공개",
-    "note": "유튜브 채널 페이지에서 직접 읽은 값입니다(2026-12-05 10:25 기준). 조회수는 유튜브 집계가 조금 늦게 반영돼 새로 볼 때마다 몇 회씩 달라질 수 있습니다. 《심장이 먼저 뛰어》(11/29)·《발끝으로 걷는 밤》(12/02)·《아무 일도 없는 오후 (Cafe Ver.)》(12/05 10:23) 풀버전은 쇼츠 합산에 넣지 않고 목록 맨 아래에 따로 표시했습니다. 비공개로 올려 둔 12곡 합본 영상은 공개 수치에 들어가지 않습니다.",
+    "headline": "구독자 6명 · 공개 영상 16편(쇼츠 12 + 풀버전 4) · 쇼츠 합산 조회 2,261회 · 풀버전 11/29·12/02·12/05·12/08 공개",
+    "note": "유튜브 채널 페이지에서 직접 읽은 값입니다(2026-12-08 10:30 기준). 조회수는 유튜브 집계가 조금 늦게 반영돼 새로 볼 때마다 몇 회씩 달라질 수 있습니다. 《심장이 먼저 뛰어》(11/29)·《발끝으로 걷는 밤》(12/02)·《아무 일도 없는 오후 (Cafe Ver.)》(12/05)·《창문만 열어둘게》(12/08 10:30) 풀버전은 쇼츠 합산에 넣지 않고 목록 맨 아래에 따로 표시했습니다. 비공개로 올려 둔 12곡 합본 영상은 공개 수치에 들어가지 않습니다.",
     "items": [
       {
         "rank": 1,
@@ -4374,14 +4374,14 @@
       {
         "rank": 2,
         "title": "🌈 모든 일이 다 잘 될 거야 ✨",
-        "views": 285,
+        "views": 287,
         "url": "https://www.youtube.com/shorts/1VZojiovBhE",
         "id": "1VZojiovBhE"
       },
       {
         "rank": 3,
         "title": "🍂 11월의 바람 🍃",
-        "views": 272,
+        "views": 274,
         "url": "https://www.youtube.com/shorts/ntZm5PMQa54",
         "id": "ntZm5PMQa54"
       },
@@ -4402,7 +4402,7 @@
       {
         "rank": 6,
         "title": "🪟 창문만 열어둘게 (Breeze Ver.) 🌤️",
-        "views": 222,
+        "views": 226,
         "url": "https://www.youtube.com/shorts/Wp1eKM3wP6s",
         "id": "Wp1eKM3wP6s"
       },
@@ -4416,14 +4416,14 @@
       {
         "rank": 8,
         "title": "🚗 네온빛 드라이브 🌆",
-        "views": 178,
+        "views": 179,
         "url": "https://www.youtube.com/shorts/u3b-hBdo0jM",
         "id": "u3b-hBdo0jM"
       },
       {
         "rank": 9,
         "title": "🪟 창문만 열어둘게 ☁️",
-        "views": 151,
+        "views": 152,
         "url": "https://www.youtube.com/shorts/RiOK3uv6x4c",
         "id": "RiOK3uv6x4c"
       },
@@ -4450,24 +4450,31 @@
       },
       {
         "rank": 13,
-        "title": "🎸 심장이 먼저 뛰어 🔥 | PALETTE (풀버전)",
-        "views": 36,
-        "url": "https://www.youtube.com/watch?v=CLazMOLBUHs",
-        "id": "CLazMOLBUHs"
+        "title": "🪟 창문만 열어둘게 ☁️ | PALETTE (풀버전)",
+        "views": 0,
+        "url": "https://youtu.be/UrdyZ6DeyW0",
+        "id": "UrdyZ6DeyW0"
       },
       {
         "rank": 14,
+        "title": "🎧 아무 일도 없는 오후 (Cafe Ver.) ☕ | PALETTE (풀버전)",
+        "views": 4,
+        "url": "https://www.youtube.com/watch?v=bnczTrTYjNs",
+        "id": "bnczTrTYjNs"
+      },
+      {
+        "rank": 15,
         "title": "🌙 발끝으로 걷는 밤 ✨ | PALETTE (풀버전)",
-        "views": 2,
+        "views": 3,
         "url": "https://www.youtube.com/watch?v=ilvHd47gYw4",
         "id": "ilvHd47gYw4"
       },
       {
-        "rank": 15,
-        "title": "🎧 아무 일도 없는 오후 (Cafe Ver.) ☕ | PALETTE (풀버전)",
-        "views": 0,
-        "url": "https://www.youtube.com/watch?v=bnczTrTYjNs",
-        "id": "bnczTrTYjNs"
+        "rank": 16,
+        "title": "🎸 심장이 먼저 뛰어 🔥 | PALETTE (풀버전)",
+        "views": 36,
+        "url": "https://www.youtube.com/watch?v=CLazMOLBUHs",
+        "id": "CLazMOLBUHs"
       }
     ]
   },
