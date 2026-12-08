@@ -940,7 +940,7 @@
     }
     var h = hostInfo(raw);
     if(!h){
-      el.jpSiteState.textContent = '주소 형식을 확인해 주세요. (http로 시작하는 주소)';
+      el.jpSiteState.textContent = raw.length >= 10 ? '주소 형식을 확인해 주세요. (http로 시작하는 주소)' : '';
       el.jpSiteState.className = 'sitelink';
       return;
     }
