@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#fcf9f4">
+<meta name="theme-color" content="#dff4ce">
 <title>재팬마트박스 | 일본 현지 구매대행 공식몰</title>
 <meta name="description" content="재팬마트박스는 일본 현지에서 직접 구매해 검수한 뒤 보내드리는 구매대행 브랜드입니다. 대표 상품 여섯 가지를 한 화면에서 보고, 스마트스토어·G마켓·옥션에서 바로 구매하세요. 찾으시는 상품이 없으면 1:1 견적 요청서로 정품 확인과 국내 최저가 비교 견적을 받아 보세요.">
 <meta property="og:title" content="재팬마트박스 | 일본 현지 구매대행">
@@ -24,18 +24,20 @@
    흰 바탕(#fcf9f4) · 먹빛(#101e3c) · 주홍 1점(#b02f1a) · 1px 선 · 그림자 없음
    ========================================================================== */
 :root{
-  --bg:#fcf9f4; --bg2:#f6f3ee; --card:#ffffff;
+  --bg:#f6fbf2; --bg2:#eef8e6; --card:rgba(255,255,255,.92);
   --ink:#101e3c; --ink-black:#00051a; --body:#1c1c19; --muted:#45464e; --label:#75777e;
   --acc:#b02f1a; --acc-soft:#ffdad3;
-  --line:#e6e1d8; --line-strong:#d3cdc0;
+  --line:#d5e6c8; --line-strong:#bedab0;
   --sans:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",Roboto,system-ui,sans-serif;
   --num:"Space Grotesk",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --wrap:1160px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
+html{background:#f6fbf2;-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
 body{
-  margin:0;background:var(--bg);color:var(--body);
+  margin:0;color:var(--body);
+  background:linear-gradient(165deg,#c6eea0 0%,#e1f6ce 28%,#f4fbf0 62%,#ffffff 100%) fixed;
+  min-height:100vh;
   font-family:var(--sans);font-size:15px;line-height:1.6;
   -webkit-font-smoothing:antialiased;letter-spacing:-.005em;
   padding-bottom:env(safe-area-inset-bottom)
@@ -50,7 +52,7 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
 
 /* ── 상단 ─────────────────────────────────────────────── */
-.head{position:sticky;top:0;z-index:30;background:rgba(252,249,244,.94);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.head{position:sticky;top:0;z-index:30;background:rgba(244,251,238,.92);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
 .head .wrap{display:flex;align-items:center;gap:16px;min-height:54px}
 .logo{display:flex;align-items:center;gap:9px;min-width:0}
 .logo .mk{
@@ -137,7 +139,7 @@ button{font:inherit;color:inherit}
 .sec-head p{margin:8px 0 0;max-width:36em;font-size:13.5px;line-height:1.65;color:var(--muted);word-break:keep-all}
 
 /* ── 대표 상품 ────────────────────────────────────────── */
-#selected{background:linear-gradient(180deg,#fffdf8 0%,var(--bg) 72%)}
+#selected{background:transparent}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
 .card{display:flex;flex-direction:column;min-width:0}
 .card .ph{
