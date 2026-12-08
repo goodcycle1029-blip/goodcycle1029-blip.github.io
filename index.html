@@ -368,6 +368,19 @@ a.mk:hover .ar{color:var(--ink)}
 .now-card.off .now-tx .go{color:var(--label);font-weight:600}
 .now-note{margin:12px 0 0;font-size:12px;line-height:1.6;color:var(--label)}
 .now-note b{color:var(--muted)}
+.now-help{margin-top:14px;display:grid;grid-template-columns:1fr;gap:10px}
+.now-box{background:var(--card);border:1px solid var(--line-strong);border-radius:14px;padding:14px 15px}
+.now-box.bundle{border-left:4px solid var(--acc)}
+.now-box h3{margin:0 0 5px;font-size:14.5px;line-height:1.4;color:var(--ink-black);font-weight:700;letter-spacing:-.01em}
+.now-box p{margin:0;font-size:13px;line-height:1.65;color:var(--muted)}
+.now-box p b{color:var(--ink);font-weight:700}
+.now-box .acts{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.now-box .acts a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--ink);font-size:12.5px;font-weight:700;color:var(--ink);background:var(--card)}
+.now-box .acts a.primary{background:var(--ink);color:#fff}
+.now-box .acts a:active{transform:scale(.99)}
+@media (min-width:720px){
+  .now-help{grid-template-columns:1fr 1fr}
+}
 @media (min-width:720px){
   .now .wrap{padding-top:30px;padding-bottom:28px}
   .now-grid{grid-template-columns:1fr 1fr;gap:12px}
@@ -460,6 +473,22 @@ a.mk:hover .ar{color:var(--ink)}
         </a>
       </div>
       <p class="now-note">영상에서 본 상품이 여기에 없으면 채널 댓글로 <b>상품명</b>을 남겨 주세요. 찾아서 바로 사는 링크를 달아 드립니다. · 문의 <b>070-8064-7086</b></p>
+
+      <div class="now-help">
+        <div class="now-box bundle">
+          <h3>📦 2~5개 묶음배송 — 한 번에 주문하시면 배송비 부담이 줄어듭니다</h3>
+          <p>같이 사고 싶은 상품이 있으시면 <b>한 상자로 묶어</b> 보내드립니다. 상품을 따로따로 주문하실 때보다 국제배송비 부담이 줄어듭니다. 묶어 보낼 상품이 있으면 주문 전에 아래 <b>1:1 견적 요청서</b>나 이메일로 알려 주세요.</p>
+        </div>
+        <div class="now-box">
+          <h3>🙋 원하시는 일본 상품이 없으신가요?</h3>
+          <p>상품명이나 모델명을 알려 주시면 <b>판매 가능한 정품인지 확인</b>해 찾아서 구매까지 도와드립니다. 아래 버튼 한 번이면 요청 창구가 바로 열립니다.</p>
+          <div class="acts">
+            <a class="primary" href="https://docs.google.com/forms/d/e/1FAIpQLSdVB2WKEBim6QFU9KNi3qOaUlTOYKcQz85rklBaLGHSm5coew/viewform" target="_blank" rel="noopener noreferrer">1:1 견적 요청서 쓰기<span aria-hidden="true">→</span></a>
+            <a href="mailto:goodcycle1029@gmail.com?subject=%5B%EC%9E%AC%ED%8C%AC%EB%A7%88%ED%8A%B8%EB%B0%95%EC%8A%A4%5D%20%EC%B0%BE%EB%8A%94%20%EC%83%81%ED%92%88%20%EC%9A%94%EC%B2%AD">이메일로 보내기</a>
+            <a href="https://pf.kakao.com/_qxlxmWX" target="_blank" rel="noopener noreferrer">카카오톡 채널</a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
