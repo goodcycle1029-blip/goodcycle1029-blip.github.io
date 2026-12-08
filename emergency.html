@@ -6,6 +6,13 @@
 <title>긴급 수동 발주 도우미</title>
 <meta name="description" content="자동 주문·등록이 막혔을 때 마켓 발주확인, 일본 재고 결제, 배대지 접수를 한 화면에서 처리하는 비상용 도우미입니다.">
 <meta name="theme-color" content="#00b894">
+<link rel="manifest" href="./emergency-manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/emergency-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icons/emergency-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="수동발주">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2300b894'/%3E%3Cpath d='M18 34l9 9 19-20' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -373,9 +380,124 @@
     .pick-value.empty{ font-size:16px; }
     .pick-item{ font-size:15px; padding:7px 10px; }
   }
+
+  /* ===== 정품 사용 키 잠금 화면 ===== */
+  body.is-locked{ overflow:hidden; }
+  .lock{
+    position:fixed; inset:0; z-index:80; display:flex; overflow-y:auto; -webkit-overflow-scrolling:touch;
+    padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(22px + env(safe-area-inset-bottom,0px));
+    background:linear-gradient(180deg,#ffffff 0%,#eefaf5 100%);
+  }
+  .lock[hidden]{ display:none; }
+  .lock-inner{ margin:auto; width:100%; max-width:440px; }
+  .lock-logo{ display:block; width:86px; height:86px; margin:0 auto 15px; border-radius:23px; box-shadow:0 8px 22px rgba(0,128,95,.22); }
+  .lock-title{ margin:0 0 8px; font-size:23px; line-height:1.25; font-weight:900; letter-spacing:-.02em; text-align:center; }
+  .lock-sub{ margin:0 0 17px; font-size:14.5px; font-weight:700; line-height:1.5; color:#4b5563; text-align:center; }
+  .lock-card{ background:#fff; border:1.5px solid var(--line); border-radius:18px; padding:15px 14px; box-shadow:0 2px 10px rgba(17,24,39,.05); }
+  .lock-label{ display:block; font-size:15px; font-weight:900; margin-bottom:7px; }
+  .lock-input{
+    width:100%; height:58px; padding:0 10px;
+    border:2px solid #cbd5e1; border-radius:14px; background:#fff; color:var(--text);
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:17px; font-weight:800; letter-spacing:.01em; text-align:center; outline:none;
+  }
+  .lock-input::placeholder{ color:#b3bac4; font-size:15px; letter-spacing:0; }
+  .lock-input:focus{ border-color:var(--accent); box-shadow:0 0 0 3px rgba(0,184,148,.15); }
+  .lock-msg{ margin:9px 0 0; min-height:20px; font-size:13.5px; font-weight:800; line-height:1.45; text-align:center; color:var(--muted); }
+  .lock-msg.ok{ color:#047857; }
+  .lock-msg.err{ color:#be123c; }
+  .lock-btn{
+    display:block; width:100%; min-height:58px; margin-top:11px; border:none; border-radius:15px;
+    background:linear-gradient(180deg,#00c49d,#00946f); color:#fff; font-family:inherit;
+    font-size:19px; font-weight:900; letter-spacing:-.01em;
+    box-shadow:0 6px 16px rgba(0,148,111,.28);
+  }
+  .lock-btn:active{ transform:translateY(1px); }
+  .lock-now{ margin:0 0 13px; padding:12px 13px; border-radius:14px; background:var(--soft); border:1.5px solid #b8ead9; }
+  .lock-now span{ display:block; font-size:12.5px; font-weight:800; color:#0b7a5f; margin-bottom:3px; }
+  .lock-now b{ display:block; font-size:15.5px; font-weight:900; line-height:1.35; color:#065f46; overflow-wrap:anywhere; }
+  .lock-now[hidden]{ display:none; }
+  .lock-remove{
+    margin-top:9px; border:1.5px solid #f3c3ce; border-radius:10px; background:#fff; color:#be123c;
+    font-family:inherit; font-size:13px; font-weight:900; padding:8px 12px;
+  }
+  .lock-trial{ margin-top:15px; padding-top:14px; border-top:1.5px dashed #d7dee6; text-align:center; }
+  .lock-trial-btn{
+    display:block; width:100%; min-height:50px; border:1.5px solid #cbd5e1; border-radius:14px;
+    background:#fff; color:#374151; font-family:inherit; font-size:16px; font-weight:900;
+  }
+  .lock-trial-btn[hidden]{ display:none; }
+  .lock-trial p{ margin:8px 0 0; font-size:12.5px; font-weight:700; line-height:1.5; color:var(--muted); }
+  .lock-close{
+    display:block; width:100%; min-height:48px; margin-top:12px; border:none; border-radius:13px;
+    background:transparent; color:#4b5563; font-family:inherit; font-size:15.5px; font-weight:900;
+  }
+  .lock-close[hidden]{ display:none; }
+  .lock-foot{ margin:13px 0 0; font-size:12px; font-weight:700; line-height:1.55; color:#8b939d; text-align:center; }
+
+  /* ===== 정품 사용 기간 표시줄 ===== */
+  .licbar{
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    margin:0 0 10px; padding:9px 11px; border-radius:12px;
+    background:#f2fbf7; border:1.5px solid #d5f0e6;
+  }
+  .licbar .lic-dot{ flex:0 0 auto; width:9px; height:9px; border-radius:50%; background:var(--accent); }
+  .licbar[hidden]{ display:none; }
+  .licbar.trial{ background:#fffaf0; border-color:#f4e2b8; }
+  .licbar.trial .lic-dot{ background:#e0a627; }
+  .licbar b{ flex:1 1 auto; min-width:0; font-size:13.5px; font-weight:900; line-height:1.4; color:#065f46; overflow-wrap:anywhere; }
+  .licbar.trial b{ color:#8a5a0b; }
+  .lic-manage{
+    flex:0 0 auto; border:1.5px solid #b9e6d6; border-radius:9px; background:#fff;
+    font-family:inherit; font-size:12.5px; font-weight:900; color:#047857; padding:7px 10px;
+  }
+
+  /* ===== 앱으로 설치 ===== */
+  .installbar{ margin:11px 0 0; }
+  .install-btn{
+    display:flex; align-items:center; justify-content:center; gap:8px; width:100%; min-height:52px;
+    border:1.5px solid #b9e6d6; border-radius:14px; background:#fff;
+    color:#047857; font-family:inherit; font-size:16px; font-weight:900;
+  }
+  .install-btn[hidden]{ display:none; }
+  .install-help{ margin:8px 0 0; font-size:12.5px; font-weight:700; line-height:1.5; color:var(--muted); text-align:center; }
+  .install-help[hidden]{ display:none; }
+  .foot-link{ font-size:12px; }
 </style>
 </head>
-<body>
+<body class="is-locked">
+
+<!-- 정품 사용 키 잠금 화면 · 검증을 통과하기 전에는 열리지 않음 -->
+<div class="lock" id="lockScreen" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+  <div class="lock-inner">
+    <img class="lock-logo" src="./icons/emergency-192.png" alt="" onerror="this.style.display='none'">
+    <h2 class="lock-title" id="lockTitle">🚨 긴급 수동 발주 도우미</h2>
+    <p class="lock-sub" id="lockSub">정품 사용 키를 넣으면 열립니다.</p>
+
+    <div class="lock-now" id="lockNow" hidden>
+      <span>지금 사용 중</span>
+      <b id="lockNowText">—</b>
+      <button type="button" class="lock-remove" id="lockRemove">이 기기에서 키 빼기</button>
+    </div>
+
+    <div class="lock-card">
+      <label class="lock-label" for="keyInput" id="lockLabel">사용 키</label>
+      <input class="lock-input" id="keyInput" type="text" placeholder="GC-3M-20270308-9F2A1C4E"
+             autocomplete="off" autocapitalize="characters" spellcheck="false"
+             enterkeyhint="go" aria-describedby="lockMsg">
+      <p class="lock-msg" id="lockMsg" aria-live="polite"></p>
+      <button type="button" class="lock-btn" id="keySubmit">키 확인하고 열기</button>
+    </div>
+
+    <div class="lock-trial" id="lockTrial">
+      <button type="button" class="lock-trial-btn" id="trialBtn">1일 체험으로 먼저 열기</button>
+      <p id="trialNote">체험은 이 기기에서 한 번만 쓸 수 있습니다. 키를 넣으면 그 기간 동안 계속 열립니다.</p>
+    </div>
+
+    <button type="button" class="lock-close" id="lockClose" hidden>닫기</button>
+    <p class="lock-foot">키는 이 기기 브라우저에만 저장되고 어디로도 보내지 않습니다.</p>
+  </div>
+</div>
 
 <header class="hero">
   <div class="wrap">
@@ -386,6 +508,17 @@
       <li><b>③</b><span>아래 버튼 3개 순서대로 눌러 바로 처리</span></li>
     </ol>
     <p class="privacy">입력한 주문 정보는 <b>이 기기의 브라우저에만</b> 저장되고, 어디로도 보내지 않습니다.</p>
+
+    <div class="licbar" id="licBar" hidden>
+      <span class="lic-dot" aria-hidden="true"></span>
+      <b id="licText">—</b>
+      <button type="button" class="lic-manage" id="licManage">키 관리</button>
+    </div>
+
+    <div class="installbar">
+      <button type="button" class="install-btn" id="installBtn" hidden>📲 앱으로 설치하기</button>
+      <p class="install-help" id="installHelp" hidden></p>
+    </div>
   </div>
 </header>
 
@@ -602,9 +735,436 @@
 
 </main>
 
-<footer>입력한 값은 이 브라우저에만 저장됩니다. 이 파일을 내려받아 두면 인터넷이 끊겨도 그대로 열립니다.</footer>
+<footer>입력한 값은 이 브라우저에만 저장됩니다. 이 파일을 내려받아 두면 인터넷이 끊겨도 그대로 열립니다.<br><button type="button" class="link-btn foot-link" id="footInstall">홈 화면에 앱으로 설치하기</button></footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ===================================================================
+   정품 사용 키(기간제) 잠금 · 앱으로 설치하기
+   -------------------------------------------------------------------
+   · 키 검증은 이 파일 안에서만 함(서버 통신 없음). 인터넷이 끊겨도 그대로 열림.
+   · 유효한 키는 이 기기 브라우저(localStorage)에만 저장하고 어디로도 보내지 않음.
+   · 잠금 화면이 기본값 · 확인에 실패하거나 확인하지 못하면 열리지 않음(막는 쪽으로 실패).
+   =================================================================== */
+(function(){
+  'use strict';
+
+  var SALT_B64 = 'R0MtRU1HLTIwMjYtTFVDS1ktS0VZLVYx';
+  var LS_LIC = 'amh_license_v1';
+  var LS_TRIAL = 'amh_trial_v1';
+  var UNL_EXPIRY = '99991231';
+  var TRIAL_MS = 24 * 60 * 60 * 1000;
+  var DAY_MS = 24 * 60 * 60 * 1000;
+
+  var PERIOD_LABEL = {
+    '1D': '1일 이용권', '1W': '1주 이용권', '1M': '1개월 이용권',
+    '3M': '3개월 이용권', '6M': '6개월 이용권', '1Y': '1년 이용권', 'UNL': '무제한 이용권'
+  };
+  var KEY_RE = /^GC-(1D|1W|1M|3M|6M|1Y|UNL)-(\d{8})-([0-9A-F]{8})$/;
+
+  /* ---------- 서명 확인용 해시(순수 오프라인 · SHA-256) ---------- */
+
+  function rotr(x, n){ return ((x >>> n) | (x << (32 - n))) >>> 0; }
+
+  function sha256hex(str){
+    var K = [
+      0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+      0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+      0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+      0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+      0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+      0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+      0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+      0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2
+    ];
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var bytes = [], i, c;
+    for(i = 0; i < str.length; i++){
+      c = str.charCodeAt(i);
+      if(c < 0x80){ bytes.push(c); }
+      else if(c < 0x800){ bytes.push(0xc0 | (c >> 6), 0x80 | (c & 63)); }
+      else { bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63)); }
+    }
+    var bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while(bytes.length % 64 !== 56){ bytes.push(0); }
+    var hi = Math.floor(bitLen / 4294967296), lo = bitLen >>> 0;
+    bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255,
+               (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+
+    var w = new Array(64), off, a, b, cc, d, e, f, g, h, t1, t2, s0, s1;
+    for(off = 0; off < bytes.length; off += 64){
+      for(i = 0; i < 16; i++){
+        w[i] = ((bytes[off + i * 4] << 24) | (bytes[off + i * 4 + 1] << 16) |
+                (bytes[off + i * 4 + 2] << 8) | bytes[off + i * 4 + 3]) >>> 0;
+      }
+      for(i = 16; i < 64; i++){
+        s0 = (rotr(w[i-15], 7) ^ rotr(w[i-15], 18) ^ (w[i-15] >>> 3)) >>> 0;
+        s1 = (rotr(w[i-2], 17) ^ rotr(w[i-2], 19) ^ (w[i-2] >>> 10)) >>> 0;
+        w[i] = (w[i-16] + s0 + w[i-7] + s1) >>> 0;
+      }
+      a = H[0]; b = H[1]; cc = H[2]; d = H[3]; e = H[4]; f = H[5]; g = H[6]; h = H[7];
+      for(i = 0; i < 64; i++){
+        s1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+        t1 = (h + s1 + ((e & f) ^ (~e & g)) + K[i] + w[i]) >>> 0;
+        s0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+        t2 = (s0 + ((a & b) ^ (a & cc) ^ (b & cc))) >>> 0;
+        h = g; g = f; f = e; e = (d + t1) >>> 0;
+        d = cc; cc = b; b = a; a = (t1 + t2) >>> 0;
+      }
+      H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + cc) >>> 0; H[3] = (H[3] + d) >>> 0;
+      H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+    }
+    return H.map(function(x){ return ('00000000' + x.toString(16)).slice(-8); }).join('');
+  }
+
+  function b64decode(s){
+    try{
+      if(typeof atob === 'function') return atob(s);
+    }catch(e){}
+    return '';
+  }
+  var SALT = b64decode(SALT_B64) || SALT_B64;
+
+  function signOf(period, expiry){
+    return sha256hex(SALT + '|' + period + '|' + expiry).slice(0, 8).toUpperCase();
+  }
+
+  /* ---------- 날짜 ---------- */
+
+  function two(n){ return (n < 10 ? '0' : '') + n; }
+  function isoOf(y, m, d){ return y + '-' + two(m) + '-' + two(d); }
+  function parseYmd(s){
+    var y = Number(s.slice(0, 4)), m = Number(s.slice(4, 6)), d = Number(s.slice(6, 8));
+    var t = new Date(y, m - 1, d, 0, 0, 0, 0);
+    if(t.getFullYear() !== y || t.getMonth() !== m - 1 || t.getDate() !== d) return null;
+    return t;
+  }
+  function isoFromYmd(s){ return s.slice(0, 4) + '-' + s.slice(4, 6) + '-' + s.slice(6, 8); }
+  function todayStart(){
+    var t = new Date();
+    t.setHours(0, 0, 0, 0);
+    return t;
+  }
+  function dayLabel(days){
+    if(days <= 0) return 'D-DAY';
+    return 'D-' + days;
+  }
+
+  /* ---------- 키 검사 ---------- */
+
+  function checkKey(raw){
+    var k = String(raw == null ? '' : raw).toUpperCase().replace(/[\s\u00a0\u200b]/g, '');
+    if(!k) return { ok:false, message:'사용 키를 넣어 주세요.' };
+    var m = KEY_RE.exec(k);
+    if(!m) return { ok:false, message:'키 형식이 맞지 않습니다. GC-기간-만료일-서명 8자리 형태인지 확인해 주세요.' };
+    var period = m[1], expiry = m[2], sig = m[3];
+    var expDate = null;
+    if(period === 'UNL'){
+      if(expiry !== UNL_EXPIRY) return { ok:false, message:'무제한 키의 만료일이 맞지 않습니다.' };
+    }else{
+      expDate = parseYmd(expiry);
+      if(!expDate) return { ok:false, message:'만료일이 달력에 없는 날짜입니다.' };
+    }
+    if(signOf(period, expiry) !== sig){
+      return { ok:false, message:'서명이 맞지 않는 키입니다. 오타이거나 위조된 키입니다.' };
+    }
+    if(period === 'UNL'){
+      return { ok:true, key:k, period:period, expiry:null, days:null,
+               label:PERIOD_LABEL[period], message:'무제한 이용권 · 기간 제한 없음' };
+    }
+    var today = todayStart();
+    if(expDate.getTime() < today.getTime()){
+      return { ok:false, message:'기간이 만료된 키입니다. (' + isoFromYmd(expiry) + ' 만료)' };
+    }
+    var days = Math.round((expDate.getTime() - today.getTime()) / DAY_MS);
+    return { ok:true, key:k, period:period, expiry:isoFromYmd(expiry), days:days,
+             label:PERIOD_LABEL[period],
+             message:PERIOD_LABEL[period] + ' · ' + isoFromYmd(expiry) + ' 만료 · ' + dayLabel(days) };
+  }
+
+  /* ---------- 저장 ---------- */
+
+  function readJSON(key){
+    try{
+      var raw = localStorage.getItem(key);
+      if(!raw) return null;
+      return JSON.parse(raw);
+    }catch(e){ return null; }
+  }
+  function writeJSON(key, value){
+    try{ localStorage.setItem(key, JSON.stringify(value)); return true; }
+    catch(e){ return false; }
+  }
+  function removeKey(key){
+    try{ localStorage.removeItem(key); return true; }
+    catch(e){ return false; }
+  }
+
+  function trialInfo(){
+    var t = readJSON(LS_TRIAL);
+    if(!t || !t.end) return null;
+    var end = new Date(t.end);
+    if(isNaN(end.getTime())) return null;
+    return { end:end, active: end.getTime() > Date.now() };
+  }
+
+  function trialText(end){
+    var left = end.getTime() - Date.now();
+    if(left <= 0) return '1일 체험 · 기간이 끝났습니다';
+    var hours = Math.ceil(left / 3600000);
+    if(hours >= 1) return '1일 체험 · 남은 ' + hours + '시간';
+    var mins = Math.max(1, Math.ceil(left / 60000));
+    return '1일 체험 · 남은 ' + mins + '분';
+  }
+
+  /* 현재 상태: {type:'key', status} | {type:'trial', end} | null */
+  function currentState(){
+    var lic = readJSON(LS_LIC);
+    if(lic && lic.key){
+      var c = checkKey(lic.key);
+      if(c.ok) return { type:'key', status:c };
+    }
+    var t = trialInfo();
+    if(t && t.active) return { type:'trial', end:t.end };
+    return null;
+  }
+
+  function stateText(st){
+    if(!st) return '';
+    if(st.type === 'key') return st.status.message;
+    return trialText(st.end);
+  }
+
+  /* ---------- 화면 ---------- */
+
+  function $(id){ return document.getElementById(id); }
+
+  var ui = {
+    lock:$('lockScreen'), lockSub:$('lockSub'), lockNow:$('lockNow'), lockNowText:$('lockNowText'),
+    lockLabel:$('lockLabel'), lockRemove:$('lockRemove'), lockTrial:$('lockTrial'), trialBtn:$('trialBtn'),
+    trialNote:$('trialNote'), lockClose:$('lockClose'), keyInput:$('keyInput'), lockMsg:$('lockMsg'),
+    keySubmit:$('keySubmit'), licBar:$('licBar'), licText:$('licText'), licManage:$('licManage'),
+    installBtn:$('installBtn'), installHelp:$('installHelp'), footInstall:$('footInstall')
+  };
+
+  var lockMode = 'unlock';
+
+  function msg(text, kind){
+    ui.lockMsg.textContent = text || '';
+    ui.lockMsg.className = 'lock-msg' + (kind ? ' ' + kind : '');
+  }
+
+  function updateTrialButton(st){
+    var t = trialInfo();
+    ui.lockTrial.hidden = !!st;
+    if(st) return;
+    if(t && !t.active){
+      ui.trialBtn.hidden = true;
+      ui.trialNote.textContent = '이 기기의 1일 체험이 끝났습니다. 사용 키를 넣어 주세요.';
+      ui.trialNote.hidden = false;
+      return;
+    }
+    ui.trialBtn.hidden = false;
+    if(t && t.active){
+      ui.trialBtn.textContent = '체험 이어서 열기';
+      ui.trialNote.textContent = trialText(t.end) + ' · 키를 넣으면 기간 동안 계속 열립니다.';
+    }else{
+      ui.trialBtn.textContent = '1일 체험으로 먼저 열기';
+      ui.trialNote.textContent = '체험은 이 기기에서 한 번만 쓸 수 있습니다. 키를 넣으면 그 기간 동안 계속 열립니다.';
+    }
+    ui.trialNote.hidden = false;
+  }
+
+  function showApp(st){
+    ui.lock.hidden = true;
+    document.body.classList.remove('is-locked');
+    ui.licBar.hidden = false;
+    ui.licBar.classList.toggle('trial', st.type !== 'key');
+    ui.licText.textContent = stateText(st);
+    ui.licBar.setAttribute('title', st.type === 'key' ? st.status.key : '1일 체험');
+  }
+
+  function showLock(){
+    ui.lock.hidden = false;
+    document.body.classList.add('is-locked');
+    ui.licBar.hidden = true;
+  }
+
+  function render(){
+    var st = currentState();
+    if(st){ showApp(st); }
+    else { showLock(); updateTrialButton(null); }
+    return st;
+  }
+
+  function openLock(mode){
+    lockMode = mode || 'unlock';
+    var st = currentState();
+    var managing = (lockMode === 'manage' && !!st);
+    showLock();
+    ui.lockNow.hidden = !managing;
+    ui.lockClose.hidden = !managing;
+    ui.lockLabel.textContent = managing ? '새 사용 키 (기간 바꾸기)' : '사용 키';
+    if(managing){
+      ui.lockNowText.textContent = stateText(st);
+      ui.lockSub.textContent = '새 키를 넣으면 지금 기간 대신 새 기간으로 바뀝니다.';
+    }else{
+      ui.lockSub.textContent = '정품 사용 키를 넣으면 열립니다.';
+    }
+    msg('', '');
+    ui.keyInput.value = '';
+    updateTrialButton(st);
+    setTimeout(function(){ try{ ui.keyInput.focus(); }catch(e){} }, 80);
+  }
+
+  function submitKey(){
+    var c = checkKey(ui.keyInput.value);
+    if(!c.ok){
+      msg(c.message, 'err');
+      return;
+    }
+    var saved = writeJSON(LS_LIC, { key:c.key, savedAt:new Date().toISOString() });
+    msg(saved ? ('열렸습니다 · ' + c.message) : ('열렸습니다 · ' + c.message + ' (이 브라우저에는 저장하지 못해 새로고침하면 다시 넣어야 합니다)'), 'ok');
+    setTimeout(function(){
+      var st = currentState();
+      if(st) showApp(st);
+    }, saved ? 450 : 1400);
+  }
+
+  function checkAndRelock(){
+    if(ui.lock.hidden === false) return; // 이미 잠금 화면
+    var st = currentState();
+    if(!st){
+      openLock('unlock');
+      msg('사용 기간이 끝났습니다. 새 키를 넣어 주세요.', 'err');
+    }else{
+      showApp(st);
+    }
+  }
+
+  /* ---------- 앱으로 설치 ---------- */
+
+  var deferredPrompt = null;
+  var ua = navigator.userAgent || '';
+  var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+                     window.navigator.standalone === true;
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var isSamsung = /SamsungBrowser/i.test(ua);
+
+  function installGuide(){
+    if(isIOS) return '아이폰·아이패드는 사파리 아래 [공유] 버튼을 누르고 [홈 화면에 추가]를 고르면 앱처럼 설치됩니다.';
+    if(isSamsung) return '삼성인터넷은 오른쪽 아래 메뉴(≡)에서 [홈 화면에 추가]를 고르면 됩니다.';
+    return '브라우저 오른쪽 위 메뉴(⋮)에서 [앱 설치]나 [홈 화면에 추가]를 고르면 됩니다.';
+  }
+
+  function updateInstall(){
+    if(isStandalone){
+      ui.installBtn.hidden = true;
+      ui.installHelp.hidden = true;
+      return;
+    }
+    ui.installBtn.hidden = false;
+  }
+
+  function askInstall(){
+    if(deferredPrompt){
+      try{
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(function(res){
+          if(res && res.outcome === 'accepted'){
+            ui.installHelp.textContent = '앱으로 설치되고 있습니다. 홈 화면에서 여세요.';
+            ui.installHelp.hidden = false;
+          }
+          deferredPrompt = null;
+        }, function(){ deferredPrompt = null; });
+      }catch(e){
+        ui.installHelp.textContent = installGuide();
+        ui.installHelp.hidden = false;
+      }
+      return;
+    }
+    ui.installHelp.textContent = installGuide();
+    ui.installHelp.hidden = false;
+  }
+
+  window.addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    updateInstall();
+  });
+  window.addEventListener('appinstalled', function(){
+    deferredPrompt = null;
+    ui.installBtn.hidden = true;
+    ui.installHelp.textContent = '앱으로 설치되었습니다. 홈 화면에서 여세요.';
+    ui.installHelp.hidden = false;
+  });
+
+  /* ---------- 시작 ---------- */
+
+  function start(){
+    ui.keySubmit.addEventListener('click', submitKey);
+    ui.keyInput.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ e.preventDefault(); submitKey(); }
+    });
+    ui.keyInput.addEventListener('input', function(){
+      if(ui.lockMsg.textContent) msg('', '');
+    });
+    ui.trialBtn.addEventListener('click', function(){
+      var t = trialInfo();
+      var end;
+      if(t && t.active){ end = t.end; }
+      else if(t && !t.active){ msg('이 기기의 체험은 이미 끝났습니다. 사용 키를 넣어 주세요.', 'err'); return; }
+      else {
+        end = new Date(Date.now() + TRIAL_MS);
+        writeJSON(LS_TRIAL, { start:new Date().toISOString(), end:end.toISOString() });
+      }
+      var st = currentState();
+      if(st) showApp(st);
+    });
+    ui.lockRemove.addEventListener('click', function(){
+      if(!window.confirm('이 기기에서 사용 키를 뺄까요? 키를 다시 넣어야 열립니다.')) return;
+      removeKey(LS_LIC);
+      var st = currentState();
+      if(st){ render(); ui.lockNowText.textContent = stateText(st); }
+      else { msg('키를 뺐습니다. 사용 키를 넣으면 다시 열립니다.', ''); ui.lockNow.hidden = true; updateTrialButton(null); }
+    });
+    ui.lockClose.addEventListener('click', function(){
+      var st = currentState();
+      if(st) showApp(st);
+    });
+    ui.licManage.addEventListener('click', function(){ openLock('manage'); });
+    ui.installBtn.addEventListener('click', askInstall);
+    ui.footInstall.addEventListener('click', function(){
+      askInstall();
+      try{ window.scrollTo({ top:0, behavior:'smooth' }); }catch(e){ window.scrollTo(0,0); }
+    });
+
+    updateInstall();
+    var st = render();
+    if(!st) setTimeout(function(){ try{ ui.keyInput.focus(); }catch(e){} }, 120);
+
+    setInterval(checkAndRelock, 30000);
+    document.addEventListener('visibilitychange', function(){
+      if(document.visibilityState === 'visible') checkAndRelock();
+    });
+
+    if('serviceWorker' in navigator){
+      window.addEventListener('load', function(){
+        navigator.serviceWorker.register('./emergency-sw.js', { scope: './emergency.html' })
+          .catch(function(){ /* 설치형이 아니어도 앱은 그대로 동작함 */ });
+      });
+    }
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', start);
+  }else{
+    start();
+  }
+})();
+</script>
 
 <script>
 (function(){

@@ -1,0 +1,40 @@
+{
+  "id": "./emergency.html",
+  "name": "긴급 수동 발주 도우미",
+  "short_name": "수동발주",
+  "description": "자동 주문·등록이 막혔을 때 마켓 발주확인, 일본 재고 결제, 배대지 접수를 한 화면에서 처리하는 비상용 도우미 앱.",
+  "lang": "ko",
+  "start_url": "./emergency.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6f8",
+  "theme_color": "#00b894",
+  "icons": [
+    {
+      "src": "./icons/emergency-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/emergency-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/emergency-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "주문 입력 열기",
+      "short_name": "주문 입력",
+      "url": "./emergency.html"
+    }
+  ]
+}
