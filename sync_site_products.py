@@ -121,6 +121,17 @@ def shq(s):
     return "'" + s.replace("'", "'\\''") + "'"
 
 
+LIVE_URL = "https://goodcycle1029-blip.github.io/index.html"
+
+
+def fetch_live_pids(timeout=25):
+    import urllib.request
+    req = urllib.request.Request(LIVE_URL + "?cb=" + str(int(__import__("time").time())),
+                                 headers={"User-Agent": "Mozilla/5.0"})
+    html = urllib.request.urlopen(req, timeout=timeout).read().decode("utf-8", "replace")
+    return re.findall(r'data-pid="(\d+)"', html)
+
+
 def local_img_ok(rel):
     if not rel:
         return False, "사진 경로 없음"
@@ -235,6 +246,7 @@ def main():
     ap.add_argument("--json", default="", help="결과 JSON 저장 경로")
     ap.add_argument("--quiet", action="store_true", help="한 줄 요약만 출력")
     ap.add_argument("--index", default=INDEX, help="대조할 index.html 경로(기본: 이 저장소의 index.html)")
+    ap.add_argument("--check-live", action="store_true", help="배포된 페이지(깃허브 페이지스)와 이 파일의 상품 구성 비교")
     a = ap.parse_args()
 
     try:
@@ -242,6 +254,18 @@ def main():
     except Exception as e:  # noqa: BLE001
         print(f"[실패] 점검 불가: {e}")
         return 2
+
+    if a.check_live:
+        try:
+            live_pids = fetch_live_pids()
+            local_pids = [c["pid"] for c in cards]
+            if live_pids != local_pids:
+                issues.append(dict(pid="", name="", problems=[
+                    f"배포 페이지와 상품 구성 다름(배포 {live_pids} / 파일 {local_pids}) — 커밋·푸시·반영 확인 필요"]))
+            else:
+                print("배포 페이지 상품 구성 일치")
+        except Exception as e:  # noqa: BLE001
+            print(f"[경고] 배포 페이지 확인 실패: {e}")
 
     print(f"index.html 대표 상품 {len(cards)}개 · 문제 {len(issues)}개 · {stat_note}")
     for r in rows:
