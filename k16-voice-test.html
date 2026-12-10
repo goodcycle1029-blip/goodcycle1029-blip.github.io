@@ -142,7 +142,7 @@ class FakeSR {
     for(const step of this._script){
       this._timers.push(setTimeout(()=>{
         if(step.end){ log("  (가짜 인식기: 스스로 종료)"); try{ this.onend && this.onend(); }catch(e){} return; }
-        acc = acc.concat(step.items || []);
+        acc = (step.items || []).slice();
         const results = acc.map(function(pair){ const r=[{transcript:pair[0]}]; r.isFinal=pair[1]; return r; });
         try{ this.onresult && this.onresult({results:results, resultIndex:0}); }catch(e){ log("onresult 오류 "+e); }
       }, step.t));
@@ -158,6 +158,12 @@ window.SpeechRecognition = FakeSR;
 window.webkitSpeechRecognition = FakeSR;
 
 function sleep(ms){ return new Promise(r=>setTimeout(r,ms)); }
+async function idle(){
+  for(let i=0;i<40;i++){
+    if($("#mic").textContent.indexOf("듣는 중") < 0) return;
+    await sleep(150);
+  }
+}
 function state(){ return "[" + JSON.stringify($("#say").value) + " | " + $("#mic").textContent.replace(/[\n]/g,"").trim() + " | " + ($("#micState").textContent||"").slice(0,26) + "]"; }
 
 async function scenario1(){
@@ -165,9 +171,9 @@ async function scenario1(){
   SENT = [];
   SESSIONS = [[
     {t:150, items:[["지금 ", false]]},
-    {t:400, items:[["지금 K16에 뭐 ", true]]},
-    {t:700, items:[["켜져 ", false]]},
-    {t:2600, items:[["켜져 있어?", true]]}
+    {t:400, items:[["지금 K16에 뭐 ", true], ["켜져 ", false]]},
+    {t:700, items:[["지금 K16에 뭐 ", true], ["켜져", false]]},
+    {t:2600, items:[["지금 K16에 뭐 ", true], ["켜져 있어?", true]]}
   ]];
   $("#mic").click();
   await sleep(1000);  log("  1.0초 " + state());
@@ -182,7 +188,7 @@ async function scenario2(){
   SENT = [];
   SESSIONS = [
     [ {t:200, items:[["스마트스토어 ", true]]}, {t:600, end:true} ],
-    [ {t:200, items:[["화면 ", true]]}, {t:700, items:[["확인해 봐", true]]} ]
+    [ {t:200, items:[["화면 ", true]]}, {t:700, items:[["화면 ", true], ["확인해 봐", true]]} ]
   ];
   $("#say").value = "";
   $("#mic").click();
@@ -197,7 +203,7 @@ async function scenario3(){
   SESSIONS = [[ {t:300, items:[["화면 보여줘 전송", true]]} ]];
   $("#say").value = "";
   $("#mic").click();
-  await sleep(4200);
+  await sleep(5000);
   log("  결과: 보낸 목록 " + JSON.stringify(SENT));
   log(SENT.length===1 && SENT[0]==="화면 보여줘" ? "  ✔ 통과" : "  ✘ 실패");
 }
@@ -219,8 +225,11 @@ async function scenario4(){
 
 (async function(){
   await scenario1();
+  await idle(); await sleep(300);
   await scenario2();
+  await idle(); await sleep(300);
   await scenario3();
+  await idle(); await sleep(300);
   await scenario4();
   log("\n=== 시험 끝 ===");
 })();
