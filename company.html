@@ -55,6 +55,7 @@
   .rf{display:inline-flex;align-items:center;justify-content:center;flex:none;min-height:48px;padding:0 14px;border-radius:14px;border:1px solid var(--line);
     background:rgba(255,255,255,.08);font-size:14.5px;font-weight:900;cursor:pointer;white-space:nowrap;text-decoration:none;color:inherit}
   .rf.shop{background:rgba(143,240,192,.14);border-color:rgba(143,240,192,.45)}
+  .rf.ai{background:rgba(179,160,255,.18);border-color:rgba(179,160,255,.55)}
   @media (max-width:520px){
     .top-actions{width:100%;margin-left:0}
     .top-actions .rf{flex:1}
@@ -157,6 +158,29 @@
   .execlog li.bad,.tlog li.bad{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.42);color:#ffd7d7}
   .rsub.rlink{text-decoration:none;color:inherit;margin-top:10px;border-color:rgba(255,217,138,.6);background:rgba(255,217,138,.10)}
   .rsub.rlink .rgo{color:#ffe9b8}
+  /* 🗣️ 서버 AI에게 직접 지시하기 */
+  .aiask{border-color:rgba(179,160,255,.5);
+    background:linear-gradient(160deg,rgba(179,160,255,.14),rgba(126,224,255,.07)),linear-gradient(180deg,#121a2b,#0e1520)}
+  .aiask .rtop b{font-size:20px}
+  .aiquick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 10px}
+  .aichip{-webkit-appearance:none;appearance:none;display:flex;align-items:center;justify-content:center;gap:6px;
+    min-height:54px;padding:8px 9px;border-radius:14px;border:1px solid rgba(143,240,192,.45);
+    background:rgba(143,240,192,.13);color:#eafff5;font-size:15px;font-weight:900;line-height:1.25;
+    letter-spacing:-.01em;text-align:center;cursor:pointer;word-break:keep-all}
+  .aichip:active{transform:scale(.985)}
+  .aichip[disabled]{opacity:.55}
+  .aifree{display:flex;gap:8px;align-items:stretch;margin:0 0 4px}
+  .aifree textarea{flex:1;min-width:0;min-height:60px;padding:11px 12px;border-radius:13px;
+    border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.07);color:#eef4ff;
+    font:inherit;font-size:15.5px;font-weight:700;line-height:1.45;resize:vertical}
+  .aifree textarea::placeholder{color:#93a6c4;font-weight:700}
+  .aifree button{flex:none;min-width:92px;border:0;border-radius:13px;color:#fff;font-size:15.5px;font-weight:900;
+    padding:0 12px;cursor:pointer;background:linear-gradient(140deg,#2ea86a,#1f8a8a);white-space:nowrap}
+  .aifree button[disabled]{opacity:.65}
+  .aihist{margin:11px 0 0;font-size:13.5px;font-weight:700;color:var(--dim);line-height:1.55}
+  .aihist b{color:#cfe0ff}
+  .aihist .hrow{margin-top:5px}
+  @media (max-width:380px){.aiquick{grid-template-columns:1fr}.aifree{flex-direction:column}.aifree button{min-height:50px}}
 
   /* ---------- 3단계 처리 흐름 ---------- */
   .flowq{margin:12px 0 8px;font-size:17px;font-weight:900;color:#ffe9b8;line-height:1.4}
@@ -481,6 +505,7 @@
     </span>
     <div class="top-actions">
       <a href="index.html" target="_blank" rel="noopener" class="rf shop">🛒 재팬마트박스</a>
+      <button type="button" class="rf ai" data-view="p1" data-scroll="secAiAsk">🗣️ 서버 AI</button>
       <button type="button" class="rf" id="rf">🔄 새로고침</button>
     </div>
   </header>
@@ -534,6 +559,31 @@
 
   <!-- ================= 🛒 주문·발주 실행 ================= -->
   <section class="panel" id="p1" role="tabpanel" aria-labelledby="t1" tabindex="0">
+    <section class="remote aiask" id="secAiAsk" aria-labelledby="aiAskTitle">
+      <div class="rtop"><span class="re" aria-hidden="true">🗣️</span><b id="aiAskTitle">서버 AI에게 직접 지시하기</b></div>
+      <p class="rhint">나미가 멈춰 있어도 <b>서울 일 서버</b>가 직접 받아 처리하고 결과를 돌려줍니다. 위 주문 확인 버튼과 <b>같은 4자리 PIN</b>을 씁니다.</p>
+      <div class="aiquick">
+        <button type="button" class="aichip" data-aicmd="현재 상태 요약해 줘"><span aria-hidden="true">📊</span> 현재 상태 요약</button>
+        <button type="button" class="aichip" data-aicmd="5대 마켓 주문 확인해 줘"><span aria-hidden="true">🛒</span> 5대 마켓 주문 확인</button>
+        <button type="button" class="aichip" data-aicmd="수집·등록 현황 점검해 줘"><span aria-hidden="true">📦</span> 수집·등록 현황 점검</button>
+        <button type="button" class="aichip" data-aicmd="마진 상태 확인해 줘"><span aria-hidden="true">🧮</span> 마진 상태 점검</button>
+      </div>
+      <div class="pinbox" id="aiPinBox" hidden>
+        <div class="pt">처음 한 번만 숫자 4자리 PIN을 입력해 주세요 (위 주문 확인 버튼과 같은 PIN · 이 폰에만 저장)</div>
+        <div class="prow">
+          <input id="aiPinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4자리">
+          <button type="button" id="aiPinSave">저장</button>
+        </div>
+      </div>
+      <div class="aifree">
+        <textarea id="aiMsg" rows="2" placeholder="예) 오늘 뭐가 제일 문제야? / 고객문의 답변 초안 있어?" aria-label="서버 AI에게 보낼 지시"></textarea>
+        <button type="button" id="aiSend"><span aria-hidden="true">🗣️</span> 보내기</button>
+      </div>
+      <div class="execresult" id="aiResult" role="status" aria-live="polite" hidden></div>
+      <div class="aihist" id="aiHist" hidden></div>
+      <p class="fine" style="margin:10px 0 0">삭제·대외 발송·결제·판매 중지는 서버 AI가 실행하지 않고 나미에게 넘깁니다. 공개 주소라 응답에 고객 정보·금액은 담지 않습니다.</p>
+    </section>
+
     <section class="remote" id="secRemote" aria-labelledby="remoteTitle">
       <div class="rtop"><span class="re" aria-hidden="true">📱</span><b id="remoteTitle">밖에서도 1인 원격 주문·발주</b></div>
       <p class="rhint">밖에 있어도 폰에서 버튼 한 번이면 주문 확인부터 발주 준비까지 끝납니다.</p>
@@ -2174,6 +2224,161 @@
       if (msg) msg.value = '';
     });
     gPaint();
+  })();
+
+  /* ---------------- 🗣️ 서버 AI에게 직접 지시 (나미가 없어도 서울 일이 직접 받는다) ---------------- */
+  (function(){
+    var box = document.getElementById('secAiAsk');
+    if (!box) return;
+    var PKEY = 'gc.cmd.pin.v1';                 /* 주문 확인 버튼과 같은 PIN */
+    var resEl = document.getElementById('aiResult');
+    var histEl = document.getElementById('aiHist');
+    var msgEl = document.getElementById('aiMsg');
+    var sendEl = document.getElementById('aiSend');
+    var pinBox = document.getElementById('aiPinBox');
+    var pinInp = document.getElementById('aiPinInput');
+    var pinSave = document.getElementById('aiPinSave');
+    var chips = [].slice.call(box.querySelectorAll('[data-aicmd]'));
+    var waiting = false;
+    var LABEL = { summary:'지금 현황', orders:'주문 확인', collect:'수집·등록 점검',
+                  margin:'마진 점검', ai:'AI 답변', block:'하지 않음', pause:'소싱 멈춤',
+                  resume:'소싱 재개', error:'오류' };
+
+    function p2(n){ return (n < 10 ? '0' : '') + n; }
+    function hhmmss(d){ return p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()); }
+    function pinGet(){ try { return localStorage.getItem(PKEY) || ''; } catch(e){ return ''; } }
+    function esc(s){ return String(s == null ? '' : s).replace(/[&<>]/g, function(c){
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;' }[c]; }); }
+    function nicetext(s){ return esc(s).replace(/\n/g, '<br>'); }
+    function paint(html, tone){ if (!resEl) return; resEl.className = 'execresult ' + (tone || 'info'); resEl.hidden = false; resEl.innerHTML = html; }
+    function busy(on){
+      chips.forEach(function(c){ c.disabled = !!on; });
+      if (!sendEl) return;
+      sendEl.disabled = !!on;
+      sendEl.innerHTML = on ? '⏳ 처리 중' : '<span aria-hidden="true">🗣️</span> 보내기';
+    }
+    function sha256Hex(str){
+      var enc = new TextEncoder().encode(str);
+      return crypto.subtle.digest('SHA-256', enc).then(function(buf){
+        return [].map.call(new Uint8Array(buf), function(b){ return ('00' + b.toString(16)).slice(-2); }).join('');
+      });
+    }
+    function topicFor(p){ return sha256Hex('goodcycle-2026-pin:' + p).then(function(h){ return 'gcu-cmd-' + h.slice(0, 24); }); }
+
+    function finish(p){
+      waiting = false; busy(false);
+      var tone = p.ok ? 'ok' : (p.action === 'block' ? 'bad' : 'info');
+      var label = LABEL[p.action] || '응답';
+      var model = p.model ? ' · ' + esc(String(p.model).slice(0, 28)) : '';
+      paint('🗣️ <b>서버 AI · ' + esc(label) + '</b> (' + hhmmss(new Date()) + model + ')<br>' + nicetext(p.text), tone);
+    }
+    function timeup(secs){
+      waiting = false; busy(false);
+      paint('⚠️ ' + Math.round(secs / 60) + '분 안에 응답이 오지 않았습니다.<br>' +
+            '· 서울 일 서버가 잠시 막혔거나 연결이 끊겼을 수 있습니다.<br>' +
+            '· 잠시 뒤 다시 보내 보시고, 계속 안 되면 나미에게 알려 주세요.', 'bad');
+    }
+
+    /* 명령 하나를 보내고 서버 응답을 기다린다 */
+    function send(cmd){
+      var text = String(cmd || '').trim();
+      if (waiting) return;
+      if (!text){ paint('보낼 말을 적어 주세요.', 'wait'); return; }
+      var p = pinGet();
+      if (!/^\d{4}$/.test(p)){
+        if (pinBox) pinBox.hidden = false;
+        if (pinInp) pinInp.focus();
+        paint('처음 한 번만 4자리 PIN을 넣어 주세요.', 'wait');
+        return;
+      }
+      if (pinBox) pinBox.hidden = true;
+      var rid = 'gc' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
+      waiting = true; busy(true);
+      paint('⏳ 보냈습니다 — 서울 일 서버가 처리 중… (보통 2~20초 · 주문 확인은 최대 3분)', 'wait');
+      topicFor(p).then(function(topic){
+        var body = JSON.stringify({ at: new Date().toISOString(), id: rid, cmd: text,
+                                    source: 'goodapp-ai', cmd_type: 'direct_ai' });
+        return fetch('https://ntfy.sh/' + topic, {
+          method: 'POST', headers: { 'Content-Type': 'text/plain; charset=utf-8' }, body: body
+        }).then(function(r){
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json().catch(function(){ return {}; });
+        }).then(function(j){ return { topic: topic, since: (j && j.id) || '' }; });
+      }).then(function(ctx){
+        var started = Date.now();
+        var tries = 0;
+        (function tick(){
+          tries++;
+          fetch('https://ntfy.sh/' + ctx.topic + '/json?poll=1&since=' + encodeURIComponent(ctx.since || '30m'),
+                { headers: { 'Accept': 'application/json' } })
+            .then(function(r){ return r.text(); })
+            .then(function(raw){
+              var found = null;
+              String(raw || '').split('\n').forEach(function(line){
+                if (!line.trim()) return;
+                try {
+                  var ev = JSON.parse(line);
+                  if (!ev || ev.event !== 'message' || !ev.message) return;
+                  var pl = JSON.parse(ev.message);
+                  if (pl && pl.source === 'server-ai' && String(pl.id) === rid) found = pl;
+                } catch(e){}
+              });
+              if (found){ finish(found); return; }
+              var spent = Math.round((Date.now() - started) / 1000);
+              if (spent >= 180){ timeup(spent); return; }
+              if (tries % 5 === 0){
+                paint('⏳ 아직 처리 중… ' + spent + '초' +
+                      (spent > 20 ? ' (주문 확인은 최대 3분 걸립니다)' : ''), 'wait');
+              }
+              setTimeout(tick, 4000);
+            })
+            .catch(function(){ setTimeout(tick, 5000); });
+        })();
+      }).catch(function(){
+        waiting = false; busy(false);
+        paint('⚠️ 전송하지 못했습니다 — 인터넷 연결을 확인하고 다시 눌러 주세요.', 'bad');
+      });
+      if (msgEl) msgEl.value = '';
+    }
+
+    chips.forEach(function(c){
+      c.addEventListener('click', function(){ send(c.getAttribute('data-aicmd')); });
+    });
+    if (sendEl) sendEl.addEventListener('click', function(){ send(msgEl && msgEl.value); });
+    if (msgEl) msgEl.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); send(msgEl.value); }
+    });
+    if (pinSave) pinSave.addEventListener('click', function(){
+      var v = (pinInp && pinInp.value || '').trim();
+      if (!/^\d{4}$/.test(v)){ toast('숫자 4자리를 입력해 주세요'); return; }
+      try { localStorage.setItem(PKEY, v); } catch(e){ toast('이 브라우저에서는 저장이 막혀 있습니다'); return; }
+      if (pinInp) pinInp.value = '';
+      if (pinBox) pinBox.hidden = true;
+      toast('PIN을 저장했어요 — 이제 바로 보낼 수 있습니다');
+    });
+    if (pinInp) pinInp.addEventListener('keydown', function(e){
+      if (e.key === 'Enter' && pinSave){ e.preventDefault(); pinSave.click(); }
+    });
+
+    /* 화면에 저장돼 있는 최근 지시·응답 (status.json 의 direct_ai_reply) */
+    function loadHist(){
+      if (!histEl) return;
+      statusOnce().then(function(d){
+        var r = d && d.direct_ai_reply;
+        var items = (r && r.items) || [];
+        if (!items.length){ histEl.hidden = true; return; }
+        var rows = items.slice(-3).reverse().map(function(it){
+          var at = String(it.at || '').slice(5, 16).replace('T', ' ');
+          var cmd = String(it.cmd || '').slice(0, 26);
+          var tx = String(it.text || '').replace(/\s+/g, ' ').slice(0, 70);
+          return '<div class="hrow">' + (it.ok ? '✅' : '⚠️') + ' ' + esc(at) + ' · ' + esc(cmd) +
+                 ' → ' + esc(tx) + (String(it.text || '').length > 70 ? '…' : '') + '</div>';
+        }).join('');
+        histEl.innerHTML = '<b>최근 지시·응답</b> (현황 파일에 저장된 것)' + rows;
+        histEl.hidden = false;
+      }).catch(function(){ histEl.hidden = true; });
+    }
+    setTimeout(loadHist, 2500);
   })();
 
   /* ---------------- 처음 불러오기 · 자동 새로 고침 ---------------- */

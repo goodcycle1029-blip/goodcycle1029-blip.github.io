@@ -197,6 +197,20 @@ except Exception as e:
     out["hanul_opinion"] = {}
     out["hanul_opinion_error"] = str(e)
 
+# 굿앱 '🗣️ 서버 AI에게 직접 지시' 최근 지시·응답 이력(서울 일 gcu-goodapp-ai.service 가 쓴다)
+try:
+    out["goodapp_ai"] = json.load(open("/opt/gcu/state/goodapp_ai_reply.json"))
+except Exception as e:
+    out["goodapp_ai"] = {}
+    out["goodapp_ai_error"] = str(e)
+
+# 본사 앱 실시간 통로(cloudflare quick tunnel) 주소 — 터널이 다시 뜨면 주소가 바뀐다
+try:
+    out["live_url"] = open("/opt/gcu/live_status/current_url.txt").read().strip()
+except Exception as e:
+    out["live_url"] = ""
+    out["live_url_error"] = str(e)
+
 # 주문 진행 단계용 — 이름·주소·통관부호·주문번호·금액은 담지 않는다(단계 판단에 필요한 최소값만)
 try:
     def _sign(v):
@@ -836,6 +850,76 @@ def public_opinion(op: dict):
     }
 
 
+_DIRECT_AI_BAN = [
+    (re.compile(r"01[016789][-\s]?\d{3,4}[-\s]?\d{4}"), "전화번호"),
+    (re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+"), "이메일"),
+    (re.compile(r"(?<!\.)\b(?:\d{1,3}(?:,\d{3})+|\d{3,})\s*원"), "금액"),
+    (re.compile(r"(비밀번호|패스워드|사서함\s*번호|계좌번호|API\s*키|시크릿|토큰)\s*[:=：]"), "자격증명"),
+    (re.compile(r"\d{6}[-]\d{7}"), "주민등록번호"),
+    (re.compile(r"\b[A-Za-z0-9_\-]{24,}\b"), "긴 키로 보이는 문자열"),
+]
+
+
+def _ai_public(text: str) -> str:
+    """굿앱 '서버 AI 직접 지시' 응답을 공개 주소에 올리기 전에 가린다.
+
+    live_status.py 는 status.json 전체를 훑어 위 6가지 패턴이 하나라도 걸리면
+    실시간 응답을 아예 내보내지 않는다(fail-closed). 그래서 여기서 미리 지운다.
+    """
+    out = str(text or "")
+    out = re.sub(r"01[016789][-\s]?\d{3,4}[-\s]?\d{4}", "[연락처]", out)
+    out = re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+", "[메일]", out)
+    out = re.sub(r"/opt/[\w./-]*", "서버 내부", out)
+    out = re.sub(r"\d{6}[-]\d{7}", "[번호]", out)
+    out = re.sub(r"[\d,]{3,}\s*원", "해당 금액", out)
+    out = re.sub(r"(비밀번호|패스워드|사서함\s*번호|계좌번호|API\s*키|시크릿|토큰)\s*[:=：]", r"\1 ", out)
+    out = re.sub(r"\b[A-Za-z0-9_\-]{24,}\b", "키", out)
+    out = re.sub(r"\s+", " ", out).strip()
+    for rx, _name in _DIRECT_AI_BAN:
+        if rx.search(out):
+            return ""
+    return out
+
+
+def _ai_clip(text: str, limit: int = 320) -> str:
+    """줄 경계에서 자른다 — 숫자나 단어 중간에서 끊겨 뜻이 바뀌지 않게."""
+    if len(text) <= limit:
+        return text
+    kept, total = [], 0
+    for line in text.split("\n"):
+        if total + len(line) + 1 > limit and kept:
+            break
+        kept.append(line)
+        total += len(line) + 1
+    out = "\n".join(kept) if kept else text[:limit]
+    if len(out) > limit:
+        cut = out[:limit]
+        space = max(cut.rfind(" "), cut.rfind("·"))
+        out = cut[:space] if space > limit - 40 else cut
+    return out.rstrip(" ·—,·") + " …"
+
+
+def public_direct_ai(doc: dict):
+    """서버 AI 직접 지시의 최근 지시·응답 이력(최근 5건) — 가른 뒤에만 담는다."""
+    if not isinstance(doc, dict):
+        return None
+    items = []
+    for it in (doc.get("items") or [])[-5:]:
+        if not isinstance(it, dict):
+            continue
+        text = _ai_public(str(it.get("text") or ""))
+        cmd = _ai_public(str(it.get("cmd") or ""))
+        if not text:
+            continue
+        items.append({"at": str(it.get("at") or "")[:19],
+                      "cmd": cmd[:60], "ok": bool(it.get("ok")),
+                      "action": str(it.get("action") or "")[:16],
+                      "text": _ai_clip(text)})
+    if not items:
+        return None
+    return {"updated_at": str(doc.get("updated_at") or "")[:19], "items": items}
+
+
 def sync_staff(st: dict, d: dict, tk: dict) -> None:
     """'실시간 현황' 직원 카드의 숫자도 서버 실측으로 맞춘다(이름·역할 문구는 손대지 않는다).
 
@@ -900,6 +984,18 @@ def main() -> int:
     op2 = public_opinion(d2.get("gaon_opinion") or {})
     if op2:
         st["gaon_opinion"] = op2
+    # 굿앱 '🗣️ 서버 AI에게 직접 지시' 최근 이력 — 서버가 쌓은 것을 가려서 옮긴다
+    ai_hist = public_direct_ai(d.get("goodapp_ai") or {})
+    if ai_hist:
+        st["direct_ai_reply"] = ai_hist
+    else:
+        st.pop("direct_ai_reply", None)
+    # 실시간 통로 주소 — 터널이 다시 뜨면 주소가 바뀌므로 실측값으로 맞춘다
+    lu = str(d.get("live_url") or "").strip()
+    if lu.startswith("https://") and ".trycloudflare.com" in lu:
+        full = lu.rstrip("/") + "/live/status.json"
+        if st.get("live_url") != full:
+            st["live_url"] = full
     ceo["updated_at"] = now.strftime("%Y-%m-%d %H:%M")
     qn = d.get("qna") or {}
     ceo["headline"] = (f"서울 클라우드 {d.get('streak', d.get('runs_since'))}회 연속 정상"
