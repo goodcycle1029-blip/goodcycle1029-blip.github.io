@@ -577,12 +577,17 @@
   <section class="panel" id="p1" role="tabpanel" aria-labelledby="t1" tabindex="0">
     <section class="remote aiask" id="secAiAsk" aria-labelledby="aiAskTitle">
       <div class="rtop"><span class="re" aria-hidden="true">🗣️</span><b id="aiAskTitle">서버 AI에게 직접 지시하기</b></div>
-      <p class="rhint">나미가 멈춰 있어도 <b>서울 일 서버</b>가 직접 받아 처리하고 결과를 돌려줍니다. 위 주문 확인 버튼과 <b>같은 4자리 PIN</b>을 씁니다.</p>
+      <p class="rhint">나미가 멈춰 있어도 <b>서울 일 서버</b>가 직접 받아 처리하고 결과를 돌려줍니다. 위 주문 확인 버튼과 <b>같은 4자리 PIN</b>을 씁니다.<br>
+        서버가 바로 하는 일 — 현황·수집·주문·마진 확인, <b>마진·원가·재고 점검 1회</b>, <b>12% 미만 가격 상향 교정</b>, <b>소싱·교체 1회</b>, 소싱 멈춤·재개.<br>
+        나미 확인 뒤에 하는 일 — 상품 삭제, 가격 인하, 결제·송금, 대외 문자·메일·공지 발송.</p>
       <div class="aiquick">
         <button type="button" class="aichip" data-aicmd="현재 상태 요약해 줘"><span aria-hidden="true">📊</span> 현재 상태 요약</button>
         <button type="button" class="aichip" data-aicmd="5대 마켓 주문 확인해 줘"><span aria-hidden="true">🛒</span> 5대 마켓 주문 확인</button>
         <button type="button" class="aichip" data-aicmd="수집·등록 현황 점검해 줘"><span aria-hidden="true">📦</span> 수집·등록 현황 점검</button>
         <button type="button" class="aichip" data-aicmd="마진 상태 확인해 줘"><span aria-hidden="true">🧮</span> 마진 상태 점검</button>
+        <button type="button" class="aichip" data-aicmd="마진 점검 돌려 줘"><span aria-hidden="true">🔍</span> 마진·원가·재고 점검 실행</button>
+        <button type="button" class="aichip" data-aicmd="역마진 미달 가격 올려 줘"><span aria-hidden="true">⬆️</span> 가격 상향 교정</button>
+        <button type="button" class="aichip" data-aicmd="소싱 바로 돌려 줘"><span aria-hidden="true">🔄</span> 소싱·교체 1회</button>
       </div>
       <div class="pinbox" id="aiPinBox" hidden>
         <div class="pt">처음 한 번만 숫자 4자리 PIN을 입력해 주세요 (위 주문 확인 버튼과 같은 PIN · 이 폰에만 저장)</div>
@@ -762,8 +767,8 @@
             <p><b>3 주문 · 서울 일 5분</b> — 결제완료 즉시 상품준비중 전환 + PCCC(개인통관고유부호) 검증 + 8단계 실시간 표시</p>
             <p><b>4 재고·대체처 → 마무리 · 나미 (부재 시 일·이 대행)</b></p>
             <p>└ <b>도쿄 이</b> — 일본 원몰 실시간 재고·엔화가 재확인(일본 IP, 1회 8건). 품절이면 다른 판매처 URL·옵션·원가 후보 올림 — 마진 판정은 서울 몫</p>
-            <p>└ <b>서울 일</b> — 흑자면 상품준비중 + 결제 직전 파일, 품절·역마진이면 쿠팡·ESM(지마켓·옥션 관리도구)·스마트스토어 판매중지 + 고객 안내 문안, 끝나면 폰 알림</p>
-            <p>└ <b>서버가 못 하는 것</b> — 카드 3D·OTP 결제, 엘덱스 자동 접수, 주문 취소 집행, ESM(지마켓·옥션 관리도구) 로그인이 풀렸을 때 → 이때만 대표님 호출</p>
+            <p>└ <b>서울 일</b> — 흑자면 상품준비중 + 결제 직전 파일, 품절·역마진이면 쿠팡·지마켓·옥션(ESM) 관리도구·스마트스토어 판매중지 + 고객 안내 문안, 끝나면 폰 알림</p>
+            <p>└ <b>서버가 못 하는 것</b> — 카드 3D·OTP 결제, 엘덱스 자동 접수, 주문 취소 집행, 지마켓·옥션(ESM) 관리도구 로그인이 풀렸을 때 → 이때만 대표님 호출</p>
             <p>└ PCCC(개인통관고유부호) 오류·주소 불일치·고객 클레임도 대표님 판단</p>
             <p><b>5 피드백 순환 · 일·이·나미</b> — 실전에서 잘된 점·막힌 점을 데이터로 짚어 기본 틀을 계속 보완</p>
           </div>
@@ -978,7 +983,7 @@
           <div class="row"><div class="k">00_안내</div><div class="v">작업 순서·규칙 안내</div></div>
           <div class="row"><div class="k">01_쿠팡</div><div class="v">쿠팡 업로드 파일</div></div>
           <div class="row"><div class="k">02_스마트스토어</div><div class="v">스마트스토어 업로드 파일</div></div>
-          <div class="row"><div class="k">03_지마켓·옥션</div><div class="v">ESM(지마켓·옥션) 업로드 파일</div></div>
+          <div class="row"><div class="k">03_지마켓·옥션</div><div class="v">지마켓·옥션(ESM) 업로드 파일</div></div>
           <div class="row"><div class="k">04_11번가</div><div class="v">11번가 관련 파일</div></div>
           <div class="row"><div class="k">05_홍보_쇼츠·인스타</div><div class="v">쇼츠·인스타 콘텐츠</div></div>
           <div class="row"><div class="k">06_소싱_참고자료</div><div class="v">상품 조사 참고 자료</div></div>
@@ -1041,7 +1046,7 @@
       <summary><span class="sm-e" aria-hidden="true">🌅</span>① 아침 10분 — 주문·메일·문의<span class="sm-x" aria-hidden="true">▾</span></summary>
       <div class="acc-b">
         <div class="steps">
-          <div class="step"><b>5대 마켓 주문 확인</b><span>스마트스토어 센터 · 쿠팡 윙 · 톡스토어 · ESM(지마켓·옥션) · 11번가 셀러오피스에서 <b>새 주문</b>만 봅니다.</span></div>
+          <div class="step"><b>5대 마켓 주문 확인</b><span>스마트스토어 센터 · 쿠팡 윙 · 톡스토어 · 지마켓·옥션(ESM) · 11번가 셀러오피스에서 <b>새 주문</b>만 봅니다.</span></div>
           <div class="step"><b>주문을 구매처에 발주</b><span>일본 사이트에서 사서 배대지 주소로 보냅니다. 이미 발주된 건은 건너뜁니다.</span></div>
           <div class="step"><b>메일 한 번에 훑기</b><span>마켓 공지·반려·정산 메일만 확인. 제목에 <b>반려·보류·정산</b>이 있으면 먼저 엽니다.</span></div>
           <div class="step"><b>고객 문의 답변</b><span>배송·통관 문의는 “일본 출고 후 7~10일” 기준으로 답합니다.</span></div>
@@ -2261,7 +2266,9 @@
     var waiting = false;
     var LABEL = { summary:'지금 현황', orders:'주문 확인', collect:'수집·등록 점검',
                   margin:'마진 점검', ai:'AI 답변', block:'하지 않음', pause:'소싱 멈춤',
-                  resume:'소싱 재개', error:'오류' };
+                  resume:'소싱 재개', audit:'마진·원가·재고 점검 실행',
+                  marginfix:'가격 상향 교정', sourcing:'소싱·교체 1회',
+                  result:'실행 결과', followup:'실행 결과', error:'오류' };
 
     function p2(n){ return (n < 10 ? '0' : '') + n; }
     function hhmmss(d){ return p2(d.getHours()) + ':' + p2(d.getMinutes()) + ':' + p2(d.getSeconds()); }
@@ -2313,7 +2320,7 @@
       if (pinBox) pinBox.hidden = true;
       var rid = 'gc' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
       waiting = true; busy(true);
-      paint('⏳ 보냈습니다 — 서울 일 서버가 처리 중… (보통 2~20초 · 주문 확인은 최대 3분)', 'wait');
+      paint('⏳ 보냈습니다 — 서울 일 서버가 처리 중… (보통 2~20초 · 점검·소싱 실행은 첫 응답까지 최대 75초)', 'wait');
       topicFor(p).then(function(topic){
         var body = JSON.stringify({ at: new Date().toISOString(), id: rid, cmd: text,
                                     source: 'goodapp-ai', cmd_type: 'direct_ai' });
