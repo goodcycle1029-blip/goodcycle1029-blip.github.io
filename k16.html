@@ -477,17 +477,34 @@ function showBase(){
   }else if(BASE === ""){
     $("#baseNow").textContent = "이 창에서 바로 연결됩니다.";
     setDot(true, "연결됨");
+    if(/찾는 중|찾지 못/.test($("#pinMsg").textContent || "")) $("#pinMsg").textContent = "";
   }else{
     $("#baseNow").textContent = "서버: " + BASE.replace(/^https:\/\//, "");
     setDot(true, "연결됨");
+    if(/찾는 중|찾지 못/.test($("#pinMsg").textContent || "")) $("#pinMsg").textContent = "";
   }
 }
 
 /* 시작 */
 (async function start(){
   BASE = await findBase();
+  if(BASE === null){
+    showPin("");
+    $("#pinMsg").textContent = "서버 주소를 찾는 중입니다. 잠시만 기다려 주세요.";
+    showBase();
+    for(const wait of [2000, 3000, 5000]){        // 첫 화면에서 한 번에 못 찾으면 세 번 더
+      await new Promise(r=>setTimeout(r, wait));
+      BASE = await findBase();
+      if(BASE !== null) break;
+    }
+    showBase();
+    if(BASE === null){
+      $("#pinMsg").textContent = "연결이 아직 안 됩니다. [주소 다시 찾기]를 눌러 주세요.";
+      return;
+    }
+    $("#pinMsg").textContent = "";
+  }
   showBase();
-  if(BASE === null){ showPin(""); $("#pinMsg").textContent = "서버 주소를 찾는 중입니다. 잠시만 기다려 주세요."; return; }
   if(TOK){
     try{
       const j = await api("/api/k16");
