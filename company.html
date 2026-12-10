@@ -177,6 +177,22 @@
   .aifree button{flex:none;min-width:92px;border:0;border-radius:13px;color:#fff;font-size:15.5px;font-weight:900;
     padding:0 12px;cursor:pointer;background:linear-gradient(140deg,#2ea86a,#1f8a8a);white-space:nowrap}
   .aifree button[disabled]{opacity:.65}
+  /* 🎤 말로 지시 — 손이 불편해도 크고 분명하게 누를 수 있게 만든 버튼 */
+  .aifree{margin-bottom:0}
+  .microw{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
+  .microw button{flex:1 1 140px;min-height:56px;border:0;border-radius:13px;font-size:16.5px;font-weight:900;
+    color:#12233d;background:linear-gradient(140deg,#ffd98a,#ffc24d);cursor:pointer}
+  .microw button.ghost{color:#eef4ff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3)}
+  .micbtn{flex:none;min-width:124px;min-height:60px;border:2px solid #ffd98a;border-radius:13px;
+    background:linear-gradient(155deg,#3c2f6e,#244272);color:#fff;font-size:16px;font-weight:900;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;
+    line-height:1.15;padding:0 10px}
+  .micbtn span{font-size:22px}
+  .micbtn.rec{border-color:#ffb3a3;background:linear-gradient(155deg,#c0392b,#8b1e14);
+    animation:micpulse 1.1s ease-out infinite}
+  .micbtn[disabled]{opacity:.6}
+  @keyframes micpulse{0%{box-shadow:0 0 0 0 rgba(255,120,100,.6)}100%{box-shadow:0 0 0 12px rgba(255,120,100,0)}}
+  .michint{margin:8px 0 0;font-size:14.5px;font-weight:700;color:#cfe0ff;line-height:1.5}
   .aihist{margin:11px 0 0;font-size:13.5px;font-weight:700;color:var(--dim);line-height:1.55}
   .aihist b{color:#cfe0ff}
   .aihist .hrow{margin-top:5px}
@@ -577,8 +593,10 @@
       </div>
       <div class="aifree">
         <textarea id="aiMsg" rows="2" placeholder="예) 오늘 뭐가 제일 문제야? / 고객문의 답변 초안 있어?" aria-label="서버 AI에게 보낼 지시"></textarea>
+        <button type="button" id="aiMic" class="micbtn" aria-label="말로 지시 — 눌러서 녹음을 시작합니다"><span aria-hidden="true">🎤</span>말로 지시</button>
         <button type="button" id="aiSend"><span aria-hidden="true">🗣️</span> 보내기</button>
       </div>
+      <p class="michint">🎤 <b>말로 지시</b> — 한 번 눌러 말하고 다시 누르면, 서울 일이 <b>오라클 삼의 음성인식</b>으로 글자로 바꿔 입력창에 넣습니다. 확인한 뒤 <b>🗣️ 보내기</b>를 누르면 됩니다. (한 번에 30초까지)</p>
       <div class="execresult" id="aiResult" role="status" aria-live="polite" hidden></div>
       <div class="aihist" id="aiHist" hidden></div>
       <p class="fine" style="margin:10px 0 0">삭제·대외 발송·결제·판매 중지는 서버 AI가 실행하지 않고 나미에게 넘깁니다. 공개 주소라 응답에 고객 정보·금액은 담지 않습니다.</p>
@@ -1259,7 +1277,7 @@
      안 되면 지금까지처럼 status.json 정적 파일로 넘어갑니다. 두 곳 다 실패할 때만 안내 문구. */
   var busy = false, lastData = null;
   /* 실시간 주소 기본값 — status.json 의 live_url 값이 있으면 그것으로 자동 교체됩니다 */
-  var LIVE_URL_FALLBACK = 'https://webcams-recipes-shoulder-refine.trycloudflare.com/live/status.json';
+  var LIVE_URL_FALLBACK = 'https://publishing-nuclear-objectives-final.trycloudflare.com/live/status.json';
   var LIVE_KEY = 'gc.live.url.v2';
   function clockNow(){
     var d = new Date();
@@ -1277,6 +1295,7 @@
     if (u.indexOf('/live/') < 0) u = u.replace(/\/+$/, '') + '/live/status.json';
     return u;
   }
+  try { window.gcLiveUrl = liveUrl; } catch(e){}
   function setLiveUrl(u){
     u = normLive(u);
     if (u.indexOf('https://') !== 0) return;
@@ -2379,6 +2398,172 @@
       }).catch(function(){ histEl.hidden = true; });
     }
     setTimeout(loadHist, 2500);
+  })();
+
+  /* ---------------- 🎤 말로 지시 (녹음 → 서울 일 → 오라클 삼 음성인식 → 입력창) ---------------- */
+  (function(){
+    var mic = document.getElementById('aiMic');
+    if (!mic) return;
+    var msgEl = document.getElementById('aiMsg');
+    var resEl = document.getElementById('aiResult');
+    var pinBox = document.getElementById('aiPinBox');
+    var pinInp = document.getElementById('aiPinInput');
+    var sendEl = document.getElementById('aiSend');
+    var PKEY = 'gc.cmd.pin.v1';
+    var MAX_MS = 30000, MIN_BYTES = 1200;
+    var rec = null, stream = null, chunks = [], timer = null, ticker = null;
+    var busy = false, secs = 0;
+
+    function esc(x){ return String(x == null ? '' : x).replace(/[&<>]/g, function(c){
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;' }[c]; }); }
+    function nice(x){ return esc(x).replace(/\n/g, '<br>'); }
+    function paint(html, tone){ if (!resEl) return; resEl.className = 'execresult ' + (tone || 'info');
+      resEl.hidden = false; resEl.innerHTML = html; }
+    function pinGet(){ try { return localStorage.getItem(PKEY) || ''; } catch(e){ return ''; } }
+    function sha256Hex(str){
+      var enc = new TextEncoder().encode(str);
+      return crypto.subtle.digest('SHA-256', enc).then(function(buf){
+        return [].map.call(new Uint8Array(buf), function(b){ return ('00' + b.toString(16)).slice(-2); }).join('');
+      });
+    }
+    function voiceUrl(){
+      var u = '';
+      try { u = (window.gcLiveUrl ? window.gcLiveUrl() : '') || ''; } catch(e){ u = ''; }
+      if (u.indexOf('https://') !== 0) return '';
+      return u.replace(/\/live\/status\.json.*$/, '').replace(/\/+$/, '') + '/voice/text';
+    }
+    function micFace(mode){
+      if (mode === 'rec'){ mic.className = 'micbtn rec'; mic.innerHTML = '<span aria-hidden="true">⏹</span>녹음 끝내기'; }
+      else if (mode === 'wait'){ mic.className = 'micbtn'; mic.disabled = true; mic.innerHTML = '<span aria-hidden="true">⏳</span>글자로 바꾸는 중'; }
+      else { mic.className = 'micbtn'; mic.disabled = false; mic.innerHTML = '<span aria-hidden="true">🎤</span>말로 지시'; }
+    }
+    function pickMime(){
+      var cands = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+      if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
+      for (var i = 0; i < cands.length; i++){ if (MediaRecorder.isTypeSupported(cands[i])) return cands[i]; }
+      return '';
+    }
+    function releaseMic(){
+      if (timer){ clearTimeout(timer); timer = null; }
+      if (ticker){ clearInterval(ticker); ticker = null; }
+      if (stream){ try { stream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){} stream = null; }
+    }
+    function stopRec(){ if (rec && rec.state && rec.state !== 'inactive'){ try { rec.stop(); } catch(e){} } }
+
+    function startRec(){
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+        paint('이 브라우저에서는 녹음을 쓸 수 없습니다. 크롬(안드로이드)이나 사파리(아이폰)에서 열어 주세요.', 'bad');
+        return;
+      }
+      navigator.mediaDevices.getUserMedia({ audio: {
+        echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1
+      } }).then(function(st){
+        stream = st;
+        var mime = pickMime();
+        try { rec = mime ? new MediaRecorder(st, { mimeType: mime, audioBitsPerSecond: 32000 }) : new MediaRecorder(st); }
+        catch(e){ rec = new MediaRecorder(st); }
+        chunks = [];
+        rec.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
+        rec.onstop = onStop;
+        rec.onerror = function(){ paint('녹음 중 오류가 났습니다. 다시 눌러 주세요.', 'bad'); releaseMic(); micFace('idle'); };
+        rec.start();
+        secs = 0;
+        micFace('rec');
+        paint('🎤 <b>듣고 있어</b> — 말을 마치면 왼쪽 🎤 버튼을 다시 눌러 주세요. (30초가 되면 자동으로 끝납니다)', 'wait');
+        ticker = setInterval(function(){
+          secs++;
+          paint('🎤 <b>듣고 있어</b> — ' + secs + '초 / 30초 · 말을 마치면 🎤 버튼을 다시 눌러 주세요', 'wait');
+        }, 1000);
+        timer = setTimeout(stopRec, MAX_MS);
+      }).catch(function(err){
+        releaseMic(); micFace('idle');
+        paint('🎤 마이크를 쓸 수 없습니다 — 폰 브라우저에서 <b>마이크 허용</b>을 확인해 주세요.<br><span style="opacity:.8">' + esc(err && err.name || '') + '</span>', 'bad');
+      });
+    }
+
+    function onStop(){
+      releaseMic();
+      var mime = (rec && rec.mimeType) || 'audio/webm';
+      var blob = new Blob(chunks, { type: mime });
+      chunks = [];
+      if (!blob.size || blob.size < MIN_BYTES){
+        micFace('idle');
+        paint('녹음이 너무 짧았습니다. 🎤를 누르고 <b>1초 이상</b> 말해 주세요.', 'bad');
+        return;
+      }
+      upload(blob, mime);
+    }
+
+    function upload(blob, mime){
+      var url = voiceUrl();
+      if (!url){
+        micFace('idle');
+        paint('실시간 주소를 아직 못 받았습니다. 조금 뒤 화면을 새로 고친 다음 다시 눌러 주세요.', 'bad');
+        return;
+      }
+      var pin = pinGet();
+      busy = true; micFace('wait');
+      paint('⏳ <b>말을 글자로 바꾸는 중…</b> 보통 5~15초 걸립니다.', 'wait');
+      sha256Hex('goodcycle-2026-pin:' + pin).then(function(h){
+        return fetch(url, { method: 'POST', cache: 'no-store',
+          headers: { 'Content-Type': mime || 'audio/webm', 'X-GC-Pin': h }, body: blob })
+          .then(function(r){
+            return r.text().then(function(t){
+              var j = null; try { j = JSON.parse(t); } catch(e){}
+              return { status: r.status, body: j || {} };
+            });
+          });
+      }).then(function(r){
+        busy = false; micFace('idle');
+        var b = r.body || {};
+        if (r.status === 200 && b.ok && b.text){ showText(b.text, b); return; }
+        if (r.status === 401){
+          if (pinBox) pinBox.hidden = false;
+          if (pinInp) pinInp.focus();
+          paint('PIN 확인이 안 됐습니다. 위 칸에 <b>4자리 PIN을 다시</b> 넣고 🎤를 눌러 주세요.', 'bad');
+          return;
+        }
+        if (r.status === 413){ paint('녹음이 너무 큽니다. <b>30초 안으로</b> 짧게 말해 주세요.', 'bad'); return; }
+        if (r.status === 429){ paint('잠시 뒤 다시 눌러 주세요 — ' + esc(b.error || '앞선 변환이 아직 돌고 있습니다'), 'bad'); return; }
+        if (r.status === 504){ paint('음성 변환이 오래 걸려 멈췄습니다. 조금 뒤 다시 눌러 주세요.', 'bad'); return; }
+        paint('⚠️ 말을 글자로 바꾸지 못했습니다.<br><span style="opacity:.85">' +
+              esc(b.error || ('HTTP ' + r.status)) + '</span>', 'bad');
+      }).catch(function(){
+        busy = false; micFace('idle');
+        paint('⚠️ 서버에 닿지 못했습니다 — 인터넷 연결을 확인하고 다시 눌러 주세요.', 'bad');
+      });
+    }
+
+    function showText(text, r){
+      if (msgEl){ msgEl.value = text; msgEl.focus();
+        try { msgEl.setSelectionRange(text.length, text.length); } catch(e){} }
+      var sec = (r && r.elapsed_sec) ? ' <span style="opacity:.75">(' + esc(r.elapsed_sec) + '초)</span>' : '';
+      paint('🎤 <b>말이 글로 바뀌었습니다</b>' + sec + '<br>' + nice(text) +
+            '<div class="microw">' +
+            '<button type="button" id="micSendNow">🗣️ 그대로 보내기</button>' +
+            '<button type="button" id="micEdit" class="ghost">✏️ 고쳐서 보내기</button>' +
+            '</div>', 'ok');
+      var a = document.getElementById('micSendNow');
+      var b = document.getElementById('micEdit');
+      if (a) a.addEventListener('click', function(){ if (sendEl) sendEl.click(); });
+      if (b) b.addEventListener('click', function(){ if (msgEl) msgEl.focus(); });
+    }
+
+    mic.addEventListener('click', function(){
+      if (rec && rec.state === 'recording'){ stopRec(); return; }
+      if (busy) return;
+      var p = pinGet();
+      if (!/^\d{4}$/.test(p)){
+        if (pinBox) pinBox.hidden = false;
+        if (pinInp) pinInp.focus();
+        paint('처음 한 번만 <b>4자리 PIN</b>을 넣어 주세요 (위 주문 확인 버튼과 같은 PIN).', 'wait');
+        return;
+      }
+      startRec();
+    });
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden && rec && rec.state === 'recording') stopRec();
+    });
   })();
 
   /* ---------------- 처음 불러오기 · 자동 새로 고침 ---------------- */
