@@ -601,7 +601,7 @@
         <button type="button" id="aiMic" class="micbtn" aria-label="말로 지시 — 눌러서 녹음을 시작합니다"><span aria-hidden="true">🎤</span>말로 지시</button>
         <button type="button" id="aiSend"><span aria-hidden="true">🗣️</span> 보내기</button>
       </div>
-      <p class="michint">🎤 <b>말로 지시</b> — 한 번 눌러 말하고 다시 누르면, 서울 일이 <b>오라클 삼의 음성인식</b>으로 글자로 바꿔 입력창에 넣습니다. 확인한 뒤 <b>🗣️ 보내기</b>를 누르면 됩니다. (한 번에 30초까지)</p>
+      <p class="michint">🎤 <b>말로 지시</b> — 한 번 눌러 말하고 다시 누르면, 서울 일이 <b>오라클 삼의 음성인식</b>으로 글자로 바꿔 입력창에 넣습니다. 확인한 뒤 <b>🗣️ 보내기</b>를 누르면 됩니다. (말을 마친 뒤 ⏹ 녹음 끝내기를 누를 때까지 계속 듣습니다 · 최대 5분)</p>
       <div class="execresult" id="aiResult" role="status" aria-live="polite" hidden></div>
       <div class="aihist" id="aiHist" hidden></div>
       <p class="fine" style="margin:10px 0 0">상품 삭제·가격 인하·판매 중지·결제·대외 발송은 서버가 실행하지 않고 나미 확인 뒤로 넘깁니다. 공개 주소라 응답에 고객 정보·금액은 담지 않습니다.</p>
@@ -2417,7 +2417,7 @@
     var pinInp = document.getElementById('aiPinInput');
     var sendEl = document.getElementById('aiSend');
     var PKEY = 'gc.cmd.pin.v1';
-    var MAX_MS = 30000, MIN_BYTES = 1200;
+    var MAX_MS = 300000, MIN_BYTES = 1200;   // 5분은 메모리 보호용 안전 상한 — 저절로 끝나지 않는다
     var rec = null, stream = null, chunks = [], timer = null, ticker = null;
     var busy = false, secs = 0;
 
@@ -2476,10 +2476,10 @@
         rec.start();
         secs = 0;
         micFace('rec');
-        paint('🎤 <b>듣고 있어</b> — 말을 마치면 왼쪽 🎤 버튼을 다시 눌러 주세요. (30초가 되면 자동으로 끝납니다)', 'wait');
+        paint('🎤 <b>듣고 있어</b> — 말을 마치면 왼쪽 ⏹ 녹음 끝내기를 눌러 주세요. (저절로 끝나지 않습니다)', 'wait');
         ticker = setInterval(function(){
           secs++;
-          paint('🎤 <b>듣고 있어</b> — ' + secs + '초 / 30초 · 말을 마치면 🎤 버튼을 다시 눌러 주세요', 'wait');
+          paint('🎤 <b>듣고 있어</b> — ' + secs + '초 · 말을 마치면 ⏹ 녹음 끝내기를 눌러 주세요', 'wait');
         }, 1000);
         timer = setTimeout(stopRec, MAX_MS);
       }).catch(function(err){
@@ -2530,7 +2530,7 @@
           paint('PIN 확인이 안 됐습니다. 위 칸에 <b>4자리 PIN을 다시</b> 넣고 🎤를 눌러 주세요.', 'bad');
           return;
         }
-        if (r.status === 413){ paint('녹음이 너무 큽니다. <b>30초 안으로</b> 짧게 말해 주세요.', 'bad'); return; }
+        if (r.status === 413){ paint('녹음이 너무 큽니다. <b>5분 안으로</b> 나눠 말해 주세요.', 'bad'); return; }
         if (r.status === 429){ paint('잠시 뒤 다시 눌러 주세요 — ' + esc(b.error || '앞선 변환이 아직 돌고 있습니다'), 'bad'); return; }
         if (r.status === 504){ paint('음성 변환이 오래 걸려 멈췄습니다. 조금 뒤 다시 눌러 주세요.', 'bad'); return; }
         paint('⚠️ 말을 글자로 바꾸지 못했습니다.<br><span style="opacity:.85">' +
