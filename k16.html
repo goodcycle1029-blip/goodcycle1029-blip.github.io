@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<!-- K16 폰 조종창 · 폰에서 집 미니PC 직접 조종 (2026-12-10) -->
+<!-- K16 폰 조종창 · 폰에서 집 미니PC 직접 조종 (2026-12-11 · 말로 시키기 AI 해석) -->
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2, viewport-fit=cover">
 <title>K16 조종창</title>
 <meta name="theme-color" content="#f4f1ea">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -119,19 +119,22 @@ a{color:var(--point)}
         <button class="big" data-act="panel">🎛️ 조종판 상태</button>
       </div>
       <div class="row">
-        <button data-act="ls" data-p='{"path":"C:\\Users"}'>👤 사용자 폴더</button>
+        <button data-act="ls" data-p='{"path":"%USERPROFILE%\\Downloads"}'>⬇️ 다운로드 폴더</button>
         <button data-act="ls" data-p='{}'>🏠 기본 폴더</button>
+      </div>
+      <div class="row">
+        <button data-act="ss" data-p='{"step":"shot"}'>🛍️ 스마트스토어 화면 (20~60초)</button>
       </div>
     </div>
 
     <div class="card say">
       <h2>말로 시키기</h2>
-      <textarea id="say" placeholder="예) 화면 보여줘 / 상태 확인 / C:\gcu 안에 뭐가 있어"></textarea>
+      <textarea id="say" placeholder="예) 지금 뭐 켜져 있어? / 스마트스토어 화면 확인해 줘 / 화면 보여줘"></textarea>
       <div class="row">
         <button id="mic">🎤 말하기</button>
         <button id="send" class="p">보내기</button>
       </div>
-      <p class="hint">‘화면’, ‘상태’, ‘목록’, ‘프로그램’, ‘조종판’, ‘방화벽’ 같은 말을 알아듣습니다.</p>
+      <p class="hint">아무렇게나 말해도 됩니다 — AI가 뜻을 알아듣습니다.<br>예) 지금 K16에 뭐 켜져 있어? · 스마트스토어 화면 확인해 봐 · 오늘 크롬 열린 창 뭐 있어? · 최근에 뭐 시켰어?</p>
     </div>
 
     <div class="card">
@@ -144,7 +147,7 @@ a{color:var(--point)}
     <details class="card">
       <summary>고급 (잘 모르면 열지 마세요)</summary>
       <div class="row" style="margin-top:10px">
-        <button data-act="fw">🛡️ 방화벽 8765 열기</button>
+        <button data-act="sec">🔐 보안 점검 (읽기만)</button>
         <button data-act="bat" data-p='{"name":"진단.bat"}'>🩺 진단 실행</button>
       </div>
       <div class="row">
@@ -428,18 +431,38 @@ document.querySelectorAll("[data-act]").forEach(b=>{
 $("#send").onclick = async ()=>{
   const t = ($("#say").value || "").trim();
   if(!t){ toast("할 말을 적어 주세요."); return; }
-  $("#outTitle").textContent = "말로 시킨 일"; $("#outNote").textContent = "보내는 중…";
-  $("#out").innerHTML = '<span class="spinner"></span>알아듣는 중…';
+  $("#outTitle").textContent = "말로 시킨 일"; $("#outNote").textContent = "알아듣는 중…";
+  $("#out").innerHTML = '<span class="spinner"></span>뜻을 알아보고 있어요…';
   $("#chips").innerHTML = ""; $("#shotBox").innerHTML = "";
   try{
     const j = await api("/api/say", {method:"POST", body:{text: t}});
+    if(j.state === "answer"){ showAnswer(j, t); return; }
     if(j.state === "unknown"){ $("#out").textContent = j.hint; $("#outNote").textContent = "못 알아들음"; buildChips({}); return; }
-    if(!j.ok){ $("#out").textContent = j.error || "보내지 못했습니다."; return; }
+    if(!j.ok){ $("#out").textContent = j.error || "보내지 못했습니다."; $("#outNote").textContent = "못 보냄"; return; }
     LAST = {action: j.action, params: j.params || {}};
     if(j.action === "ls") CURPATH = (j.params && j.params.path) || null;
+    if(j.say) $("#outNote").textContent = j.say;
     await follow(j.id, j.action, "말: " + t);
-  }catch(e){}
+  }catch(e){ $("#out").textContent = "보내지 못했습니다. 잠시 뒤 다시 해 주세요."; }
 };
+
+function showAnswer(j, asked){
+  $("#outTitle").textContent = j.title || "안내";
+  $("#outNote").textContent = "";
+  $("#out").textContent = j.text || "";
+  $("#shotBox").innerHTML = "";
+  const box = $("#chips"); box.innerHTML = "";
+  if(asked){
+    const b = el("button", "", "↻ 다시 보내기");
+    b.onclick = ()=>{ $("#say").value = asked; $("#send").click(); };
+    box.appendChild(b);
+  }
+  for(const s of (j.suggest || [])){
+    const b = el("button", "", String(s));
+    b.onclick = ()=>{ $("#say").value = String(s); $("#send").click(); };
+    box.appendChild(b);
+  }
+}
 
 async function follow(id, action, label){
   const t0 = Date.now();
