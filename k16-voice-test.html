@@ -28,7 +28,8 @@ let SR = null;
 const V = { on:false, acc:"", fin:"", itr:"", timer:null, restarts:0, t0:0, stopping:false };
 
 function vState(t){ const e = $("#micState"); if(e) e.textContent = t || ""; }
-function vPaint(){ $("#say").value = (V.acc + V.fin + " " + V.itr).replace(/\s+/g, " ").trim(); }
+function vJoin(){ return [V.acc, V.fin, V.itr].filter(x=>x && x.trim()).join(" ").replace(/\s+/g, " ").trim(); }
+function vPaint(){ $("#say").value = vJoin(); }
 function vArm(){ clearTimeout(V.timer); V.timer = setTimeout(()=>{ vStop(); }, SILENCE_MS); }
 
 function vStart(){
@@ -70,7 +71,7 @@ function vSession(){
   };
   SR.onend = ()=>{
     if(!V.on || V.stopping) return;
-    V.acc = (V.acc + " " + V.fin).replace(/\s+/g, " ").trim();
+    V.acc = [V.acc, V.fin].filter(x=>x && x.trim()).join(" ").replace(/\s+/g, " ").trim();
     V.fin = ""; V.itr = "";
     if(V.restarts-- > 0 && (Date.now() - V.t0) < 120000){
       setTimeout(()=>{
@@ -94,7 +95,7 @@ function vStop(){
 
 function vFinish(){
   if(!V.on && !V.stopping) return;
-  const said = (V.acc + " " + V.fin).replace(/\s+/g, " ").trim();
+  const said = [V.acc, V.fin].filter(x=>x && x.trim()).join(" ").replace(/\s+/g, " ").trim();
   V.on = false; V.stopping = false; clearTimeout(V.timer);
   try{ if(SR){ SR.onend = null; SR.onresult = null; SR.onerror = null; SR.abort(); } }catch(e){}
   SR = null;
