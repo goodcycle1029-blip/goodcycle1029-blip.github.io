@@ -4,9 +4,9 @@
 <!-- K16 폰 조종창 · 폰에서 집 미니PC 직접 조종 (2026-12-10) -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
 <title>K16 조종창</title>
 <meta name="theme-color" content="#f4f1ea">
-<meta name="robots" content="noindex, nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="K16 조종창">
@@ -152,6 +152,9 @@ a{color:var(--point)}
         <button class="r" id="btnOut">🔒 잠그기(로그아웃)</button>
       </div>
       <div class="row">
+        <button class="r" id="btnOutAll">🧹 모든 기기 로그아웃</button>
+      </div>
+      <div class="row">
         <button class="r" id="btnReboot" hidden>🔁 PC 다시 시작</button>
       </div>
       <p class="hint">‘진단 실행’은 K16 화면에 검은 진단 창을 띄웁니다.</p>
@@ -167,10 +170,31 @@ a{color:var(--point)}
 
 <script>
 "use strict";
-/* 배포할 때 채워지는 값 (비밀키 아님 — 공개 주소 찾기용 이름표) */
-const DISC = "gcu-k16p-unn6xz4u2oh6";
-const LS_T = "k16p_tok", LS_B = "k16p_base", LS_N = "k16p_name";
-let BASE = null, TOK = localStorage.getItem(LS_T) || "", PIN = "", PINLEN = 4;
+/* 발견용 이름표는 페이지에 싣지 않는다 — 폰에 저장한 '연결 열쇠'에서 만든다. */
+const LS_T = "k16p_tok", LS_B = "k16p_base", LS_N = "k16p_name", LS_K = "k16p_key";
+let BASE = null, TOK = localStorage.getItem(LS_T) || "", PIN = "", PINLEN = 8;
+
+function linkKey(ask){
+  try{
+    const m = (location.hash || "").match(/[#&]k=([0-9a-fA-F]{20,40})/);
+    if(m){
+      localStorage.setItem(LS_K, m[1].toLowerCase());
+      try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}
+    }
+  }catch(e){}
+  let k = (localStorage.getItem(LS_K) || "").trim().toLowerCase();
+  if(/^[0-9a-f]{20,40}$/.test(k)) return k;
+  if(!ask) return "";
+  const v = prompt("연결 열쇠(20자리)를 넣어 주세요. 한 번만 넣으면 이 폰이 기억합니다.");
+  k = (v || "").trim().toLowerCase();
+  if(!/^[0-9a-f]{20,40}$/.test(k)) return "";
+  localStorage.setItem(LS_K, k);
+  return k;
+}
+function discTopic(ask){
+  const k = linkKey(ask);
+  return k ? ("gcu-k16p-" + k.slice(0, 20)) : "";
+}
 
 const $ = (s) => document.querySelector(s);
 const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
@@ -197,15 +221,16 @@ async function findBase(){
   const saved = localStorage.getItem(LS_B);
   if(saved !== null && saved !== undefined){
     const j = await health(saved);
-    if(j){ PINLEN = j.pl || 4; return saved; }
+    if(j){ return saved; }
   }
   // 지금 이 창을 준 서버가 곧 중계 서버인 경우(터널 주소로 직접 열었을 때)
   if(location.protocol !== "file:"){
     const j = await health("");
-    if(j && j.svc === "k16-phone"){ PINLEN = j.pl || 4; localStorage.setItem(LS_B, ""); return ""; }
+    if(j && j.svc === "k16-phone"){ localStorage.setItem(LS_B, ""); return ""; }
   }
-  // 공개 이름표(ntfy)에서 지금 주소를 찾는다
-  if(DISC && DISC.indexOf("__") !== 0){
+  // 연결 열쇠로 만든 이름표(ntfy)에서 지금 주소를 찾는다
+  const DISC = discTopic(true);
+  if(DISC){
     try{
       const c = new AbortController(); const id = setTimeout(()=>c.abort(), 9000);
       const r = await fetch("https://ntfy.sh/" + DISC + "/json?poll=1&since=12h&limit=30", {cache:"no-store", signal:c.signal});
@@ -223,7 +248,7 @@ async function findBase(){
       }
       if(best){
         const j = await health(best);
-        if(j){ PINLEN = j.pl || 4; localStorage.setItem(LS_B, best); return best; }
+        if(j){ localStorage.setItem(LS_B, best); return best; }
       }
     }catch(e){}
   }
@@ -269,7 +294,7 @@ document.querySelectorAll("#pinView .pad button").forEach(b=>{
   b.addEventListener("click", ()=>{
     const k = b.dataset.k;
     if(k === "del"){ PIN = PIN.slice(0,-1); drawDots(); return; }
-    if(k === "ok"){ if(PIN.length >= 3) tryLogin(); else $("#pinMsg").textContent = "PIN 을 넣어 주세요."; return; }
+    if(k === "ok"){ if(PIN.length >= PINLEN) tryLogin(); else $("#pinMsg").textContent = PINLEN + "자리 PIN 을 넣어 주세요."; return; }
     if(PIN.length >= 8) return;
     PIN += k; drawDots();
     if(PIN.length === PINLEN) setTimeout(tryLogin, 120);
@@ -465,6 +490,15 @@ $("#btnOut").onclick = async ()=>{
   logoutLocal(); showPin("잠갔습니다.");
 };
 
+$("#btnOutAll").onclick = async ()=>{
+  if(!confirm("이 창과 다른 기기(폰·PC)의 로그인을 모두 끊을까요?\n폰을 잃어버렸을 때 쓰는 단추입니다. 다시 열려면 PIN 을 넣어야 합니다.")) return;
+  try{
+    const j = await api("/api/logout_all", {method:"POST"});
+    toast("모든 기기 로그인을 끊었습니다" + (j && j.revoked ? " (" + j.revoked + "개)" : ""));
+  }catch(e){ toast("끊지 못했습니다. 잠시 뒤 다시."); }
+  logoutLocal(); showPin("모든 기기에서 잠갔습니다. PIN 을 다시 넣어 주세요.");
+};
+
 $("#btnFind").onclick = async ()=>{
   localStorage.removeItem(LS_B);
   $("#baseNow").textContent = "주소를 다시 찾는 중입니다…";
@@ -477,7 +511,7 @@ $("#btnManual").onclick = async ()=>{
   const base = v.trim().replace(/\/+$/, "");
   const j = await health(base);
   if(!j){ toast("그 주소에서는 응답이 없습니다."); return; }
-  localStorage.setItem(LS_B, base); BASE = base; PINLEN = j.pl || 4; showBase();
+  localStorage.setItem(LS_B, base); BASE = base; showBase();
 };
 function showBase(){
   if(BASE === null){
