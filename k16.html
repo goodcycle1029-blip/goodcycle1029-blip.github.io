@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2, viewport-fit=cover">
+<title>K16 조종창</title>
+<meta name="theme-color" content="#f4f1ea">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="K16 조종창">
+<style>
+:root{
+  --bg:#f4f1ea; --card:#ffffff; --ink:#1b1b1b; --sub:#5d5a53;
+  --line:#dcd6c8; --good:#1f7a4d; --bad:#a5342c; --point:#2b5c8a; --press:#e8e2d4;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;
+  font-size:19px;line-height:1.55}
+body{padding:0 0 40px 0}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line);
+  padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header .t{font-size:23px;font-weight:800;letter-spacing:-.5px}
+#dot{font-size:15px;color:var(--sub);white-space:nowrap}
+#dot b{display:inline-block;width:12px;height:12px;border-radius:50%;background:#b3ada0;margin-right:6px;vertical-align:-1px}
+#dot.on b{background:var(--good)} #dot.off b{background:var(--bad)}
+main{padding:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px 0}
+h2{font-size:20px;margin:0 0 10px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid.one{grid-template-columns:1fr}
+button{font-family:inherit;font-size:20px;font-weight:700;color:var(--ink);background:var(--card);
+  border:2px solid var(--line);border-radius:16px;padding:18px 12px;min-height:76px;width:100%;
+  display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;cursor:pointer}
+button:active{background:var(--press);transform:scale(.985)}
+button:disabled{opacity:.45}
+button.p{background:var(--point);color:#fff;border-color:var(--point)}
+button.g{background:var(--good);color:#fff;border-color:var(--good)}
+button.r{background:#fff;color:var(--bad);border-color:#e0bdb8}
+button.big{min-height:88px;font-size:22px}
+.say textarea{width:100%;min-height:96px;font-family:inherit;font-size:20px;padding:14px;border-radius:14px;
+  border:2px solid var(--line);background:#fff;resize:vertical;line-height:1.5}
+.row{display:flex;gap:10px;margin-top:10px}
+.row button{flex:1}
+.hint{font-size:16px;color:var(--sub);margin:8px 0 0 0}
+#pinView .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+#pinView .pad button{min-height:82px;font-size:28px;font-weight:800}
+#pinDots{display:flex;gap:12px;justify-content:center;margin:6px 0 2px 0;min-height:26px}
+#pinDots i{width:16px;height:16px;border-radius:50%;background:var(--line);display:inline-block}
+#pinDots i.f{background:var(--point)}
+#out{white-space:pre-wrap;font-size:18px;line-height:1.5;margin:0}
+.res-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:16px;color:var(--sub);margin-bottom:8px}
+.res-head b{font-size:17px}
+.ok{color:var(--good)} .ng{color:var(--bad)}
+pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:"D2Coding",ui-monospace,Menlo,Consolas,monospace;font-size:17px}
+img.shot{width:100%;border-radius:12px;border:2px solid var(--line);margin-top:12px;background:#000}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.chips button{width:auto;min-height:56px;font-size:17px;padding:12px 14px;border-radius:14px}
+.spinner{display:inline-block;width:18px;height:18px;border:3px solid #cfc8b9;border-top-color:var(--point);
+  border-radius:50%;animation:sp .8s linear infinite;vertical-align:-3px;margin-right:8px}
+@keyframes sp{to{transform:rotate(360deg)}}
+details summary{font-size:18px;font-weight:700;padding:6px 0;cursor:pointer}
+.warn{background:#fff6e5;border-color:#e8cf9b}
+.small{font-size:15px;color:var(--sub)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;
+  padding:12px 18px;border-radius:14px;font-size:17px;opacity:0;transition:opacity .2s;z-index:60;pointer-events:none}
+.toast.show{opacity:.95}
+a{color:var(--point)}
+</style>
+</head>
+<body>
+<header>
+  <div class="t">K16 조종창</div>
+  <div id="dot"><b></b><span id="dotTxt">연결 확인 중</span></div>
+</header>
+
+<main>
+  <!-- ── PIN -->
+  <section id="pinView" hidden>
+    <div class="card">
+      <h2>비밀번호(PIN) 넣기</h2>
+      <p class="hint" style="margin-top:0">집 미니PC(K16)를 조종하는 창입니다. 숫자 비밀번호를 누르면 열립니다.</p>
+      <div id="pinDots"></div>
+      <div class="pad">
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+        <button data-k="del">← 지움</button><button data-k="0">0</button><button data-k="ok" class="p">열기</button>
+      </div>
+      <p class="hint" id="pinMsg"></p>
+    </div>
+    <div class="card">
+      <h2>연결</h2>
+      <p class="hint" id="baseNow">서버 주소를 찾는 중입니다.</p>
+      <div class="row">
+        <button id="btnFind">주소 다시 찾기</button>
+        <button id="btnManual">주소 직접 넣기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 본 화면 -->
+  <section id="mainView" hidden>
+    <div class="card" id="statusCard">
+      <div class="res-head"><b id="k16Line">K16 상태 확인 중…</b><span id="k16Ago"></span></div>
+      <div class="row">
+        <button data-act="ping">🔄 상태 다시 보기</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>무엇을 할까요?</h2>
+      <div class="grid">
+        <button class="big" data-act="shot">📺 화면 보기</button>
+        <button class="big" data-act="ls" data-p='{"path":"C:\\gcu"}'>📂 내 폴더 열기</button>
+        <button class="big" data-act="ps">🖥️ 실행 중인 것</button>
+        <button class="big" data-act="panel">🎛️ 조종판 상태</button>
+      </div>
+      <div class="row">
+        <button data-act="ls" data-p='{"path":"C:\\Users"}'>👤 사용자 폴더</button>
+        <button data-act="ls" data-p='{}'>🏠 기본 폴더</button>
+      </div>
+    </div>
+
+    <div class="card say">
+      <h2>말로 시키기</h2>
+      <textarea id="say" placeholder="예) 화면 보여줘 / 상태 확인 / C:\gcu 안에 뭐가 있어"></textarea>
+      <div class="row">
+        <button id="mic">🎤 말하기</button>
+        <button id="send" class="p">보내기</button>
+      </div>
+      <p class="hint">‘화면’, ‘상태’, ‘목록’, ‘프로그램’, ‘조종판’, ‘방화벽’ 같은 말을 알아듣습니다.</p>
+    </div>
+
+    <div class="card">
+      <div class="res-head"><b id="outTitle">결과</b><span id="outNote"></span></div>
+      <div id="out" class="small">아직 아무것도 보내지 않았습니다.</div>
+      <div id="chips" class="chips"></div>
+      <div id="shotBox"></div>
+    </div>
+
+    <details class="card">
+      <summary>고급 (잘 모르면 열지 마세요)</summary>
+      <div class="row" style="margin-top:10px">
+        <button data-act="fw">🛡️ 방화벽 8765 열기</button>
+        <button data-act="bat" data-p='{"name":"진단.bat"}'>🩺 진단 실행</button>
+      </div>
+      <div class="row">
+        <button class="r" id="btnKill">⛔ 프로그램 끄기</button>
+        <button class="r" id="btnOut">🔒 잠그기(로그아웃)</button>
+      </div>
+      <div class="row">
+        <button class="r" id="btnReboot" hidden>🔁 PC 다시 시작</button>
+      </div>
+      <p class="hint">‘진단 실행’은 K16 화면에 검은 진단 창을 띄웁니다.</p>
+    </details>
+
+    <p class="small" style="text-align:center;margin-top:18px">
+      폰 브라우저 메뉴 → <b>홈 화면에 추가</b>를 누르면 앱처럼 열립니다.
+    </p>
+  </section>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* 배포할 때 채워지는 값 (비밀키 아님 — 공개 주소 찾기용 이름표) */
+const DISC = "gcu-k16p-unn6xz4u2oh6";
+const LS_T = "k16p_tok", LS_B = "k16p_base", LS_N = "k16p_name";
+let BASE = null, TOK = localStorage.getItem(LS_T) || "", PIN = "", PINLEN = 4;
+
+const $ = (s) => document.querySelector(s);
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }
+function setDot(on, txt){
+  const d=$("#dot"); d.classList.toggle("on", on===true); d.classList.toggle("off", on===false);
+  $("#dotTxt").textContent = txt;
+}
+
+/* ── 서버 주소 찾기 ─────────────────────────────── */
+async function health(base){
+  try{
+    const c = new AbortController(); const id = setTimeout(()=>c.abort(), 6000);
+    const r = await fetch(base + "/health?x=" + Date.now(), {cache:"no-store", signal:c.signal});
+    clearTimeout(id);
+    if(!r.ok) return null;
+    const j = await r.json();
+    return (j && j.ok) ? j : null;
+  }catch(e){ return null; }
+}
+
+async function findBase(){
+  const saved = localStorage.getItem(LS_B);
+  if(saved !== null && saved !== undefined){
+    const j = await health(saved);
+    if(j){ PINLEN = j.pl || 4; return saved; }
+  }
+  // 같은 곳에서 열렸으면 그대로
+  if(!/trycloudflare\.com$/.test(location.hostname) && location.protocol !== "file:"){
+    const j = await health("");
+    if(j && j.svc === "k16-phone"){ PINLEN = j.pl || 4; localStorage.setItem(LS_B, ""); return ""; }
+  }
+  // 공개 이름표(ntfy)에서 지금 주소를 찾는다
+  if(DISC && DISC.indexOf("__") !== 0){
+    try{
+      const c = new AbortController(); const id = setTimeout(()=>c.abort(), 9000);
+      const r = await fetch("https://ntfy.sh/" + DISC + "/json?poll=1&since=12h&limit=30", {cache:"no-store", signal:c.signal});
+      clearTimeout(id);
+      const txt = await r.text();
+      let best = null;
+      for(const line of txt.split("\n")){
+        if(!line.trim()) continue;
+        try{
+          const ev = JSON.parse(line);
+          if(ev.event !== "message" || !ev.message) continue;
+          const j = JSON.parse(ev.message);
+          if(j && j.k16phone === 1 && j.base) best = j.base;
+        }catch(e){}
+      }
+      if(best){
+        const j = await health(best);
+        if(j){ PINLEN = j.pl || 4; localStorage.setItem(LS_B, best); return best; }
+      }
+    }catch(e){}
+  }
+  return null;
+}
+
+async function api(path, opt){
+  opt = opt || {};
+  const h = {"Content-Type":"application/json"};
+  if(TOK) h["Authorization"] = "Bearer " + TOK;
+  const r = await fetch(BASE + path, {method: opt.method || "GET", headers: h,
+    body: opt.body ? JSON.stringify(opt.body) : undefined, cache:"no-store"});
+  let j = null;
+  try{ j = await r.json(); }catch(e){ j = {ok:false, error:"응답을 읽지 못했습니다."}; }
+  if(r.status === 401 && j && j.need_login){ logoutLocal(); showPin("다시 열려면 PIN 을 넣어 주세요."); throw new Error("need_login"); }
+  return j;
+}
+
+/* ── PIN ─────────────────────────────────────── */
+function drawDots(){
+  const box = $("#pinDots"); box.innerHTML = "";
+  for(let i=0;i<Math.max(PINLEN, PIN.length);i++){
+    const b = el("i"); if(i < PIN.length) b.className = "f"; box.appendChild(b);
+  }
+}
+function showPin(msg){
+  $("#mainView").hidden = true; $("#pinView").hidden = false;
+  PIN = ""; drawDots(); $("#pinMsg").textContent = msg || "";
+}
+function logoutLocal(){ TOK = ""; localStorage.removeItem(LS_T); }
+
+async function tryLogin(){
+  $("#pinMsg").textContent = "확인 중…";
+  try{
+    const j = await api("/api/login", {method:"POST", body:{pin: PIN}});
+    if(!j.ok){ $("#pinMsg").textContent = j.error || "PIN 이 맞지 않아요."; PIN=""; drawDots(); return; }
+    TOK = j.token; localStorage.setItem(LS_T, TOK);
+    await enterMain();
+  }catch(e){ if(String(e.message) !== "need_login") $("#pinMsg").textContent = "연결이 안 됩니다. 주소를 다시 찾아 주세요."; }
+}
+
+document.querySelectorAll("#pinView .pad button").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    const k = b.dataset.k;
+    if(k === "del"){ PIN = PIN.slice(0,-1); drawDots(); return; }
+    if(k === "ok"){ if(PIN.length >= 3) tryLogin(); else $("#pinMsg").textContent = "PIN 을 넣어 주세요."; return; }
+    if(PIN.length >= 8) return;
+    PIN += k; drawDots();
+    if(PIN.length === PINLEN) setTimeout(tryLogin, 120);
+  });
+});
+
+/* ── 본 화면 ─────────────────────────────────── */
+async function enterMain(){
+  $("#pinView").hidden = true; $("#mainView").hidden = false;
+  setDot(null, "연결됨");
+  refreshK16();
+  setInterval(refreshK16, 45000);
+  try{
+    const a = await api("/api/actions");
+    if(a && a.ok && a.actions && a.actions.reboot) $("#btnReboot").hidden = false;
+  }catch(e){}
+}
+
+async function refreshK16(){
+  try{
+    const j = await api("/api/k16");
+    if(!j.ok) return;
+    if(j.alive){
+      const min = Math.round((j.ago||0)/60);
+      $("#k16Line").textContent = "K16 살아 있음" + (j.ver ? " (판 " + j.ver + ")" : "");
+      $("#k16Ago").textContent = (min <= 1 ? "방금 신호" : min + "분 전 신호");
+      setDot(true, "K16 연결됨");
+    }else{
+      $("#k16Line").textContent = "K16 신호가 없습니다";
+      $("#k16Ago").textContent = j.ago ? Math.round(j.ago/60) + "분째 조용함" : "기록 없음";
+      setDot(false, "K16 조용함");
+    }
+  }catch(e){}
+}
+
+const NAMES = {ping:"상태 확인", shot:"화면 캡처", ls:"폴더 목록", read:"파일 읽기",
+  ps:"프로그램 목록", panel:"조종판 상태", bat:"프로그램 실행", kill:"프로그램 끄기", fw:"방화벽 열기"};
+
+let LAST = null, CURPATH = null;
+
+async function run(action, params, label){
+  if(!action) return;
+  LAST = {action, params: params||{}};
+  $("#outTitle").textContent = (label || NAMES[action] || action);
+  $("#outNote").textContent = "보내는 중…";
+  $("#out").innerHTML = '<span class="spinner"></span>K16 에 보냈습니다. 보통 5~15초 걸립니다.';
+  $("#chips").innerHTML = ""; $("#shotBox").innerHTML = "";
+  let id = null;
+  try{
+    const j = await api("/api/cmd", {method:"POST", body:{action, params: params||{}}});
+    if(!j.ok){ $("#out").textContent = j.error || "보내지 못했습니다."; $("#outNote").textContent = "실패"; return; }
+    id = j.id;
+    if(j.warn) toast(j.warn);
+  }catch(e){ return; }
+  if(action === "ls") CURPATH = (params && params.path) || null;
+  const t0 = Date.now();
+  while(Date.now() - t0 < 120000){
+    let r = null;
+    try{ r = await api("/api/result?id=" + encodeURIComponent(id) + "&wait=10"); }catch(e){ return; }
+    if(r && r.state === "done"){ showResult(r, label); return; }
+    if(Date.now() - t0 > 20000) $("#outNote").textContent = "조금 더 기다리는 중… (K16 이 5초마다 확인합니다)";
+  }
+  $("#out").textContent = "응답이 없습니다.\nK16 이 꺼져 있거나 인터넷이 끊겼을 수 있습니다. [상태 다시 보기]를 눌러 보세요.";
+  $("#outNote").textContent = "응답 없음";
+}
+
+function showResult(r, label){
+  const ok = !!r.ok_result;
+  $("#outTitle").textContent = (label || NAMES[r.action] || "결과") + (ok ? " — 성공" : " — 확인 필요");
+  $("#outNote").textContent = r.took_ms ? (r.took_ms/1000).toFixed(1) + "초 걸림" : "";
+  let txt = r.text || "";
+  if(!txt) txt = ok ? "(보낼 내용이 없습니다)" : "(K16 이 이유를 보내지 않았습니다)";
+  if(r.trimmed) txt += "\n… (뒤는 길어서 줄였습니다)";
+  $("#out").textContent = txt;
+  $("#shotBox").innerHTML = "";
+  if(r.action === "shot" && !r.shot){
+    txt += "\n\n(사진은 오지 않았습니다. 그림이 2MB 를 넘으면 전송이 막힙니다 — PC 에 빠른 업데이트(v1.7)를 하면 자동으로 줄여 보냅니다.)";
+    $("#out").textContent = txt;
+  }
+  if(r.shot){
+    const img = el("img", "shot"); img.src = BASE + r.shot; img.alt = "K16 화면";
+    img.addEventListener("click", ()=>{ window.open(BASE + r.shot, "_blank"); });
+    $("#shotBox").appendChild(img);
+  }
+  $("#out").className = "";
+  buildChips(r);
+}
+
+function buildChips(r){
+  const box = $("#chips"); box.innerHTML = "";
+  const again = el("button", "", "↻ 다시 보내기");
+  again.onclick = ()=>{ if(LAST) run(LAST.action, LAST.params, NAMES[LAST.action]); };
+  box.appendChild(again);
+
+  if(r.action === "ls" && r.text){
+    const lines = r.text.split("\n");
+    for(const line of lines){
+      const m = line.match(/^(.+?)\s{2,}(<폴더>|\d[\d,.]*\s*(KB|MB|GB))\s+\d{4}-\d{2}-\d{2}/);
+      if(!m) continue;
+      const name = m[1].trim(), isDir = m[2] === "<폴더>";
+      if(name === "." || name === "..") continue;
+      const b = el("button", "", (isDir ? "📁 " : "📄 ") + name);
+      b.onclick = ()=>{
+        const base = CURPATH || "";
+        const full = base.endsWith("\\") ? base + name : base + "\\" + name;
+        if(isDir) run("ls", {path: full}, "폴더: " + name);
+        else run("read", {path: full}, "파일: " + name);
+      };
+      box.appendChild(b);
+    }
+  }
+}
+
+/* 화면 단추 */
+document.querySelectorAll("[data-act]").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    const act = b.dataset.act;
+    let p = {};
+    try{ p = b.dataset.p ? JSON.parse(b.dataset.p) : {}; }catch(e){ p = {}; }
+    run(act, p, b.textContent.trim());
+  });
+});
+
+/* 말로 시키기 */
+$("#send").onclick = async ()=>{
+  const t = ($("#say").value || "").trim();
+  if(!t){ toast("할 말을 적어 주세요."); return; }
+  $("#outTitle").textContent = "말로 시킨 일"; $("#outNote").textContent = "보내는 중…";
+  $("#out").innerHTML = '<span class="spinner"></span>알아듣는 중…';
+  $("#chips").innerHTML = ""; $("#shotBox").innerHTML = "";
+  try{
+    const j = await api("/api/say", {method:"POST", body:{text: t}});
+    if(j.state === "unknown"){ $("#out").textContent = j.hint; $("#outNote").textContent = "못 알아들음"; buildChips({}); return; }
+    if(!j.ok){ $("#out").textContent = j.error || "보내지 못했습니다."; return; }
+    await follow(j.id, j.action, "말: " + t);
+  }catch(e){}
+};
+
+async function follow(id, action, label){
+  const t0 = Date.now();
+  while(Date.now() - t0 < 120000){
+    let r = null;
+    try{ r = await api("/api/result?id=" + encodeURIComponent(id) + "&wait=10"); }catch(e){ return; }
+    if(r && r.state === "done"){ LAST = {action: action, params:{}}; showResult(r, label); return; }
+  }
+  $("#out").textContent = "응답이 없습니다. K16 상태를 확인해 주세요.";
+}
+
+/* 음성 */
+let SR = null;
+$("#mic").onclick = ()=>{
+  const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!Rec){ toast("이 브라우저는 말하기를 지원하지 않습니다. 크롬으로 열어 주세요."); return; }
+  if(SR){ try{ SR.stop(); }catch(e){} SR = null; return; }
+  SR = new Rec(); SR.lang = "ko-KR"; SR.interimResults = true; SR.continuous = false;
+  SR.onresult = (ev)=>{
+    let s = "";
+    for(let i=ev.resultIndex;i<ev.results.length;i++) s += ev.results[i][0].transcript;
+    $("#say").value = s;
+    if(ev.results[ev.results.length-1].isFinal){ $("#mic").textContent = "🎤 말하기"; }
+  };
+  SR.onerror = ()=>{ $("#mic").textContent = "🎤 말하기"; toast("말을 못 알아들었습니다. 다시 눌러 주세요."); SR = null; };
+  SR.onend = ()=>{ $("#mic").textContent = "🎤 말하기"; SR = null; };
+  $("#mic").textContent = "● 듣는 중… (눌러 멈춤)";
+  try{ SR.start(); }catch(e){ $("#mic").textContent = "🎤 말하기"; }
+};
+
+/* 고급 */
+$("#btnKill").onclick = async ()=>{
+  const names = ["notepad.exe","chrome.exe","msedge.exe","node.exe","LM Studio.exe"];
+  const pick = prompt("끌 프로그램 이름을 적어 주세요.\n" + names.join(", "), "notepad.exe");
+  if(!pick) return;
+  if(!names.includes(pick)){ toast("끌 수 있는 목록에 없습니다."); return; }
+  if(!confirm(pick + " 을(를) 끌까요?")) return;
+  run("kill", {name: pick});
+};
+$("#btnReboot").onclick = ()=>{
+  if(!confirm("PC(K16)를 다시 시작할까요?\n지금 하던 일이 있으면 먼저 저장해야 합니다.")) return;
+  if(!confirm("정말 다시 시작합니다. 25초 뒤 꺼졌다가 켜집니다.")) return;
+  run("reboot", {}, "PC 다시 시작");
+};
+$("#btnOut").onclick = async ()=>{
+  if(!confirm("이 폰에서 로그아웃할까요? 다시 PIN 을 넣어야 합니다.")) return;
+  try{ await api("/api/logout", {method:"POST"}); }catch(e){}
+  logoutLocal(); showPin("잠갔습니다.");
+};
+
+$("#btnFind").onclick = async ()=>{
+  localStorage.removeItem(LS_B);
+  $("#baseNow").textContent = "주소를 다시 찾는 중입니다…";
+  BASE = await findBase();
+  showBase();
+};
+$("#btnManual").onclick = async ()=>{
+  const v = prompt("서버 주소(https://….trycloudflare.com)를 붙여넣으세요.", localStorage.getItem(LS_B) || "");
+  if(!v) return;
+  const base = v.trim().replace(/\/+$/, "");
+  const j = await health(base);
+  if(!j){ toast("그 주소에서는 응답이 없습니다."); return; }
+  localStorage.setItem(LS_B, base); BASE = base; PINLEN = j.pl || 4; showBase();
+};
+function showBase(){
+  if(BASE === null){
+    $("#baseNow").textContent = "서버 주소를 찾지 못했습니다. 잠시 뒤 [주소 다시 찾기]를 눌러 주세요.";
+    setDot(false, "연결 안 됨");
+  }else if(BASE === ""){
+    $("#baseNow").textContent = "이 창에서 바로 연결됩니다.";
+    setDot(true, "연결됨");
+  }else{
+    $("#baseNow").textContent = "서버: " + BASE.replace(/^https:\/\//, "");
+    setDot(true, "연결됨");
+  }
+}
+
+/* 시작 */
+(async function start(){
+  BASE = await findBase();
+  showBase();
+  if(BASE === null){ showPin(""); $("#pinMsg").textContent = "서버 주소를 찾는 중입니다. 잠시만 기다려 주세요."; return; }
+  if(TOK){
+    try{
+      const j = await api("/api/k16");
+      if(j && j.ok){ enterMain(); return; }
+    }catch(e){}
+  }
+  showPin("");
+})();
+</script>
+</body>
+</html>
