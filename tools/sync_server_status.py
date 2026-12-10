@@ -705,7 +705,7 @@ def build(d: dict) -> dict:
         coupang_row = "결제완료 주문 조회 200 OK · 자동 상품준비중 켜짐"
     qna = d.get("qna") or {}
     qna_last = str(qna.get("last_run") or "")
-    qna_row = ("10분마다 스마트스토어 상품Q&A·고객문의 + 쿠팡 상품Q&A·고객센터문의"
+    qna_row = ("5분마다 스마트스토어 상품Q&A·고객문의 + 쿠팡 상품Q&A·고객센터문의"
                + (f" · 최근 {qna_last[5:16]}" if qna_last else ""))
     if not qna:
         draft_row = "아직 첫 회차 전 — 미답변 문의를 찾으면 초안과 메일 알림"
@@ -735,7 +735,7 @@ def build(d: dict) -> dict:
         {"k": "홍보 자동 제작", "v": promo_row(d)},
         {"k": "자동 복구", "v": "재부팅·크래시 뒤 스스로 다시 시작 (오늘 재부팅 1회로 실증)"},
     ]
-    note = ("고객문의는 10분마다 두 마켓을 훑어 미답변만 골라 답변 초안을 만들고 메일로 알립니다. "
+    note = ("고객문의는 5분마다 두 마켓을 훑어 미답변만 골라 답변 초안을 만들고 메일로 알립니다. "
             "고객에게 실제로 보내는 일은 대표가 초안을 확인한 뒤에만 합니다. "
             "쿠팡도 결제완료 주문을 5분마다 보며 자동으로 상품준비중까지 넘깁니다. "
             "엘덱스 자동 신청은 안전 스위치가 꺼져 있어 사람이 직접 신청합니다. "
@@ -999,7 +999,7 @@ def main() -> int:
     ceo["updated_at"] = now.strftime("%Y-%m-%d %H:%M")
     qn = d.get("qna") or {}
     ceo["headline"] = (f"서울 클라우드 {d.get('streak', d.get('runs_since'))}회 연속 정상"
-                       f"(누적 {d.get('runs_since')}회·실패 {d.get('errors_since')}회) · 주문 5분·고객문의 10분 감시")
+                       f"(누적 {d.get('runs_since')}회·실패 {d.get('errors_since')}회) · 주문 5분·고객문의 5분 감시")
     if qn:
         ceo["headline"] += (f" · 답변 초안 대기 {qn.get('drafts_ready', 0)}건 · 보낸 답변 "
                             f"{qn.get('sent_total', 0)}건")
@@ -1011,7 +1011,7 @@ def main() -> int:
     t = tile_by(tiles, "서울 일", "한울", "서울 클라우드")
     if t:
         t["value"] = "정상 가동" if d.get("health_ok") else "확인 필요"
-        t["sub"] = (f"{streak}회 연속 정상 · 주문 5분 · 문의 10분"
+        t["sub"] = (f"{streak}회 연속 정상 · 주문 5분 · 문의 5분"
                     " · 매일 08:30 마진 · 일일장부 30분 자동 기록")
         t["tone"] = "reg" if d.get("health_ok") else "wait"
         rows = (t.get("d") or {}).get("rows") or []
@@ -1064,7 +1064,7 @@ def main() -> int:
                 "전문몰 30%+ / 아마존·라쿠텐 인기도 30~60% 중위권 틈새로 1:1 교체 " + tail + ")")
         dd = t.setdefault("d", {})
         dd["sum"] = (f"사람 없이 24시간 도는 주문·문의 감시 서버입니다. 지금 {streak}회 연속 정상이고, "
-                     "스마트스토어와 쿠팡 주문을 5분마다, 고객문의를 10분마다 함께 보고 있습니다. "
+                     "스마트스토어와 쿠팡 주문을 5분마다, 고객문의를 5분마다 함께 보고 있습니다. "
                      "문의는 답변 초안과 메일 알림까지만 하고, 실제 전송은 대표가 확인한 뒤에 합니다. "
                      "그리고 주문이 들어오거나 운송장·배송비가 확정되면 일일장부에 30분 안에 한 줄을 자동으로 적습니다.")
         dd.setdefault("note", "아래 「🛰️ 서울 일」 섹션에 점검 항목이 더 있습니다. "
