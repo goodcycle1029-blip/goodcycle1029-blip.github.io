@@ -199,8 +199,8 @@ async function findBase(){
     const j = await health(saved);
     if(j){ PINLEN = j.pl || 4; return saved; }
   }
-  // 같은 곳에서 열렸으면 그대로
-  if(!/trycloudflare\.com$/.test(location.hostname) && location.protocol !== "file:"){
+  // 지금 이 창을 준 서버가 곧 중계 서버인 경우(터널 주소로 직접 열었을 때)
+  if(location.protocol !== "file:"){
     const j = await health("");
     if(j && j.svc === "k16-phone"){ PINLEN = j.pl || 4; localStorage.setItem(LS_B, ""); return ""; }
   }
@@ -341,6 +341,10 @@ function showResult(r, label){
   $("#outTitle").textContent = (label || NAMES[r.action] || "결과") + (ok ? " — 성공" : " — 확인 필요");
   $("#outNote").textContent = r.took_ms ? (r.took_ms/1000).toFixed(1) + "초 걸림" : "";
   let txt = r.text || "";
+  // 혹시 결과 원문(JSON)이 그대로 왔으면 안쪽 글만 꺼낸다
+  if(txt.indexOf('{"k16r"') === 0){
+    try{ const jj = JSON.parse(txt); if(jj && jj.text) txt = jj.text; }catch(e){}
+  }
   if(!txt) txt = ok ? "(보낼 내용이 없습니다)" : "(K16 이 이유를 보내지 않았습니다)";
   if(r.trimmed) txt += "\n… (뒤는 길어서 줄였습니다)";
   $("#out").textContent = txt;
@@ -365,6 +369,8 @@ function buildChips(r){
   box.appendChild(again);
 
   if(r.action === "ls" && r.text){
+    const mm = r.text.match(/^(.+?) 안의 항목/);      // 실제로 열린 폴더를 결과 글에서 읽는다
+    if(mm) CURPATH = mm[1].trim();
     const lines = r.text.split("\n");
     for(const line of lines){
       const m = line.match(/^(.+?)\s{2,}(<폴더>|\d[\d,.]*\s*(KB|MB|GB))\s+\d{4}-\d{2}-\d{2}/);
