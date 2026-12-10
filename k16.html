@@ -404,6 +404,8 @@ $("#send").onclick = async ()=>{
     const j = await api("/api/say", {method:"POST", body:{text: t}});
     if(j.state === "unknown"){ $("#out").textContent = j.hint; $("#outNote").textContent = "못 알아들음"; buildChips({}); return; }
     if(!j.ok){ $("#out").textContent = j.error || "보내지 못했습니다."; return; }
+    LAST = {action: j.action, params: j.params || {}};
+    if(j.action === "ls") CURPATH = (j.params && j.params.path) || null;
     await follow(j.id, j.action, "말: " + t);
   }catch(e){}
 };
