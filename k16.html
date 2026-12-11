@@ -143,6 +143,12 @@ a{color:var(--point)}
       <div id="out" class="small">아직 아무것도 보내지 않았습니다.</div>
       <div id="chips" class="chips"></div>
       <div id="shotBox"></div>
+      <div id="shotCtrl" class="row" style="margin-top:8px;display:none">
+        <button id="btnLiveShot">🔄 실시간 화면 끄기</button>
+        <button id="btnClickMode">🖱️ 터치: 좌클릭</button>
+        <a id="btnOpenShot" href="#" target="_blank" style="display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit;font-size:13px">🔍 원본 열기</a>
+      </div>
+      <p id="shotHint" class="hint" style="display:none">화면 위 원하는 곳을 터치하면 그 위치가 K16에서 바로 클릭됩니다.</p>
     </div>
 
     <details class="card">
@@ -384,8 +390,23 @@ function showResult(r, label){
   }
   if(r.shot){
     const img = el("img", "shot"); img.src = BASE + r.shot; img.alt = "K16 화면";
-    img.addEventListener("click", ()=>{ window.open(BASE + r.shot, "_blank"); });
+    img.style.cursor = "crosshair";
+    img.addEventListener("click", (ev)=>{
+      const rect = img.getBoundingClientRect();
+      if(!rect.width || !rect.height) return;
+      const rx = Math.max(0, Math.min(1, (ev.clientX - rect.left) / rect.width));
+      const ry = Math.max(0, Math.min(1, (ev.clientY - rect.top) / rect.height));
+      const mode = window._k16ClickMode || "left";
+      run("sys", {op:"click_xy", rx: Number(rx.toFixed(4)), ry: Number(ry.toFixed(4)), btn: mode}, "화면 터치 클릭");
+      setTimeout(()=>{ run("shot", {}, "화면 갱신"); }, 1400);
+    });
     $("#shotBox").appendChild(img);
+    $("#shotCtrl").style.display = "flex";
+    $("#shotHint").style.display = "block";
+    $("#btnOpenShot").href = BASE + r.shot;
+  } else {
+    $("#shotCtrl").style.display = "none";
+    $("#shotHint").style.display = "none";
   }
   $("#out").className = "";
   buildChips(r);
@@ -660,6 +681,31 @@ function showBase(){
     if(/찾는 중|찾지 못/.test($("#pinMsg").textContent || "")) $("#pinMsg").textContent = "";
   }
 }
+
+/* 실시간 화면 갱신 & 터치 클릭 모드 */
+window._k16ClickMode = "left";
+let _liveShotTimer = null;
+$("#btnClickMode").onclick = ()=>{
+  const order = ["left", "double", "right"];
+  const labels = {left: "🖱️ 터치: 좌클릭", double: "🖱️ 터치: 더블클릭", right: "🖱️ 터치: 우클릭"};
+  const idx = (order.indexOf(window._k16ClickMode) + 1) % order.length;
+  window._k16ClickMode = order[idx];
+  $("#btnClickMode").textContent = labels[window._k16ClickMode];
+};
+function toggleLiveShot(force){
+  const on = typeof force === "boolean" ? force : !_liveShotTimer;
+  if(_liveShotTimer){ clearInterval(_liveShotTimer); _liveShotTimer = null; }
+  if(on){
+    _liveShotTimer = setInterval(()=>{
+      if(!document.hidden && $("#shotBox img.shot")) run("shot", {}, "실시간 화면");
+    }, 5000);
+    $("#btnLiveShot").textContent = "🔄 실시간 화면 켜짐 (5초)";
+  } else {
+    $("#btnLiveShot").textContent = "🔄 실시간 화면 꺼짐 (누르면 켜짐)";
+  }
+}
+$("#btnLiveShot").onclick = ()=> toggleLiveShot();
+$("#btnLiveShot").textContent = "🔄 실시간 화면 꺼짐 (누르면 켜짐)";
 
 /* 시작 */
 (async function start(){
