@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2, viewport-fit=cover">
+<title>굳사이클 K16 실시간 AI · 작업 모니터</title>
+<meta name="theme-color" content="#0f172a">
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;padding:18px 16px 36px;background:#0f172a;color:#f8fafc;
+    font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","맑은 고딕",sans-serif;line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto}
+  h1{margin:0 0 4px;font-size:24px;color:#38bdf8;letter-spacing:-.4px}
+  .sub{color:#94a3b8;font-size:15px;margin-bottom:16px}
+  .nav{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+  .nav a{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;
+    font-weight:800;font-size:16px;text-decoration:none;color:#fff;background:#1e40af}
+  .nav a.sec{background:#1e293b;border:1px solid #475569;color:#e2e8f0}
+  .card{background:#1e293b;border-radius:16px;padding:16px 18px;border:1px solid #334155;margin-bottom:14px}
+  .card h2{margin:0 0 8px;font-size:18px;color:#7dd3fc}
+  .row{font-size:16px;color:#e2e8f0;margin:4px 0}
+  .ok{color:#4ade80;font-weight:700}
+  .ts{margin-top:12px;font-size:13px;color:#64748b;text-align:right}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🖥️ 굳사이클 K16 실시간 AI · 작업 모니터</h1>
+  <div class="sub">로컬 AI 엔진(14B·32B) + 지식창고 + 3대 서버 무인 연계</div>
+
+  <div class="nav">
+    <a href="k16.html">📱 K16 조종창 (화면 보기·조종)</a>
+    <a href="company.html" class="sec">🏢 본사 안내판 돌아가기</a>
+  </div>
+
+  <div class="card">
+    <h2>로컬 AI 엔진 (Ollama)</h2>
+    <div class="row"><span class="ok">● 정상 가동 중</span> (K16 미니PC 내부 전용)</div>
+    <div class="row">· 빠른 응답 모델: <b>qwen3:14b</b> (9.3GB) — 첫 98.3초 / 연속 <b>9.6초</b></div>
+    <div class="row">· 정밀 모델: <b>qwen3:32b</b> (20GB) — 단독 추론 37.8초</div>
+  </div>
+
+  <div class="card">
+    <h2>지식창고 · K16 상태</h2>
+    <div class="row"><span class="ok">● 정본 6종 연결</span> (마진·금지품목·운영기준·해결이력)</div>
+    <div class="row">· 무로그인 자동복구: 42~49초 검증 완료</div>
+    <div class="row">· 절전/잠금 해제 유지 · C드라이브 여유 378.2GB</div>
+  </div>
+
+  <div class="card">
+    <h2>나미 부재 시 서버 무인 연속 가동 체계</h2>
+    <div class="row">· <b>서울 일</b>: 5분 주문감시 · 5분 고객문의 · 30분 4대 AI 점검 · 본사 앱 AI 직통 응답</div>
+    <div class="row">· <b>도쿄 이</b>: 매시 :20 일본 23개 전문몰 수집 · 상세검증 · 품절 확인</div>
+    <div class="row">· <b>오라클 삼</b>: 대형몰 수집 · 브라우저 상세검증 · 음성인식</div>
+    <div class="row">· <b>K16 (집 미니PC)</b>: 로컬 AI 검수 · 집 IP 작업 대기</div>
+  </div>
+
+  <div class="card" id="liveBox">
+    <h2>실시간 서버 상태 (status.json 연동)</h2>
+    <div class="row" id="liveInfo">불러오는 중…</div>
+  </div>
+
+  <div class="ts" id="ts"></div>
+</div>
+<script>
+async function loadLive(){
+  try{
+    const r = await fetch('status.json?cb=' + Date.now());
+    const d = await r.json();
+    const ceo = d.ceo || {};
+    document.getElementById('liveInfo').innerHTML =
+      '· <b>기준 시각</b>: ' + (ceo.updated_at || d.updated_at || '-') + '<br>' +
+      '· <b>요약</b>: ' + (ceo.headline || d.headline || '-');
+  }catch(e){
+    document.getElementById('liveInfo').textContent = '상태 불러오기 대기 중';
+  }
+  document.getElementById('ts').textContent = '화면 갱신: ' + new Date().toLocaleString('ko-KR');
+}
+loadLive();
+setInterval(loadLive, 15000);
+</script>
+</body>
+</html>
