@@ -2330,48 +2330,92 @@
       var rid = 'gc' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36);
       waiting = true; busy(true);
       paint('⏳ 보냈습니다 — 서울 일 서버가 처리 중… (보통 2~20초 · 점검·소싱 실행은 첫 응답까지 최대 75초)', 'wait');
-      topicFor(p).then(function(topic){
-        var body = JSON.stringify({ at: new Date().toISOString(), id: rid, cmd: text,
-                                    source: 'goodapp-ai', cmd_type: 'direct_ai' });
-        return fetch('https://ntfy.sh/' + topic, {
-          method: 'POST', headers: { 'Content-Type': 'text/plain; charset=utf-8' }, body: body
+      var liveBase = '';
+      try { liveBase = String(liveUrl() || '').replace(/\/live\/.*$/, ''); } catch(e){}
+      var runNtfy = function(){
+        return topicFor(p).then(function(topic){
+          var body = JSON.stringify({ at: new Date().toISOString(), id: rid, cmd: text,
+                                      source: 'goodapp-ai', cmd_type: 'direct_ai' });
+          return fetch('https://ntfy.sh/' + topic, {
+            method: 'POST', headers: { 'Content-Type': 'text/plain; charset=utf-8' }, body: body
+          }).then(function(r){
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json().catch(function(){ return {}; });
+          }).then(function(j){ return { topic: topic, since: (j && j.id) || '' }; });
+        }).then(function(ctx){
+          var started = Date.now();
+          var tries = 0;
+          (function tick(){
+            tries++;
+            fetch('https://ntfy.sh/' + ctx.topic + '/json?poll=1&since=' + encodeURIComponent(ctx.since || '30m'),
+                  { headers: { 'Accept': 'application/json' } })
+              .then(function(r){ return r.text(); })
+              .then(function(raw){
+                var found = null;
+                String(raw || '').split('\n').forEach(function(line){
+                  if (!line.trim()) return;
+                  try {
+                    var ev = JSON.parse(line);
+                    if (!ev || ev.event !== 'message' || !ev.message) return;
+                    var pl = JSON.parse(ev.message);
+                    if (pl && pl.source === 'server-ai' && String(pl.id) === rid) found = pl;
+                  } catch(e){}
+                });
+                if (found){ finish(found); return; }
+                var spent = Math.round((Date.now() - started) / 1000);
+                if (spent >= 180){ timeup(spent); return; }
+                if (tries % 5 === 0){
+                  paint('⏳ 아직 처리 중… ' + spent + '초' +
+                        (spent > 20 ? ' (주문 확인은 최대 3분 걸립니다)' : ''), 'wait');
+                }
+                setTimeout(tick, 4000);
+              })
+              .catch(function(){ setTimeout(tick, 5000); });
+          })();
+        });
+      };
+      var runDirect = function(){
+        if (!liveBase || liveBase.indexOf('https://') !== 0) return Promise.reject(new Error('no_live'));
+        return fetch(liveBase + '/live/ai_ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'X-GC-Pin': p },
+          body: JSON.stringify({ id: rid, cmd: text })
         }).then(function(r){
+          if (r.status === 401) throw new Error('PIN_401');
           if (!r.ok) throw new Error('HTTP ' + r.status);
-          return r.json().catch(function(){ return {}; });
-        }).then(function(j){ return { topic: topic, since: (j && j.id) || '' }; });
-      }).then(function(ctx){
-        var started = Date.now();
-        var tries = 0;
-        (function tick(){
-          tries++;
-          fetch('https://ntfy.sh/' + ctx.topic + '/json?poll=1&since=' + encodeURIComponent(ctx.since || '30m'),
-                { headers: { 'Accept': 'application/json' } })
-            .then(function(r){ return r.text(); })
-            .then(function(raw){
-              var found = null;
-              String(raw || '').split('\n').forEach(function(line){
-                if (!line.trim()) return;
-                try {
-                  var ev = JSON.parse(line);
-                  if (!ev || ev.event !== 'message' || !ev.message) return;
-                  var pl = JSON.parse(ev.message);
-                  if (pl && pl.source === 'server-ai' && String(pl.id) === rid) found = pl;
-                } catch(e){}
-              });
-              if (found){ finish(found); return; }
-              var spent = Math.round((Date.now() - started) / 1000);
-              if (spent >= 180){ timeup(spent); return; }
-              if (tries % 5 === 0){
-                paint('⏳ 아직 처리 중… ' + spent + '초' +
-                      (spent > 20 ? ' (주문 확인은 최대 3분 걸립니다)' : ''), 'wait');
-              }
-              setTimeout(tick, 4000);
-            })
-            .catch(function(){ setTimeout(tick, 5000); });
-        })();
-      }).catch(function(){
-        waiting = false; busy(false);
-        paint('⚠️ 전송하지 못했습니다 — 인터넷 연결을 확인하고 다시 눌러 주세요.', 'bad');
+          return r.json();
+        }).then(function(){
+          var started = Date.now();
+          var tries = 0;
+          (function tickD(){
+            tries++;
+            fetch(liveBase + '/live/ai_reply?id=' + encodeURIComponent(rid), {
+              headers: { 'X-GC-Pin': p }
+            }).then(function(r){ return r.json(); })
+              .then(function(res){
+                if (res && res.found && res.item){ finish(res.item); return; }
+                var spent = Math.round((Date.now() - started) / 1000);
+                if (spent >= 180){ timeup(spent); return; }
+                if (tries % 8 === 0){
+                  paint('⏳ 아직 처리 중… ' + spent + '초' +
+                        (spent > 20 ? ' (주문 확인은 최대 3분 걸립니다)' : ''), 'wait');
+                }
+                setTimeout(tickD, 1500);
+              })
+              .catch(function(){ setTimeout(tickD, 2500); });
+          })();
+        });
+      };
+      runDirect().catch(function(err){
+        if (err && err.message === 'PIN_401'){
+          waiting = false; busy(false);
+          paint('⚠️ PIN 번호가 맞지 않습니다. PIN을 다시 확인해 주세요.', 'bad');
+          return;
+        }
+        return runNtfy().catch(function(){
+          waiting = false; busy(false);
+          paint('⚠️ 전송하지 못했습니다 — 인터넷 연결을 확인하고 다시 눌러 주세요.', 'bad');
+        });
       });
       if (msgEl) msgEl.value = '';
     }
