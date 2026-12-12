@@ -20,6 +20,7 @@
   button { border:none; border-radius:12px; font-size:18px; font-weight:700; cursor:pointer; }
   #micBtn { width:100%; padding:22px; background:#10b981; color:#fff; font-size:22px; }
   #micBtn.rec { background:#ef4444; }
+  #stopSpeakBtn { padding:14px 16px; background:#f59e0b; color:#111827; min-width:86px; }
   #sendBtn { padding:14px 22px; background:#3b82f6; color:#fff; min-width:86px; }
   #ttsBtn { padding:6px 12px; background:#4b5563; color:#fff; font-size:14px; border-radius:8px; }
 </style>
@@ -36,13 +37,15 @@
   <button id="micBtn" onclick="toggleMic()">🎤 누르고 말하기 시작</button>
   <div class="row">
     <textarea id="txt" rows="2" placeholder="말한 내용이 여기에 모입니다 (직접 입력도 가능)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg();}"></textarea>
+    <button id="stopSpeakBtn" onclick="stopSpeak()">🔇 멈춤</button>
     <button id="sendBtn" onclick="sendMsg()">전송</button>
   </div>
 </div>
 <script>
 const API = "https://meetings-alumni-network-karl.trycloudflare.com/api/ask";
 let ttsOn = true, rec = null, wantListening = false, finalText = "", autoSendTimer = null;
-function toggleTts(){ ttsOn = !ttsOn; document.getElementById("ttsBtn").innerText = ttsOn ? "소리 켜짐" : "소리 꺼짐"; if(!ttsOn) speechSynthesis.cancel(); }
+function stopSpeak(){ if("speechSynthesis" in window) speechSynthesis.cancel(); }
+function toggleTts(){ ttsOn = !ttsOn; document.getElementById("ttsBtn").innerText = ttsOn ? "소리 켜짐" : "소리 꺼짐"; if(!ttsOn) stopSpeak(); }
 function addMsg(cls, text){
   const d = document.createElement("div"); d.className = "msg " + cls; d.innerText = text;
   const c = document.getElementById("chat"); c.appendChild(d); c.scrollTop = c.scrollHeight;
@@ -140,6 +143,7 @@ function toggleMic(){
     }, 250);
     return;
   }
+  stopSpeak();
   finalText = document.getElementById("txt").value.trim();
   wantListening = true;
   setMicUi(true);
