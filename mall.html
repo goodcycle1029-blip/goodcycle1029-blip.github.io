@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>재팬마트박스 공식 자사몰</title>
+<meta name="theme-color" content="#1c2a3a">
+<link rel="manifest" href="./manifest-mall.json">
+<link rel="icon" href="./icons/mall-192.png">
+<link rel="apple-touch-icon" href="./icons/mall-192.png">
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       background:#faf7f2;color:#1c2a3a;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;padding:20px;box-sizing:border-box}
+  .box{width:100%;max-width:400px;background:#fff;border:1px solid #e6dfd3;border-radius:20px;padding:28px 22px;text-align:center;box-shadow:0 8px 28px rgba(28,42,58,.08)}
+  .ico{width:88px;height:88px;border-radius:20px;margin:0 auto 14px;display:block;object-fit:cover;border:1px solid #ece5d9}
+  h1{margin:0 0 6px;font-size:21px;font-weight:800}
+  p{margin:0 0 18px;font-size:14px;color:#5c6672;line-height:1.5}
+  .btn{display:block;width:100%;box-sizing:border-box;border:none;border-radius:14px;padding:15px 16px;font-size:16px;font-weight:800;cursor:pointer;text-decoration:none;margin-bottom:10px}
+  .btn-go{background:#c83e2b;color:#fff}
+  .btn-inst{background:#1c2a3a;color:#fff;display:none}
+  .hint{font-size:12.5px;color:#7a828c;line-height:1.5;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="box">
+  <img class="ico" src="./icons/mall-192.png" alt="재팬마트박스">
+  <h1>재팬마트박스 공식몰</h1>
+  <p id="msg">최신 자사몰 주소를 확인하는 중입니다...</p>
+  <a id="goBtn" class="btn btn-go" href="https://interior-sin-stages-plymouth.trycloudflare.com">자사몰 바로 들어가기</a>
+  <button id="instBtn" class="btn btn-inst" type="button">홈 화면에 앱 설치하기</button>
+  <div class="hint" id="hint">설치 후에는 아이콘만 누르면 바로 자사몰로 연결됩니다.<br>(크롬 메뉴 ⋮ → 앱 설치 / 홈 화면에 추가)</div>
+</div>
+<script>
+const APP_VER = '20261212-2152';
+const FALLBACK_URL = 'https://interior-sin-stages-plymouth.trycloudflare.com';
+let deferredPrompt = null;
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw-mall.js').catch(() => {});
+}
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const b = document.getElementById('instBtn');
+  b.style.display = 'block';
+  b.onclick = async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    b.style.display = 'none';
+  };
+});
+
+async function checkVer() {
+  try {
+    const r = await fetch('./mall-version.json?t=' + Date.now(), {cache: 'no-store'});
+    if (r.ok) {
+      const d = await r.json();
+      if (d.version && d.version !== APP_VER) location.reload(true);
+    }
+  } catch (e) {}
+}
+setInterval(checkVer, 60000);
+
+async function resolveAndOpen() {
+  let target = FALLBACK_URL;
+  try {
+    const r = await fetch('./status.json?t=' + Date.now(), {cache: 'no-store'});
+    if (r.ok) {
+      const s = await r.json();
+      if (s.mall_url) target = s.mall_url;
+    }
+  } catch (e) {}
+  document.getElementById('goBtn').href = target;
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone || location.search.includes('app=1');
+  if (isStandalone) {
+    document.getElementById('msg').textContent = '공식 자사몰로 이동합니다...';
+    setTimeout(() => { location.replace(target); }, 350);
+  } else {
+    document.getElementById('msg').textContent = '아래 버튼으로 바로 들어가거나, 앱으로 설치해 두실 수 있습니다.';
+  }
+}
+resolveAndOpen();
+</script>
+</body>
+</html>
