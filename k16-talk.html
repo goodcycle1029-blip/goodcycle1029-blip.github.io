@@ -30,7 +30,7 @@
   <button id="ttsBtn" onclick="toggleTts()">소리 켜짐</button>
 </header>
 <div id="chat">
-  <div class="msg ai">초록 버튼을 누르고 다 말씀하신 뒤 빨간 버튼을 누르거나, 말 끝에 "전송"·"보내줘"라고 말하면 바로 전달됩니다.</div>
+  <div class="msg ai">초록 버튼을 누르고 말씀하신 뒤 빨간 버튼을 누르거나, 말 끝에 "지금 전송"·"질문 끝"이라고 말하고 1.5초 기다리면 전달됩니다.</div>
 </div>
 <div class="bar">
   <button id="micBtn" onclick="toggleMic()">🎤 누르고 말하기 시작</button>
@@ -41,7 +41,7 @@
 </div>
 <script>
 const API = "https://meetings-alumni-network-karl.trycloudflare.com/api/ask";
-let ttsOn = true, rec = null, wantListening = false, finalText = "";
+let ttsOn = true, rec = null, wantListening = false, finalText = "", autoSendTimer = null;
 function toggleTts(){ ttsOn = !ttsOn; document.getElementById("ttsBtn").innerText = ttsOn ? "소리 켜짐" : "소리 꺼짐"; if(!ttsOn) speechSynthesis.cancel(); }
 function addMsg(cls, text){
   const d = document.createElement("div"); d.className = "msg " + cls; d.innerText = text;
@@ -57,6 +57,7 @@ async function sendMsg(val){
   const inp = document.getElementById("txt");
   const q = (val || inp.value || "").trim();
   if(!q) return;
+  if(autoSendTimer){ clearTimeout(autoSendTimer); autoSendTimer = null; }
   if(wantListening){
     wantListening = false;
     if(rec){ try{ rec.stop(); }catch(e){} }
@@ -87,18 +88,20 @@ function startRecognizer(){
   rec.continuous = true;
   rec.interimResults = true;
   rec.onresult = (e) => {
+    if(autoSendTimer){ clearTimeout(autoSendTimer); autoSendTimer = null; }
     let interim = "";
     for(let i = e.resultIndex; i < e.results.length; i++){
       const part = e.results[i][0].transcript;
       if(e.results[i].isFinal){
         finalText = (finalText + " " + part).trim();
-        const m = finalText.match(/^(.*?)(?:^|\s)(전송해\s*줘|전송해|전송|보내\s*줘|보내|전달해\s*줘|전달해|전달)[.!?]*$/);
+        const m = finalText.match(/^(.*?)(?:^|\s)(지금\s*전송해?\s*줘?|지금\s*전송|질문\s*끝|바로\s*보내\s*줘?)[.!?]*$/);
         if(m){
           const cleanQ = (m[1] || "").trim();
-          document.getElementById("txt").value = cleanQ;
           if(cleanQ){
-            sendMsg(cleanQ);
-            return;
+            autoSendTimer = setTimeout(() => {
+              document.getElementById("txt").value = cleanQ;
+              sendMsg(cleanQ);
+            }, 1500);
           }
         }
       } else {
