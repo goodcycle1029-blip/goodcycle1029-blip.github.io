@@ -71,7 +71,19 @@ document.addEventListener("visibilitychange", () => {
 });
 window.addEventListener("focus", checkAutoUpdate);
 setInterval(checkAutoUpdate, 45000);
-function stopSpeak(){ if("speechSynthesis" in window) speechSynthesis.cancel(); }
+let wakeLock = null;
+async function holdWake(){
+  try{
+    if("wakeLock" in navigator && !wakeLock){
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", ()=>{ wakeLock = null; });
+    }
+  }catch(e){}
+}
+function releaseWake(){
+  try{ if(wakeLock){ wakeLock.release(); wakeLock = null; } }catch(e){}
+}
+function stopSpeak(){ if("speechSynthesis" in window) speechSynthesis.cancel(); releaseWake(); }
 function toggleTts(){ ttsOn = !ttsOn; document.getElementById("ttsBtn").innerText = ttsOn ? "소리 켜짐" : "소리 꺼짐"; if(!ttsOn) stopSpeak(); }
 function addMsg(cls, text){
   const d = document.createElement("div"); d.className = "msg " + cls; d.innerText = text;
@@ -80,7 +92,10 @@ function addMsg(cls, text){
 function speak(text){
   if(!ttsOn || !("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
+  holdWake();
   const u = new SpeechSynthesisUtterance(text); u.lang = "ko-KR"; u.rate = 1.02;
+  u.onend = releaseWake;
+  u.onerror = releaseWake;
   speechSynthesis.speak(u);
 }
 async function sendMsg(val){
