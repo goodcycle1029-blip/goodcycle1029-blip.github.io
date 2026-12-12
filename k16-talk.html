@@ -32,7 +32,7 @@
 <header>
   <div style="display:flex;align-items:center;gap:8px;">
     <span>지식창고 대화</span>
-    <span id="verBadge" style="font-size:11px;background:#374151;color:#9ca3af;padding:2px 6px;border-radius:6px;">v20261212-1815</span>
+    <span id="verBadge" style="font-size:11px;background:#374151;color:#9ca3af;padding:2px 6px;border-radius:6px;">v20261212-2220</span>
   </div>
   <button id="ttsBtn" onclick="toggleTts()">소리 켜짐</button>
 </header>
@@ -48,7 +48,7 @@
   </div>
 </div>
 <script>
-const APP_VER = "20261212-1815";
+const APP_VER = "20261212-2220";
 const API = "https://meetings-alumni-network-karl.trycloudflare.com/api/ask";
 let ttsOn = true, rec = null, wantListening = false, finalText = "", autoSendTimer = null;
 
@@ -58,7 +58,8 @@ async function checkAutoUpdate(){
     if(!r.ok) return;
     const d = await r.json();
     if(d.version && d.version !== APP_VER){
-      if(!wantListening){
+      const speaking = ("speechSynthesis" in window) && speechSynthesis.speaking;
+      if(!wantListening && !speaking){
         const b = document.getElementById("verBadge");
         if(b) b.innerText = "새 버전 갱신 중...";
         setTimeout(() => { window.location.reload(true); }, 500);
@@ -85,10 +86,24 @@ function releaseWake(){
 }
 function stopSpeak(){ if("speechSynthesis" in window) speechSynthesis.cancel(); releaseWake(); }
 function toggleTts(){ ttsOn = !ttsOn; document.getElementById("ttsBtn").innerText = ttsOn ? "소리 켜짐" : "소리 꺼짐"; if(!ttsOn) stopSpeak(); }
-function addMsg(cls, text){
+function addMsg(cls, text, skipSave){
   const d = document.createElement("div"); d.className = "msg " + cls; d.innerText = text;
   const c = document.getElementById("chat"); c.appendChild(d); c.scrollTop = c.scrollHeight;
+  if(!skipSave){
+    try{
+      const arr = JSON.parse(localStorage.getItem("k16_talk_history") || "[]");
+      arr.push({cls, text});
+      if(arr.length > 40) arr.splice(0, arr.length - 40);
+      localStorage.setItem("k16_talk_history", JSON.stringify(arr));
+    }catch(e){}
+  }
 }
+(function restoreChat(){
+  try{
+    const arr = JSON.parse(localStorage.getItem("k16_talk_history") || "[]");
+    for(const m of arr) addMsg(m.cls, m.text, true);
+  }catch(e){}
+})();
 function speak(text){
   if(!ttsOn || !("speechSynthesis" in window)) return;
   speechSynthesis.cancel();
