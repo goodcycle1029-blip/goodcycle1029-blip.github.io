@@ -13,12 +13,12 @@
   .me { align-self:flex-end; background:#2563eb; color:#fff; }
   .ai { align-self:flex-start; background:#374151; color:#f9fafb; }
   .bar { padding:14px 16px; background:#1f2937; display:flex; flex-direction:column; gap:10px; }
-  .row { display:flex; gap:8px; }
-  input { flex:1; padding:14px; border-radius:10px; border:none; font-size:17px; }
+  .row { display:flex; gap:8px; align-items:stretch; }
+  textarea { flex:1; padding:14px; border-radius:10px; border:none; font-size:18px; line-height:1.4; resize:none; min-height:54px; max-height:140px; font-family:inherit; }
   button { border:none; border-radius:12px; font-size:18px; font-weight:700; cursor:pointer; }
-  #micBtn { width:100%; padding:20px; background:#10b981; color:#fff; font-size:22px; }
+  #micBtn { width:100%; padding:22px; background:#10b981; color:#fff; font-size:22px; }
   #micBtn.rec { background:#ef4444; }
-  #sendBtn { padding:14px 20px; background:#3b82f6; color:#fff; }
+  #sendBtn { padding:14px 22px; background:#3b82f6; color:#fff; min-width:86px; }
   #ttsBtn { padding:6px 12px; background:#4b5563; color:#fff; font-size:14px; border-radius:8px; }
 </style>
 </head>
@@ -28,18 +28,18 @@
   <button id="ttsBtn" onclick="toggleTts()">소리 켜짐</button>
 </header>
 <div id="chat">
-  <div class="msg ai">아래 큰 마이크 버튼을 누르고 말로 물어보세요.</div>
+  <div class="msg ai">아래 큰 초록 버튼을 누르고 편하게 다 말씀하신 뒤, 빨간 버튼을 다시 누르면 한 번에 전송됩니다.</div>
 </div>
 <div class="bar">
-  <button id="micBtn" onclick="toggleMic()">🎤 누르고 말하기</button>
+  <button id="micBtn" onclick="toggleMic()">🎤 누르고 말하기 시작</button>
   <div class="row">
-    <input id="txt" placeholder="글로 직접 입력해도 됩니다" onkeydown="if(event.key==='Enter')sendMsg()">
+    <textarea id="txt" rows="2" placeholder="말한 내용이 여기에 모입니다 (직접 입력도 가능)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg();}"></textarea>
     <button id="sendBtn" onclick="sendMsg()">전송</button>
   </div>
 </div>
 <script>
 const API = "https://meetings-alumni-network-karl.trycloudflare.com/api/ask";
-let ttsOn = true, rec = null, listening = false;
+let ttsOn = true, rec = null, wantListening = false, finalText = "";
 function toggleTts(){ ttsOn = !ttsOn; document.getElementById("ttsBtn").innerText = ttsOn ? "소리 켜짐" : "소리 꺼짐"; if(!ttsOn) speechSynthesis.cancel(); }
 function addMsg(cls, text){
   const d = document.createElement("div"); d.className = "msg " + cls; d.innerText = text;
@@ -55,6 +55,12 @@ async function sendMsg(val){
   const inp = document.getElementById("txt");
   const q = (val || inp.value || "").trim();
   if(!q) return;
+  if(wantListening){
+    wantListening = false;
+    if(rec){ try{ rec.stop(); }catch(e){} }
+    setMicUi(false);
+  }
+  finalText = "";
   inp.value = "";
   addMsg("me", q);
   try{
@@ -67,16 +73,63 @@ async function sendMsg(val){
     addMsg("ai", "연결 중 오류가 발생했습니다. 잠시 후 다시 눌러주세요.");
   }
 }
+function setMicUi(on){
+  const btn = document.getElementById("micBtn");
+  if(on){ btn.classList.add("rec"); btn.innerText = "🛑 다 말했으면 눌러서 보내기"; }
+  else { btn.classList.remove("rec"); btn.innerText = "🎤 누르고 말하기 시작"; }
+}
+function startRecognizer(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  rec = new SR();
+  rec.lang = "ko-KR";
+  rec.continuous = true;
+  rec.interimResults = true;
+  rec.onresult = (e) => {
+    let interim = "";
+    for(let i = e.resultIndex; i < e.results.length; i++){
+      const part = e.results[i][0].transcript;
+      if(e.results[i].isFinal){
+        finalText = (finalText + " " + part).trim();
+      } else {
+        interim += part;
+      }
+    }
+    const combined = (finalText + (interim ? " " + interim : "")).trim();
+    document.getElementById("txt").value = combined;
+  };
+  rec.onerror = (e) => {
+    if(e.error === "not-allowed" || e.error === "service-not-allowed"){
+      wantListening = false;
+      setMicUi(false);
+      alert("마이크 권한을 허용해 주세요.");
+    }
+  };
+  rec.onend = () => {
+    if(wantListening){
+      setTimeout(() => { if(wantListening) startRecognizer(); }, 150);
+    } else {
+      setMicUi(false);
+    }
+  };
+  rec.start();
+}
 function toggleMic(){
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   if(!SR){ alert("이 브라우저에서는 음성 인식을 지원하지 않습니다. 크롬을 써 주세요."); return; }
-  const btn = document.getElementById("micBtn");
-  if(listening && rec){ rec.stop(); return; }
-  rec = new SR(); rec.lang = "ko-KR"; rec.interimResults = false;
-  rec.onstart = () => { listening = true; btn.classList.add("rec"); btn.innerText = "🛑 듣는 중... (누르면 전송)"; };
-  rec.onend = () => { listening = false; btn.classList.remove("rec"); btn.innerText = "🎤 누르고 말하기"; };
-  rec.onresult = (e) => { const t = e.results[0][0].transcript; if(t) sendMsg(t); };
-  rec.start();
+  if(wantListening){
+    wantListening = false;
+    setMicUi(false);
+    if(rec){ try{ rec.stop(); }catch(e){} }
+    setTimeout(() => {
+      const q = document.getElementById("txt").value.trim();
+      if(q) sendMsg(q);
+    }, 250);
+    return;
+  }
+  finalText = document.getElementById("txt").value.trim();
+  wantListening = true;
+  setMicUi(true);
+  startRecognizer();
 }
 </script>
 </body>
