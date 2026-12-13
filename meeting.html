@@ -167,24 +167,99 @@ async function startMeeting(){
   }
 }
 
-var rec = null;
-function toggleVoice(){
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+var rec = null, recStream = null, recChunks = [], recTimer = null, recTicker = null, recSecs = 0, recBusy = false;
+function _pickMime(){
+  var cands = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
+  if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
+  for (var i = 0; i < cands.length; i++){ if (MediaRecorder.isTypeSupported(cands[i])) return cands[i]; }
+  return '';
+}
+function _releaseMic(){
+  if (recTimer){ clearTimeout(recTimer); recTimer = null; }
+  if (recTicker){ clearInterval(recTicker); recTicker = null; }
+  if (recStream){ try { recStream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){} recStream = null; }
+}
+function _setMicBtn(mode){
   var btn = document.getElementById('micBtn');
-  if (!SR){ alert('이 브라우저는 음성 인식을 지원하지 않습니다.'); return; }
-  if (rec){ rec.stop(); return; }
-  rec = new SR();
-  rec.lang = 'ko-KR';
-  rec.interimResults = false;
-  btn.textContent = '⏹ 듣는 중...';
-  rec.onresult = function(e){
-    var t = e.results[0][0].transcript;
-    var ta = document.getElementById('topicInput');
-    ta.value = (ta.value ? ta.value + ' ' : '') + t;
-  };
-  rec.onend = function(){ rec = null; btn.textContent = '🎤 말로 입력'; };
-  rec.onerror = function(){ rec = null; btn.textContent = '🎤 말로 입력'; };
-  rec.start();
+  if (mode === 'rec'){ btn.textContent = '⏹ 녹음 끝내기'; btn.style.background = '#c92a2a'; btn.disabled = false; }
+  else if (mode === 'wait'){ btn.textContent = '⏳ 글자로 바꾸는 중...'; btn.style.background = '#6b4f35'; btn.disabled = true; }
+  else { btn.textContent = '🎤 말로 입력'; btn.style.background = '#127a57'; btn.disabled = false; }
+}
+function toggleVoice(){
+  var st = document.getElementById('askStatus');
+  if (recBusy) return;
+  if (rec && rec.state && rec.state !== 'inactive'){
+    try { rec.stop(); } catch(e){}
+    return;
+  }
+  var pin = getPin();
+  if (!pin){ st.textContent = '먼저 위에서 PIN 번호를 입력해 주세요.'; st.className = 'status err'; return; }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    st.textContent = '이 브라우저는 녹음을 지원하지 않습니다.'; st.className = 'status err'; return;
+  }
+  navigator.mediaDevices.getUserMedia({ audio: {
+    echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1
+  } }).then(function(stream){
+    recStream = stream;
+    var mime = _pickMime();
+    try { rec = mime ? new MediaRecorder(stream, { mimeType: mime, audioBitsPerSecond: 32000 }) : new MediaRecorder(stream); }
+    catch(e){ rec = new MediaRecorder(stream); }
+    recChunks = [];
+    rec.ondataavailable = function(e){ if (e.data && e.data.size) recChunks.push(e.data); };
+    rec.onerror = function(){
+      _releaseMic(); _setMicBtn('idle');
+      st.textContent = '녹음 중 오류가 났습니다. 다시 눌러 주세요.'; st.className = 'status err';
+    };
+    rec.onstop = function(){
+      _releaseMic();
+      var m = (rec && rec.mimeType) || 'audio/webm';
+      var blob = new Blob(recChunks, { type: m });
+      recChunks = [];
+      if (!blob.size || blob.size < 800){
+        _setMicBtn('idle');
+        st.textContent = '녹음이 너무 짧았습니다. 버튼을 누르고 1초 이상 말한 뒤 다시 눌러 주세요.'; st.className = 'status err';
+        return;
+      }
+      recBusy = true; _setMicBtn('wait');
+      st.textContent = '⏳ 말을 글자로 바꾸는 중... (약 5~15초)'; st.className = 'status';
+      sha256Hex('goodcycle-2026-pin:' + pin).then(function(ph){
+        return fetch(BASE + '/voice/text', {
+          method: 'POST', cache: 'no-store',
+          headers: { 'Content-Type': m || 'audio/webm', 'X-GC-Pin': ph },
+          body: blob
+        });
+      }).then(function(r){ return r.json().then(function(d){ return { status: r.status, body: d }; }); })
+      .then(function(res){
+        recBusy = false; _setMicBtn('idle');
+        if (res.status === 401){ st.textContent = 'PIN 번호가 맞지 않습니다.'; st.className = 'status err'; return; }
+        if (res.status === 200 && res.body && res.body.ok && res.body.text){
+          var ta = document.getElementById('topicInput');
+          ta.value = (ta.value ? ta.value.trim() + ' ' : '') + res.body.text.trim();
+          st.textContent = '✅ 음성 입력 완료! 내용 확인 후 [🚀 회의 시작]을 눌러 주세요.'; st.className = 'status';
+        } else {
+          st.textContent = '음성 변환 실패: ' + ((res.body && res.body.error) || '다시 시도해 주세요.'); st.className = 'status err';
+        }
+      }).catch(function(err){
+        recBusy = false; _setMicBtn('idle');
+        st.textContent = '음성 변환 오류: ' + err.message; st.className = 'status err';
+      });
+    };
+    rec.start();
+    recSecs = 0;
+    _setMicBtn('rec');
+    st.textContent = '🎤 듣고 있음 — 말을 다 마치면 [⏹ 녹음 끝내기]를 눌러 주세요. (중간에 쉬어도 끊기지 않음)';
+    st.className = 'status';
+    recTicker = setInterval(function(){
+      recSecs++;
+      st.textContent = '🎤 듣고 있음 (' + recSecs + '초) — 다 말했으면 [⏹ 녹음 끝내기]를 눌러 주세요.';
+    }, 1000);
+    recTimer = setTimeout(function(){
+      if (rec && rec.state && rec.state !== 'inactive'){ try { rec.stop(); } catch(e){} }
+    }, 120000);
+  }).catch(function(err){
+    _releaseMic(); _setMicBtn('idle');
+    st.textContent = '마이크 권한을 허용해 주세요 (' + (err && err.name || '') + ')'; st.className = 'status err';
+  });
 }
 
 window.addEventListener('DOMContentLoaded', function(){
