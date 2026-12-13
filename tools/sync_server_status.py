@@ -264,6 +264,24 @@ try:
 except Exception as e:
     out["orders_now"] = []
     out["orders_now_error"] = str(e)
+try:
+    out["oracle3"] = json.load(open("/opt/gcu/state/oracle3_node.json"))
+except Exception as e:
+    out["oracle3"] = {"error": str(e)}
+try:
+    with open("/opt/gcu/state/k16_relay.jsonl", encoding="utf-8") as _kf:
+        _klines = [ln.strip() for ln in _kf if ln.strip()]
+    if _klines:
+        _klast = json.loads(_klines[-1])
+        _kmsg = json.loads(_klast.get("message") or "{}") if isinstance(_klast.get("message"), str) else (_klast.get("message") or {})
+        out["k16"] = {
+            "ts": _klast.get("ts") or _kmsg.get("ts"),
+            "ver": _kmsg.get("ver") or "",
+            "host": _kmsg.get("host") or "",
+            "kind": _kmsg.get("kind") or "",
+        }
+except Exception as e:
+    out["k16"] = {"error": str(e)}
 print(json.dumps(out, ensure_ascii=False))
 '''
 
@@ -958,8 +976,39 @@ def sync_staff(st: dict, d: dict, tk: dict) -> None:
                 if jp.get("checked") is not None:
                     bits.append(f"재고 {jp['checked']}건 점검 중 품절 {jp.get('out_of_stock', 0)}건")
                 s["detail"] = " · ".join(bits)
+            elif name == "오라클 삼" and isinstance(d.get("oracle3"), dict) and d["oracle3"].get("reachable"):
+                o3 = d["oracle3"]
+                s["state"] = "working"
+                s["state_label"] = "가동중"
+                dv = o3.get("detail_verify") or {}
+                s["current_task"] = (
+                    f"🌏 대형몰 {o3.get('fetched', 0):,}건 수집 · 후보 {o3.get('passed', 0):,}건 · "
+                    f"상세검증 {dv.get('ok', 0)}/{dv.get('checked', 0)} 통과"
+                )
+                s["detail"] = (
+                    f"오사카 A1 12GB · 자사몰 운영 · 매시 :05 수집/:35 상세검증 · "
+                    f"최근 반영 {str(o3.get('last_ingested_at') or '')[11:16]}"
+                )
         except Exception as e:  # noqa: BLE001 — 카드 한 줄 때문에 동기화를 멈추지 않는다
             print("[staff] 카드 갱신 건너뜀:", name, str(e)[:100])
+
+    # K16 미니PC 카드 추가 또는 갱신
+    k16 = d.get("k16") if isinstance(d.get("k16"), dict) else {}
+    if k16 and not k16.get("error"):
+        k_ts = k16.get("ts") or 0
+        k_time = datetime.fromtimestamp(int(k_ts)).strftime("%m-%d %H:%M") if k_ts else ""
+        k_card = next((x for x in staff if x.get("name") == "K16 미니PC"), None)
+        if not k_card:
+            k_card = {
+                "emoji": "🖥️",
+                "name": "K16 미니PC",
+                "role": "자택 24시간 웹 자동화 · Ollama 32B/14B 보조 검수",
+            }
+            staff.append(k_card)
+        k_card["state"] = "working"
+        k_card["state_label"] = "가동중"
+        k_card["current_task"] = f"🖥️ 창구 v{k16.get('ver') or '?'} 정상 생존 신호 ({k_time})"
+        k_card["detail"] = f"{k16.get('host') or 'NucBox_K16'} · 24시간 중계·Ollama 로컬 AI 대기"
 
 
 def main() -> int:
@@ -1092,6 +1141,51 @@ def main() -> int:
                 total = jp.get("total_watch")
                 scope = f"등록 상품 {total:,}건 중 하루 80건씩 돌아가며 확인 " if total else "하루 80건씩 돌아가며 확인 "
                 r["v"] = (scope + f"({day} {jp['checked']}건 확인·품절 {jp.get('out_of_stock', 0)}건)")
+
+    # ceo.tiles 의 오라클 삼 갱신 및 K16 미니PC 타일 추가/갱신
+    o3 = d.get("oracle3") if isinstance(d.get("oracle3"), dict) else {}
+    if o3 and o3.get("reachable"):
+        dv = o3.get("detail_verify") or {}
+        o3_tile = next((x for x in tiles if x.get("label") == "오라클 삼"), None)
+        if o3_tile:
+            o3_tile["value"] = "정상 가동"
+            o3_tile["tone"] = "reg"
+            o3_tile["sub"] = (
+                f"오사카 A1 12GB · 대형몰 {o3.get('fetched', 0):,}건 수집 · "
+                f"상세검증 {dv.get('ok', 0)}/{dv.get('checked', 0)}"
+            )
+            o3_tile["d"] = {
+                "sum": "오사카 리전 평생 무료 A1 12GB 3호기입니다. 일본 대형몰 브라우저 수집(:05)과 상세검증(:35), 자사몰 운영을 맡고 있습니다.",
+                "rows": [
+                    {"k": "사양·위치", "v": "오라클 오사카 A1.Flex · 1 OCPU · 12 GB · 96 GB"},
+                    {"k": "최근 수집", "v": f"대형몰 {o3.get('fetched', 0):,}건 확인 → 후보 {o3.get('passed', 0):,}건 · {o3.get('sites_ok', 0)}/{o3.get('sites_total', 0)}몰 성공"},
+                    {"k": "상세 검증", "v": f"{dv.get('ok', 0)}/{dv.get('checked', 0)}건 통과 ({str(dv.get('finished_at') or '')[11:16]})"},
+                    {"k": "서울 연계", "v": f"매시 :57 자동 당겨오기 정상 (최근 {str(o3.get('last_ingested_at') or '')[11:16]})"},
+                ],
+                "note": "자사몰 서버와 일본 대형몰 수집을 겸하고 있습니다.",
+            }
+    k16 = d.get("k16") if isinstance(d.get("k16"), dict) else {}
+    if k16 and not k16.get("error"):
+        k_ts = k16.get("ts") or 0
+        k_time = datetime.fromtimestamp(int(k_ts)).strftime("%m/%d %H:%M") if k_ts else ""
+        k_tile = next((x for x in tiles if x.get("label") == "K16 미니PC"), None)
+        if not k_tile:
+            k_tile = {"icon": "🖥️", "label": "K16 미니PC"}
+            # 도쿄 이 바로 뒤에 배치
+            idx = next((i + 1 for i, x in enumerate(tiles) if x.get("label") == "도쿄 이"), len(tiles))
+            tiles.insert(idx, k_tile)
+        k_tile["value"] = "정상 가동"
+        k_tile["tone"] = "reg"
+        k_tile["sub"] = f"창구 v{k16.get('ver') or '?'} · 최근 신호 {k_time} · 로컬 AI 대기"
+        k_tile["d"] = {
+            "sum": "자택에서 24시간 가동 중인 K16 미니PC입니다. 서울 일 중계 창구와 로컬 Ollama(32B) 보조 검수를 맡습니다.",
+            "rows": [
+                {"k": "장비·창구", "v": f"{k16.get('host') or 'NucBox_K16'} · 창구 v{k16.get('ver') or '?'}"},
+                {"k": "최근 신호", "v": f"{k_time} 생존 신호 정상"},
+                {"k": "로컬 AI", "v": "Ollama qwen3:32b 설치 완료 (지식창고·무료 보조 검수)"},
+            ],
+            "note": "추가 부품(eGPU·RTX 5060 Ti 16GB) 장착 후 영상·이미지 파이프라인을 확장할 예정입니다.",
+        }
 
     try:
         sync_staff(st, d, tk)

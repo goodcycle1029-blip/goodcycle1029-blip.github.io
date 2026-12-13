@@ -1548,7 +1548,7 @@
       var m = STATE[s.state] || {cls:'done', label:s.state_label || '대기'};
       var chipCls = m.cls;
       var name = String(s.name || '');
-      var kind = name.indexOf('서울') >= 0 ? 'seoul' : (name.indexOf('도쿄') >= 0 ? 'tokyo' : (name.indexOf('오라클') >= 0 ? 'oracle' : 'nami'));
+      var kind = name.indexOf('서울') >= 0 ? 'seoul' : (name.indexOf('도쿄') >= 0 ? 'tokyo' : (name.indexOf('오라클') >= 0 ? 'oracle' : (name.indexOf('K16') >= 0 ? 'k16' : 'nami')));
       var key = 'mem-' + kind;
       var open = !!openKeys[key];
       var op = findOpinion(d, kind, name);
