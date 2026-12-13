@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="theme-color" content="#F7F4EC" />
+<title>굳사이클 디지털 스튜디오</title>
+<style>
+  :root, [data-theme="ivory"] {
+    --bg: #F7F4EC;
+    --paper: #FFFDF8;
+    --ink: #22201C;
+    --muted: #68635A;
+    --line: #E3DDD0;
+    --accent: #C84B28;
+    --accent-soft: #FBEAE4;
+    --ok: #1D7448;
+    --ok-soft: #E5F3EB;
+    --warn: #A86200;
+    --warn-soft: #FCF0D8;
+    --shadow: 0 6px 20px rgba(34,32,28,.06);
+  }
+  [data-theme="sage"] {
+    --bg: #EEF3EE;
+    --paper: #FAFDF9;
+    --ink: #1D2620;
+    --muted: #58665C;
+    --line: #D4E0D6;
+    --accent: #1E6B47;
+    --accent-soft: #E2F1E9;
+    --ok: #1D7448;
+    --ok-soft: #E2F1E9;
+    --warn: #9E6200;
+    --warn-soft: #FAF0DA;
+    --shadow: 0 6px 20px rgba(29,38,32,.06);
+  }
+  [data-theme="sky"] {
+    --bg: #EEF2F7;
+    --paper: #FAFCFF;
+    --ink: #1C2330;
+    --muted: #5A6475;
+    --line: #D5DCE8;
+    --accent: #2558B0;
+    --accent-soft: #E5EEFA;
+    --ok: #1D7448;
+    --ok-soft: #E5F3EB;
+    --warn: #9E6200;
+    --warn-soft: #FCF0D8;
+    --shadow: 0 6px 20px rgba(28,35,48,.06);
+  }
+  [data-theme="night"] {
+    --bg: #1E222A;
+    --paper: #272C36;
+    --ink: #EDEFF3;
+    --muted: #A7B0C0;
+    --line: #38404F;
+    --accent: #EF7654;
+    --accent-soft: #3D2824;
+    --ok: #55C98E;
+    --ok-soft: #1E382B;
+    --warn: #F0B45A;
+    --warn-soft: #3B301E;
+    --shadow: 0 6px 22px rgba(0,0,0,.32);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.55;
+    padding-bottom: 44px;
+    transition: background .2s ease, color .2s ease;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 14px 16px 32px; }
+
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .brand-back {
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+    padding: 7px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .theme-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .theme-btn {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .theme-btn.active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+  }
+  .swatch {
+    width: 11px; height: 11px; border-radius: 50%; border: 1px solid rgba(0,0,0,.18); display: inline-block;
+  }
+
+  .hero {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+    background: var(--paper);
+  }
+  .hero-img { width: 100%; height: 220px; object-fit: cover; display: block; }
+  @media (min-width: 720px) { .hero-img { height: 290px; } }
+  .hero-body { padding: 18px 20px 20px; }
+  .kicker { font-size: 11px; letter-spacing: .08em; color: var(--accent); font-weight: 800; }
+  h1 { font-size: 24px; margin: 4px 0 6px; font-weight: 800; letter-spacing: -.02em; }
+  .sub { font-size: 14px; color: var(--muted); margin: 0 0 14px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+  .stat .num { font-size: 18px; font-weight: 800; }
+  .stat .lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  nav.tabs { display: flex; gap: 8px; margin: 0 0 14px; overflow-x: auto; padding-bottom: 2px; }
+  nav.tabs button {
+    flex: 1 0 auto;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--muted);
+    padding: 11px 14px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  nav.tabs button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  @media (min-width: 720px) {
+    .grid.two { grid-template-columns: 1fr 1fr; }
+    .grid.three { grid-template-columns: repeat(3, 1fr); }
+  }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  .row-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+  .title { font-size: 16px; font-weight: 700; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+    white-space: nowrap; cursor: pointer; border: none; font-family: inherit;
+  }
+  .st-done { background: var(--ok-soft); color: var(--ok); }
+  .st-wait { background: var(--warn-soft); color: var(--warn); }
+  .st-todo { background: var(--accent-soft); color: var(--accent); }
+  .desc { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+
+  .thumb {
+    width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+    border-radius: 12px; border: 1px solid var(--line); margin-bottom: 10px; background: var(--bg);
+  }
+  .pkg { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+  .pkg th, .pkg td { padding: 7px 4px; border-bottom: 1px solid var(--line); text-align: left; font-weight: 500; }
+  .pkg td:last-child { text-align: right; font-weight: 700; }
+
+  .chk-item {
+    display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px;
+    border-radius: 12px; border: 1px solid var(--line); background: var(--bg);
+    cursor: pointer; margin-bottom: 8px;
+  }
+  .chk-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); }
+  .chk-item.done span.txt { text-decoration: line-through; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="brand-back" href="index.html">← 굳사이클 본사 대시보드</a>
+    <div class="theme-bar" role="group" aria-label="배경 테마 선택">
+      <button class="theme-btn" data-t="ivory"><span class="swatch" style="background:#F7F4EC"></span>따뜻한 미색</button>
+      <button class="theme-btn" data-t="sage"><span class="swatch" style="background:#EEF3EE"></span>차분한 세이지</button>
+      <button class="theme-btn" data-t="sky"><span class="swatch" style="background:#EEF2F7"></span>소프트 블루</button>
+      <button class="theme-btn" data-t="night"><span class="swatch" style="background:#1E222A"></span>부드러운 밤</button>
+    </div>
+  </div>
+
+  <header class="hero">
+    <img class="hero-img" src="assets/studio/studio_hero.png" alt="굳사이클 디지털 스튜디오 워크스페이스" />
+    <div class="hero-body">
+      <div class="kicker">GOODCYCLE DIGITAL STUDIO · 2026-12-13</div>
+      <h1>굳사이클 디지털 스튜디오</h1>
+      <p class="sub">눈이 편안한 따뜻한 미색이 기본이며, 위 버튼으로 4가지 배경 색상을 언제든 바꿀 수 있습니다. 브라우저 메뉴에서 '홈 화면에 추가'를 누르면 앱처럼 바로 열립니다.</p>
+      <div class="stats">
+        <div class="stat"><div class="num">4종</div><div class="lbl">제작 완료 파일</div></div>
+        <div class="stat"><div class="num">4장</div><div class="lbl">나노바나나3 이미지</div></div>
+        <div class="stat"><div class="num" id="statDone">0 / 8</div><div class="lbl">채널 등록 완료</div></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="active" data-tab="channels">판매 채널 (8)</button>
+    <button data-tab="products">상품·패키지 (4)</button>
+    <button data-tab="cro">구매심리·도구</button>
+  </nav>
+
+  <section id="tab-channels" class="panel active">
+    <div class="grid two" id="channelGrid"></div>
+  </section>
+
+  <section id="tab-products" class="panel">
+    <div class="grid three">
+      <article class="card">
+        <img class="thumb" src="assets/studio/thumb_1_calendar.png" alt="2027 미니멀 달력" />
+        <div class="row-top"><span class="title">📅 2027 미니멀 달력 PDF 2종</span><span class="badge st-done">완료</span></div>
+        <p class="desc">인쇄용 A4(39KB) + 굿노트 가로형(41KB). 우주항공청 2027 공휴일·대체공휴일 24일 반영.</p>
+        <table class="pkg">
+          <tr><th>단품 (스마트스토어·검로드)</th><td>7,900원</td></tr>
+          <tr><th>크몽 스탠다드</th><td>9,000원</td></tr>
+          <tr><th>크몽 디럭스 (+플래너)</th><td>19,000원</td></tr>
+          <tr><th>크몽 프리미엄 (+맞춤표지)</th><td>39,000원</td></tr>
+        </table>
+      </article>
+
+      <article class="card">
+        <img class="thumb" src="assets/studio/thumb_2_planner.png" alt="2027 굿노트 플래너" />
+        <div class="row-top"><span class="title">📓 2027 굿노트 플래너</span><span class="badge st-done">완료</span></div>
+        <p class="desc">74KB PDF. 연간 인덱스 + 1~12월 우측 탭 하이퍼링크 + 주간·데일리 복제 템플릿.</p>
+        <table class="pkg">
+          <tr><th>단품 (스마트스토어·검로드)</th><td>12,900원</td></tr>
+          <tr><th>크몽 디럭스 묶음</th><td>19,000원</td></tr>
+        </table>
+      </article>
+
+      <article class="card">
+        <img class="thumb" src="assets/studio/thumb_3_excel.png" alt="셀러 마진 정산 엑셀" />
+        <div class="row-top"><span class="title">📊 셀러 마진·정산 엑셀</span><span class="badge st-done">완료</span></div>
+        <p class="desc">6.2KB .xlsx. 판매가·원가·배송비·수수료·부가세 10% 자동 수식 + 요약 대시보드.</p>
+        <table class="pkg">
+          <tr><th>단품 · 크몽 스탠다드</th><td>14,900원</td></tr>
+          <tr><th>크몽 디럭스 (5대 마켓)</th><td>29,000원</td></tr>
+          <tr><th>크몽 프리미엄 (1:1 세팅)</th><td>59,000원</td></tr>
+        </table>
+      </article>
+    </div>
+  </section>
+
+  <section id="tab-cro" class="panel">
+    <div class="grid two">
+      <article class="card">
+        <div class="row-top"><span class="title">🧠 구매 심리 UX 적용 기준</span><span class="badge st-done">적용 중</span></div>
+        <table class="pkg">
+          <tr><th>1. 첫 화면 핵심 배치</th><td>스크롤 전 가격·핵심 장점·구매 버튼 즉시 노출</td></tr>
+          <tr><th>2. 4대 불안 버튼 옆 해소</th><td>정품 보장·예상 도착일·관부가세·반품 요약 병기</td></tr>
+          <tr><th>3. 리뷰 5개 이상 확보</th><td>사진 리뷰 5개 시 구매 확률 270%↑ (4.0~4.7 신뢰 최고)</td></tr>
+          <tr><th>4. 앵커링·3단 패키지</th><td>단품 ↔ 묶음 ↔ 프리미엄 비교표로 선택 피로 감소</td></tr>
+          <tr><th>5. 사실 기반 희소성</th><td>거짓 카운트다운 금지 · 실제 재고 소량/마감만 표기</td></tr>
+        </table>
+      </article>
+      <article class="card">
+        <div class="row-top"><span class="title">🛠️ 무료·저비용 사업 도구</span><span class="badge st-wait">활용 가능</span></div>
+        <table class="pkg">
+          <tr><th>Suno + 나노바나나 3</th><td>음원·BGM + 고화질 썸네일·블로그 이미지 생성</td></tr>
+          <tr><th>Microsoft Clarity (무료)</th><td>자사몰 고객 클릭 히트맵·스크롤 이탈 무료 분석</td></tr>
+          <tr><th>faster-whisper + ffmpeg</th><td>쇼츠·강의 영상 자동 전사 및 자막 번인</td></tr>
+          <tr><th>Photopea · Canva 무료</th><td>상세페이지 보정·투명 PNG·목업 제작</td></tr>
+        </table>
+      </article>
+    </div>
+    <div class="card" style="margin-top:12px;">
+      <div class="row-top"><span class="title">✅ 실행 체크리스트</span></div>
+      <div id="checkList"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const CHANNELS = [
+  { id: 'gumroad', name: '검로드 (Gumroad)', def: 'wait', info: '구글 연동 가입 완료 · 정산 계좌/PayPal 연결 후 게시 가능' },
+  { id: 'kmong', name: '크몽 (Kmong)', def: 'wait', info: '구글 연동·약관 동의 완료 · 휴대폰 본인인증 화면 대기 중' },
+  { id: 'miricanvas', name: '미리캔버스 디자인허브', def: 'todo', info: '기여자 가입 페이지 확인 · 이메일·비밀번호 직접 입력 필요' },
+  { id: 'smartstore', name: '스마트스토어 (재팬마트박스)', def: 'todo', info: '파일·썸네일·문안 준비 완료 · 디지털 상품 등록 대기' },
+  { id: 'soomgo', name: '숨고 (Soomgo)', def: 'todo', info: '디자인/엑셀 견적형 · 인앱결제 유료 캐시 주의' },
+  { id: 'adobestock', name: '어도비 스톡 (Adobe Stock)', def: 'todo', info: '일러스트·3D·아이콘 위주 업로드' },
+  { id: 'etsy', name: 'Etsy (영문 PDF·굿노트)', def: 'todo', info: '영문 달력/플래너 확장용' },
+  { id: 'pinterest', name: '핀터레스트 (무료 유입)', def: 'todo', info: '검로드·Etsy 무료 트래픽 유입용' }
+];
+const CHECKS = [
+  { id: 'c1', text: '크몽 휴대폰 본인인증 완료 후 3단 패키지 2건 등록' },
+  { id: 'c2', text: '검로드 정산 수단 연결 후 달력·플래너 PDF 게시' },
+  { id: 'c3', text: '미리캔버스 기여자 가입 후 투명 PNG 요소 최대 20개 등록' },
+  { id: 'c4', text: '스마트스토어 디지털 상품 등록' },
+  { id: 'c5', text: '자사몰에 Microsoft Clarity 무료 히트맵 연결 및 구매 버튼 옆 신뢰 요약 배치' }
+];
+const LABELS = { done: '등록·완료', wait: '인증·연결 대기', todo: '진행 예정' };
+const CLASSES = { done: 'st-done', wait: 'st-wait', todo: 'st-todo' };
+const ORDER = ['todo', 'wait', 'done'];
+
+function setTheme(t) {
+  document.documentElement.setAttribute('data-theme', t);
+  localStorage.setItem('dbiz_theme', t);
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.t === t));
+}
+document.querySelectorAll('.theme-btn').forEach(b => b.onclick = () => setTheme(b.dataset.t));
+setTheme(localStorage.getItem('dbiz_theme') || 'ivory');
+
+function renderChannels() {
+  const grid = document.getElementById('channelGrid');
+  grid.innerHTML = '';
+  let doneCount = 0;
+  CHANNELS.forEach(ch => {
+    const saved = localStorage.getItem('dbiz_ch_' + ch.id) || ch.def;
+    if (saved === 'done') doneCount++;
+    const card = document.createElement('article');
+    card.className = 'card';
+    card.innerHTML = `<div class="row-top"><span class="title">${ch.name}</span><button class="badge ${CLASSES[saved]}" type="button">${LABELS[saved]}</button></div><p class="desc">${ch.info}</p>`;
+    card.querySelector('button.badge').onclick = () => {
+      const cur = localStorage.getItem('dbiz_ch_' + ch.id) || ch.def;
+      localStorage.setItem('dbiz_ch_' + ch.id, ORDER[(ORDER.indexOf(cur) + 1) % ORDER.length]);
+      renderChannels();
+    };
+    grid.appendChild(card);
+  });
+  document.getElementById('statDone').textContent = `${doneCount} / ${CHANNELS.length}`;
+}
+
+function renderChecks() {
+  const box = document.getElementById('checkList');
+  box.innerHTML = '';
+  CHECKS.forEach(item => {
+    const checked = localStorage.getItem('dbiz_chk_' + item.id) === '1';
+    const label = document.createElement('label');
+    label.className = 'chk-item' + (checked ? ' done' : '');
+    label.innerHTML = `<input type="checkbox" ${checked ? 'checked' : ''} /><span class="txt">${item.text}</span>`;
+    label.querySelector('input').onchange = e => {
+      localStorage.setItem('dbiz_chk_' + item.id, e.target.checked ? '1' : '0');
+      renderChecks();
+    };
+    box.appendChild(label);
+  });
+}
+
+document.querySelectorAll('nav.tabs button').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+  };
+});
+renderChannels();
+renderChecks();
+</script>
+</body>
+</html>
