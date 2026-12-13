@@ -575,5 +575,104 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+
+<!-- gcu-top5-ux-theme -->
+<style id="gcu-ux-style">
+:root {
+  --gcu-bg: #FAF8F4;
+  --gcu-card: #FFFFFF;
+  --gcu-ink: #1F2421;
+  --gcu-muted: #5A625D;
+  --gcu-line: #E6E0D5;
+  --gcu-cta: #b91c1c;
+}
+body.gcu-ux-active {
+  background: var(--gcu-bg) !important;
+  background-image: none !important;
+  color: var(--gcu-ink) !important;
+}
+body.gcu-theme-sage { --gcu-bg: #F3F6F2; --gcu-card: #FFFFFF; --gcu-ink: #1C2621; --gcu-line: #DCE5DA; }
+body.gcu-theme-blue { --gcu-bg: #F2F6FA; --gcu-card: #FFFFFF; --gcu-ink: #182330; --gcu-line: #D8E2EE; }
+body.gcu-theme-night { --gcu-bg: #1F2227; --gcu-card: #282C33; --gcu-ink: #ECEAE4; --gcu-muted: #B6B4AE; --gcu-line: #383D47; }
+body.gcu-theme-night .card, body.gcu-theme-night section, body.gcu-theme-night .box {
+  background-color: var(--gcu-card) !important;
+  color: var(--gcu-ink) !important;
+  border-color: var(--gcu-line) !important;
+}
+.gcu-trust-bar {
+  background: #2b1b12;
+  color: #fff7ed;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: center;
+  padding: 8px 12px;
+  border-bottom: 2px solid #8c5a2b;
+  letter-spacing: -0.01em;
+}
+.gcu-theme-dock {
+  position: fixed;
+  right: 12px;
+  bottom: 14px;
+  z-index: 9999;
+  display: flex;
+  gap: 5px;
+  background: rgba(255,253,248,0.95);
+  border: 1px solid #d6cbb8;
+  border-radius: 999px;
+  padding: 5px 8px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+  font-family: -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+}
+.gcu-theme-dock button {
+  border: 1px solid #d6cbb8;
+  border-radius: 999px;
+  padding: 4px 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #FAF8F4;
+  color: #1F2421;
+}
+.gcu-theme-dock button.on {
+  background: #b91c1c;
+  color: #fff;
+  border-color: #b91c1c;
+}
+</style>
+<script>
+(function(){
+  var k = 'gcu_site_theme';
+  function apply(t){
+    document.body.classList.add('gcu-ux-active');
+    document.body.classList.remove('gcu-theme-cream','gcu-theme-sage','gcu-theme-blue','gcu-theme-night');
+    document.body.classList.add('gcu-theme-' + t);
+    try{ localStorage.setItem(k, t); }catch(e){}
+    var bs = document.querySelectorAll('.gcu-theme-dock button');
+    for(var i=0;i<bs.length;i++){
+      bs[i].classList.toggle('on', bs[i].getAttribute('data-t') === t);
+    }
+  }
+  window.addEventListener('DOMContentLoaded', function(){
+    var bar = document.createElement('div');
+    bar.className = 'gcu-trust-bar';
+    bar.textContent = '✓ 100% 일본 현지 정품 직발송 · 전 상품 무료배송 · 출고 전 100% 무료취소 · 문의 070-8064-7086';
+    document.body.insertBefore(bar, document.body.firstChild);
+
+    var dock = document.createElement('div');
+    dock.className = 'gcu-theme-dock';
+    dock.innerHTML = '<button data-t="cream">미색</button><button data-t="sage">세이지</button><button data-t="blue">블루</button><button data-t="night">밤</button>';
+    dock.addEventListener('click', function(e){
+      var t = e.target && e.target.getAttribute('data-t');
+      if(t) apply(t);
+    });
+    document.body.appendChild(dock);
+
+    var saved = 'cream';
+    try{ saved = localStorage.getItem(k) || 'cream'; }catch(e){}
+    apply(saved);
+  });
+})();
+</script>
+
 </body>
 </html>
