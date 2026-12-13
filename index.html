@@ -449,6 +449,20 @@ a.mk:hover .ar{color:var(--ink)}
   .show-grid{grid-template-columns:repeat(4,1fr);gap:14px}
   .show-tab{min-height:42px;font-size:13.5px}
 }
+
+/* 2026-12-14 자사몰 통일: 가로형 요약 카드 + 글자 크기 13px/12.5px 통일 */
+body { font-size: 13px !important; line-height: 1.6 !important; }
+footer, .foot, .now-lead, .now-box p, .guide p { font-size: 12.5px !important; line-height: 1.6 !important; }
+.show-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 10px !important; }
+@media (min-width: 768px) { .show-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+.show-card { flex-direction: row !important; align-items: center !important; gap: 12px !important; padding: 12px !important; }
+.show-card .show-ph { width: 104px !important; height: 104px !important; flex-shrink: 0 !important; border-radius: 8px !important; overflow: hidden !important; background: #fff !important; }
+.show-card .show-ph img { width: 100% !important; height: 100% !important; object-fit: contain !important; }
+.show-card .show-tx { flex: 1 !important; min-width: 0 !important; padding: 0 !important; }
+.show-card .show-tx strong { font-size: 14px !important; line-height: 1.35 !important; }
+.show-card .show-tx .pr { font-size: 15px !important; }
+.show-card .show-tx .sh, .show-card .show-tx .go { font-size: 12px !important; }
+
 </style>
 </head>
 <body>
@@ -489,8 +503,8 @@ a.mk:hover .ar{color:var(--ink)}
     <div class="wrap">
       <div class="now-head">
         <p class="eyebrow">🎬 영상에서 오셨나요</p>
-        <h2 id="nowTitle">방금 보신 그 상품, 여기서 바로 사세요</h2>
-        <p class="now-lead">유튜브 쇼츠·인스타 릴스에 올린 영상 속 상품만 모았습니다. 상품 카드를 누르면 스마트스토어 결제 화면이 바로 열립니다 — 상품명을 다시 검색하지 않으셔도 됩니다.</p>
+        <h2 id="nowTitle">영상 속 추천 상품 안내</h2>
+        <p class="now-lead">영상에서 소개한 상품을 한눈에 모아 두었습니다. 카드를 누르면 상세 안내 페이지로 이동합니다.</p>
       </div>
       <div class="now-grid">
         <a class="now-card" href="https://smartstore.naver.com/japanmartbox/products/13909008006" target="_blank" rel="noopener noreferrer">
@@ -499,7 +513,7 @@ a.mk:hover .ar{color:var(--ink)}
             <span class="tag">유튜브 · 릴스 12/12</span>
             <strong>쿠타니야키 부엉이 급수 360ml</strong>
             <span class="pr">64,200<small>원 · 무료배송</small></span>
-            <span class="go">스마트스토어에서 바로 구매 →</span>
+            <span class="go">도쿄 현지 직매입 · 무료배송 · 상세 보기 →</span>
           </span>
         </a>
         <a class="now-card" href="https://smartstore.naver.com/japanmartbox/products/13886647403" target="_blank" rel="noopener noreferrer">
@@ -508,7 +522,7 @@ a.mk:hover .ar{color:var(--ink)}
             <span class="tag">유튜브 · 릴스 12/09</span>
             <strong>파이롯트 커스텀743 만년필 FKK-3000R-B</strong>
             <span class="pr">553,000<small>원 · 펜종 F · 무료배송 · 관부가세 별도</small></span>
-            <span class="go">스마트스토어에서 바로 구매 →</span>
+            <span class="go">도쿄 현지 직매입 · 무료배송 · 상세 보기 →</span>
           </span>
         </a>
         <a class="now-card" href="https://smartstore.naver.com/japanmartbox/products/13934375222" target="_blank" rel="noopener noreferrer">
@@ -517,7 +531,7 @@ a.mk:hover .ar{color:var(--ink)}
             <span class="tag">유튜브 · 릴스 12/08</span>
             <strong>유니버설 오버올 소가죽 키케이스</strong>
             <span class="pr">56,900<small>원 · 4색 · 무료배송</small></span>
-            <span class="go">스마트스토어에서 바로 구매 →</span>
+            <span class="go">도쿄 현지 직매입 · 무료배송 · 상세 보기 →</span>
           </span>
         </a>
         <a class="now-card" href="https://smartstore.naver.com/japanmartbox/products/13888809825" target="_blank" rel="noopener noreferrer">
@@ -526,7 +540,7 @@ a.mk:hover .ar{color:var(--ink)}
             <span class="tag">유튜브 · 릴스 12/07</span>
             <strong>엔도쇼지 텐푸라 냄비 33cm</strong>
             <span class="pr">158,500<small>원 · 33cm 기준 · 무료배송</small></span>
-            <span class="go">스마트스토어에서 바로 구매 →</span>
+            <span class="go">도쿄 현지 직매입 · 무료배송 · 상세 보기 →</span>
           </span>
         </a>
       </div>
@@ -576,7 +590,7 @@ a.mk:hover .ar{color:var(--ink)}
           <strong>펄메탈 극심 프라이팬 20cm</strong>
           <span class="pr">76,900<small>원</small></span>
           <span class="sh">무료배송 · 관부가세 포함</span>
-          <span class="go">바로 사기 →</span>
+          <span class="go">도쿄 현지 직매입 · 무료배송 · 상세 보기 →</span>
         </span>
       </a>
       <a class="show-card" data-cat="kitchen" href="https://smartstore.naver.com/japanmartbox/products/13886647319" target="_blank" rel="noopener noreferrer">
@@ -585,7 +599,7 @@ a.mk:hover .ar{color:var(--ink)}
           <strong>서모스 스테인리스 머그컵</strong>
           <span class="pr">73,500<small>원</small></span>
           <span class="sh">무료배송 · 관부가세 포함</span>
-          <span class="go">바로 사기 →</span>
+          <span class="go">도쿄 현지 직매입 · 무료배송 · 상세 보기 →</span>
         </span>
       </a>
       <a class="show-card" data-cat="kitchen" href="https://smartstore.naver.com/japanmartbox/products/13930474108" target="_blank" rel="noopener noreferrer">
@@ -594,7 +608,7 @@ a.mk:hover .ar{color:var(--ink)}
           <strong>조히코 대나무 젓가락받침 세트</strong>
           <span class="pr">117,300<small>원</small></span>
           <span class="sh">무료배송 · 관부가세 포함</span>
-          <span class="go">바로 사기 →</span>
+          <span class="go">도쿄 현지 직매입 · 무료배송 · 상세 보기 →</span>
         </span>
       </a>
       <a class="show-card" data-cat="teaware" href="https://smartstore.naver.com/japanmartbox/products/13929607065" target="_blank" rel="noopener noreferrer">
@@ -603,7 +617,7 @@ a.mk:hover .ar{color:var(--ink)}
           <strong>도코나메 흑도 급수 250ml</strong>
           <span class="pr">89,400<small>원</small></span>
           <span class="sh">무료배송 · 관부가세 포함</span>
-          <span class="go">바로 사기 →</span>
+          <span class="go">도쿄 현지 직매입 · 무료배송 · 상세 보기 →</span>
         </span>
       </a>
       <a class="show-card" data-cat="teaware" href="https://smartstore.naver.com/japanmartbox/products/13913097766" target="_blank" rel="noopener noreferrer">
@@ -612,7 +626,7 @@ a.mk:hover .ar{color:var(--ink)}
           <strong>구타니야키 말차 사발 금박 매화</strong>
           <span class="pr">171,700<small>원</small></span>
           <span class="sh">무료배송 · 관부가세 포함</span>
-          <span class="go">바로 사기 →</span>
+          <span class="go">도쿄 현지 직매입 · 무료배송 · 상세 보기 →</span>
         </span>
       </a>
       <a class="show-card" data-cat="teaware" href="https://smartstore.naver.com/japanmartbox/products/13907558569" target="_blank" rel="noopener noreferrer">
@@ -621,7 +635,7 @@ a.mk:hover .ar{color:var(--ink)}
           <strong>도코나메야키 급수 350ml 모란</strong>
           <span class="pr">53,800<small>원</small></span>
           <span class="sh">무료배송 · 관부가세 포함</span>
-          <span class="go">바로 사기 →</span>
+          <span class="go">도쿄 현지 직매입 · 무료배송 · 상세 보기 →</span>
         </span>
       </a>
       <a class="show-card" data-cat="leather" href="https://smartstore.naver.com/japanmartbox/products/13929609264" target="_blank" rel="noopener noreferrer">
@@ -630,7 +644,7 @@ a.mk:hover .ar{color:var(--ink)}
           <strong>미야우치 코드반 장지갑 블랙</strong>
           <span class="pr">298,800<small>원</small></span>
           <span class="sh">무료배송 · 관부가세 포함</span>
-          <span class="go">바로 사기 →</span>
+          <span class="go">도쿄 현지 직매입 · 무료배송 · 상세 보기 →</span>
         </span>
       </a>
       <a class="show-card" data-cat="leather" href="https://smartstore.naver.com/japanmartbox/products/13923564562" target="_blank" rel="noopener noreferrer">
@@ -639,7 +653,7 @@ a.mk:hover .ar{color:var(--ink)}
           <strong>NAKUUK 소가죽 미니 숄더백</strong>
           <span class="pr">215,600<small>원</small></span>
           <span class="sh">무료배송 · 관부가세 포함</span>
-          <span class="go">바로 사기 →</span>
+          <span class="go">도쿄 현지 직매입 · 무료배송 · 상세 보기 →</span>
         </span>
       </a>
       <a class="show-card" data-cat="leather" href="https://smartstore.naver.com/japanmartbox/products/13927669303" target="_blank" rel="noopener noreferrer">
@@ -648,7 +662,7 @@ a.mk:hover .ar{color:var(--ink)}
           <strong>NAKUUK 누메가죽 소품 파우치</strong>
           <span class="pr">171,900<small>원</small></span>
           <span class="sh">무료배송 · 관부가세 포함</span>
-          <span class="go">바로 사기 →</span>
+          <span class="go">도쿄 현지 직매입 · 무료배송 · 상세 보기 →</span>
         </span>
       </a>
       <a class="show-card" data-cat="tool" href="https://smartstore.naver.com/japanmartbox/products/13889734793" target="_blank" rel="noopener noreferrer">
@@ -657,7 +671,7 @@ a.mk:hover .ar{color:var(--ink)}
           <strong>링스터 공구함 MB-240H</strong>
           <span class="pr">67,700<small>원</small></span>
           <span class="sh">무료배송 · 관부가세 포함</span>
-          <span class="go">바로 사기 →</span>
+          <span class="go">도쿄 현지 직매입 · 무료배송 · 상세 보기 →</span>
         </span>
       </a>
       <a class="show-card" data-cat="tool" href="https://smartstore.naver.com/japanmartbox/products/13886412776" target="_blank" rel="noopener noreferrer">
@@ -666,7 +680,7 @@ a.mk:hover .ar{color:var(--ink)}
           <strong>크니펙스 강력 니퍼 160mm</strong>
           <span class="pr">71,800<small>원</small></span>
           <span class="sh">무료배송 · 관부가세 포함</span>
-          <span class="go">바로 사기 →</span>
+          <span class="go">도쿄 현지 직매입 · 무료배송 · 상세 보기 →</span>
         </span>
       </a>
       <a class="show-card" data-cat="tool" href="https://smartstore.naver.com/japanmartbox/products/13887223880" target="_blank" rel="noopener noreferrer">
@@ -675,7 +689,7 @@ a.mk:hover .ar{color:var(--ink)}
           <strong>젠토스 캠핑 랜턴 EX-036D</strong>
           <span class="pr">69,500<small>원</small></span>
           <span class="sh">무료배송 · 관부가세 포함</span>
-          <span class="go">바로 사기 →</span>
+          <span class="go">도쿄 현지 직매입 · 무료배송 · 상세 보기 →</span>
         </span>
       </a>
       <a class="show-card" data-cat="desk" href="https://smartstore.naver.com/japanmartbox/products/13889101795" target="_blank" rel="noopener noreferrer">
@@ -684,7 +698,7 @@ a.mk:hover .ar{color:var(--ink)}
           <strong>레이메이 다빈치 시스템 수첩</strong>
           <span class="pr">172,000<small>원</small></span>
           <span class="sh">무료배송 · 관부가세 포함</span>
-          <span class="go">바로 사기 →</span>
+          <span class="go">도쿄 현지 직매입 · 무료배송 · 상세 보기 →</span>
         </span>
       </a>
       <a class="show-card" data-cat="desk" href="https://smartstore.naver.com/japanmartbox/products/13920015207" target="_blank" rel="noopener noreferrer">
@@ -693,7 +707,7 @@ a.mk:hover .ar{color:var(--ink)}
           <strong>하코네 요세기 5치 10회 비밀상자</strong>
           <span class="pr">217,900<small>원</small></span>
           <span class="sh">무료배송 · 관부가세 포함</span>
-          <span class="go">바로 사기 →</span>
+          <span class="go">도쿄 현지 직매입 · 무료배송 · 상세 보기 →</span>
         </span>
       </a>
       <a class="show-card" data-cat="desk" href="https://smartstore.naver.com/japanmartbox/products/13906343838" target="_blank" rel="noopener noreferrer">
@@ -702,7 +716,7 @@ a.mk:hover .ar{color:var(--ink)}
           <strong>스즈키목공 천룡삼 차 상자 20kg</strong>
           <span class="pr">214,400<small>원</small></span>
           <span class="sh">무료배송 · 관부가세 포함</span>
-          <span class="go">바로 사기 →</span>
+          <span class="go">도쿄 현지 직매입 · 무료배송 · 상세 보기 →</span>
         </span>
       </a>
     </div>

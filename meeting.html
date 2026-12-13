@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>굳사이클 임원 회의실</title>
+<style>
+  :root { --bg:#f5f2eb; --card:#fff; --ink:#141414; --muted:#555; --line:#dfd7c8; --acc:#1b365d; --red:#b91c1c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:'Malgun Gothic',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.6; padding-bottom:40px; }
+  header { background:linear-gradient(180deg,#2b1b12,#3b2718); border-bottom:3px solid #8c5a2b; color:#fff; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:40; }
+  header h1 { margin:0; font-size:18px; font-weight:800; }
+  header a { color:#fff; text-decoration:none; font-size:14px; font-weight:700; padding:8px 12px; border:1px solid rgba(255,255,255,.35); border-radius:8px; }
+  .wrap { max-width:920px; margin:16px auto; padding:0 12px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 2px 8px rgba(0,0,0,.04); }
+  .pin-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  input[type=password], textarea { width:100%; border:1.5px solid #cbd5e1; border-radius:10px; padding:12px; font-size:16px; font-family:inherit; background:#fff; color:var(--ink); }
+  textarea { min-height:92px; resize:vertical; }
+  .btn-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; align-items:center; }
+  button { border:none; border-radius:10px; padding:14px 20px; font-size:16px; font-weight:800; cursor:pointer; background:var(--acc); color:#fff; min-height:50px; }
+  button.sec { background:#eef2f7; color:var(--ink); border:1px solid #cbd5e1; }
+  button.voice { background:#0f766e; color:#fff; }
+  button:disabled { opacity:.55; cursor:not-allowed; }
+  .chk { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; cursor:pointer; }
+  .chk input { width:20px; height:20px; }
+  .turn { border-top:2px solid var(--line); padding-top:14px; margin-top:14px; }
+  .turn:first-child { border-top:none; padding-top:0; margin-top:0; }
+  .topic-q { background:#f8fafc; border:1px solid #dbe4f0; border-radius:10px; padding:12px 14px; margin-bottom:10px; }
+  .topic-q .ts { font-size:12px; color:var(--muted); font-weight:700; }
+  .topic-q .txt { font-size:16px; font-weight:800; margin-top:4px; }
+  .replies { display:grid; grid-template-columns:1fr; gap:10px; }
+  @media (min-width: 760px) { .replies { grid-template-columns:repeat(3, 1fr); } }
+  .rep { background:#fdfcf9; border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; }
+  .rep .who { font-size:14px; font-weight:800; color:var(--acc); margin-bottom:6px; display:flex; justify-content:space-between; }
+  .rep .body { font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:keep-all; }
+  .rep.err { border-color:#fecaca; background:#fef2f2; }
+  .status { font-size:14px; font-weight:700; color:var(--acc); margin-top:8px; }
+  .status.err { color:var(--red); }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏛️ 굳사이클 임원 회의실</h1>
+  <a href="./company.html">← 현황판</a>
+</header>
+
+<div class="wrap">
+  <div id="pinCard" class="card">
+    <div style="font-size:15px;font-weight:800;margin-bottom:8px;">🔒 본사 PIN 번호 확인 (4자리)</div>
+    <div class="pin-row">
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="PIN 번호 입력" style="max-width:220px;">
+      <button type="button" onclick="savePin()">확인 · 회의록 불러오기</button>
+    </div>
+    <div id="pinMsg" class="status"></div>
+  </div>
+
+  <div class="card">
+    <div style="font-size:16px;font-weight:800;margin-bottom:8px;">💬 안건 던지기 (서울 일 OpenAI · Perplexity · 도쿄 이 Gemini 동시 회의)</div>
+    <textarea id="topicInput" placeholder="예: 이번 주 자사몰 주력 상품 가격대랑 홍보 방향 각자 의견 내 봐."></textarea>
+    <div class="btn-row">
+      <button type="button" id="askBtn" onclick="startMeeting()" style="flex:1;min-width:180px;">🚀 회의 시작</button>
+      <button type="button" id="micBtn" class="voice" onclick="toggleVoice()">🎤 말로 입력</button>
+      <label class="chk"><input type="checkbox" id="toNami" checked> 나미(피클)에게도 전달</label>
+    </div>
+    <div id="askStatus" class="status"></div>
+  </div>
+
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <strong style="font-size:16px;">📋 누적 회의록 (최근 30건)</strong>
+      <button type="button" class="sec" style="padding:8px 14px;min-height:38px;font-size:13px;" onclick="loadLogs()">🔄 새로고침</button>
+    </div>
+    <div id="logList" style="color:#666;font-size:14px;">PIN 확인 후 이전 회의록을 불러옵니다.</div>
+  </div>
+</div>
+
+<script>
+var BASE = (function(){
+  try {
+    var u = localStorage.getItem('gcu_live_url') || 'https://notification-premier-outreach-trucks.trycloudflare.com/live/status.json';
+    return u.replace(/\/live\/status\.json.*$/, '').replace(/\/$/, '');
+  } catch(e) {
+    return 'https://notification-premier-outreach-trucks.trycloudflare.com';
+  }
+})();
+var PIN_KEY = 'gcu_company_pin_v1';
+
+async function sha256Hex(s){
+  var buf = new TextEncoder().encode(s);
+  var h = await crypto.subtle.digest('SHA-256', buf);
+  return Array.from(new Uint8Array(h)).map(function(b){ return ('0'+b.toString(16)).slice(-2); }).join('');
+}
+function getPin(){
+  var v = document.getElementById('pinInput').value.trim();
+  if (v) return v;
+  try { return localStorage.getItem(PIN_KEY) || ''; } catch(e){ return ''; }
+}
+function savePin(){
+  var v = document.getElementById('pinInput').value.trim();
+  if (!v){ setPinMsg('PIN을 입력해 주세요.', true); return; }
+  try { localStorage.setItem(PIN_KEY, v); } catch(e){}
+  loadLogs();
+}
+function setPinMsg(t, err){
+  var el = document.getElementById('pinMsg');
+  el.textContent = t;
+  el.className = 'status' + (err ? ' err' : '');
+}
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function renderLogs(logs){
+  var box = document.getElementById('logList');
+  if (!logs || !logs.length){ box.innerHTML = '<div style="padding:16px 0;text-align:center;">아직 저장된 회의록이 없습니다. 위에서 첫 안건을 던져 보세요.</div>'; return; }
+  box.innerHTML = logs.slice().reverse().map(function(t){
+    var reps = (t.replies || []).map(function(r){
+      return '<div class="rep' + (r.ok ? '' : ' err') + '"><div class="who"><span>' + esc(r.name) + '</span><span style="font-size:11px;color:#666;">' + esc(r.model || '') + '</span></div><div class="body">' + esc(r.text) + '</div></div>';
+    }).join('');
+    return '<div class="turn"><div class="topic-q"><div class="ts">🕒 ' + esc(t.ts) + (t.send_to_nami ? ' · 📩 나미 전달됨' : '') + '</div><div class="txt">' + esc(t.topic) + '</div></div><div class="replies">' + reps + '</div></div>';
+  }).join('');
+}
+
+async function loadLogs(){
+  var pin = getPin();
+  if (!pin) return;
+  try {
+    var ph = await sha256Hex('goodcycle-2026-pin:' + pin);
+    var r = await fetch(BASE + '/live/meeting_logs', { headers: { 'X-GC-Pin': ph } });
+    var d = await r.json();
+    if (r.status === 401){ setPinMsg('PIN 번호가 맞지 않습니다.', true); return; }
+    if (!d.ok){ setPinMsg(d.error || '불러오기 실패', true); return; }
+    setPinMsg('PIN 확인됨 · 회의실 연결 정상', false);
+    document.getElementById('pinInput').value = pin;
+    renderLogs(d.logs || []);
+  } catch(e) {
+    setPinMsg('서버 연결 오류: ' + e.message, true);
+  }
+}
+
+async function startMeeting(){
+  var topic = document.getElementById('topicInput').value.trim();
+  var pin = getPin();
+  var st = document.getElementById('askStatus');
+  if (!pin){ st.textContent = '먼저 위에서 PIN 번호를 입력해 주세요.'; st.className = 'status err'; return; }
+  if (!topic){ st.textContent = '안건을 입력해 주세요.'; st.className = 'status err'; return; }
+  var btn = document.getElementById('askBtn');
+  btn.disabled = true;
+  st.textContent = '⏳ 서울 일(OpenAI·Perplexity) + 도쿄 이(Gemini) 동시 회의 중... (약 5~15초)';
+  st.className = 'status';
+  try {
+    var ph = await sha256Hex('goodcycle-2026-pin:' + pin);
+    var r = await fetch(BASE + '/live/meeting_ask', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-GC-Pin': ph },
+      body: JSON.stringify({ topic: topic, send_to_nami: document.getElementById('toNami').checked })
+    });
+    var d = await r.json();
+    if (r.status === 401){ st.textContent = 'PIN 번호가 맞지 않습니다.'; st.className = 'status err'; return; }
+    if (!d.ok){ st.textContent = d.error || '회의 호출 실패'; st.className = 'status err'; return; }
+    document.getElementById('topicInput').value = '';
+    st.textContent = '✅ 회의 완료 · 아래 회의록에 저장됨';
+    await loadLogs();
+  } catch(e) {
+    st.textContent = '오류: ' + e.message;
+    st.className = 'status err';
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+var rec = null;
+function toggleVoice(){
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var btn = document.getElementById('micBtn');
+  if (!SR){ alert('이 브라우저는 음성 인식을 지원하지 않습니다.'); return; }
+  if (rec){ rec.stop(); return; }
+  rec = new SR();
+  rec.lang = 'ko-KR';
+  rec.interimResults = false;
+  btn.textContent = '⏹ 듣는 중...';
+  rec.onresult = function(e){
+    var t = e.results[0][0].transcript;
+    var ta = document.getElementById('topicInput');
+    ta.value = (ta.value ? ta.value + ' ' : '') + t;
+  };
+  rec.onend = function(){ rec = null; btn.textContent = '🎤 말로 입력'; };
+  rec.onerror = function(){ rec = null; btn.textContent = '🎤 말로 입력'; };
+  rec.start();
+}
+
+window.addEventListener('DOMContentLoaded', function(){
+  if (getPin()) loadLogs();
+});
+</script>
+</body>
+</html>
