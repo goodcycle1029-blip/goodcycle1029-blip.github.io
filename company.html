@@ -2380,21 +2380,22 @@
       };
       var runDirect = function(){
         if (!liveBase || liveBase.indexOf('https://') !== 0) return Promise.reject(new Error('no_live'));
-        return fetch(liveBase + '/live/ai_ask', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'X-GC-Pin': p },
-          body: JSON.stringify({ id: rid, cmd: text })
-        }).then(function(r){
-          if (r.status === 401) throw new Error('PIN_401');
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          return r.json();
-        }).then(function(){
-          var started = Date.now();
-          var tries = 0;
-          (function tickD(){
-            tries++;
-            fetch(liveBase + '/live/ai_reply?id=' + encodeURIComponent(rid), {
-              headers: { 'X-GC-Pin': p }
+        return sha256Hex('goodcycle-2026-pin:' + p).then(function(pinHash){
+          return fetch(liveBase + '/live/ai_ask', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-GC-Pin': pinHash },
+            body: JSON.stringify({ id: rid, cmd: text })
+          }).then(function(r){
+            if (r.status === 401) throw new Error('PIN_401');
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+          }).then(function(){
+            var started = Date.now();
+            var tries = 0;
+            (function tickD(){
+              tries++;
+              fetch(liveBase + '/live/ai_reply?id=' + encodeURIComponent(rid), {
+                headers: { 'X-GC-Pin': pinHash }
             }).then(function(r){ return r.json(); })
               .then(function(res){
                 if (res && res.found && res.item){ finish(res.item); return; }
