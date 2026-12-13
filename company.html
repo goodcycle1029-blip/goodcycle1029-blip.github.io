@@ -2415,7 +2415,9 @@
       runDirect().catch(function(err){
         if (err && err.message === 'PIN_401'){
           waiting = false; busy(false);
-          paint('⚠️ PIN 번호가 맞지 않습니다. PIN을 다시 확인해 주세요.', 'bad');
+          if (pinBox) pinBox.hidden = false;
+          if (pinInp) pinInp.focus();
+          paint('⚠️ 저장된 4자리 PIN이 서버와 다릅니다. 위 입력창에 PIN 4자리를 다시 넣고 [저장]을 눌러 주세요.', 'bad');
           return;
         }
         return runNtfy().catch(function(){
