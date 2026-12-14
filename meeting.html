@@ -62,7 +62,7 @@
 </head>
 <body>
 <header>
-  <h1>🏛️ 굳사이클 임원 회의실<br><span id="verBadge" class="ver">v20261215-0035</span></h1>
+  <h1>🏛️ 굳사이클 임원 회의실<br><span id="verBadge" class="ver">v20261215-0045</span></h1>
   <a href="./company.html">← 현황판</a>
 </header>
 
@@ -108,7 +108,7 @@ var BASE = (function(){
 })();
 var PIN_KEY = 'gcu_company_pin_v1';
 var SALT = 'goodcycle-2026-pin:';
-var APP_VER = '20261215-0035';
+var APP_VER = '20261215-0045';
 var LOGS = [];
 
 var ROLE_ORDER = ['seoul_openai', 'seoul_pplx', 'seoul_claude', 'tokyo_gemini', 'k16_ollama'];
@@ -166,7 +166,7 @@ function threadHtml(ti, role){
       '<div class="th-a">🤖 ' + esc(roleShort(role)) + ': ' + esc(h.a) + '</div>' +
     '</div>';
   }).join('');
-  return '<div class="thread" id="thread-' + ti + '-' + role + '"><div class="th-title">💬 ' + esc(roleShort(role)) + '와 1:1로 주고받은 내용 (' + th.length + '건)</div>' + rows + '</div>';
+  return '<div class="thread" id="thread-' + ti + '-' + role + '"><div class="th-title">💬 ' + esc(roleShort(role)) + ' 1:1 대화 (' + th.length + '건)</div>' + rows + '</div>';
 }
 
 function renderLogs(logs){
@@ -377,7 +377,10 @@ function buildSummary(t){
   L.push('시간: ' + (t.ts || ''));
   L.push('안건: ' + (t.topic || ''));
   L.push('');
-  if (t.nami_brief){ L.push('[나미 사회자 사전 고지]'); L.push(t.nami_brief); L.push(''); }
+  if (t.nami_brief){
+    L.push(/^\[나미 사회자 사전 고지\]/.test(t.nami_brief) ? t.nami_brief : '[나미 사회자 사전 고지]\n' + t.nami_brief);
+    L.push('');
+  }
   L.push('=== 1. 전체 회의 의견 ===');
   (t.replies || []).forEach(function(r, i){
     L.push('');
