@@ -36,7 +36,7 @@ NOTICE_INBOX = os.environ.get("GCU_NOTICE_INBOX", os.path.join(
     os.path.dirname(HERE), "company_site_state", "ceo_notices_inbox.json"))
 
 REMOTE_SCRIPT = r'''
-import json, os, re, subprocess
+import json, os, re, subprocess, time
 from datetime import datetime
 
 out = {}
@@ -270,16 +270,35 @@ except Exception as e:
     out["oracle3"] = {"error": str(e)}
 try:
     with open("/opt/gcu/state/k16_relay.jsonl", encoding="utf-8") as _kf:
-        _klines = [ln.strip() for ln in _kf if ln.strip()]
-    if _klines:
-        _klast = json.loads(_klines[-1])
-        _kmsg = json.loads(_klast.get("message") or "{}") if isinstance(_klast.get("message"), str) else (_klast.get("message") or {})
-        out["k16"] = {
-            "ts": _klast.get("ts") or _kmsg.get("ts"),
-            "ver": _kmsg.get("ver") or "",
-            "host": _kmsg.get("host") or "",
-            "kind": _kmsg.get("kind") or "",
-        }
+        _klines = [ln.strip() for ln in _kf if ln.strip()][-300:]
+    _kts, _kver, _khost, _kacts, _klast = 0, "", "", {}, None
+    for _ln in reversed(_klines):
+        try:
+            _ev = json.loads(_ln)
+            _j = json.loads(_ev.get("message") or "{}")
+        except Exception:
+            continue
+        if _j.get("kind") in ("beat", "boot") and not _kts:
+            _kts = int(_ev.get("ts") or _j.get("ts") or 0)
+            _kver = str(_j.get("ver") or "")
+            _khost = str(_j.get("host") or "")
+        if str(_ev.get("title") or "") == "K16 result":
+            _t = int(_j.get("ts") or _ev.get("ts") or 0)
+            if _klast is None or _t > int(_klast.get("ts") or 0):
+                _klast = {"ts": _t, "action": str(_j.get("action") or ""), "ok": bool(_j.get("ok"))}
+            if time.time() - _t <= 3600:
+                _a = str(_j.get("action") or "?")
+                _kacts[_a] = _kacts.get(_a, 0) + 1
+    try:
+        _w = json.load(open("/opt/gcu/state/k16_work/last_work.json", encoding="utf-8"))
+    except Exception:
+        _w = {}
+    out["k16"] = {
+        "ts": _kts, "ver": _kver, "host": _khost, "kind": "beat",
+        "actions_1h": _kacts, "last_action": _klast or {},
+        "work_title": _w.get("title") or "", "work_summary": _w.get("summary") or "",
+        "work_at": _w.get("at") or "",
+    }
 except Exception as e:
     out["k16"] = {"error": str(e)}
 print(json.dumps(out, ensure_ascii=False))
@@ -1007,8 +1026,18 @@ def sync_staff(st: dict, d: dict, tk: dict) -> None:
             staff.append(k_card)
         k_card["state"] = "working"
         k_card["state_label"] = "가동중"
-        k_card["current_task"] = f"🖥️ 창구 v{k16.get('ver') or '?'} 정상 생존 신호 ({k_time})"
-        k_card["detail"] = f"{k16.get('host') or 'NucBox_K16'} · 24시간 중계·Ollama 로컬 AI 대기"
+        _kwork = str(k16.get("work_summary") or "").strip()
+        _kwt = (str(k16.get("work_at") or "")[11:16]) or k_time
+        _kacts = k16.get("actions_1h") or {}
+        _kact_txt = ", ".join("%s %d건" % (a, n) for a, n in list(_kacts.items())[:2])
+        if _kwork:
+            k_card["current_task"] = f"🖥️ {_kwork} ({_kwt})"
+            k_card["detail"] = (f"{k16.get('host') or 'NucBox_K16'} · 창구 v{k16.get('ver') or '?'}"
+                                f" · qwen3:14b 로컬 AI" + (f" · 최근 1시간 {_kact_txt}" if _kact_txt else ""))
+        else:
+            k_card["current_task"] = f"🖥️ 창구 v{k16.get('ver') or '?'} 정상 가동 ({k_time})"
+            k_card["detail"] = (f"{k16.get('host') or 'NucBox_K16'} · 창구 v{k16.get('ver') or '?'}"
+                                f" · qwen3:14b 로컬 AI")
 
 
 def main() -> int:
@@ -1174,17 +1203,25 @@ def main() -> int:
             # 도쿄 이 바로 뒤에 배치
             idx = next((i + 1 for i, x in enumerate(tiles) if x.get("label") == "도쿄 이"), len(tiles))
             tiles.insert(idx, k_tile)
-        k_tile["value"] = "정상 가동"
+        _kwork = str(k16.get("work_summary") or "").strip()
+        _kwt = (str(k16.get("work_at") or "")[11:16]) or k_time
+        _kacts = k16.get("actions_1h") or {}
+        _kact_txt = ", ".join("%s %d건" % (a, n) for a, n in list(_kacts.items())[:3])
+        k_tile["value"] = "작업 중" if _kwork else "정상 가동"
         k_tile["tone"] = "reg"
-        k_tile["sub"] = f"창구 v{k16.get('ver') or '?'} · 최근 신호 {k_time} · 로컬 AI 대기"
+        k_tile["sub"] = (f"{_kwork} · {_kwt}" if _kwork
+                         else f"창구 v{k16.get('ver') or '?'} · 최근 신호 {k_time}")
         k_tile["d"] = {
-            "sum": "자택에서 24시간 가동 중인 K16 미니PC입니다. 서울 일 중계 창구와 로컬 Ollama(32B) 보조 검수를 맡습니다.",
+            "sum": "자택에서 24시간 가동 중인 K16 미니PC입니다. 로컬 Ollama(무료)로 상품명 정제·고가 희소성 분류·회의 참석을 실제로 돌립니다.",
             "rows": [
                 {"k": "장비·창구", "v": f"{k16.get('host') or 'NucBox_K16'} · 창구 v{k16.get('ver') or '?'}"},
+                {"k": "최근 작업", "v": (f"{_kwork} ({_kwt})" if _kwork else "작업 기록 없음")},
+                {"k": "최근 1시간 명령", "v": (_kact_txt or "없음")},
+                {"k": "로컬 AI", "v": "Ollama qwen3:14b 기본 · qwen3:32b 보조 (무료)"},
                 {"k": "최근 신호", "v": f"{k_time} 생존 신호 정상"},
-                {"k": "로컬 AI", "v": "Ollama qwen3:32b 설치 완료 (지식창고·무료 보조 검수)"},
             ],
-            "note": "추가 부품(eGPU·RTX 5060 Ti 16GB) 장착 후 영상·이미지 파이프라인을 확장할 예정입니다.",
+            "note": ("지금은 10만 원 이상 고가 상품 희소성 분류와 상품명(가나·한자) 정제를 돌리고 있습니다."
+                     if _kwork else "추가 부품(eGPU·RTX 5060 Ti 16GB) 장착 후 영상·이미지 파이프라인을 확장할 예정입니다."),
         }
 
     try:
