@@ -5,48 +5,70 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>굳사이클 임원 회의실</title>
 <style>
-  :root { --bg:#f5f2eb; --card:#fff; --ink:#141414; --muted:#555; --line:#dfd7c8; --acc:#1b365d; --red:#b91c1c; }
+  :root { --bg:#f5f2eb; --card:#fff; --ink:#141414; --muted:#555; --line:#dfd7c8; --acc:#1b365d; --red:#b91c1c; --grn:#127a57; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:'Malgun Gothic',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.6; padding-bottom:40px; }
-  header { background:linear-gradient(180deg,#2b1b12,#3b2718); border-bottom:3px solid #8c5a2b; color:#fff; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:40; }
-  header h1 { margin:0; font-size:18px; font-weight:800; }
-  header a { color:#fff; text-decoration:none; font-size:14px; font-weight:700; padding:8px 12px; border:1px solid rgba(255,255,255,.35); border-radius:8px; }
-  .wrap { max-width:920px; margin:16px auto; padding:0 12px; }
+  body { margin:0; font-family:'Malgun Gothic',-apple-system,BlinkMacSystemFont,sans-serif; background:var(--bg); color:var(--ink); font-size:16px; line-height:1.62; padding-bottom:60px; }
+  header { background:linear-gradient(180deg,#2b1b12,#3b2718); border-bottom:3px solid #8c5a2b; color:#fff; padding:14px 16px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:40; gap:10px; }
+  header h1 { margin:0; font-size:18px; font-weight:800; line-height:1.3; }
+  header a { color:#fff; text-decoration:none; font-size:14px; font-weight:700; padding:8px 12px; border:1px solid rgba(255,255,255,.35); border-radius:8px; white-space:nowrap; }
+  .ver { font-size:11px; background:#4b3a2a; color:#f0e6d8; padding:2px 7px; border-radius:6px; font-weight:700; vertical-align:middle; }
+  .wrap { max-width:980px; margin:16px auto; padding:0 12px; }
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:14px; box-shadow:0 2px 8px rgba(0,0,0,.04); }
   .pin-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
-  input[type=password], textarea { width:100%; border:1.5px solid #cbd5e1; border-radius:10px; padding:12px; font-size:16px; font-family:inherit; background:#fff; color:var(--ink); }
-  textarea { min-height:92px; resize:vertical; }
+  input[type=password], textarea { width:100%; border:1.5px solid #cbd5e1; border-radius:10px; padding:13px; font-size:16px; font-family:inherit; background:#fff; color:var(--ink); }
+  textarea { min-height:96px; resize:vertical; }
   .btn-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; align-items:center; }
-  button { border:none; border-radius:10px; padding:14px 20px; font-size:16px; font-weight:800; cursor:pointer; background:var(--acc); color:#fff; min-height:50px; }
+  button { border:none; border-radius:10px; padding:14px 20px; font-size:16px; font-weight:800; cursor:pointer; background:var(--acc); color:#fff; min-height:52px; font-family:inherit; }
   button.sec { background:#eef2f7; color:var(--ink); border:1px solid #cbd5e1; }
   button.voice { background:#0f766e; color:#fff; }
+  button.red { background:#c92a2a; color:#fff; }
+  button.sm { min-height:44px; padding:10px 14px; font-size:15px; border-radius:10px; }
+  button.tiny { min-height:40px; padding:8px 12px; font-size:14px; border-radius:9px; }
   button:disabled { opacity:.55; cursor:not-allowed; }
   .chk { display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; cursor:pointer; }
   .chk input { width:20px; height:20px; }
-  .turn { border-top:2px solid var(--line); padding-top:14px; margin-top:14px; }
+  .turn { border-top:2px solid var(--line); padding-top:14px; margin-top:16px; }
   .turn:first-child { border-top:none; padding-top:0; margin-top:0; }
   .topic-q { background:#f8fafc; border:1px solid #dbe4f0; border-radius:10px; padding:12px 14px; margin-bottom:10px; }
   .topic-q .ts { font-size:12px; color:var(--muted); font-weight:700; }
-  .topic-q .txt { font-size:16px; font-weight:800; margin-top:4px; }
-  .replies { display:grid; grid-template-columns:1fr; gap:10px; }
+  .topic-q .txt { font-size:17px; font-weight:800; margin-top:4px; }
+  .brief { margin-top:8px; padding:9px 11px; border-radius:8px; background:#eef5ff; border:1px solid #cfe0ff; font-size:13px; color:#1e3a5f; white-space:pre-wrap; line-height:1.5; }
+  .turnbar { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 12px; }
+  .replies { display:grid; grid-template-columns:1fr; gap:12px; }
   @media (min-width: 760px) { .replies { grid-template-columns:repeat(3, 1fr); } }
   .rep { background:#fdfcf9; border:1.5px solid var(--line); border-radius:12px; padding:12px 14px; }
-  .rep .who { font-size:14px; font-weight:800; color:var(--acc); margin-bottom:6px; display:flex; justify-content:space-between; }
-  .rep .body { font-size:14px; line-height:1.65; white-space:pre-wrap; word-break:keep-all; }
+  .rep .who { font-size:15px; font-weight:800; color:var(--acc); margin-bottom:6px; display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
+  .rep .who .md { font-size:11px; color:#666; font-weight:700; }
+  .rep .body { font-size:15px; line-height:1.68; white-space:pre-wrap; word-break:keep-all; }
   .rep.err { border-color:#fecaca; background:#fef2f2; }
+  .rep .acts { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+  .panel { margin-top:12px; padding:12px; border:1.5px dashed #b9c8de; border-radius:10px; background:#f7fbff; }
+  .panel .pnl-title { font-size:14px; font-weight:800; color:#1e3a5f; margin-bottom:8px; }
+  .panel textarea { min-height:78px; font-size:16px; }
+  .thread { margin-top:12px; border-top:1px solid #e3e8f0; padding-top:10px; }
+  .thread .th-title { font-size:13px; font-weight:800; color:#334155; margin-bottom:8px; }
+  .th-item { margin-bottom:10px; padding-bottom:10px; border-bottom:1px dashed #e2e8f0; }
+  .th-item:last-child { margin-bottom:0; padding-bottom:0; border-bottom:none; }
+  .th-q { font-size:14px; font-weight:800; color:#7c3a00; white-space:pre-wrap; word-break:keep-all; }
+  .th-a { font-size:14px; color:#1f2937; white-space:pre-wrap; word-break:keep-all; margin-top:4px; }
+  .th-item.bad .th-a { color:#b91c1c; }
+  .sum { margin-top:12px; padding:12px; border-radius:10px; background:#fffdf5; border:1.5px solid #e6d9b8; }
+  .sum pre { margin:0; white-space:pre-wrap; word-break:keep-all; font-family:inherit; font-size:15px; line-height:1.7; }
   .status { font-size:14px; font-weight:700; color:var(--acc); margin-top:8px; }
   .status.err { color:var(--red); }
+  .rec { background:#c92a2a !important; }
+  .hint { font-size:13px; color:#666; margin-top:6px; }
 </style>
 </head>
 <body>
 <header>
-  <h1>🏛️ 굳사이클 임원 회의실</h1>
+  <h1>🏛️ 굳사이클 임원 회의실<br><span id="verBadge" class="ver">v20261215-0035</span></h1>
   <a href="./company.html">← 현황판</a>
 </header>
 
 <div class="wrap">
-  <div id="pinCard" class="card">
-    <div style="font-size:15px;font-weight:800;margin-bottom:8px;">🔒 본사 PIN 번호 확인 (4자리)</div>
+  <div class="card">
+    <div style="font-size:16px;font-weight:800;margin-bottom:8px;">🔒 본사 PIN 번호 확인 (4자리)</div>
     <div class="pin-row">
       <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="PIN 번호 입력" style="max-width:220px;">
       <button type="button" onclick="savePin()">확인 · 회의록 불러오기</button>
@@ -55,20 +77,21 @@
   </div>
 
   <div class="card">
-    <div style="font-size:16px;font-weight:800;margin-bottom:8px;">💬 안건 던지기 (서울 일 OpenAI · Perplexity · Claude · 도쿄 이 Gemini 동시 회의)</div>
+    <div style="font-size:17px;font-weight:800;margin-bottom:8px;">💬 안건 던지기 (서울 일 OpenAI · Perplexity · Claude · 도쿄 이 Gemini 동시 회의)</div>
     <textarea id="topicInput" placeholder="예: 이번 주 자사몰 주력 상품 가격대랑 홍보 방향 각자 의견 내 봐."></textarea>
     <div class="btn-row">
       <button type="button" id="askBtn" onclick="startMeeting()" style="flex:1;min-width:180px;">🚀 회의 시작</button>
-      <button type="button" id="micBtn" class="voice" onclick="toggleVoice()">🎤 말로 입력</button>
+      <button type="button" id="micBtn" class="voice" onclick="toggleMic('micBtn','topicInput','askStatus')">🎤 말로 입력</button>
       <label class="chk"><input type="checkbox" id="toNami" checked> 나미(피클)에게도 전달</label>
     </div>
     <div id="askStatus" class="status"></div>
+    <div class="hint">🎤 는 누른 뒤 말을 마칠 때 <b>⏹ 녹음 끝내기</b>를 누를 때까지 <b>시간 제한 없이</b> 계속 듣습니다. 길게 말해도 중간에 끊기지 않습니다.</div>
   </div>
 
   <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
       <strong style="font-size:16px;">📋 누적 회의록 (최근 30건)</strong>
-      <button type="button" class="sec" style="padding:8px 14px;min-height:38px;font-size:13px;" onclick="loadLogs()">🔄 새로고침</button>
+      <button type="button" class="sec sm" onclick="loadLogs()">🔄 새로고침</button>
     </div>
     <div id="logList" style="color:#666;font-size:14px;">PIN 확인 후 이전 회의록을 불러옵니다.</div>
   </div>
@@ -84,11 +107,35 @@ var BASE = (function(){
   }
 })();
 var PIN_KEY = 'gcu_company_pin_v1';
+var SALT = 'goodcycle-2026-pin:';
+var APP_VER = '20261215-0035';
+var LOGS = [];
+
+var ROLE_ORDER = ['seoul_openai', 'seoul_pplx', 'seoul_claude', 'tokyo_gemini', 'k16_ollama'];
+var ROLE_SHORT = {
+  seoul_openai: 'OpenAI 실장',
+  seoul_pplx: 'Perplexity 실장',
+  seoul_claude: 'Claude 실장',
+  tokyo_gemini: 'Gemini',
+  k16_ollama: 'K16'
+};
+var ROLE_NAMES = {
+  seoul_openai: '서울 일 · OpenAI 실장',
+  seoul_pplx: '서울 일 · Perplexity 실장',
+  seoul_claude: '서울 일 · Claude 실장',
+  tokyo_gemini: '도쿄 이 · Gemini',
+  k16_ollama: 'K16 미니PC · 로컬 Ollama'
+};
+function roleShort(r){ return ROLE_SHORT[r] || ROLE_NAMES[r] || '실장'; }
 
 async function sha256Hex(s){
   var buf = new TextEncoder().encode(s);
   var h = await crypto.subtle.digest('SHA-256', buf);
   return Array.from(new Uint8Array(h)).map(function(b){ return ('0'+b.toString(16)).slice(-2); }).join('');
+}
+function pinHash(pin){
+  if (window.crypto && crypto.subtle && crypto.subtle.digest) return sha256Hex(SALT + pin);
+  return Promise.reject(new Error('이 브라우저에서는 PIN 인증을 쓸 수 없습니다'));
 }
 function getPin(){
   var v = document.getElementById('pinInput').value.trim();
@@ -106,26 +153,103 @@ function setPinMsg(t, err){
   el.textContent = t;
   el.className = 'status' + (err ? ' err' : '');
 }
-function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function esc(s){ return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ------------------------------------------------ 목록 그리기 */
+function threadHtml(ti, role){
+  var t = LOGS[ti];
+  var th = (t && t.threads && t.threads[role]) || [];
+  if (!th.length) return '';
+  var rows = th.map(function(h){
+    return '<div class="th-item' + (h.ok === false ? ' bad' : '') + '">' +
+      '<div class="th-q">🙋 성남: ' + esc(h.q) + '</div>' +
+      '<div class="th-a">🤖 ' + esc(roleShort(role)) + ': ' + esc(h.a) + '</div>' +
+    '</div>';
+  }).join('');
+  return '<div class="thread" id="thread-' + ti + '-' + role + '"><div class="th-title">💬 ' + esc(roleShort(role)) + '와 1:1로 주고받은 내용 (' + th.length + '건)</div>' + rows + '</div>';
+}
 
 function renderLogs(logs){
   var box = document.getElementById('logList');
-  if (!logs || !logs.length){ box.innerHTML = '<div style="padding:16px 0;text-align:center;">아직 저장된 회의록이 없습니다. 위에서 첫 안건을 던져 보세요.</div>'; return; }
-  box.innerHTML = logs.slice().reverse().map(function(t){
+  LOGS = Array.isArray(logs) ? logs : [];
+  if (!LOGS.length){
+    box.innerHTML = '<div style="padding:16px 0;text-align:center;">아직 저장된 회의록이 없습니다. 위에서 첫 안건을 던져 보세요.</div>';
+    return;
+  }
+  var html = [];
+  for (var i = LOGS.length - 1; i >= 0; i--){
+    var t = LOGS[i] || {};
+    var brief = t.nami_brief ? '<div class="brief">' + esc(t.nami_brief) + '</div>' : '';
     var reps = (t.replies || []).map(function(r){
-      return '<div class="rep' + (r.ok ? '' : ' err') + '"><div class="who"><span>' + esc(r.name) + '</span><span style="font-size:11px;color:#666;">' + esc(r.model || '') + '</span></div><div class="body">' + esc(r.text) + '</div></div>';
+      var role = r.role || '';
+      return '<div class="rep' + (r.ok ? '' : ' err') + '">' +
+        '<div class="who"><span>' + esc(r.name) + '</span><span class="md">' + esc(r.model || '') + '</span></div>' +
+        '<div class="body">' + esc(r.text) + '</div>' +
+        '<div class="acts">' +
+          '<button type="button" class="sec tiny" onclick="togglePanel(' + i + ',\'' + role + '\')">💬 ' + esc(roleShort(role)) + '에게만 답변하기</button>' +
+          '<button type="button" class="sec tiny" onclick="speakRep(' + i + ',\'' + role + '\')">🔊 듣기</button>' +
+        '</div>' +
+        '<div class="panel" id="p-' + i + '-' + role + '" hidden>' +
+          '<div class="pnl-title">💬 ' + esc(roleShort(role)) + '에게만 묻기 — 이 안건 + 이 실장의 직전 의견 + 1:1 대화를 함께 보냅니다</div>' +
+          '<textarea id="ta-' + i + '-' + role + '" placeholder="예: 그 방안 원가 기준으로 다시 계산하면 얼마 남아?"></textarea>' +
+          '<div class="btn-row" style="margin-top:8px;">' +
+            '<button type="button" class="voice tiny" id="mic-' + i + '-' + role + '" onclick="toggleMic(\'mic-' + i + '-' + role + '\',\'ta-' + i + '-' + role + '\',\'st-' + i + '-' + role + '\')">🎤 말로 입력</button>' +
+            '<button type="button" class="tiny" onclick="oneAsk(' + i + ',\'' + role + '\')">📨 이 실장에게만 보내기</button>' +
+          '</div>' +
+          '<div class="status" id="st-' + i + '-' + role + '"></div>' +
+        '</div>' +
+        threadHtml(i, role) +
+      '</div>';
     }).join('');
-    var brief = t.nami_brief ? '<div style="margin-top:8px;padding:8px 10px;border-radius:8px;background:#eef5ff;border:1px solid #cfe0ff;font-size:12px;color:#1e3a5f;white-space:pre-wrap;line-height:1.45;">' + esc(t.nami_brief) + '</div>' : '';
-    return '<div class="turn"><div class="topic-q"><div class="ts">🕒 ' + esc(t.ts) + (t.send_to_nami ? ' · 📩 나미 전달됨' : '') + '</div><div class="txt">' + esc(t.topic) + '</div>' + brief + '</div><div class="replies">' + reps + '</div></div>';
-  }).join('');
+    html.push('<div class="turn" id="turn-' + i + '">' +
+      '<div class="topic-q"><div class="ts">🕒 ' + esc(t.ts) + (t.send_to_nami ? ' · 📩 나미 전달됨' : '') + '</div><div class="txt">' + esc(t.topic) + '</div>' + brief + '</div>' +
+      '<div class="turnbar">' +
+        '<button type="button" class="sm" onclick="showSummary(' + i + ')">📋 전체 통합 정리</button>' +
+        '<button type="button" class="voice sm" onclick="speakSummary(' + i + ')">🔊 통합 내용 듣기</button>' +
+        '<button type="button" class="sec sm" onclick="ttsStop()">🔇 멈춤</button>' +
+        '<button type="button" class="sec sm" onclick="togglePanelAll(' + i + ')">💬 1:1 입력창 모두 열기</button>' +
+      '</div>' +
+      '<div class="replies">' + reps + '</div>' +
+      '<div class="sum" id="sum-' + i + '" hidden>' +
+        '<pre id="sumtext-' + i + '"></pre>' +
+        '<div class="btn-row" style="margin-top:10px;">' +
+          '<button type="button" class="sec tiny" onclick="copySummary(' + i + ')">📋 복사</button>' +
+          '<button type="button" class="voice tiny" onclick="speakSummary(' + i + ')">🔊 듣기</button>' +
+          '<button type="button" class="sec tiny" onclick="hideSummary(' + i + ')">닫기</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>');
+  }
+  box.innerHTML = html.join('');
 }
 
+function togglePanel(ti, role){
+  var el = document.getElementById('p-' + ti + '-' + role);
+  if (!el) return;
+  el.hidden = !el.hidden;
+  if (!el.hidden){
+    var ta = document.getElementById('ta-' + ti + '-' + role);
+    if (ta) { try { ta.focus(); } catch(e){} }
+    el.scrollIntoView({ behavior:'smooth', block:'center' });
+  }
+}
+function togglePanelAll(ti){
+  var t = LOGS[ti]; if (!t) return;
+  (t.replies || []).forEach(function(r, k){
+    var el = document.getElementById('p-' + ti + '-' + r.role);
+    if (el && el.hidden) el.hidden = false;
+    if (k === 0 && el) el.scrollIntoView({ behavior:'smooth', block:'center' });
+  });
+}
+
+/* ------------------------------------------------ 불러오기 */
 async function loadLogs(){
   var pin = getPin();
   if (!pin) return;
+  setPinMsg('불러오는 중...', false);
   try {
-    var ph = await sha256Hex('goodcycle-2026-pin:' + pin);
-    var r = await fetch(BASE + '/live/meeting_logs', { headers: { 'X-GC-Pin': ph } });
+    var ph = await pinHash(pin);
+    var r = await fetch(BASE + '/live/meeting_logs', { headers: { 'X-GC-Pin': ph }, cache: 'no-store' });
     var d = await r.json();
     if (r.status === 401){ setPinMsg('PIN 번호가 맞지 않습니다.', true); return; }
     if (!d.ok){ setPinMsg(d.error || '불러오기 실패', true); return; }
@@ -137,6 +261,7 @@ async function loadLogs(){
   }
 }
 
+/* ------------------------------------------------ 회의 시작 */
 async function startMeeting(){
   var topic = document.getElementById('topicInput').value.trim();
   var pin = getPin();
@@ -145,10 +270,15 @@ async function startMeeting(){
   if (!topic){ st.textContent = '안건을 입력해 주세요.'; st.className = 'status err'; return; }
   var btn = document.getElementById('askBtn');
   btn.disabled = true;
+  var t0 = Date.now();
   st.textContent = '⏳ 서울 일(OpenAI·Perplexity·Claude) + 도쿄 이(Gemini) 동시 회의 중... (약 5~15초)';
   st.className = 'status';
+  var tick = setInterval(function(){
+    var sec = Math.round((Date.now() - t0) / 1000);
+    st.textContent = '⏳ 회의 중... ' + sec + '초 (K16 로컬 AI까지 기다리면 최대 3분)';
+  }, 1000);
   try {
-    var ph = await sha256Hex('goodcycle-2026-pin:' + pin);
+    var ph = await pinHash(pin);
     var r = await fetch(BASE + '/live/meeting_ask', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-GC-Pin': ph },
@@ -158,113 +288,411 @@ async function startMeeting(){
     if (r.status === 401){ st.textContent = 'PIN 번호가 맞지 않습니다.'; st.className = 'status err'; return; }
     if (!d.ok){ st.textContent = d.error || '회의 호출 실패'; st.className = 'status err'; return; }
     document.getElementById('topicInput').value = '';
-    st.textContent = '✅ 회의 완료 · 아래 회의록에 저장됨';
+    st.textContent = '✅ 회의 완료 · 아래 회의록에 저장됨 (' + Math.round((Date.now() - t0)/1000) + '초)';
     await loadLogs();
   } catch(e) {
-    st.textContent = '오류: ' + e.message;
+    st.textContent = '오류: ' + e.message + ' — 화면을 새로 고친 뒤 회의록을 확인해 보세요.';
     st.className = 'status err';
+    try { await loadLogs(); } catch(e2){}
   } finally {
+    clearInterval(tick);
     btn.disabled = false;
   }
 }
 
-var rec = null, recStream = null, recChunks = [], recTimer = null, recTicker = null, recSecs = 0, recBusy = false;
-function _pickMime(){
+/* ------------------------------------------------ 1:1 답변 */
+function setOneStatus(ti, role, msg, err){
+  var el = document.getElementById('st-' + ti + '-' + role);
+  if (!el) return;
+  el.textContent = msg || '';
+  el.className = 'status' + (err ? ' err' : '');
+}
+async function oneAsk(ti, role){
+  var t = LOGS[ti];
+  if (!t) return;
+  var ta = document.getElementById('ta-' + ti + '-' + role);
+  var q = ta ? ta.value.trim() : '';
+  if (!q) { setOneStatus(ti, role, '질문을 적어 주세요.', true); return; }
+  var pin = getPin();
+  if (!pin) { setOneStatus(ti, role, 'PIN 번호를 먼저 넣어 주세요.', true); return; }
+  var t0 = Date.now();
+  setOneStatus(ti, role, '⏳ ' + roleShort(role) + '에게만 묻는 중... (보통 5~20초, K16은 최대 3분)', false);
+  var tick = setInterval(function(){
+    setOneStatus(ti, role, '⏳ ' + roleShort(role) + ' 답변 기다리는 중... ' + Math.round((Date.now()-t0)/1000) + '초', false);
+  }, 1000);
+  try {
+    var ph = await pinHash(pin);
+    var r = await fetch(BASE + '/live/meeting_ask_one', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-GC-Pin': ph },
+      body: JSON.stringify({ ts: t.ts, role: role, question: q })
+    });
+    var d = await r.json();
+    if (r.status === 401){ setOneStatus(ti, role, 'PIN 번호가 맞지 않습니다.', true); return; }
+    if (d && d.job){ d = await pollOne(d.job, ph, ti, role, t0); }
+    clearInterval(tick);
+    if (!d || !d.ok){
+      setOneStatus(ti, role, '답변 실패: ' + ((d && d.error) || '다시 시도해 주세요.'), true);
+      return;
+    }
+    if (ta) ta.value = '';
+    t.threads = t.threads || {};
+    t.threads[role] = d.thread || t.threads[role] || [];
+    var old = document.getElementById('thread-' + ti + '-' + role);
+    if (old) old.outerHTML = threadHtml(ti, role);
+    else {
+      var card = (document.getElementById('p-' + ti + '-' + role) || {}).parentNode;
+     
+      if (card) card.insertAdjacentHTML('beforeend', threadHtml(ti, role));
+    }
+    setOneStatus(ti, role, '✅ 답변 도착 · 카드 아래에 쌓였습니다 (' + Math.round((Date.now()-t0)/1000) + '초)', false);
+  } catch(e) {
+    clearInterval(tick);
+    setOneStatus(ti, role, '오류: ' + e.message, true);
+  }
+}
+async function pollOne(job, ph, ti, role, t0){
+  var end = Date.now() + 4 * 60 * 1000;
+  while (Date.now() < end){
+    await new Promise(function(res){ setTimeout(res, 2000); });
+    try {
+      var r = await fetch(BASE + '/live/meeting_one_result', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-GC-Pin': ph },
+        body: JSON.stringify({ id: job })
+      });
+      var d = await r.json();
+      if (r.status === 401) return { ok:false, error:'PIN 번호가 맞지 않습니다.' };
+      if (d && d.status === 'running') continue;
+      return d || { ok:false, error:'결과를 받지 못했습니다' };
+    } catch(e) { /* 잠깐 끊겨도 계속 */ }
+  }
+  return { ok:false, error:'4분 안에 답이 오지 않았습니다. 잠시 뒤 새로고침해서 확인해 주세요.' };
+}
+
+/* ------------------------------------------------ 통합 정리 */
+function buildSummary(t){
+  var L = [];
+  L.push('📋 회의 통합 정리');
+  L.push('시간: ' + (t.ts || ''));
+  L.push('안건: ' + (t.topic || ''));
+  L.push('');
+  if (t.nami_brief){ L.push('[나미 사회자 사전 고지]'); L.push(t.nami_brief); L.push(''); }
+  L.push('=== 1. 전체 회의 의견 ===');
+  (t.replies || []).forEach(function(r, i){
+    L.push('');
+    L.push((i + 1) + '. ' + (r.name || '') + (r.model ? ' (' + r.model + ')' : '') + (r.ok ? '' : ' — 답변 실패'));
+    L.push(String(r.text || '').trim());
+  });
+  var th = t.threads || {};
+  var keys = Object.keys(th).filter(function(k){ return (th[k] || []).length; });
+  L.push('');
+  if (!keys.length){
+    L.push('=== 2. 실장별 1:1 답변 ===');
+    L.push('아직 따로 물어본 내용이 없습니다.');
+  } else {
+    var n = 0;
+    keys.forEach(function(k){ n += (th[k] || []).length; });
+    L.push('=== 2. 실장별 1:1로 더 물어본 내용 (모두 ' + n + '건) ===');
+    keys.forEach(function(k){
+      (th[k] || []).forEach(function(h){
+        L.push('');
+        L.push('[' + (h.ts || '') + '] ' + (ROLE_NAMES[k] || k));
+        L.push('성남: ' + (h.q || ''));
+        L.push('답변: ' + (h.a || ''));
+      });
+    });
+  }
+  L.push('');
+  L.push('(끝)');
+  return L.join('\n');
+}
+function showSummary(ti){
+  var t = LOGS[ti]; if (!t) return;
+  var box = document.getElementById('sum-' + ti);
+  var pre = document.getElementById('sumtext-' + ti);
+  if (!box || !pre) return;
+  pre.textContent = buildSummary(t);
+  box.hidden = false;
+  box.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+function hideSummary(ti){
+  var box = document.getElementById('sum-' + ti);
+  if (box) box.hidden = true;
+}
+function copySummary(ti){
+  var t = LOGS[ti]; if (!t) return;
+  var txt = buildSummary(t);
+  var done = function(){ var b = document.getElementById('sum-' + ti); if (b) b.scrollIntoView({behavior:'smooth', block:'start'}); };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done, function(){ fallbackCopy(txt); });
+  } else { fallbackCopy(txt); }
+}
+function fallbackCopy(txt){
+  var ta = document.createElement('textarea');
+  ta.value = txt; document.body.appendChild(ta); ta.select();
+  try { document.execCommand('copy'); } catch(e){}
+  document.body.removeChild(ta);
+}
+
+/* ------------------------------------------------ 읽어 주기(TTS) */
+var TTS = { on:false, idx:0, q:[], wake:null };
+function splitSpeech(text){
+  var out = [], buf = '';
+  String(text || '').split(/\n+/).forEach(function(line){
+    line = line.trim();
+    if (!line) return;
+    var parts;
+    try { parts = line.split(/(?<=[.!?。！？])\s+/); }
+    catch(e){ parts = line.split(/([.!?。！？])\s+/).filter(function(x){ return !/^[.!?。！？]$/.test(x); }); }
+    parts.forEach(function(p){
+      p = (p || '').trim();
+      if (!p) return;
+      if ((buf + ' ' + p).length > 170){ if (buf) out.push(buf); buf = p; }
+      else { buf = buf ? buf + ' ' + p : p; }
+      while (buf.length > 220){ out.push(buf.slice(0, 200)); buf = buf.slice(200); }
+    });
+  });
+  if (buf) out.push(buf);
+  return out;
+}
+async function holdWake(){
+  try {
+    if ('wakeLock' in navigator && !TTS.wake){
+      TTS.wake = await navigator.wakeLock.request('screen');
+      TTS.wake.addEventListener('release', function(){ TTS.wake = null; });
+    }
+  } catch(e){}
+}
+function releaseWake(){
+  try { if (TTS.wake){ TTS.wake.release(); TTS.wake = null; } } catch(e){}
+}
+function speakRep(ti, role){
+  var t = LOGS[ti]; if (!t) return;
+  var r = (t.replies || []).filter(function(x){ return x.role === role; })[0];
+  if (!r) return;
+  speakText(roleShort(role) + ' 의견입니다. ' + (r.text || ''));
+}
+function speakSummary(ti){
+  var t = LOGS[ti]; if (!t) return;
+  var box = document.getElementById('sum-' + ti);
+  var pre = document.getElementById('sumtext-' + ti);
+  var txt = buildSummary(t);
+  if (box && pre && box.hidden){ pre.textContent = txt; box.hidden = false; }
+  speakText(txt);
+}
+function speakText(text){
+  if (!('speechSynthesis' in window)){
+    alert('이 브라우저는 읽어 주기를 지원하지 않습니다. 크롬에서 열어 주세요.');
+    return;
+  }
+  ttsStop();
+  TTS.q = splitSpeech(text);
+  if (!TTS.q.length) return;
+  TTS.idx = 0; TTS.on = true;
+  holdWake();
+  nextSpeak();
+  var msg = document.getElementById('askStatus');
+  if (msg && !recState.rec){ msg.textContent = '🔊 읽어 주는 중 — 멈추려면 [🔇 멈춤]'; msg.className = 'status'; }
+}
+function nextSpeak(){
+  if (!TTS.on) return;
+  if (TTS.idx >= TTS.q.length){ ttsStop(); return; }
+  var u = new SpeechSynthesisUtterance(TTS.q[TTS.idx++]);
+  u.lang = 'ko-KR'; u.rate = 0.98; u.pitch = 1;
+  u.onend = function(){ if (TTS.on) setTimeout(nextSpeak, 100); };
+  u.onerror = function(){ if (TTS.on) setTimeout(nextSpeak, 100); };
+  try { speechSynthesis.speak(u); } catch(e){ ttsStop(); }
+}
+function ttsStop(){
+  TTS.on = false; TTS.q = []; TTS.idx = 0;
+  try { if ('speechSynthesis' in window) speechSynthesis.cancel(); } catch(e){}
+  releaseWake();
+  var msg = document.getElementById('askStatus');
+  if (msg && msg.textContent.indexOf('읽어 주는 중') >= 0){ msg.textContent = ''; }
+}
+
+/* ------------------------------------------------ 🎤 녹음 (시간 제한 없음) */
+var recState = { rec:null, stream:null, chunks:[], ticker:null, secs:0, btn:null, ta:null, st:null, wake:null, busy:false };
+
+function pickMime(){
   var cands = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg;codecs=opus'];
   if (!window.MediaRecorder || !MediaRecorder.isTypeSupported) return '';
   for (var i = 0; i < cands.length; i++){ if (MediaRecorder.isTypeSupported(cands[i])) return cands[i]; }
   return '';
 }
-function _releaseMic(){
-  if (recTimer){ clearTimeout(recTimer); recTimer = null; }
-  if (recTicker){ clearInterval(recTicker); recTicker = null; }
-  if (recStream){ try { recStream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){} recStream = null; }
+function releaseMic(){
+  if (recState.ticker){ clearInterval(recState.ticker); recState.ticker = null; }
+  if (recState.stream){ try { recState.stream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){} recState.stream = null; }
+  try { if (recState.wake){ recState.wake.release(); recState.wake = null; } } catch(e){}
 }
-function _setMicBtn(mode){
-  var btn = document.getElementById('micBtn');
-  if (mode === 'rec'){ btn.textContent = '⏹ 녹음 끝내기'; btn.style.background = '#c92a2a'; btn.disabled = false; }
-  else if (mode === 'wait'){ btn.textContent = '⏳ 글자로 바꾸는 중...'; btn.style.background = '#6b4f35'; btn.disabled = true; }
-  else { btn.textContent = '🎤 말로 입력'; btn.style.background = '#127a57'; btn.disabled = false; }
+function setBtn(btn, mode){
+  if (!btn) return;
+  if (mode === 'rec'){ btn.textContent = '⏹ 녹음 끝내기'; btn.classList.remove('voice'); btn.classList.add('rec'); }
+  else { btn.textContent = '🎤 말로 입력'; btn.classList.remove('rec'); btn.classList.add('voice'); }
 }
-function toggleVoice(){
-  var st = document.getElementById('askStatus');
-  if (recBusy) return;
-  if (rec && rec.state && rec.state !== 'inactive'){
-    try { rec.stop(); } catch(e){}
+function toggleMic(btnId, taId, stId){
+  var btn = document.getElementById(btnId);
+  if (recState.rec && recState.rec.state !== 'inactive'){
+    if (recState.btn === btn) { try { recState.rec.stop(); } catch(e){} }
     return;
   }
+  if (recState.busy) return;
   var pin = getPin();
-  if (!pin){ st.textContent = '먼저 위에서 PIN 번호를 입력해 주세요.'; st.className = 'status err'; return; }
+  var st = document.getElementById(stId);
+  if (!pin){ if (st){ st.textContent = '먼저 위에서 PIN 번호를 입력해 주세요.'; st.className = 'status err'; } return; }
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
-    st.textContent = '이 브라우저는 녹음을 지원하지 않습니다.'; st.className = 'status err'; return;
+    if (st){ st.textContent = '이 브라우저는 녹음을 지원하지 않습니다.'; st.className = 'status err'; }
+    return;
   }
   navigator.mediaDevices.getUserMedia({ audio: {
     echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1
   } }).then(function(stream){
-    recStream = stream;
-    var mime = _pickMime();
-    try { rec = mime ? new MediaRecorder(stream, { mimeType: mime, audioBitsPerSecond: 32000 }) : new MediaRecorder(stream); }
-    catch(e){ rec = new MediaRecorder(stream); }
-    recChunks = [];
-    rec.ondataavailable = function(e){ if (e.data && e.data.size) recChunks.push(e.data); };
-    rec.onerror = function(){
-      _releaseMic(); _setMicBtn('idle');
-      st.textContent = '녹음 중 오류가 났습니다. 다시 눌러 주세요.'; st.className = 'status err';
+    recState.stream = stream;
+    var mime = pickMime();
+    try { recState.rec = mime ? new MediaRecorder(stream, { mimeType: mime, audioBitsPerSecond: 32000 }) : new MediaRecorder(stream); }
+    catch(e){ recState.rec = new MediaRecorder(stream); }
+    recState.chunks = [];
+    recState.btn = btn; recState.ta = document.getElementById(taId); recState.st = st;
+    recState.rec.ondataavailable = function(e){ if (e.data && e.data.size) recState.chunks.push(e.data); };
+    recState.rec.onerror = function(){
+      releaseMic(); setBtn(btn, 'idle');
+      if (st){ st.textContent = '녹음 중 오류가 났습니다. 다시 눌러 주세요.'; st.className = 'status err'; }
     };
-    rec.onstop = function(){
-      _releaseMic();
-      var m = (rec && rec.mimeType) || 'audio/webm';
-      var blob = new Blob(recChunks, { type: m });
-      recChunks = [];
-      if (!blob.size || blob.size < 800){
-        _setMicBtn('idle');
-        st.textContent = '녹음이 너무 짧았습니다. 버튼을 누르고 1초 이상 말한 뒤 다시 눌러 주세요.'; st.className = 'status err';
-        return;
-      }
-      recBusy = true; _setMicBtn('wait');
-      st.textContent = '⏳ 말을 글자로 바꾸는 중... (약 5~15초)'; st.className = 'status';
-      sha256Hex('goodcycle-2026-pin:' + pin).then(function(ph){
-        return fetch(BASE + '/voice/text', {
-          method: 'POST', cache: 'no-store',
-          headers: { 'Content-Type': m || 'audio/webm', 'X-GC-Pin': ph },
-          body: blob
-        });
-      }).then(function(r){ return r.json().then(function(d){ return { status: r.status, body: d }; }); })
-      .then(function(res){
-        recBusy = false; _setMicBtn('idle');
-        if (res.status === 401){ st.textContent = 'PIN 번호가 맞지 않습니다.'; st.className = 'status err'; return; }
-        if (res.status === 200 && res.body && res.body.ok && res.body.text){
-          var ta = document.getElementById('topicInput');
-          ta.value = (ta.value ? ta.value.trim() + ' ' : '') + res.body.text.trim();
-          st.textContent = '✅ 음성 입력 완료! 내용 확인 후 [🚀 회의 시작]을 눌러 주세요.'; st.className = 'status';
-        } else {
-          st.textContent = '음성 변환 실패: ' + ((res.body && res.body.error) || '다시 시도해 주세요.'); st.className = 'status err';
-        }
-      }).catch(function(err){
-        recBusy = false; _setMicBtn('idle');
-        st.textContent = '음성 변환 오류: ' + err.message; st.className = 'status err';
-      });
-    };
-    rec.start();
-    recSecs = 0;
-    _setMicBtn('rec');
-    st.textContent = '🎤 듣고 있음 — 말을 다 마치면 [⏹ 녹음 끝내기]를 눌러 주세요. (중간에 쉬어도 끊기지 않음)';
-    st.className = 'status';
-    recTicker = setInterval(function(){
-      recSecs++;
-      st.textContent = '🎤 듣고 있음 (' + recSecs + '초) — 다 말했으면 [⏹ 녹음 끝내기]를 눌러 주세요.';
+    recState.rec.onstop = onRecStop;
+    recState.rec.start();
+    recState.secs = 0;
+    setBtn(btn, 'rec');
+    if (st){ st.textContent = '🎤 듣고 있음 — 다 말했으면 [⏹ 녹음 끝내기]를 눌러 주세요. (시간 제한 없음 · 중간에 쉬어도 안 끊김)'; st.className = 'status'; }
+    try { if ('wakeLock' in navigator) navigator.wakeLock.request('screen').then(function(w){ recState.wake = w; }).catch(function(){}); } catch(e){}
+    recState.ticker = setInterval(function(){
+      recState.secs++;
+      var m = Math.floor(recState.secs / 60), s = recState.secs % 60;
+      var tstr = (m ? m + '분 ' : '') + s + '초';
+      if (st){ st.textContent = '🎤 듣고 있음 (' + tstr + ') — 다 말했으면 [⏹ 녹음 끝내기]를 눌러 주세요.'; st.className = 'status'; }
+      if (recState.secs === 60 && st) st.textContent = '🎤 1분째 듣는 중 — 계속 말하셔도 됩니다. 끝나면 [⏹ 녹음 끝내기].';
     }, 1000);
-    recTimer = setTimeout(function(){
-      if (rec && rec.state && rec.state !== 'inactive'){ try { rec.stop(); } catch(e){} }
-    }, 120000);
+    /* 예전에는 여기서 120초 뒤 자동 종료(recTimer)가 걸려 길게 말하면 끊겼다.
+       2026-12-15 지시로 자동 종료를 없앴다 — 오직 사용자가 끝내기 버튼을 누를 때만 멈춘다. */
   }).catch(function(err){
-    _releaseMic(); _setMicBtn('idle');
-    st.textContent = '마이크 권한을 허용해 주세요 (' + (err && err.name || '') + ')'; st.className = 'status err';
+    releaseMic(); setBtn(btn, 'idle');
+    if (st){ st.textContent = '마이크 권한을 허용해 주세요 (' + ((err && err.name) || '') + ')'; st.className = 'status err'; }
+  });
+}
+function onRecStop(){
+  var st = recState.st, ta = recState.ta;
+  releaseMic();
+  var mime = (recState.rec && recState.rec.mimeType) || 'audio/webm';
+  var blob = new Blob(recState.chunks, { type: mime });
+  var secs = recState.secs;
+  recState.chunks = [];
+  setBtn(recState.btn, 'idle');
+  if (!blob.size || blob.size < 800){
+    if (st){ st.textContent = '녹음이 너무 짧았습니다. 버튼을 누르고 1초 이상 말한 뒤 다시 눌러 주세요.'; st.className = 'status err'; }
+    return;
+  }
+  uploadVoice(blob, mime, secs, st, function(text){
+    if (ta){
+      var v = ta.value.trim();
+      ta.value = (v ? v + ' ' : '') + text;
+      try { ta.focus(); } catch(e){}
+    }
+  });
+}
+function uploadVoice(blob, mime, secs, st, onText){
+  var pin = getPin();
+  recState.busy = true;
+  var mb = (blob.size / 1048576).toFixed(2);
+  if (st){ st.textContent = '⏳ 말을 글자로 바꾸는 중... (' + Math.round(secs) + '초 녹음 · ' + mb + 'MB)'; st.className = 'status'; }
+  var t0 = Date.now();
+  var tick = setInterval(function(){
+    if (st) st.textContent = '⏳ 글자로 바꾸는 중... ' + Math.round((Date.now()-t0)/1000) + '초 지남 (긴 녹음은 1~2분 걸립니다)';
+  }, 1000);
+  var finish = function(msg, err){
+    clearInterval(tick);
+    recState.busy = false;
+    if (st){ st.textContent = msg; st.className = 'status' + (err ? ' err' : ''); }
+  };
+  pinHash(pin).then(function(ph){
+    return fetch(BASE + '/voice/text', {
+      method: 'POST', cache: 'no-store',
+      headers: { 'Content-Type': mime || 'audio/webm', 'X-GC-Pin': ph, 'X-Async': '1' },
+      body: blob
+    }).then(function(r){
+      return r.text().then(function(t){
+        var j = null; try { j = JSON.parse(t); } catch(e){}
+        return { status: r.status, body: j || {} };
+      });
+    }).then(function(res){
+      if (res.status === 401) throw new Error('PIN 번호가 맞지 않습니다.');
+      if (res.status === 413) throw new Error((res.body && res.body.error) || '녹음이 너무 큽니다.');
+      if (res.status === 429) throw new Error((res.body && res.body.error) || '잠시 뒤 다시 눌러 주세요.');
+      if (!res.body) throw new Error('서버 응답을 읽지 못했습니다 (' + res.status + ')');
+      /* 새 서버: 작업 번호를 주면 결과를 물어본다 / 예전 서버: 바로 text를 준다 */
+      if (res.body.text){ finish('✅ 음성 입력 완료 — 내용 확인 후 보내 주세요.'); onText(res.body.text); return; }
+      if (!res.body.job) throw new Error(res.body.error || '변환 접수 실패');
+      return pollVoice(res.body.job, ph, function(sec){
+        if (st) st.textContent = '⏳ 글자로 바꾸는 중... ' + Math.round(sec) + '초 지남 (긴 녹음은 조금 걸립니다)';
+      }).then(function(d){
+        if (d.status && d.status !== 'done' && !d.text) throw new Error(d.error || '변환 실패');
+        if (!d.text) throw new Error(d.error || '변환된 글자가 없습니다');
+        finish('✅ 음성 입력 완료 (' + Math.round((Date.now()-t0)/1000) + '초) — 내용 확인 후 보내 주세요.');
+        onText(d.text);
+      });
+    });
+  }).catch(function(err){
+    finish('음성 변환 실패: ' + err.message, true);
+  });
+}
+function pollVoice(job, ph, onTick){
+  var end = Date.now() + 15 * 60 * 1000;
+  var t0 = Date.now();
+  return new Promise(function(resolve, reject){
+    (function loop(){
+      if (Date.now() > end) { reject(new Error('15분 안에 변환이 끝나지 않았습니다')); return; }
+      onTick && onTick((Date.now() - t0) / 1000);
+      fetch(BASE + '/voice/text/result?id=' + encodeURIComponent(job), {
+        headers: { 'X-GC-Pin': ph }, cache: 'no-store'
+      }).then(function(r){
+        return r.json().then(function(d){ return { status: r.status, body: d }; });
+      }).then(function(res){
+        if (res.status === 401) return reject(new Error('PIN 번호가 맞지 않습니다.'));
+        if (res.status === 404) return reject(new Error('작업 번호를 잃었습니다. 새로고침 후 다시 시도해 주세요.'));
+        var d = res.body || {};
+        if (d.status === 'running'){ setTimeout(loop, 2000); return; }
+        resolve(d);
+      }).catch(function(){ setTimeout(loop, 3000); });
+    })();
   });
 }
 
+/* ------------------------------------------------ 버전 감지 · 자동 새로고침 */
+function checkAutoUpdate(){
+  fetch('./meeting-version.json?cb=' + Date.now(), { cache: 'no-store' })
+    .then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){
+      if (d && d.version && d.version !== APP_VER){
+        var talking = ('speechSynthesis' in window) && speechSynthesis.speaking;
+        var recording = !!(recState.rec && recState.rec.state && recState.rec.state !== 'inactive');
+        if (talking || recording || recState.busy) return;   /* 말하거나 녹음 중이면 나중에 */
+        var b = document.getElementById('verBadge');
+        if (b) b.textContent = '새 버전 받는 중...';
+        setTimeout(function(){ location.replace(location.pathname + '?v=' + encodeURIComponent(d.version)); }, 400);
+      }
+    }).catch(function(){});
+}
+document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') checkAutoUpdate(); });
+window.addEventListener('focus', checkAutoUpdate);
+setInterval(checkAutoUpdate, 45000);
+window.addEventListener('beforeunload', function(e){
+  if (recState.rec && recState.rec.state && recState.rec.state !== 'inactive'){
+    e.preventDefault(); e.returnValue = ''; return '';
+  }
+});
+
 window.addEventListener('DOMContentLoaded', function(){
   if (getPin()) loadLogs();
+  checkAutoUpdate();
 });
 </script>
 </body>

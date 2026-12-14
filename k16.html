@@ -502,7 +502,7 @@ async function follow(id, action, label){
      (무음 자동 종료·30초 제한 없음. 5분은 메모리 보호용 안전 상한일 뿐이다.)
    · 녹음 파일을 서울 일(/api/voice)로 보내 오라클 삼 faster-whisper 로 글자로 바꾼다.
    · 글자는 입력칸에만 넣는다 — 보내기는 성남 님이 확인하고 누른다. */
-const VOICE_MAX_MS = 300000;          // 안전 상한 5분(자동 종료 아님)
+const VOICE_MAX_MS = 0;               // 2026-12-15: 자동 종료 없음(0 = 제한 없음)
 
 let VREC = null, VSTREAM = null, VCHUNKS = [], VTICK = null;
 
@@ -543,15 +543,12 @@ function vStart(){
     try{ VREC.start(1000); }catch(e){ vRelease(); vFace("idle"); vState("녹음을 시작하지 못했습니다. 다시 눌러 주세요."); return; }
     vFace("rec");
     let secs = 0;
-    vState("🎤 녹음 중 — 말을 마치면 ⏹ 녹음 끝내기를 누르세요. 저절로 멈추지 않습니다.");
+    vState("🎤 녹음 중 — 말을 마치면 ⏹ 녹음 끝내기를 누르세요. 시간 제한 없이 계속 듣습니다.");
     VTICK = setInterval(function(){
       secs++;
-      if(secs * 1000 >= VOICE_MAX_MS){
-        vState("안전 상한 5분이 되어 끝냅니다. 글자로 바꾸는 중…");
-        try{ VREC.stop(); }catch(e){}
-        return;
-      }
-      vState("🎤 녹음 중 " + secs + "초 — 말을 마치면 ⏹ 녹음 끝내기를 누르세요.");
+      /* 2026-12-15: 5분 자동 종료를 없앴다 — 끝내기 버튼을 누를 때만 멈춘다. */
+      var mm = Math.floor(secs / 60), ss = secs % 60;
+      vState("🎤 녹음 중 " + (mm ? mm + "분 " : "") + ss + "초 — 말을 마치면 ⏹ 녹음 끝내기를 누르세요.");
     }, 1000);
   }).catch(function(err){
     vRelease(); vFace("idle");
@@ -582,7 +579,7 @@ async function vStopDone(){
     if(!(r.status === 200 && j.ok && j.id)){
       vFace("idle");
       if(r.status === 401){ vState("로그인이 풀렸습니다. 화면을 다시 열어 PIN을 넣어 주세요."); }
-      else if(r.status === 413){ vState("녹음이 너무 큽니다. 5분 안으로 나눠 말해 주세요."); }
+      else if(r.status === 413){ vState("녹음이 너무 큽니다. 나눠서 말해 주세요."); }
       else if(r.status === 429){ vState("음성 변환을 너무 자주 보냈습니다. 잠시 뒤 다시 눌러 주세요."); }
       else { vState("말을 글자로 바꾸지 못했습니다" + (j.error ? " — " + j.error : "") + " (HTTP " + r.status + ")"); }
       return;

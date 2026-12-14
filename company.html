@@ -2479,8 +2479,8 @@
     var pinInp = document.getElementById('aiPinInput');
     var sendEl = document.getElementById('aiSend');
     var PKEY = 'gc.cmd.pin.v1';
-    var MAX_MS = 300000, MIN_BYTES = 1200;   // 5분은 메모리 보호용 안전 상한 — 저절로 끝나지 않는다
-    var rec = null, stream = null, chunks = [], timer = null, ticker = null;
+    var MAX_MS = 300000, MIN_BYTES = 1200;   // MAX_MS 는 더 이상 자동 종료에 쓰지 않는다(2026-12-15 무제한 녹음)
+    var rec = null, stream = null, chunks = [], timer = null, ticker = null, wake = null;
     var busy = false, secs = 0;
 
     function esc(x){ return String(x == null ? '' : x).replace(/[&<>]/g, function(c){
@@ -2516,6 +2516,7 @@
       if (timer){ clearTimeout(timer); timer = null; }
       if (ticker){ clearInterval(ticker); ticker = null; }
       if (stream){ try { stream.getTracks().forEach(function(t){ t.stop(); }); } catch(e){} stream = null; }
+      try { if (wake){ wake.release(); wake = null; } } catch(e){}
     }
     function stopRec(){ if (rec && rec.state && rec.state !== 'inactive'){ try { rec.stop(); } catch(e){} } }
 
@@ -2538,12 +2539,15 @@
         rec.start();
         secs = 0;
         micFace('rec');
-        paint('🎤 <b>듣고 있어</b> — 말을 마치면 왼쪽 ⏹ 녹음 끝내기를 눌러 주세요. (저절로 끝나지 않습니다)', 'wait');
+        paint('🎤 <b>듣고 있어</b> — 말을 마치면 왼쪽 ⏹ 녹음 끝내기를 눌러 주세요. (시간 제한 없음 · 저절로 끝나지 않습니다)', 'wait');
         ticker = setInterval(function(){
           secs++;
-          paint('🎤 <b>듣고 있어</b> — ' + secs + '초 · 말을 마치면 ⏹ 녹음 끝내기를 눌러 주세요', 'wait');
+          var mm = Math.floor(secs / 60), ss = secs % 60;
+          paint('🎤 <b>듣고 있어</b> — ' + (mm ? mm + '분 ' : '') + ss + '초 · 말을 마치면 ⏹ 녹음 끝내기를 눌러 주세요', 'wait');
         }, 1000);
-        timer = setTimeout(stopRec, MAX_MS);
+        /* 예전엔 5분(300초) 뒤 저절로 끝났다. 2026-12-15 지시로 자동 종료를 없앴다 —
+           오직 성남 님이 [⏹ 녹음 끝내기]를 누를 때만 멈춘다. */
+        try { if ('wakeLock' in navigator) navigator.wakeLock.request('screen').then(function(w){ wake = w; }).catch(function(){}); } catch(e){}
       }).catch(function(err){
         releaseMic(); micFace('idle');
         paint('🎤 마이크를 쓸 수 없습니다 — 폰 브라우저에서 <b>마이크 허용</b>을 확인해 주세요.<br><span style="opacity:.8">' + esc(err && err.name || '') + '</span>', 'bad');
@@ -2563,6 +2567,29 @@
       upload(blob, mime);
     }
 
+    function pollVoiceJob(url, job, h, t0){
+      var base = url.replace(/\/voice\/text$/, '') + '/voice/text/result?id=' + encodeURIComponent(job);
+      var end = Date.now() + 15 * 60 * 1000;
+      return new Promise(function(resolve, reject){
+        (function loop(){
+          if (Date.now() > end){ reject(new Error('변환이 15분 안에 끝나지 않았습니다')); return; }
+          var el = Math.round((Date.now() - t0) / 1000);
+          paint('⏳ <b>말을 글자로 바꾸는 중…</b> ' + el + '초 지남 (긴 녹음은 조금 걸립니다 — 이 화면을 닫지 말아 주세요)', 'wait');
+          fetch(base, { headers: { 'X-GC-Pin': h }, cache: 'no-store' })
+            .then(function(r){ return r.text().then(function(t){ var j = null; try { j = JSON.parse(t); } catch(e){} return { status: r.status, body: j || {} }; }); })
+            .then(function(res){
+              var b = res.body || {};
+              if (res.status === 401) return reject(new Error('PIN 확인이 안 됐습니다'));
+              if (res.status === 404) return reject(new Error('작업 번호를 잃었습니다. 새로고침 후 다시 눌러 주세요'));
+              if (b.status === 'running'){ setTimeout(loop, 2000); return; }
+              if (!b.ok || !b.text) return reject(new Error(b.error || '변환된 글자가 없습니다'));
+              resolve({ status: 200, body: b });
+            })
+            .catch(function(){ setTimeout(loop, 3000); });
+        })();
+      });
+    }
+
     function upload(blob, mime){
       var url = voiceUrl();
       if (!url){
@@ -2572,15 +2599,20 @@
       }
       var pin = pinGet();
       busy = true; micFace('wait');
-      paint('⏳ <b>말을 글자로 바꾸는 중…</b> 보통 5~15초 걸립니다.', 'wait');
+      paint('⏳ <b>말을 글자로 바꾸는 중…</b> 보통 5~15초, 긴 녹음은 1~2분 걸립니다.', 'wait');
+      var t0 = Date.now();
       sha256Hex('goodcycle-2026-pin:' + pin).then(function(h){
         return fetch(url, { method: 'POST', cache: 'no-store',
-          headers: { 'Content-Type': mime || 'audio/webm', 'X-GC-Pin': h }, body: blob })
+          headers: { 'Content-Type': mime || 'audio/webm', 'X-GC-Pin': h, 'X-Async': '1' }, body: blob })
           .then(function(r){
             return r.text().then(function(t){
               var j = null; try { j = JSON.parse(t); } catch(e){}
               return { status: r.status, body: j || {} };
             });
+          }).then(function(res){
+            var b = res.body || {};
+            if (res.status !== 200 || !b.job) return res;      /* 예전 서버 응답은 그대로 쓴다 */
+            return pollVoiceJob(url, b.job, h, t0);
           });
       }).then(function(r){
         busy = false; micFace('idle');
@@ -2592,7 +2624,7 @@
           paint('PIN 확인이 안 됐습니다. 위 칸에 <b>4자리 PIN을 다시</b> 넣고 🎤를 눌러 주세요.', 'bad');
           return;
         }
-        if (r.status === 413){ paint('녹음이 너무 큽니다. <b>5분 안으로</b> 나눠 말해 주세요.', 'bad'); return; }
+        if (r.status === 413){ paint('녹음이 너무 큽니다. 나눠서 다시 말해 주세요.', 'bad'); return; }
         if (r.status === 429){ paint('잠시 뒤 다시 눌러 주세요 — ' + esc(b.error || '앞선 변환이 아직 돌고 있습니다'), 'bad'); return; }
         if (r.status === 504){ paint('음성 변환이 오래 걸려 멈췄습니다. 조금 뒤 다시 눌러 주세요.', 'bad'); return; }
         paint('⚠️ 말을 글자로 바꾸지 못했습니다.<br><span style="opacity:.85">' +
