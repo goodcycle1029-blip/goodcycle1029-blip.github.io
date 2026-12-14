@@ -572,7 +572,9 @@ def sync_orders(st: dict, d: dict) -> None:
         if extra:
             used.add(key)
         market = extra.get("market") or rec.get("market_label") or ""
-        market_key = extra.get("market_key") or {"coupang": "coupang", "naver": "smartstore"}.get(rec.get("market"), rec.get("market") or "")
+        market_key = extra.get("market_key") or {"coupang": "coupang", "naver": "smartstore",
+                                                 "talkstore": "talkstore", "kakao": "talkstore",
+                                                 "11st": "11st"}.get(rec.get("market"), rec.get("market") or "")
         steps = _auto_steps(rec)
         for n, ov in (extra.get("stages") or {}).items():
             try:
@@ -671,7 +673,7 @@ def sync_orders(st: dict, d: dict) -> None:
     for m in (st.get("markets_detail") or []):
         key = m.get("key")
         cand = [o for o in built if o.get("market_key") == key]
-        if key in ("coupang", "smartstore", "gmarket", "auction", "11st", "lotteon"):
+        if key in ("coupang", "smartstore", "gmarket", "auction", "talkstore", "11st", "lotteon"):
             m["order"] = _card_order(cand[0]) if cand else m.get("order")
 
     # CEO 탭 「지금 주문 진행 현황」 — 진행·보류 건을 우선
