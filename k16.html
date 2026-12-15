@@ -91,13 +91,14 @@ a{color:var(--point)}
 #pinChangeView .pcLabel{font-size:22px;font-weight:800;margin:4px 0 10px;text-align:center}
 #pcDots{font-size:38px;letter-spacing:10px;text-align:center;color:var(--point);font-weight:800;min-height:48px;margin:6px 0 4px}
 #pinChangeView .pad button{min-height:82px;font-size:28px;font-weight:800}
+#pinChangeView .row button{font-size:18px;padding:14px 8px;min-height:64px;line-height:1.25}
 .pcStep{font-size:15px;color:var(--sub);text-align:center;margin:2px 0 10px}
 #ttsStop{background:#a5342c;color:#fff;border-color:#a5342c}
 </style>
 </head>
 <body>
 <header>
-  <div class="t">하람 지시창<span id="uiStamp">v20261215-2045</span></div>
+  <div class="t">하람 지시창<span id="uiStamp">v20261215-2050</span></div>
   <div id="dot"><b></b><span id="dotTxt">연결 확인 중</span></div>
 </header>
 
@@ -145,7 +146,7 @@ a{color:var(--point)}
         <button data-pk="del">← 지움</button><button data-pk="0">0</button><button data-pk="back">‹ 이전</button>
       </div>
       <div class="row" style="margin-top:12px">
-        <button class="p" id="pcSave" disabled>이 번호로 바꾸기</button>
+        <button class="p" id="pcSave" disabled>이 번호로 저장</button>
         <button id="pcCancel">그만두기</button>
       </div>
       <p class="hint" id="pcMsg"></p>
@@ -961,7 +962,7 @@ $("#btnLiveShot").textContent = "🔄 실시간 화면 꺼짐 (누르면 켜짐)
    · 고른 파일은 폰 안에서 미리보기만 하고, [보내기]를 눌렀을 때 서버로 올린다.
    · 사진은 서울 일이 글자·내용으로 읽어 하람에게 넘기고, 하람이 답한다.
    · "나미에게도 전달"을 켜면 같은 사진·파일이 나미에게도 그대로 간다. */
-const UI_BUILD = "20261215-2045";
+const UI_BUILD = "20261215-2050";
 let PEND = [];                       // [{file, url, id}]
 const ATT_MAX = 25 * 1024 * 1024;    // 한 개 25MB
 
