@@ -100,10 +100,6 @@ textarea{width:100%;font-family:inherit;font-size:19px;line-height:1.5;padding:1
         <button id="ttsBtn" class="p">🔊 답변 읽어 주기</button>
         <button id="ttsStop" class="r" hidden>🔇 멈춤</button>
       </div>
-      <div class="row" style="margin-top:10px">
-        <button id="voiceFemale" class="p">👩 여성 목소리</button>
-        <button id="voiceMale">👨 남성 목소리</button>
-      </div>
       <p class="hint" id="ttsHint">하람이 자연스러운 어른 여성 목소리로 답변을 읽어 줍니다.</p>
     </div>
 
@@ -126,10 +122,10 @@ textarea{width:100%;font-family:inherit;font-size:19px;line-height:1.5;padding:1
 "use strict";
 const UI_BUILD = "20261215-2045";
 const LS_T = "k16p_tok", LS_B = "k16p_base", LS_K = "k16p_key", LS_H = "k16_talk_history";
-const LS_TTS = "k16p_tts", LS_VOICE = "k16p_voice";
+const LS_TTS = "k16p_tts";
 let BASE = null, TOK = localStorage.getItem(LS_T) || "", PIN = "", PINLEN = 6;
 let TTS_ON = (localStorage.getItem(LS_TTS) || "1") === "1";
-let TTS_VOICE = localStorage.getItem(LS_VOICE) || "female";
+const TTS_VOICE = "female";
 let AUDIO = null;
 
 const $ = (s) => document.querySelector(s);
@@ -248,14 +244,10 @@ function restoreChat(){
 }
 $("#btnClear").onclick = ()=>{ try{ localStorage.removeItem(LS_H); }catch(e){} $("#chat").innerHTML = ""; ttsStop(); };
 
-/* ── 🔊 답변 읽어 주기 — 서버의 자연스러운 한국어 목소리(여성 기본), 안 되면 폰 음성 */
+/* ── 🔊 답변 읽어 주기 — 서버의 자연스러운 어른 여성 목소리(고정), 안 되면 폰 음성 */
 function paintTts(){
   $("#ttsBtn").textContent = TTS_ON ? "🔊 답변 읽어 주기: 켜짐" : "🔇 답변 읽어 주기: 꺼짐";
-  $("#voiceFemale").className = (TTS_VOICE === "female") ? "p" : "";
-  $("#voiceMale").className = (TTS_VOICE === "male") ? "p" : "";
-  $("#ttsHint").textContent = (TTS_VOICE === "female")
-    ? "하람이 자연스러운 어른 여성 목소리로 답변을 읽어 줍니다."
-    : "하람이 차분한 어른 남성 목소리로 답변을 읽어 줍니다.";
+  $("#ttsHint").textContent = "하람이 자연스러운 어른 여성 목소리로 답변을 읽어 줍니다.";
 }
 function ttsStop(){
   try{ if(AUDIO){ AUDIO.pause(); AUDIO.currentTime = 0; AUDIO = null; } }catch(e){}
@@ -304,8 +296,6 @@ async function speak(text){
 }
 $("#ttsBtn").onclick = ()=>{ TTS_ON = !TTS_ON; try{ localStorage.setItem(LS_TTS, TTS_ON?"1":"0"); }catch(e){} if(!TTS_ON) ttsStop(); paintTts(); };
 $("#ttsStop").onclick = ttsStop;
-$("#voiceFemale").onclick = ()=>{ TTS_VOICE = "female"; try{ localStorage.setItem(LS_VOICE, TTS_VOICE); }catch(e){} paintTts(); };
-$("#voiceMale").onclick = ()=>{ TTS_VOICE = "male"; try{ localStorage.setItem(LS_VOICE, TTS_VOICE); }catch(e){} paintTts(); };
 
 /* ── 🎤 말로 묻기 (브라우저 음성 인식) */
 let rec = null, listening = false;

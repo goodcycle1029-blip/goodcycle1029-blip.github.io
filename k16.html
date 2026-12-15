@@ -165,10 +165,6 @@ a{color:var(--point)}
         <button id="ttsBtn">🔊 답변 읽어 주기</button>
         <button id="ttsStop" hidden>🔇 읽기 멈춤</button>
       </div>
-      <div class="row">
-        <button id="voiceFemale" class="p">👩 여성 목소리</button>
-        <button id="voiceMale">👨 남성 목소리</button>
-      </div>
       <p class="hint" id="ttsHint">하람의 답변을 자연스러운 어른 여성 목소리로 읽어 줍니다.</p>
       <div class="row" style="margin-top:10px">
         <button id="btnPinChange">🔑 비밀번호 바꾸기</button>
@@ -441,21 +437,16 @@ $("#pcSave").onclick = async ()=>{
   }
 };
 
-/* ── 🔊 답변 읽어 주기 — 서버의 자연스러운 한국어 목소리(여성 기본), 안 되면 폰 음성 */
-const LS_TTS = "k16p_tts", LS_VOICE = "k16p_voice";
+/* ── 🔊 답변 읽어 주기 — 서버의 자연스러운 어른 여성 목소리(고정), 안 되면 폰 음성 */
+const LS_TTS = "k16p_tts";
 let TTS_ON = (localStorage.getItem(LS_TTS) || "1") === "1";
-let TTS_VOICE = localStorage.getItem(LS_VOICE) || "female";
+const TTS_VOICE = "female";
 let AUDIO = null;
 
 function paintTts(){
   const b = $("#ttsBtn"); if(b) b.textContent = TTS_ON ? "🔊 답변 읽어 주기: 켜짐" : "🔇 답변 읽어 주기: 꺼짐";
-  const f = $("#voiceFemale"), m = $("#voiceMale");
-  if(f) f.className = (TTS_VOICE === "female") ? "p" : "";
-  if(m) m.className = (TTS_VOICE === "male") ? "p" : "";
   const h = $("#ttsHint");
-  if(h) h.textContent = (TTS_VOICE === "female")
-    ? "하람이 자연스러운 어른 여성 목소리로 답변을 읽어 줍니다."
-    : "하람이 차분한 어른 남성 목소리로 답변을 읽어 줍니다.";
+  if(h) h.textContent = "하람이 자연스러운 어른 여성 목소리로 답변을 읽어 줍니다.";
 }
 function ttsStop(){
   try{ if(AUDIO){ AUDIO.pause(); AUDIO.currentTime = 0; AUDIO = null; } }catch(e){}
@@ -506,8 +497,6 @@ async function speak(text){
 }
 $("#ttsBtn").onclick = ()=>{ TTS_ON = !TTS_ON; try{ localStorage.setItem(LS_TTS, TTS_ON ? "1" : "0"); }catch(e){} if(!TTS_ON) ttsStop(); paintTts(); toast(TTS_ON ? "답변을 소리로 읽습니다." : "소리 읽기를 껐습니다."); };
 $("#ttsStop").onclick = ttsStop;
-$("#voiceFemale").onclick = ()=>{ TTS_VOICE = "female"; try{ localStorage.setItem(LS_VOICE, TTS_VOICE); }catch(e){} paintTts(); toast("여성 목소리로 읽습니다."); };
-$("#voiceMale").onclick = ()=>{ TTS_VOICE = "male"; try{ localStorage.setItem(LS_VOICE, TTS_VOICE); }catch(e){} paintTts(); toast("남성 목소리로 읽습니다."); };
 paintTts();
 try{ if("speechSynthesis" in window) speechSynthesis.onvoiceschanged = ()=>{}; }catch(e){}
 
