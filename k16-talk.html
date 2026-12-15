@@ -26,6 +26,14 @@
   #stopSpeakBtn { padding:14px 16px; background:#f59e0b; color:#111827; min-width:86px; }
   #sendBtn { padding:14px 22px; background:#3b82f6; color:#fff; min-width:86px; }
   #ttsBtn { padding:6px 12px; background:#4b5563; color:#fff; font-size:14px; border-radius:8px; }
+  #plusBtn { width:56px; padding:0; background:#0f766e; color:#fff; font-size:26px; border-radius:12px; }
+  .att-list { display:flex; flex-direction:column; gap:6px; }
+  .att { display:flex; align-items:center; gap:8px; background:#111827; border:1px solid #374151; border-radius:10px; padding:6px 8px; }
+  .att img { width:40px; height:40px; object-fit:cover; border-radius:6px; }
+  .att .nm { flex:1; font-size:14px; color:#e5e7eb; word-break:break-all; }
+  .att .rm { width:32px; height:32px; background:#374151; color:#f9fafb; font-size:14px; }
+  .chk { display:flex; align-items:center; gap:8px; font-size:15px; color:#d1d5db; }
+  .chk input { width:20px; height:20px; }
 </style>
 </head>
 <body>
@@ -41,11 +49,16 @@
 </div>
 <div class="bar">
   <button id="micBtn" onclick="toggleMic()">🎤 누르고 말하기 시작</button>
+  <div id="attList" class="att-list"></div>
   <div class="row">
+    <button id="plusBtn" onclick="document.getElementById('inAny').click()" title="사진·파일 붙이기">＋</button>
     <textarea id="txt" rows="2" placeholder="말한 내용이 여기에 모입니다 (직접 입력도 가능)" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg();}"></textarea>
     <button id="stopSpeakBtn" onclick="stopSpeak()">🔇 멈춤</button>
     <button id="sendBtn" onclick="sendMsg()">전송</button>
   </div>
+  <input type="file" id="inAny" accept="image/*,video/*,.pdf,.xlsx,.xls,.docx,.pptx,.txt,.csv,.hwpx,.hwp" multiple hidden>
+  <label class="chk"><input type="checkbox" id="visionHaram"> 사진은 하람 본체가 직접 보기 (느림 · 사진이 서버 밖으로 안 나감)</label>
+  <label class="chk"><input type="checkbox" id="toNami" checked> 나미에게도 전달 (사진·파일 그대로)</label>
 </div>
 <script>
 const APP_VER = "20261212-2220";
@@ -206,6 +219,148 @@ function toggleMic(){
   setMicUi(true);
   startRecognizer();
 }
+
+/* ── ＋ 첨부: 사진·파일을 서울 일 중계로 보내 하람이 읽고 답한다(2026-12-15) ── */
+const LS_TK = "k16p_tok", LS_BK = "k16p_base";
+let RBASE = null, RTOK = localStorage.getItem(LS_TK) || "", PEND = [];
+const MAXF = 5, MAXB = 25 * 1024 * 1024;
+
+function relHuman(n){ n=n||0; if(n>=1048576) return (n/1048576).toFixed(1)+" MB"; if(n>=1024) return Math.round(n/1024)+" KB"; return n+" B"; }
+async function relHealth(base){
+  try{
+    const c = new AbortController(); const id = setTimeout(()=>c.abort(), 6000);
+    const r = await fetch(base + "/health?x=" + Date.now(), {cache:"no-store", signal:c.signal});
+    clearTimeout(id);
+    if(!r.ok) return null;
+    const j = await r.json(); return (j && j.ok) ? j : null;
+  }catch(e){ return null; }
+}
+async function relFindBase(){
+  const saved = localStorage.getItem(LS_BK);
+  if(saved !== null && saved !== undefined && await relHealth(saved)) return saved;
+  if(location.protocol !== "file:"){
+    const j = await relHealth("");
+    if(j && j.svc === "k16-phone") return "";
+  }
+  const v = prompt("서울 일 중계 주소(https://….trycloudflare.com)를 붙여넣어 주세요. 조종창에서 한 번 연결했으면 필요 없습니다.");
+  if(!v) return null;
+  const b = v.trim().replace(/\/+$/, "");
+  if(await relHealth(b)){ localStorage.setItem(LS_BK, b); return b; }
+  return null;
+}
+async function relLogin(){
+  const pin = (prompt("PIN 6자리를 넣어 주세요 (지금 쓰는 8자리 중 앞 6자리).") || "").replace(/\D/g, "");
+  if(pin.length < 6) throw new Error("PIN 을 넣지 않았습니다.");
+  const r = await fetch(RBASE + "/api/login", {method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({pin: pin}), cache:"no-store"});
+  const j = await r.json();
+  if(!j || !j.ok) throw new Error((j && j.error) || "PIN 이 맞지 않습니다.");
+  RTOK = j.token; localStorage.setItem(LS_TK, RTOK);
+}
+async function relApi(path, opt){
+  opt = opt || {};
+  const h = {"Content-Type":"application/json"};
+  if(RTOK) h["Authorization"] = "Bearer " + RTOK;
+  const r = await fetch(RBASE + path, {method: opt.method || "GET", headers: h,
+    body: opt.body ? JSON.stringify(opt.body) : undefined, cache:"no-store"});
+  let j = null; try{ j = await r.json(); }catch(e){ j = {ok:false, error:"응답을 읽지 못했습니다."}; }
+  return j;
+}
+function relRender(){
+  const box = document.getElementById("attList"); if(!box) return;
+  box.innerHTML = "";
+  PEND.forEach((x, i) => {
+    const d = document.createElement("div"); d.className = "att";
+    if(x.url){ const im = document.createElement("img"); im.src = x.url; d.appendChild(im); }
+    else { const ic = document.createElement("div"); ic.textContent = "📎"; ic.style.fontSize = "22px"; d.appendChild(ic); }
+    const nm = document.createElement("div"); nm.className = "nm";
+    nm.textContent = x.file.name + " · " + relHuman(x.file.size);
+    d.appendChild(nm);
+    const rm = document.createElement("button"); rm.className = "rm"; rm.textContent = "✕";
+    rm.onclick = () => { try{ URL.revokeObjectURL(x.url); }catch(e){} PEND.splice(i,1); relRender(); };
+    d.appendChild(rm);
+    box.appendChild(d);
+  });
+}
+document.getElementById("inAny").addEventListener("change", (e) => {
+  for(const f of Array.from(e.target.files || [])){
+    if(PEND.length >= MAXF){ alert("한 번에 " + MAXF + "개까지 붙일 수 있습니다."); break; }
+    if(f.size > MAXB){ alert(f.name + " — 25MB가 넘습니다."); continue; }
+    PEND.push({file:f, url:(f.type||"").startsWith("image/") ? URL.createObjectURL(f) : ""});
+  }
+  e.target.value = "";
+  relRender();
+});
+async function relUpload(f){
+  const h = {"Content-Type": f.type || "application/octet-stream", "X-Filename": encodeURIComponent(f.name || "file")};
+  if(RTOK) h["Authorization"] = "Bearer " + RTOK;
+  const r = await fetch(RBASE + "/api/file?name=" + encodeURIComponent(f.name || "file"),
+                        {method:"POST", headers:h, body:f, cache:"no-store"});
+  const j = await r.json();
+  if(!j || !j.ok) throw new Error((j && j.error) || "올리지 못했습니다.");
+  return j.file;
+}
+function relHow(f){
+  const v = f.via || "";
+  if(v.indexOf("haram") === 0) return "사진 읽기: 하람 직접";
+  if(v.indexOf("gemini") === 0 || v.indexOf("openai") === 0) return "사진 읽기: 서울 일 비전";
+  if(f.kind === "image") return "사진 읽기: 서울 일 비전";
+  return "내용: 글자 추출";
+}
+async function relSendWithFiles(q){
+  if(RBASE === null) RBASE = await relFindBase();
+  if(RBASE === null){ addMsg("ai", "서울 일 중계 주소를 찾지 못했습니다. 조종창(k16.html)을 한 번 열어 연결해 주세요."); return; }
+  if(!RTOK) await relLogin();
+  const files = PEND.map(x => x.file);
+  addMsg("me", q + (files.length ? "\n[붙인 것 " + files.length + "개]" : ""));
+  const ai = document.createElement("div"); ai.className = "msg ai"; ai.textContent = "사진·파일을 올리고 하람이 읽는 중…";
+  document.getElementById("chat").appendChild(ai);
+  try{
+    const ids = [];
+    for(let i = 0; i < files.length; i++){
+      ai.textContent = "올리는 중… (" + (i+1) + "/" + files.length + ")";
+      ids.push((await relUpload(files[i])).id);
+    }
+    ai.textContent = "하람이 읽고 답하는 중… (사진은 1~5분 걸릴 수 있습니다)";
+    const j = await relApi("/api/ask_files", {method:"POST", body:{
+      text: q, ids: ids,
+      to_nami: !!(document.getElementById("toNami") || {}).checked,
+      vision: (document.getElementById("visionHaram") || {}).checked ? "haram" : "cloud"}});
+    if(!j || !j.ok || !j.job) throw new Error((j && j.error) || "보내지 못했습니다.");
+    PEND.forEach(x => { try{ URL.revokeObjectURL(x.url); }catch(e){} });
+    PEND = []; relRender();
+    let res = null; const t0 = Date.now();
+    while(Date.now() - t0 < 300000){
+      await new Promise(r => setTimeout(r, 2500));
+      res = await relApi("/api/ask_result?id=" + encodeURIComponent(j.job) + "&wait=1");
+      if(res && res.state === "running"){ ai.textContent = "하람 생각 중 · " + Math.round((Date.now()-t0)/1000) + "초"; continue; }
+      break;
+    }
+    let out = (res && (res.text || res.error)) || "응답이 없습니다.";
+    if(res && res.files && res.files.length){
+      out += "\n\n[보낸 것]";
+      for(const f of res.files){ out += "\n· " + f.name + " (" + f.size_h + ") · " + relHow(f); if(f.note) out += " — " + f.note; }
+    }
+    if(res && res.nami) out += "\n\n📩 나미에게도 전달했습니다.";
+    ai.textContent = out;
+    speak(out);
+  }catch(e){
+    ai.textContent = "오류: " + e.message;
+  }
+}
+(function(){
+  const orig = window.sendMsg;
+  window.sendMsg = function(val){
+    const q = (val || document.getElementById("txt").value || "").trim();
+    if(PEND.length){                       /* 붙인 것이 있으면 그때만 서울 일 중계로 */
+      if(!q){ alert("붙인 사진·파일에 대해 물어볼 말을 적어 주세요."); return; }
+      document.getElementById("txt").value = "";
+      relSendWithFiles(q);
+      return;
+    }
+    return orig.apply(null, arguments);
+  };
+})();
 </script>
 </body>
 </html>

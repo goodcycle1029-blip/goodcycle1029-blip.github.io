@@ -165,6 +165,7 @@ a{color:var(--point)}
       <input type="file" id="inFile" multiple hidden>
       <div id="attachList" class="attach-list"></div>
       <label class="chk"><input type="checkbox" id="toNami" checked> 나미에게도 전달 (사진·파일 그대로)</label>
+      <label class="chk"><input type="checkbox" id="visionHaram"> 사진은 하람 본체가 직접 보기 (느림 · 사진이 서버 밖으로 안 나감)</label>
       <p class="hint" id="attachHint" hidden></p>
       <p class="hint" id="micState">🎤를 누르면 녹음이 시작되고, ⏹ 녹음 끝내기를 누를 때까지 계속 듣습니다(최대 5분). 끝나면 글자로 바꿔 보여 드리고, 확인한 뒤 [보내기]를 누르세요.</p>
       <p class="hint">아무렇게나 말해도 됩니다 — AI가 뜻을 알아듣습니다.<br>예) 지금 K16에 뭐 켜져 있어? · 스마트스토어 화면 확인해 봐 · 오늘 크롬 열린 창 뭐 있어? · 최근에 뭐 시켰어?<br><b>＋</b> 를 누르면 사진·동영상·카메라·파일(PDF·엑셀·문서)을 붙여 하람에게 보여 줄 수 있습니다. 답은 아래 결과 칸에 나옵니다.</p>
@@ -214,7 +215,7 @@ a{color:var(--point)}
 "use strict";
 /* 발견용 이름표는 페이지에 싣지 않는다 — 폰에 저장한 '연결 열쇠'에서 만든다. */
 const LS_T = "k16p_tok", LS_B = "k16p_base", LS_N = "k16p_name", LS_K = "k16p_key";
-let BASE = null, TOK = localStorage.getItem(LS_T) || "", PIN = "", PINLEN = 8;
+let BASE = null, TOK = localStorage.getItem(LS_T) || "", PIN = "", PINLEN = 6;
 
 function linkKey(ask){
   try{
@@ -870,7 +871,8 @@ async function sendWithFiles(){
     const h = {"Content-Type": "application/json"};
     if (TOK) h["Authorization"] = "Bearer " + TOK;
     const r = await fetch(BASE + "/api/ask_files", {method:"POST", headers:h, cache:"no-store",
-      body: JSON.stringify({text: text, ids: ids, to_nami: !!($("#toNami") && $("#toNami").checked)})});
+      body: JSON.stringify({text: text, ids: ids, to_nami: !!($("#toNami") && $("#toNami").checked),
+        vision: ($("#visionHaram") && $("#visionHaram").checked) ? "haram" : "cloud"})});
     let j = null; try { j = await r.json(); } catch(e) { j = {ok:false, error:"응답을 읽지 못했습니다."}; }
     if (!j || !j.ok || !j.job) throw new Error((j && j.error) || "보내지 못했습니다.");
     for (let i = 0; i < files.length; i++){ if (PEND[i] && PEND[i].url){ try{ URL.revokeObjectURL(PEND[i].url); }catch(e){} } }
@@ -909,7 +911,9 @@ function showFileAnswer(j, names){
     txt += "\n\n[보낸 것]";
     for (const f of j.files){
       txt += "\n· " + f.name + " (" + f.size_h + ")";
-      var how = (f.via || "").indexOf("gemini") === 0 || (f.via || "").indexOf("openai") === 0 ? "사진 읽기: 서울 일 비전"
+      var V = f.via || "";
+      var how = V.indexOf("haram") === 0 ? "사진 읽기: 하람 직접"
+               : (V.indexOf("gemini") === 0 || V.indexOf("openai") === 0) ? "사진 읽기: 서울 일 비전"
                : (f.kind === "image") ? "사진 읽기: 서울 일 비전"
                : "내용: 글자 추출";
       txt += " · " + how;

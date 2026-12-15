@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2, viewport-fit=cover">
-<title>굳사이클 K16 실시간 AI · 작업 모니터</title>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>굳사이클 K16 실시간 AI · 작업 모니터 · 지식창고</title>
 <meta name="theme-color" content="#0f172a">
 <style>
   *{box-sizing:border-box}
@@ -22,30 +23,85 @@
   .row{font-size:16px;color:#e2e8f0;margin:4px 0}
   .ok{color:#4ade80;font-weight:700}
   .ts{margin-top:12px;font-size:13px;color:#64748b;text-align:right}
+  /* ── 지식창고 대화(첨부) */
+  textarea#askText{width:100%;min-height:74px;padding:14px;border-radius:12px;border:1px solid #475569;
+    background:#0f172a;color:#f8fafc;font-size:17px;font-family:inherit;resize:vertical;margin:6px 0 10px}
+  .big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+  .big button{min-height:74px;border-radius:14px;border:1px solid #475569;background:#0f172a;color:#f1f5f9;
+    font-size:17px;font-weight:800;cursor:pointer}
+  .big button#pickFile{grid-column:1 / -1}
+  .big button:active{background:#334155}
+  .chk{display:flex;align-items:center;gap:10px;font-size:15px;color:#cbd5e1;margin:8px 0}
+  .chk input{width:22px;height:22px}
+  .send{width:100%;min-height:62px;border-radius:14px;border:none;background:#2563eb;color:#fff;
+    font-size:19px;font-weight:900;margin-top:6px}
+  .send:disabled{background:#334155;color:#94a3b8}
+  .attach-list{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+  .att{display:flex;align-items:center;gap:10px;background:#0f172a;border:1px solid #334155;
+    border-radius:12px;padding:8px 10px}
+  .att img{width:46px;height:46px;object-fit:cover;border-radius:8px;background:#111}
+  .att .nm{flex:1;font-size:14px;color:#e2e8f0;word-break:break-all}
+  .att .rm{width:34px;height:34px;border-radius:10px;border:1px solid #475569;background:#1e293b;color:#e2e8f0;font-size:16px}
+  .am{display:grid;gap:10px;margin:10px 0}
+  .am button{min-height:64px;border-radius:14px;border:1px solid #475569;background:#0f172a;color:#f1f5f9;
+    font-size:17px;font-weight:800}
+  #ans{white-space:pre-wrap;font-size:16px;color:#e2e8f0;margin-top:10px;min-height:24px}
+  #ansNote{font-size:13px;color:#94a3b8}
+  #pinBox input{width:150px;padding:12px;border-radius:10px;border:1px solid #475569;background:#0f172a;
+    color:#f8fafc;font-size:20px;letter-spacing:6px;text-align:center}
+  #pinBox button{padding:12px 16px;border-radius:10px;border:none;background:#2563eb;color:#fff;font-weight:800;font-size:16px;margin-left:8px}
+  .hint{font-size:13px;color:#94a3b8;margin:6px 0 0}
 </style>
 </head>
 <body>
 <div class="wrap">
   <h1>🖥️ 굳사이클 K16 실시간 AI · 작업 모니터</h1>
-  <div class="sub">로컬 AI 엔진(14B·32B) + 지식창고 + 3대 서버 무인 연계</div>
+  <div class="sub">로컬 AI 엔진(14B·32B·비전 4B) + 지식창고 + 3대 서버 무인 연계</div>
 
   <div class="nav">
     <a href="k16.html">📱 K16 조종창 (화면 보기·조종)</a>
     <a href="company.html" class="sec">🏢 본사 안내판 돌아가기</a>
   </div>
 
+  <div class="card" id="pinBox" hidden>
+    <h2>🔒 지식창고 열기 (PIN 6자리)</h2>
+    <div class="row" style="display:flex;align-items:center;flex-wrap:wrap;gap:8px">
+      <input id="pinInput" type="password" inputmode="numeric" maxlength="8" placeholder="●●●●●●">
+      <button type="button" id="pinGo">열기</button>
+    </div>
+    <p class="hint" id="pinMsg">지금 쓰는 8자리 번호의 앞 6자리로 들어갑니다. 한 번 넣으면 이 폰이 기억합니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>📚 지식창고 · 하람에게 묻기 (사진·파일 붙이기)</h2>
+    <div class="big">
+      <button type="button" id="pickPhoto">📷 사진 / 동영상</button>
+      <button type="button" id="pickCamera">📸 카메라로 바로 찍기</button>
+      <button type="button" id="pickFile">📎 파일 (PDF·엑셀·문서)</button>
+    </div>
+    <input type="file" id="inPhoto" accept="image/*,video/*" multiple hidden>
+    <input type="file" id="inCamera" accept="image/*" capture="environment" hidden>
+    <input type="file" id="inFile" multiple hidden>
+    <div class="attach-list" id="attachList"></div>
+    <textarea id="askText" placeholder="예) 이 영수증 보고 통관부호 맞는지 봐 줘 / 이 화면 오류가 뭔지 알려 줘"></textarea>
+    <label class="chk"><input type="checkbox" id="visionHaram"> 사진은 하람 본체가 직접 보기 (느림 · 사진이 서버 밖으로 안 나감)</label>
+    <label class="chk"><input type="checkbox" id="toNami" checked> 나미에게도 전달 (사진·파일 그대로)</label>
+    <button class="send" id="sendBtn" type="button">하람에게 보내기</button>
+    <div id="ansNote"></div>
+    <div id="ans">아직 아무것도 보내지 않았습니다.</div>
+    <p class="hint">한 번에 5개, 한 개 25MB까지. 사진은 기본으로 서울 일 비전이 읽고(빠름), 위에 체크하면 하람 본체(qwen3-vl:4b)가 직접 읽습니다(느림·사진이 밖으로 안 나감).</p>
+  </div>
+
   <div class="card">
     <h2>로컬 AI 엔진 (Ollama)</h2>
     <div class="row"><span class="ok">● 정상 가동 중</span> (K16 미니PC 내부 전용)</div>
-    <div class="row">· 빠른 응답 모델: <b>qwen3:14b</b> (9.3GB) — 첫 98.3초 / 연속 <b>9.6초</b></div>
-    <div class="row">· 정밀 모델: <b>qwen3:32b</b> (20GB) — 단독 추론 37.8초</div>
+    <div class="row">· 빠른 응답: <b>qwen3:14b</b> · 정밀: <b>qwen3:32b</b> · 사진(비전): <b>qwen3-vl:4b</b></div>
   </div>
 
   <div class="card">
     <h2>지식창고 · K16 상태</h2>
     <div class="row"><span class="ok">● 정본 6종 연결</span> (마진·금지품목·운영기준·해결이력)</div>
-    <div class="row">· 무로그인 자동복구: 42~49초 검증 완료</div>
-    <div class="row">· 절전/잠금 해제 유지 · C드라이브 여유 378.2GB</div>
+    <div class="row">· 날마다 05:10 본체 지식창고 자동 동기화 · 절전/잠금 해제 유지</div>
   </div>
 
   <div class="card">
@@ -53,7 +109,7 @@
     <div class="row">· <b>서울 일</b>: 5분 주문감시 · 5분 고객문의 · 30분 4대 AI 점검 · 본사 앱 AI 직통 응답</div>
     <div class="row">· <b>도쿄 이</b>: 매시 :20 일본 23개 전문몰 수집 · 상세검증 · 품절 확인</div>
     <div class="row">· <b>오라클 삼</b>: 대형몰 수집 · 브라우저 상세검증 · 음성인식</div>
-    <div class="row">· <b>K16 (집 미니PC)</b>: 로컬 AI 검수 · 집 IP 작업 대기</div>
+    <div class="row">· <b>K16 (집 미니PC)</b>: 로컬 AI 검수 · 사진 직접 읽기 · 집 IP 작업 대기</div>
   </div>
 
   <div class="card" id="liveBox">
@@ -63,22 +119,256 @@
 
   <div class="ts" id="ts"></div>
 </div>
+
 <script>
+"use strict";
+const LS_T = "k16p_tok", LS_B = "k16p_base", LS_K = "k16p_key";
+let BASE = null, TOK = localStorage.getItem(LS_T) || "", PEND = [];
+const $ = (s) => document.querySelector(s);
+const MAXF = 5, MAXB = 25 * 1024 * 1024;
+
+function linkKey(ask){
+  try{
+    const m = (location.hash || "").match(/[#&]k=([0-9a-fA-F]{20,40})/);
+    if(m){ localStorage.setItem(LS_K, m[1].toLowerCase()); try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} }
+  }catch(e){}
+  let k = (localStorage.getItem(LS_K) || "").trim().toLowerCase();
+  if(/^[0-9a-f]{20,40}$/.test(k)) return k;
+  if(!ask) return "";
+  const v = prompt("연결 열쇠(20자리)를 넣어 주세요. 조종창에서 한 번 연결했으면 이미 기억하고 있습니다.");
+  k = (v || "").trim().toLowerCase();
+  if(!/^[0-9a-f]{20,40}$/.test(k)) return "";
+  localStorage.setItem(LS_K, k);
+  return k;
+}
+function discTopic(){
+  const k = linkKey(false);
+  return k ? ("gcu-k16p-" + k.slice(0, 20)) : "";
+}
+async function health(base){
+  try{
+    const c = new AbortController(); const id = setTimeout(()=>c.abort(), 6000);
+    const r = await fetch(base + "/health?x=" + Date.now(), {cache:"no-store", signal:c.signal});
+    clearTimeout(id);
+    if(!r.ok) return null;
+    const j = await r.json();
+    return (j && j.ok) ? j : null;
+  }catch(e){ return null; }
+}
+async function findBase(){
+  const saved = localStorage.getItem(LS_B);
+  if(saved !== null && saved !== undefined){
+    if(await health(saved)) return saved;
+  }
+  if(location.protocol !== "file:"){
+    const j = await health("");
+    if(j && j.svc === "k16-phone"){ localStorage.setItem(LS_B, ""); return ""; }
+  }
+  const DISC = discTopic();
+  if(DISC){
+    try{
+      const c = new AbortController(); const id = setTimeout(()=>c.abort(), 9000);
+      const r = await fetch("https://ntfy.sh/" + DISC + "/json?poll=1&since=12h&limit=30", {cache:"no-store", signal:c.signal});
+      clearTimeout(id);
+      const txt = await r.text();
+      let best = null;
+      for(const line of txt.split("\n")){
+        if(!line.trim()) continue;
+        try{
+          const ev = JSON.parse(line);
+          if(ev.event !== "message" || !ev.message) continue;
+          const j = JSON.parse(ev.message);
+          if(j && j.k16phone === 1 && j.base) best = j.base;
+        }catch(e){}
+      }
+      if(best && await health(best)){ localStorage.setItem(LS_B, best); return best; }
+    }catch(e){}
+  }
+  return null;
+}
+async function api(path, opt){
+  opt = opt || {};
+  const h = {"Content-Type":"application/json"};
+  if(TOK) h["Authorization"] = "Bearer " + TOK;
+  const r = await fetch(BASE + path, {method: opt.method || "GET", headers: h,
+    body: opt.body ? JSON.stringify(opt.body) : undefined, cache:"no-store"});
+  let j = null;
+  try{ j = await r.json(); }catch(e){ j = {ok:false, error:"응답을 읽지 못했습니다."}; }
+  if(r.status === 401 && j && j.need_login){ needLogin("다시 열려면 PIN 6자리를 넣어 주세요."); throw new Error("need_login"); }
+  return j;
+}
+function needLogin(msg){
+  TOK = ""; localStorage.removeItem(LS_T);
+  $("#pinBox").hidden = false;
+  $("#pinMsg").textContent = msg || "PIN 6자리를 넣어 주세요.";
+}
+
+/* ── 첨부 ─────────────────────────────── */
+function human(n){
+  n = n || 0;
+  if(n >= 1048576) return (n/1048576).toFixed(1) + " MB";
+  if(n >= 1024) return Math.round(n/1024) + " KB";
+  return n + " B";
+}
+function addFiles(list){
+  for(const f of Array.from(list || [])){
+    if(PEND.length >= MAXF){ alert("한 번에 " + MAXF + "개까지 붙일 수 있습니다."); break; }
+    if(f.size > MAXB){ alert(f.name + " — 25MB가 넘어 붙일 수 없습니다."); continue; }
+    PEND.push({file: f, url: (f.type || "").startsWith("image/") ? URL.createObjectURL(f) : ""});
+  }
+  renderAttach();
+}
+function renderAttach(){
+  const box = $("#attachList"); box.innerHTML = "";
+  PEND.forEach((x, i) => {
+    const d = document.createElement("div"); d.className = "att";
+    const ic = document.createElement("div"); ic.className = "att-ic"; ic.style.fontSize = "26px";
+    ic.textContent = x.url ? "" : "📎";
+    if(x.url){ const im = document.createElement("img"); im.src = x.url; d.appendChild(im); }
+    else d.appendChild(ic);
+    const nm = document.createElement("div"); nm.className = "nm";
+    nm.textContent = x.file.name + "\n" + human(x.file.size);
+    d.appendChild(nm);
+    const rm = document.createElement("button"); rm.type = "button"; rm.className = "rm"; rm.textContent = "✕";
+    rm.title = "빼기";
+    rm.onclick = () => { try{ URL.revokeObjectURL(x.url); }catch(e){} PEND.splice(i,1); renderAttach(); };
+    d.appendChild(rm);
+    box.appendChild(d);
+  });
+}
+function bindPickers(){
+  $("#pickPhoto").onclick = () => $("#inPhoto").click();
+  $("#pickCamera").onclick = () => $("#inCamera").click();
+  $("#pickFile").onclick = () => $("#inFile").click();
+  $("#inPhoto").onchange = (e) => { addFiles(e.target.files); e.target.value = ""; };
+  $("#inCamera").onchange = (e) => { addFiles(e.target.files); e.target.value = ""; };
+  $("#inFile").onchange = (e) => { addFiles(e.target.files); e.target.value = ""; };
+}
+
+async function uploadOne(f){
+  const h = {"Content-Type": f.type || "application/octet-stream", "X-Filename": encodeURIComponent(f.name || "file")};
+  if(TOK) h["Authorization"] = "Bearer " + TOK;
+  const r = await fetch(BASE + "/api/file?name=" + encodeURIComponent(f.name || "file"),
+                        {method:"POST", headers:h, body:f, cache:"no-store"});
+  let j = null; try{ j = await r.json(); }catch(e){ j = {ok:false, error:"응답을 읽지 못했습니다."}; }
+  if(r.status === 401 && j && j.need_login){ needLogin(); throw new Error("need_login"); }
+  if(!j || !j.ok) throw new Error((j && j.error) || "올리지 못했습니다.");
+  return j.file;
+}
+async function pollAsk(job){
+  const t0 = Date.now();
+  while(Date.now() - t0 < 300000){
+    await new Promise(r => setTimeout(r, 2500));
+    let j = null;
+    try{
+      const h = {}; if(TOK) h["Authorization"] = "Bearer " + TOK;
+      const r = await fetch(BASE + "/api/ask_result?id=" + encodeURIComponent(job) + "&wait=1",
+                            {headers:h, cache:"no-store"});
+      j = await r.json();
+    }catch(e){ continue; }
+    if(j && j.state === "running"){
+      $("#ansNote").textContent = "하람 생각 중 · " + Math.round((Date.now()-t0)/1000) + "초";
+      continue;
+    }
+    return j || {ok:false, error:"결과를 받지 못했습니다."};
+  }
+  return {ok:false, error:"5분 안에 답이 오지 않았습니다. 잠시 뒤 다시 시도해 주세요."};
+}
+function howRead(f){
+  const v = f.via || "";
+  if(v.indexOf("haram") === 0) return "사진 읽기: 하람 직접";
+  if(v.indexOf("gemini") === 0 || v.indexOf("openai") === 0) return "사진 읽기: 서울 일 비전";
+  if(f.kind === "image") return "사진 읽기: 서울 일 비전";
+  return "내용: 글자 추출";
+}
+async function send(){
+  const text = ($("#askText").value || "").trim();
+  const files = PEND.map(x => x.file);
+  if(!files.length && !text) return;
+  if(!TOK){ needLogin("보내려면 PIN 6자리를 넣어 주세요."); return; }
+  const btn = $("#sendBtn"); btn.disabled = true;
+  $("#ans").textContent = "올리는 중…"; $("#ansNote").textContent = "";
+  try{
+    const ids = [];
+    for(let i = 0; i < files.length; i++){
+      $("#ans").textContent = "올리는 중… (" + (i+1) + "/" + files.length + ")";
+      const meta = await uploadOne(files[i]);
+      ids.push(meta.id);
+    }
+    $("#ans").textContent = "하람이 읽고 답하는 중…";
+    const j = await api("/api/ask_files", {method:"POST", body:{
+      text: text, ids: ids,
+      to_nami: !!($("#toNami") && $("#toNami").checked),
+      vision: ($("#visionHaram") && $("#visionHaram").checked) ? "haram" : "cloud"
+    }});
+    if(!j || !j.ok || !j.job) throw new Error((j && j.error) || "보내지 못했습니다.");
+    PEND.forEach(x => { try{ URL.revokeObjectURL(x.url); }catch(e){} });
+    PEND = []; renderAttach();
+    const res = await pollAsk(j.job);
+    let out = (res.text || res.error || "응답이 없습니다.");
+    if(res.files && res.files.length){
+      out += "\n\n[보낸 것]";
+      for(const f of res.files){
+        out += "\n· " + f.name + " (" + f.size_h + ") · " + howRead(f);
+        if(f.note) out += " — " + f.note;
+      }
+    }
+    if(res.nami) out += "\n\n📩 나미에게도 전달했습니다.";
+    if(res.nami === false && res.nami_error) out += "\n\n(나미 전달 실패: " + res.nami_error + ")";
+    $("#ansNote").textContent = res.took ? (res.took + "초 · " + (res.via || "")) : "";
+    $("#ans").textContent = out;
+  }catch(e){
+    if(String(e.message) === "need_login") { $("#ans").textContent = "PIN 을 넣어 주세요."; }
+    else { $("#ans").textContent = "오류: " + e.message; }
+  }finally{ btn.disabled = false; }
+}
+
+/* ── PIN ─────────────────────────────── */
+async function login(){
+  const pin = ($("#pinInput").value || "").replace(/\D/g, "");
+  if(pin.length < 6){ $("#pinMsg").textContent = "6자리 숫자를 넣어 주세요."; return; }
+  $("#pinMsg").textContent = "확인 중…";
+  try{
+    const j = await api("/api/login", {method:"POST", body:{pin: pin}});
+    if(!j.ok){ $("#pinMsg").textContent = j.error || "PIN 이 맞지 않습니다."; return; }
+    TOK = j.token; localStorage.setItem(LS_T, TOK);
+    $("#pinBox").hidden = true; $("#pinMsg").textContent = "";
+    $("#pinInput").value = "";
+  }catch(e){ if(String(e.message) !== "need_login") $("#pinMsg").textContent = "연결이 안 됩니다. 조종창을 한 번 열어 주세요."; }
+}
+
+/* ── 실시간 상태 ───────────────────────── */
 async function loadLive(){
   try{
-    const r = await fetch('status.json?cb=' + Date.now());
+    const r = await fetch("status.json?cb=" + Date.now());
     const d = await r.json();
     const ceo = d.ceo || {};
-    document.getElementById('liveInfo').innerHTML =
+    $("#liveInfo").innerHTML =
       '· <b>기준 시각</b>: ' + (ceo.updated_at || d.updated_at || '-') + '<br>' +
       '· <b>요약</b>: ' + (ceo.headline || d.headline || '-');
   }catch(e){
-    document.getElementById('liveInfo').textContent = '상태 불러오기 대기 중';
+    $("#liveInfo").textContent = "상태 불러오기 대기 중";
   }
-  document.getElementById('ts').textContent = '화면 갱신: ' + new Date().toLocaleString('ko-KR');
+  $("#ts").textContent = "화면 갱신: " + new Date().toLocaleString('ko-KR');
 }
-loadLive();
-setInterval(loadLive, 15000);
+
+(async function init(){
+  bindPickers();
+  $("#sendBtn").onclick = send;
+  $("#pinGo").onclick = login;
+  $("#pinInput").addEventListener("keydown", (e) => { if(e.key === "Enter") login(); });
+  loadLive(); setInterval(loadLive, 15000);
+  BASE = await findBase();
+  if(BASE === null){
+    $("#ans").textContent = "서울 일 중계 주소를 찾지 못했습니다. 조종창(k16.html)을 한 번 열어 연결한 뒤 이 화면을 다시 열어 주세요.";
+    return;
+  }
+  try{
+    const j = await api("/api/k16");
+    if(j && j.ok){ $("#ans").textContent = "준비됐습니다. 지식창고·하람에게 사진이나 파일을 붙여 물어보세요."; }
+    else needLogin();
+  }catch(e){ if(String(e.message) === "need_login") needLogin(); }
+})();
 </script>
 </body>
 </html>
