@@ -45,8 +45,8 @@ button.big{min-height:88px;font-size:22px}
 .row{display:flex;gap:10px;margin-top:10px}
 .row button{flex:1}
 .hint{font-size:16px;color:var(--sub);margin:8px 0 0 0}
-#pinView .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
-#pinView .pad button{min-height:82px;font-size:28px;font-weight:800}
+#pinView .pad,#pinChangeView .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+#pinView .pad button,#pinChangeView .pad button{min-height:82px;font-size:28px;font-weight:800}
 #pinDots{display:flex;gap:12px;justify-content:center;margin:6px 0 2px 0;min-height:26px}
 #pinDots i{width:16px;height:16px;border-radius:50%;background:var(--line);display:inline-block}
 #pinDots i.f{background:var(--point)}
@@ -87,11 +87,17 @@ a{color:var(--point)}
 .chk{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;margin-top:12px;color:var(--ink)}
 .chk input{width:26px;height:26px}
 #uiStamp{font-size:13px;color:var(--sub);font-weight:700;margin-left:8px}
+/* 2026-12-15: 비밀번호 바꾸기 화면 — 숫자는 점으로만 보인다(가려서 입력) */
+#pinChangeView .pcLabel{font-size:22px;font-weight:800;margin:4px 0 10px;text-align:center}
+#pcDots{font-size:38px;letter-spacing:10px;text-align:center;color:var(--point);font-weight:800;min-height:48px;margin:6px 0 4px}
+#pinChangeView .pad button{min-height:82px;font-size:28px;font-weight:800}
+.pcStep{font-size:15px;color:var(--sub);text-align:center;margin:2px 0 10px}
+#ttsStop{background:#a5342c;color:#fff;border-color:#a5342c}
 </style>
 </head>
 <body>
 <header>
-  <div class="t">K16 조종창<span id="uiStamp">v20261215-1700</span></div>
+  <div class="t">하람 지시창<span id="uiStamp">v20261215-2030</span></div>
   <div id="dot"><b></b><span id="dotTxt">연결 확인 중</span></div>
 </header>
 
@@ -109,6 +115,10 @@ a{color:var(--point)}
         <button data-k="del">← 지움</button><button data-k="0">0</button><button data-k="ok" class="p">열기</button>
       </div>
       <p class="hint" id="pinMsg"></p>
+      <div class="row" style="margin-top:4px">
+        <button id="btnForgot">🔑 비밀번호를 잊었을 때</button>
+      </div>
+      <p class="hint" id="forgotMsg" hidden></p>
     </div>
     <div class="card">
       <h2>연결</h2>
@@ -120,8 +130,47 @@ a{color:var(--point)}
     </div>
   </section>
 
+  <!-- ── 비밀번호 바꾸기 (2026-12-15 성남 님 지시 — 폰에서 직접, 가려서) -->
+  <section id="pinChangeView" hidden>
+    <div class="card">
+      <h2>🔑 비밀번호 바꾸기</h2>
+      <p class="hint" style="margin-top:0">6자리 숫자입니다. 넣은 숫자는 <b>••••••</b> 처럼 점으로만 보입니다.</p>
+      <p class="pcLabel" id="pcLabel">지금 쓰는 비밀번호</p>
+      <p id="pcDots"></p>
+      <p class="pcStep" id="pcStep">1 / 3 — 지금 쓰는 번호</p>
+      <div class="pad">
+        <button data-pk="1">1</button><button data-pk="2">2</button><button data-pk="3">3</button>
+        <button data-pk="4">4</button><button data-pk="5">5</button><button data-pk="6">6</button>
+        <button data-pk="7">7</button><button data-pk="8">8</button><button data-pk="9">9</button>
+        <button data-pk="del">← 지움</button><button data-pk="0">0</button><button data-pk="back">‹ 이전</button>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <button class="p" id="pcSave" disabled>이 번호로 바꾸기</button>
+        <button id="pcCancel">그만두기</button>
+      </div>
+      <p class="hint" id="pcMsg"></p>
+      <p class="hint">지금 번호가 기억나지 않으면 <b>그만두기</b>를 누르고, 나미에게 “비밀번호 찾기”라고 말해 주세요. 5분짜리 링크를 받아 여기서 새 번호를 정할 수 있습니다.</p>
+    </div>
+  </section>
+
   <!-- ── 본 화면 -->
   <section id="mainView" hidden>
+    <div class="card">
+      <h2>소리·비밀번호</h2>
+      <div class="row">
+        <button id="ttsBtn">🔊 답변 읽어 주기</button>
+        <button id="ttsStop" hidden>🔇 읽기 멈춤</button>
+      </div>
+      <div class="row">
+        <button id="voiceFemale" class="p">👩 여성 목소리</button>
+        <button id="voiceMale">👨 남성 목소리</button>
+      </div>
+      <p class="hint" id="ttsHint">하람의 답변을 자연스러운 어른 여성 목소리로 읽어 줍니다.</p>
+      <div class="row" style="margin-top:10px">
+        <button id="btnPinChange">🔑 비밀번호 바꾸기</button>
+      </div>
+    </div>
+
     <div class="card" id="statusCard">
       <div class="res-head"><b id="k16Line">K16 상태 확인 중…</b><span id="k16Ago"></span></div>
       <div class="row">
@@ -319,8 +368,143 @@ function drawDots(){
 }
 function showPin(msg){
   $("#mainView").hidden = true; $("#pinView").hidden = false;
+  $("#pinChangeView").hidden = true;
   PIN = ""; drawDots(); $("#pinMsg").textContent = msg || "";
 }
+
+/* ── 🔑 비밀번호 바꾸기 (폰에서 직접·가려서, 2026-12-15 성남 님 지시)
+   세 단계: 지금 번호 → 새 번호 → 새 번호 한 번 더. 넣은 숫자는 점으로만 보인다. */
+const PC_T = ["지금 쓰는 비밀번호", "새 비밀번호 (6자리)", "새 비밀번호 한 번 더"];
+let PC = {stage: 0, v: ["", "", ""]};
+
+function pcMsg(t, cls){ const m=$("#pcMsg"); m.textContent = t || ""; m.style.color = (cls==="bad") ? "var(--bad)" : (cls==="good" ? "var(--good)" : ""); }
+function pcPaint(){
+  const cur = PC.v[PC.stage] || "";
+  let d = ""; for(let i=0;i<6;i++) d += (i < cur.length ? "●" : "○");
+  $("#pcDots").textContent = d;
+  $("#pcLabel").textContent = PC_T[PC.stage];
+  $("#pcStep").textContent = (PC.stage + 1) + " / 3 — " + PC_T[PC.stage];
+  $("#pcSave").disabled = !(PC.v[0].length===6 && PC.v[1].length===6 && PC.v[2].length===6);
+}
+function pcOpen(){
+  PC = {stage: 0, v: ["", "", ""]}; pcMsg(""); pcPaint();
+  $("#mainView").hidden = true; $("#pinView").hidden = true; $("#pinChangeView").hidden = false;
+}
+function pcClose(){ $("#pinChangeView").hidden = true; $("#mainView").hidden = false; }
+
+$("#btnPinChange").onclick = pcOpen;
+$("#pcCancel").onclick = pcClose;
+$("#btnForgot").onclick = ()=>{
+  const m = $("#forgotMsg"); m.hidden = false;
+  m.innerHTML = "나미에게 <b>‘비밀번호 찾기’</b>라고 말하면 <b>5분짜리 1회용 링크</b>를 받습니다. "
+    + "그 링크를 열면 숫자를 점으로 가려 새 6자리 번호를 직접 정할 수 있습니다.";
+  const v = prompt("나미에게 받은 링크(https://…/pin?c=…)를 붙여넣으면 바로 열립니다.");
+  if(v && /^https?:\/\//.test(v.trim())) location.href = v.trim();
+};
+document.querySelectorAll("#pinChangeView .pad button").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    const k = b.dataset.pk;
+    if(k === "back"){ if(PC.stage > 0){ PC.stage--; } pcPaint(); return; }
+    if(k === "del"){
+      const cur = PC.v[PC.stage] || "";
+      if(cur.length){ PC.v[PC.stage] = cur.slice(0,-1); }
+      else if(PC.stage > 0){ PC.stage--; PC.v[PC.stage] = PC.v[PC.stage].slice(0,-1); }
+      pcPaint(); return;
+    }
+    if(!/^\d$/.test(String(k))) return;
+    if((PC.v[PC.stage]||"").length >= 6) return;
+    PC.v[PC.stage] += k;
+    if(PC.v[PC.stage].length >= 6 && PC.stage < 2){ PC.stage++; }
+    if(PC.v[1].length === 6 && PC.v[2].length === 6 && PC.v[1] !== PC.v[2]){ pcMsg("두 번 넣은 번호가 서로 다릅니다. 둘째 칸부터 다시 넣어 주세요.", "bad"); }
+    pcPaint();
+  });
+});
+$("#pcSave").onclick = async ()=>{
+  const [oldp, n1, n2] = PC.v;
+  if(!/^\d{6}$/.test(oldp)){ pcMsg("지금 쓰는 6자리 번호를 넣어 주세요.", "bad"); return; }
+  if(!/^\d{6}$/.test(n1)){ pcMsg("새 번호를 6자리 숫자로 넣어 주세요.", "bad"); return; }
+  if(n1 !== n2){ pcMsg("두 번 넣은 번호가 서로 다릅니다. 다시 넣어 주세요.", "bad"); PC.stage = 2; PC.v[2] = ""; pcPaint(); return; }
+  if(n1 === oldp){ pcMsg("지금 쓰는 번호와 같습니다. 다른 번호로 해 주세요.", "bad"); return; }
+  $("#pcSave").disabled = true; pcMsg("바꾸는 중…");
+  try{
+    const j = await api("/api/pin/change", {method:"POST", body:{old: oldp, new: n1, new2: n2}});
+    if(!j.ok){ pcMsg(j.error || "바꾸지 못했습니다.", "bad"); $("#pcSave").disabled = false; return; }
+    TOK = j.token || TOK; try{ localStorage.setItem(LS_T, TOK); }catch(e){}
+    PC = {stage:0, v:["","",""]};
+    pcClose(); toast("새 비밀번호로 바뀌었습니다. 다음부터 이 번호로 열면 됩니다.");
+  }catch(e){
+    pcMsg("연결이 안 됩니다. 잠시 뒤 다시 눌러 주세요.", "bad"); $("#pcSave").disabled = false;
+  }
+};
+
+/* ── 🔊 답변 읽어 주기 — 서버의 자연스러운 한국어 목소리(여성 기본), 안 되면 폰 음성 */
+const LS_TTS = "k16p_tts", LS_VOICE = "k16p_voice";
+let TTS_ON = (localStorage.getItem(LS_TTS) || "1") === "1";
+let TTS_VOICE = localStorage.getItem(LS_VOICE) || "female";
+let AUDIO = null;
+
+function paintTts(){
+  const b = $("#ttsBtn"); if(b) b.textContent = TTS_ON ? "🔊 답변 읽어 주기: 켜짐" : "🔇 답변 읽어 주기: 꺼짐";
+  const f = $("#voiceFemale"), m = $("#voiceMale");
+  if(f) f.className = (TTS_VOICE === "female") ? "p" : "";
+  if(m) m.className = (TTS_VOICE === "male") ? "p" : "";
+  const h = $("#ttsHint");
+  if(h) h.textContent = (TTS_VOICE === "female")
+    ? "하람이 자연스러운 어른 여성 목소리로 답변을 읽어 줍니다."
+    : "하람이 차분한 어른 남성 목소리로 답변을 읽어 줍니다.";
+}
+function ttsStop(){
+  try{ if(AUDIO){ AUDIO.pause(); AUDIO.currentTime = 0; AUDIO = null; } }catch(e){}
+  try{ if("speechSynthesis" in window) speechSynthesis.cancel(); }catch(e){}
+  if($("#ttsStop")) $("#ttsStop").hidden = true;
+}
+function speakText(t){
+  return String(t || "").replace(/[•·]/g, " ").replace(/[#*_`>|]/g, " ")
+    .replace(/\s+/g, " ").trim().slice(0, 600);
+}
+function browserSpeak(t){
+  try{
+    if(!("speechSynthesis" in window)) return;
+    const all = speechSynthesis.getVoices() || [];
+    const ko = all.filter(v => /ko([-_]KR)?/i.test(v.lang || "") || /korean|한국/i.test(v.name || ""));
+    const rank = ["sunhi", "heami", "yuna", "sora", "google", "natural", "premium", "female", "여성"];
+    ko.sort((a, b) => {
+      const ra = rank.findIndex(r => (a.name || "").toLowerCase().includes(r));
+      const rb = rank.findIndex(r => (b.name || "").toLowerCase().includes(r));
+      return (ra < 0 ? 99 : ra) - (rb < 0 ? 99 : rb);
+    });
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = "ko-KR"; u.pitch = 0.95; u.rate = 0.95; u.volume = 1;
+    if(ko[0]) u.voice = ko[0];
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+    if($("#ttsStop")) $("#ttsStop").hidden = false;
+    u.onend = ()=>{ if($("#ttsStop")) $("#ttsStop").hidden = true; };
+  }catch(e){}
+}
+async function speak(text){
+  if(!TTS_ON) return;
+  const t = speakText(text);
+  if(!t) return;
+  ttsStop();
+  if(!BASE || !TOK){ browserSpeak(t); return; }
+  try{
+    const url = BASE + "/api/tts?voice=" + encodeURIComponent(TTS_VOICE) + "&t=" + encodeURIComponent(TOK)
+              + "&text=" + encodeURIComponent(t) + "&x=" + Date.now();
+    const a = new Audio(url);
+    AUDIO = a;
+    a.onended = ()=>{ AUDIO = null; if($("#ttsStop")) $("#ttsStop").hidden = true; };
+    a.onerror = ()=>{ AUDIO = null; browserSpeak(t); };
+    if($("#ttsStop")) $("#ttsStop").hidden = false;
+    await a.play();
+  }catch(e){ browserSpeak(t); }
+}
+$("#ttsBtn").onclick = ()=>{ TTS_ON = !TTS_ON; try{ localStorage.setItem(LS_TTS, TTS_ON ? "1" : "0"); }catch(e){} if(!TTS_ON) ttsStop(); paintTts(); toast(TTS_ON ? "답변을 소리로 읽습니다." : "소리 읽기를 껐습니다."); };
+$("#ttsStop").onclick = ttsStop;
+$("#voiceFemale").onclick = ()=>{ TTS_VOICE = "female"; try{ localStorage.setItem(LS_VOICE, TTS_VOICE); }catch(e){} paintTts(); toast("여성 목소리로 읽습니다."); };
+$("#voiceMale").onclick = ()=>{ TTS_VOICE = "male"; try{ localStorage.setItem(LS_VOICE, TTS_VOICE); }catch(e){} paintTts(); toast("남성 목소리로 읽습니다."); };
+paintTts();
+try{ if("speechSynthesis" in window) speechSynthesis.onvoiceschanged = ()=>{}; }catch(e){}
+
 function logoutLocal(){ TOK = ""; localStorage.removeItem(LS_T); }
 
 async function tryLogin(){
@@ -446,6 +630,7 @@ function showResult(r, label){
   }
   $("#out").className = "";
   buildChips(r);
+  if(r.action === "ask" || r.action === "read") speak(txt);
 }
 
 function buildChips(r){
@@ -521,6 +706,7 @@ function showAnswer(j, asked){
     b.onclick = ()=>{ $("#say").value = String(s); $("#send").click(); };
     box.appendChild(b);
   }
+  speak(j.text || "");
 }
 
 async function follow(id, action, label){
@@ -773,7 +959,7 @@ $("#btnLiveShot").textContent = "🔄 실시간 화면 꺼짐 (누르면 켜짐)
    · 고른 파일은 폰 안에서 미리보기만 하고, [보내기]를 눌렀을 때 서버로 올린다.
    · 사진은 서울 일이 글자·내용으로 읽어 하람에게 넘기고, 하람이 답한다.
    · "나미에게도 전달"을 켜면 같은 사진·파일이 나미에게도 그대로 간다. */
-const UI_BUILD = "20261215-1700";
+const UI_BUILD = "20261215-2030";
 let PEND = [];                       // [{file, url, id}]
 const ATT_MAX = 25 * 1024 * 1024;    // 한 개 25MB
 
@@ -927,6 +1113,7 @@ function showFileAnswer(j, names){
   const again = el("button", "", "↻ 다시 보기"); again.type = "button";
   again.onclick = () => { if (j) showFileAnswer(j, names); };
   box.appendChild(again);
+  speak((j && (j.text || j.error)) || "");
 }
 
 /* 보내기 — 붙인 것이 있으면 첨부 경로, 없으면 지금까지의 말로 시키기 경로(원래 함수 그대로) */
