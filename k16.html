@@ -91,7 +91,7 @@ a{color:var(--point)}
 </head>
 <body>
 <header>
-  <div class="t">K16 조종창<span id="uiStamp">v20261215-1550</span></div>
+  <div class="t">K16 조종창<span id="uiStamp">v20261215-1620</span></div>
   <div id="dot"><b></b><span id="dotTxt">연결 확인 중</span></div>
 </header>
 
@@ -772,7 +772,7 @@ $("#btnLiveShot").textContent = "🔄 실시간 화면 꺼짐 (누르면 켜짐)
    · 고른 파일은 폰 안에서 미리보기만 하고, [보내기]를 눌렀을 때 서버로 올린다.
    · 사진은 서울 일이 글자·내용으로 읽어 하람에게 넘기고, 하람이 답한다.
    · "나미에게도 전달"을 켜면 같은 사진·파일이 나미에게도 그대로 간다. */
-const UI_BUILD = "20261215-1550";
+const UI_BUILD = "20261215-1620";
 let PEND = [];                       // [{file, url, id}]
 const ATT_MAX = 25 * 1024 * 1024;    // 한 개 25MB
 
@@ -908,6 +908,10 @@ function showFileAnswer(j, names){
     txt += "\n\n[보낸 것]";
     for (const f of j.files){
       txt += "\n· " + f.name + " (" + f.size_h + ")";
+      var how = (f.via || "").indexOf("gemini") === 0 || (f.via || "").indexOf("openai") === 0 ? "사진 읽기: 서울 일 비전"
+               : (f.kind === "image") ? "사진 읽기: 서울 일 비전"
+               : "내용: 글자 추출";
+      txt += " · " + how;
       if (f.note) txt += " — " + f.note;
     }
   }
