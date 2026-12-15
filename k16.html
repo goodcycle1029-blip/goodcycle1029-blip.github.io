@@ -91,7 +91,7 @@ a{color:var(--point)}
 </head>
 <body>
 <header>
-  <div class="t">K16 조종창<span id="uiStamp">v20261215-1620</span></div>
+  <div class="t">K16 조종창<span id="uiStamp">v20261215-1640</span></div>
   <div id="dot"><b></b><span id="dotTxt">연결 확인 중</span></div>
 </header>
 
@@ -167,7 +167,7 @@ a{color:var(--point)}
       <label class="chk"><input type="checkbox" id="toNami" checked> 나미에게도 전달 (사진·파일 그대로)</label>
       <p class="hint" id="attachHint" hidden></p>
       <p class="hint" id="micState">🎤를 누르면 녹음이 시작되고, ⏹ 녹음 끝내기를 누를 때까지 계속 듣습니다(최대 5분). 끝나면 글자로 바꿔 보여 드리고, 확인한 뒤 [보내기]를 누르세요.</p>
-      <p class="hint">아무렇게나 말해도 됩니다 — AI가 뜻을 알아듣습니다.<br>예) 지금 K16에 뭐 켜져 있어? · 스마트스토어 화면 확인해 봐 · 오늘 크롬 열린 창 뭐 있어? · 최근에 뭐 시켰어?</p>
+      <p class="hint">아무렇게나 말해도 됩니다 — AI가 뜻을 알아듣습니다.<br>예) 지금 K16에 뭐 켜져 있어? · 스마트스토어 화면 확인해 봐 · 오늘 크롬 열린 창 뭐 있어? · 최근에 뭐 시켰어?<br><b>＋</b> 를 누르면 사진·동영상·카메라·파일(PDF·엑셀·문서)을 붙여 하람에게 보여 줄 수 있습니다. 답은 아래 결과 칸에 나옵니다.</p>
     </div>
 
     <div class="card">
@@ -772,7 +772,7 @@ $("#btnLiveShot").textContent = "🔄 실시간 화면 꺼짐 (누르면 켜짐)
    · 고른 파일은 폰 안에서 미리보기만 하고, [보내기]를 눌렀을 때 서버로 올린다.
    · 사진은 서울 일이 글자·내용으로 읽어 하람에게 넘기고, 하람이 답한다.
    · "나미에게도 전달"을 켜면 같은 사진·파일이 나미에게도 그대로 간다. */
-const UI_BUILD = "20261215-1620";
+const UI_BUILD = "20261215-1640";
 let PEND = [];                       // [{file, url, id}]
 const ATT_MAX = 25 * 1024 * 1024;    // 한 개 25MB
 
