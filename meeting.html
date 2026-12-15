@@ -62,7 +62,7 @@
 </head>
 <body>
 <header>
-  <h1>🏛️ 굳사이클 임원 회의실<br><span id="verBadge" class="ver">v20261215-0045</span></h1>
+  <h1>🏛️ 굳사이클 임원 회의실<br><span id="verBadge" class="ver">v20261215-0950</span></h1>
   <a href="./company.html">← 현황판</a>
 </header>
 
@@ -108,7 +108,8 @@ var BASE = (function(){
 })();
 var PIN_KEY = 'gcu_company_pin_v1';
 var SALT = 'goodcycle-2026-pin:';
-var APP_VER = '20261215-0930';
+var APP_VER = '20261215-0950';
+(function(){ var b = document.getElementById('verBadge'); if (b) b.textContent = 'v' + APP_VER; })();
 var LOGS = [];
 
 var ROLE_ORDER = ['seoul_openai', 'seoul_pplx', 'seoul_claude', 'tokyo_gemini', 'k16_ollama'];
