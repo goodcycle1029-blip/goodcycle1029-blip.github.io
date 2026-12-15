@@ -1018,11 +1018,11 @@ def sync_staff(st: dict, d: dict, tk: dict) -> None:
     if k16 and not k16.get("error"):
         k_ts = k16.get("ts") or 0
         k_time = datetime.fromtimestamp(int(k_ts)).strftime("%m-%d %H:%M") if k_ts else ""
-        k_card = next((x for x in staff if x.get("name") == "K16 미니PC"), None)
+        k_card = next((x for x in staff if x.get("name") in ("K16 미니PC", "하람 (K16)")), None)
         if not k_card:
             k_card = {
                 "emoji": "🖥️",
-                "name": "K16 미니PC",
+                "name": "하람 (K16)",
                 "role": "자택 24시간 웹 자동화 · Ollama 32B/14B 보조 검수",
             }
             staff.append(k_card)
@@ -1199,9 +1199,9 @@ def main() -> int:
     if k16 and not k16.get("error"):
         k_ts = k16.get("ts") or 0
         k_time = datetime.fromtimestamp(int(k_ts)).strftime("%m/%d %H:%M") if k_ts else ""
-        k_tile = next((x for x in tiles if x.get("label") == "K16 미니PC"), None)
+        k_tile = next((x for x in tiles if x.get("label") in ("K16 미니PC", "하람 (K16)")), None)
         if not k_tile:
-            k_tile = {"icon": "🖥️", "label": "K16 미니PC"}
+            k_tile = {"icon": "🖥️", "label": "하람 (K16)"}
             # 도쿄 이 바로 뒤에 배치
             idx = next((i + 1 for i, x in enumerate(tiles) if x.get("label") == "도쿄 이"), len(tiles))
             tiles.insert(idx, k_tile)
@@ -1214,7 +1214,7 @@ def main() -> int:
         k_tile["sub"] = (f"{_kwork} · {_kwt}" if _kwork
                          else f"창구 v{k16.get('ver') or '?'} · 최근 신호 {k_time}")
         k_tile["d"] = {
-            "sum": "자택에서 24시간 가동 중인 K16 미니PC입니다. 로컬 Ollama(무료)로 상품명 정제·고가 희소성 분류·회의 참석을 실제로 돌립니다.",
+            "sum": "자택에서 24시간 가동 중인 하람(K16) 미니PC입니다. 로컬 Ollama(무료)로 상품명 정제·고가 희소성 분류·회의 참석을 실제로 돌립니다.",
             "rows": [
                 {"k": "장비·창구", "v": f"{k16.get('host') or 'NucBox_K16'} · 창구 v{k16.get('ver') or '?'}"},
                 {"k": "최근 작업", "v": (f"{_kwork} ({_kwt})" if _kwork else "작업 기록 없음")},
