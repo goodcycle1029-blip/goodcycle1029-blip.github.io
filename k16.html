@@ -10,9 +10,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="K16 조종창">
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-k16-talk-192.png?v=3">
-<link rel="apple-touch-icon" href="/icon-k16-talk-512.png?v=3">
-<link rel="manifest" href="/k16-talk-manifest.json?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-k16-talk-192.png?v=4">
+<link rel="apple-touch-icon" href="/icon-k16-talk-512.png?v=4">
+<link rel="manifest" href="/k16-manifest.json?v=4">
 <style>
 :root{
   --bg:#f4f1ea; --card:#ffffff; --ink:#1b1b1b; --sub:#5d5a53;
@@ -101,7 +101,7 @@ a{color:var(--point)}
 </head>
 <body>
 <header>
-  <div class="t">하람 지시창<span id="uiStamp">v20261215-2050</span></div>
+  <div class="t"><img src="/icon-k16-talk-192.png?v=4" alt="하람" style="width:28px;height:28px;border-radius:8px;vertical-align:middle;margin-right:8px;object-fit:cover">하람 지시창<span id="uiStamp">v20261216-0108</span></div>
   <div id="dot"><b></b><span id="dotTxt">연결 확인 중</span></div>
 </header>
 
@@ -159,16 +159,42 @@ a{color:var(--point)}
 
   <!-- ── 본 화면 -->
   <section id="mainView" hidden>
+    <div class="card say">
+      <h2>말로 시키기</h2>
+      <textarea id="say" placeholder="예) 지금 뭐 켜져 있어? / 스마트스토어 화면 확인해 줘 / 화면 보여줘"></textarea>
+      <div id="attachRow" class="row">
+        <button id="attachBtn" type="button" aria-label="사진이나 파일 붙이기">＋</button>
+        <button id="mic">🎤 말로 지시</button>
+        <button id="send" class="p">보내기</button>
+      </div>
+      <div id="attachMenu" hidden>
+        <p class="am-t">무엇을 붙일까요?</p>
+        <button type="button" id="pickPhoto">📷 사진 / 동영상</button>
+        <button type="button" id="pickCamera">📸 카메라로 바로 찍기</button>
+        <button type="button" id="pickFile">📎 파일 (PDF·엑셀·문서)</button>
+      </div>
+      <input type="file" id="inPhoto" accept="image/*,video/*" multiple hidden>
+      <input type="file" id="inCamera" accept="image/*" capture="environment" hidden>
+      <input type="file" id="inFile" multiple hidden>
+      <div id="attachList" class="attach-list"></div>
+      <label class="chk"><input type="checkbox" id="toNami" checked> 나미에게도 전달 (사진·파일 그대로)</label>
+      <label class="chk"><input type="checkbox" id="visionHaram"> 사진은 하람 본체가 직접 보기 (느림 · 사진이 서버 밖으로 안 나감)</label>
+      <p class="hint" id="attachHint" hidden></p>
+      <p class="hint" id="micState">🎤를 누르면 녹음이 시작되고, ⏹ 녹음 끝내기를 누를 때까지 계속 듣습니다(최대 5분). 끝나면 글자로 바꿔 보여 드리고, 확인한 뒤 [보내기]를 누르세요.</p>
+      <p class="hint">아무렇게나 말해도 됩니다 — AI가 뜻을 알아듣습니다.<br>예) 지금 K16에 뭐 켜져 있어? · 스마트스토어 화면 확인해 봐 · 오늘 크롬 열린 창 뭐 있어? · 최근에 뭐 시켰어?<br><b>＋</b> 를 누르면 사진·동영상·카메라·파일(PDF·엑셀·문서)을 붙여 하람에게 보여 줄 수 있습니다. 답은 바로 아래 결과 칸에 나옵니다.</p>
+    </div>
+
     <div class="card">
-      <h2>소리·비밀번호</h2>
-      <div class="row">
-        <button id="ttsBtn">🔊 답변 읽어 주기</button>
-        <button id="ttsStop" hidden>🔇 읽기 멈춤</button>
+      <div class="res-head"><b id="outTitle">답장 · 결과</b><span id="outNote"></span></div>
+      <div id="out" class="small">아직 아무것도 보내지 않았습니다.</div>
+      <div id="chips" class="chips"></div>
+      <div id="shotBox"></div>
+      <div id="shotCtrl" class="row" style="margin-top:8px;display:none">
+        <button id="btnLiveShot">🔄 실시간 화면 끄기</button>
+        <button id="btnClickMode">🖱️ 터치: 좌클릭</button>
+        <a id="btnOpenShot" href="#" target="_blank" style="display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit;font-size:13px">🔍 원본 열기</a>
       </div>
-      <p class="hint" id="ttsHint">하람의 답변을 자연스러운 어른 여성 목소리로 읽어 줍니다.</p>
-      <div class="row" style="margin-top:10px">
-        <button id="btnPinChange">🔑 비밀번호 바꾸기</button>
-      </div>
+      <p id="shotHint" class="hint" style="display:none">화면 위 원하는 곳을 터치하면 그 위치가 K16에서 바로 클릭됩니다.</p>
     </div>
 
     <div class="card" id="statusCard">
@@ -195,42 +221,16 @@ a{color:var(--point)}
       </div>
     </div>
 
-    <div class="card say">
-      <h2>말로 시키기</h2>
-      <textarea id="say" placeholder="예) 지금 뭐 켜져 있어? / 스마트스토어 화면 확인해 줘 / 화면 보여줘"></textarea>
-      <div id="attachRow" class="row">
-        <button id="attachBtn" type="button" aria-label="사진이나 파일 붙이기">＋</button>
-        <button id="mic">🎤 말로 지시</button>
-        <button id="send" class="p">보내기</button>
-      </div>
-      <div id="attachMenu" hidden>
-        <p class="am-t">무엇을 붙일까요?</p>
-        <button type="button" id="pickPhoto">📷 사진 / 동영상</button>
-        <button type="button" id="pickCamera">📸 카메라로 바로 찍기</button>
-        <button type="button" id="pickFile">📎 파일 (PDF·엑셀·문서)</button>
-      </div>
-      <input type="file" id="inPhoto" accept="image/*,video/*" multiple hidden>
-      <input type="file" id="inCamera" accept="image/*" capture="environment" hidden>
-      <input type="file" id="inFile" multiple hidden>
-      <div id="attachList" class="attach-list"></div>
-      <label class="chk"><input type="checkbox" id="toNami" checked> 나미에게도 전달 (사진·파일 그대로)</label>
-      <label class="chk"><input type="checkbox" id="visionHaram"> 사진은 하람 본체가 직접 보기 (느림 · 사진이 서버 밖으로 안 나감)</label>
-      <p class="hint" id="attachHint" hidden></p>
-      <p class="hint" id="micState">🎤를 누르면 녹음이 시작되고, ⏹ 녹음 끝내기를 누를 때까지 계속 듣습니다(최대 5분). 끝나면 글자로 바꿔 보여 드리고, 확인한 뒤 [보내기]를 누르세요.</p>
-      <p class="hint">아무렇게나 말해도 됩니다 — AI가 뜻을 알아듣습니다.<br>예) 지금 K16에 뭐 켜져 있어? · 스마트스토어 화면 확인해 봐 · 오늘 크롬 열린 창 뭐 있어? · 최근에 뭐 시켰어?<br><b>＋</b> 를 누르면 사진·동영상·카메라·파일(PDF·엑셀·문서)을 붙여 하람에게 보여 줄 수 있습니다. 답은 아래 결과 칸에 나옵니다.</p>
-    </div>
-
     <div class="card">
-      <div class="res-head"><b id="outTitle">결과</b><span id="outNote"></span></div>
-      <div id="out" class="small">아직 아무것도 보내지 않았습니다.</div>
-      <div id="chips" class="chips"></div>
-      <div id="shotBox"></div>
-      <div id="shotCtrl" class="row" style="margin-top:8px;display:none">
-        <button id="btnLiveShot">🔄 실시간 화면 끄기</button>
-        <button id="btnClickMode">🖱️ 터치: 좌클릭</button>
-        <a id="btnOpenShot" href="#" target="_blank" style="display:inline-flex;align-items:center;padding:8px 12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:inherit;font-size:13px">🔍 원본 열기</a>
+      <h2>소리·비밀번호</h2>
+      <div class="row">
+        <button id="ttsBtn">🔊 답변 읽어 주기</button>
+        <button id="ttsStop" hidden>🔇 읽기 멈춤</button>
       </div>
-      <p id="shotHint" class="hint" style="display:none">화면 위 원하는 곳을 터치하면 그 위치가 K16에서 바로 클릭됩니다.</p>
+      <p class="hint" id="ttsHint">하람의 답변을 자연스러운 어른 여성 목소리로 읽어 줍니다.</p>
+      <div class="row" style="margin-top:10px">
+        <button id="btnPinChange">🔑 비밀번호 바꾸기</button>
+      </div>
     </div>
 
     <details class="card">
