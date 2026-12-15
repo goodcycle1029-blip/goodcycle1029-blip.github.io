@@ -58,11 +58,23 @@
   .status.err { color:var(--red); }
   .rec { background:#c92a2a !important; }
   .hint { font-size:13px; color:#666; margin-top:6px; }
+
+  .att-wrap { margin-top:8px; }
+  .att-menu { margin-top:8px; padding:10px; border:1.5px solid var(--line); border-radius:10px; background:#fbf9f3; }
+  .att-menu button { width:100%; margin-top:8px; min-height:56px; font-size:16px; }
+  .att-menu button:first-of-type { margin-top:0; }
+  .att-list { margin-top:8px; display:flex; flex-direction:column; gap:8px; }
+  .att-item { display:flex; align-items:center; gap:10px; padding:8px; border:1.5px solid var(--line); border-radius:10px; background:#fff; }
+  .att-item img { width:46px; height:46px; object-fit:cover; border-radius:8px; }
+  .att-item .ph { width:46px; height:46px; display:flex; align-items:center; justify-content:center; background:#eee2cc; border-radius:8px; font-size:20px; }
+  .att-item .nm { flex:1; min-width:0; font-size:14px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .att-item .sz { font-size:12px; color:var(--muted); }
+  .att-item button { min-height:40px; padding:6px 10px; font-size:14px; }
 </style>
 </head>
 <body>
 <header>
-  <h1>🏛️ 굳사이클 임원 회의실<br><span id="verBadge" class="ver">v20261215-0950</span></h1>
+  <h1>🏛️ 굳사이클 임원 회의실<br><span id="verBadge" class="ver">v20261215-1600</span></h1>
   <a href="./company.html">← 현황판</a>
 </header>
 
@@ -108,9 +120,68 @@ var BASE = (function(){
 })();
 var PIN_KEY = 'gcu_company_pin_v1';
 var SALT = 'goodcycle-2026-pin:';
-var APP_VER = '20261215-0950';
+var APP_VER = '20261215-1600';
 (function(){ var b = document.getElementById('verBadge'); if (b) b.textContent = 'v' + APP_VER; })();
 var LOGS = [];
+/* ── ＋ 첨부(사진·파일): 하람 1:1 창에서만 (2026-12-15 성남 님 지시) */
+window.ATT = {};              // "i-role" -> [File]
+var ATT_TARGET = null;
+function attKey(ti, role){ return ti + '-' + role; }
+function attEls(ti, role){ return { list: document.getElementById('al-' + ti + '-' + role),
+                                    menu: document.getElementById('am-' + ti + '-' + role) }; }
+function attMenu(ti, role){
+  var e = attEls(ti, role); if (!e.menu) return;
+  e.menu.hidden = !e.menu.hidden;
+}
+function attPick(ti, role, kind){
+  var inp = document.getElementById(kind === 'camera' ? 'attCam' : kind === 'photo' ? 'attPhoto' : 'attFile');
+  if (!inp) return;
+  ATT_TARGET = { ti: ti, role: role };
+  inp.value = '';
+  inp.click();
+}
+function attAdd(files){
+  if (!ATT_TARGET) return;
+  var k = attKey(ATT_TARGET.ti, ATT_TARGET.role);
+  var arr = window.ATT[k] || [];
+  for (var f of Array.from(files || [])){
+    if (arr.length >= 5) break;
+    if (f.size > 25 * 1024 * 1024) continue;
+    arr.push(f);
+  }
+  window.ATT[k] = arr;
+  attRender(ATT_TARGET.ti, ATT_TARGET.role);
+}
+function attRender(ti, role){
+  var e = attEls(ti, role); if (!e.list) return;
+  var k = attKey(ti, role), arr = window.ATT[k] || [];
+  e.list.innerHTML = '';
+  arr.forEach(function(f, idx){
+    var row = document.createElement('div'); row.className = 'att-item';
+    if ((f.type || '').indexOf('image/') === 0){
+      var im = document.createElement('img'); im.src = URL.createObjectURL(f); im.alt = f.name; row.appendChild(im);
+    } else {
+      var ph = document.createElement('div'); ph.className = 'ph';
+      ph.textContent = /\.pdf$/i.test(f.name) ? '📕' : /\.(xlsx|xls|csv)$/i.test(f.name) ? '📊'
+                     : /\.(docx|doc|hwp|hwpx|txt|md)$/i.test(f.name) ? '📄'
+                     : /\.(mp4|mov|webm)$/i.test(f.name) ? '🎬' : '📎';
+      row.appendChild(ph);
+    }
+    var info = document.createElement('div'); info.className = 'nm';
+    info.textContent = f.name;
+    var sz = document.createElement('div'); sz.className = 'sz';
+    sz.textContent = (f.size >= 1024 * 1024 ? (f.size / 1048576).toFixed(1) + 'MB' : Math.round(f.size / 1024) + 'KB');
+    var wrap = document.createElement('div'); wrap.style.flex = '1'; wrap.style.minWidth = '0';
+    wrap.appendChild(info); wrap.appendChild(sz); row.appendChild(wrap);
+    var del = document.createElement('button'); del.type = 'button'; del.textContent = '✕';
+    del.onclick = function(){ arr.splice(idx, 1); attRender(ti, role); };
+    row.appendChild(del);
+    e.list.appendChild(row);
+  });
+  if (e.menu && arr.length) e.menu.hidden = true;
+}
+function attClear(ti, role){ window.ATT[attKey(ti, role)] = []; attRender(ti, role); }
+
 
 var ROLE_ORDER = ['seoul_openai', 'seoul_pplx', 'seoul_claude', 'tokyo_gemini', 'k16_ollama'];
 var ROLE_SHORT = {
@@ -193,6 +264,19 @@ function renderLogs(logs){
         '<div class="panel" id="p-' + i + '-' + role + '" hidden>' +
           '<div class="pnl-title">💬 ' + esc(roleShort(role)) + '에게만 묻기 — 이 안건 + 이 실장의 직전 의견 + 1:1 대화를 함께 보냅니다</div>' +
           '<textarea id="ta-' + i + '-' + role + '" placeholder="예: 그 방안 원가 기준으로 다시 계산하면 얼마 남아?"></textarea>' +
+          (role === 'k16_ollama' ?
+            '<div class="att-wrap">' +
+              '<div class="btn-row" style="margin-top:8px;">' +
+                '<button type="button" class="sec tiny" onclick="attMenu(' + i + ',\'' + role + '\')">＋ 사진 · 파일 붙이기</button>' +
+              '</div>' +
+              '<div class="att-menu" id="am-' + i + '-' + role + '" hidden>' +
+                '<button type="button" class="voice" onclick="attPick(' + i + ',\'' + role + '\',\'photo\')">📷 사진 / 동영상</button>' +
+                '<button type="button" class="voice" onclick="attPick(' + i + ',\'' + role + '\',\'camera\')">📸 카메라로 바로 찍기</button>' +
+                '<button type="button" class="sec" onclick="attPick(' + i + ',\'' + role + '\',\'file\')">📎 파일 (PDF · 엑셀 · 문서)</button>' +
+                '<p class="hint" style="margin-top:8px;">사진·파일은 하람이 읽고, 같은 내용이 나미에게도 전달됩니다. 한 개 25MB·한 번에 5개까지.</p>' +
+              '</div>' +
+              '<div class="att-list" id="al-' + i + '-' + role + '"></div>' +
+            '</div>' : '') +
           '<div class="btn-row" style="margin-top:8px;">' +
             '<button type="button" class="voice tiny" id="mic-' + i + '-' + role + '" onclick="toggleMic(\'mic-' + i + '-' + role + '\',\'ta-' + i + '-' + role + '\',\'st-' + i + '-' + role + '\')">🎤 말로 입력</button>' +
             '<button type="button" class="tiny" onclick="oneAsk(' + i + ',\'' + role + '\')">📨 ' + esc(roleShort(role)) + '에게만 보내기</button>' +
@@ -308,12 +392,28 @@ function setOneStatus(ti, role, msg, err){
   el.textContent = msg || '';
   el.className = 'status' + (err ? ' err' : '');
 }
+async function attUpload(ph, files, onStep){
+  var ids = [];
+  for (var i = 0; i < files.length; i++){
+    if (onStep) onStep(i + 1, files.length);
+    var f = files[i];
+    var r = await fetch(BASE + '/live/upload', { method: 'POST',
+      headers: { 'Content-Type': f.type || 'application/octet-stream',
+                 'X-Filename': encodeURIComponent(f.name || 'file'), 'X-GC-Pin': ph },
+      body: f });
+    var j = null; try { j = await r.json(); } catch(e) { j = null; }
+    if (!j || !j.ok) throw new Error((j && j.error) || '파일을 올리지 못했습니다.');
+    ids.push(j.file.id);
+  }
+  return ids;
+}
 async function oneAsk(ti, role){
   var t = LOGS[ti];
   if (!t) return;
   var ta = document.getElementById('ta-' + ti + '-' + role);
   var q = ta ? ta.value.trim() : '';
-  if (!q) { setOneStatus(ti, role, '질문을 적어 주세요.', true); return; }
+  var files = (window.ATT[attKey(ti, role)] || []).slice();
+  if (!q && !files.length) { setOneStatus(ti, role, '질문이나 사진·파일을 넣어 주세요.', true); return; }
   var pin = getPin();
   if (!pin) { setOneStatus(ti, role, 'PIN 번호를 먼저 넣어 주세요.', true); return; }
   var t0 = Date.now();
@@ -323,10 +423,15 @@ async function oneAsk(ti, role){
   }, 1000);
   try {
     var ph = await pinHash(pin);
+    var ids = [];
+    if (files.length){
+      setOneStatus(ti, role, '📎 사진·파일 올리는 중...', false);
+      ids = await attUpload(ph, files, function(n, all){ setOneStatus(ti, role, '📎 올리는 중 ' + n + ' / ' + all, false); });
+    }
     var r = await fetch(BASE + '/live/meeting_ask_one', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'X-GC-Pin': ph },
-      body: JSON.stringify({ ts: t.ts, role: role, question: q })
+      body: JSON.stringify({ ts: t.ts, role: role, question: q, files: ids })
     });
     var d = await r.json();
     if (r.status === 401){ setOneStatus(ti, role, 'PIN 번호가 맞지 않습니다.', true); return; }
@@ -337,6 +442,7 @@ async function oneAsk(ti, role){
       return;
     }
     if (ta) ta.value = '';
+    if (files.length) attClear(ti, role);
     t.threads = t.threads || {};
     t.threads[role] = d.thread || t.threads[role] || [];
     var old = document.getElementById('thread-' + ti + '-' + role);
@@ -699,5 +805,8 @@ window.addEventListener('DOMContentLoaded', function(){
   checkAutoUpdate();
 });
 </script>
+<input type="file" id="attPhoto" accept="image/*,video/*" multiple hidden onchange="attAdd(this.files)">
+<input type="file" id="attCam" accept="image/*" capture="environment" hidden onchange="attAdd(this.files)">
+<input type="file" id="attFile" multiple hidden onchange="attAdd(this.files)">
 </body>
 </html>

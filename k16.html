@@ -68,11 +68,30 @@ details summary{font-size:18px;font-weight:700;padding:6px 0;cursor:pointer}
   padding:12px 18px;border-radius:14px;font-size:17px;opacity:0;transition:opacity .2s;z-index:60;pointer-events:none}
 .toast.show{opacity:.95}
 a{color:var(--point)}
+
+/* ── ＋ 첨부(사진·동영상 / 카메라 / 파일) — 2026-12-15 성남 님 지시 */
+#attachRow{display:flex;gap:10px;margin-top:10px;align-items:stretch}
+#attachRow button{flex:0 0 auto}
+#attachBtn{flex:0 0 92px;min-height:76px;font-size:30px;font-weight:800;background:#fff;border:2px dashed #b9ae97;color:var(--point)}
+#attachMenu{margin-top:10px;padding:12px;border:2px solid var(--line);border-radius:16px;background:#fbf9f3}
+#attachMenu .am-t{font-size:16px;color:var(--sub);margin:0 0 10px 4px;font-weight:700}
+#attachMenu button{min-height:88px;font-size:21px;border-radius:16px}
+#attachMenu button + button{margin-top:10px}
+.attach-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.attach-item{display:flex;align-items:center;gap:12px;padding:10px;border:2px solid var(--line);border-radius:14px;background:#fff}
+.attach-item img,.attach-item .ph{width:54px;height:54px;border-radius:10px;object-fit:cover;background:#eee2cc;display:flex;align-items:center;justify-content:center;font-size:24px;flex:0 0 auto}
+.attach-item .info{flex:1;min-width:0}
+.attach-item .nm{font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.attach-item .sz{font-size:14px;color:var(--sub)}
+.attach-item button{width:56px;min-height:56px;font-size:22px;flex:0 0 auto;border-radius:12px;padding:0}
+.chk{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:700;margin-top:12px;color:var(--ink)}
+.chk input{width:26px;height:26px}
+#uiStamp{font-size:13px;color:var(--sub);font-weight:700;margin-left:8px}
 </style>
 </head>
 <body>
 <header>
-  <div class="t">K16 조종창</div>
+  <div class="t">K16 조종창<span id="uiStamp">v20261215-1550</span></div>
   <div id="dot"><b></b><span id="dotTxt">연결 확인 중</span></div>
 </header>
 
@@ -130,10 +149,23 @@ a{color:var(--point)}
     <div class="card say">
       <h2>말로 시키기</h2>
       <textarea id="say" placeholder="예) 지금 뭐 켜져 있어? / 스마트스토어 화면 확인해 줘 / 화면 보여줘"></textarea>
-      <div class="row">
+      <div id="attachRow" class="row">
+        <button id="attachBtn" type="button" aria-label="사진이나 파일 붙이기">＋</button>
         <button id="mic">🎤 말로 지시</button>
         <button id="send" class="p">보내기</button>
       </div>
+      <div id="attachMenu" hidden>
+        <p class="am-t">무엇을 붙일까요?</p>
+        <button type="button" id="pickPhoto">📷 사진 / 동영상</button>
+        <button type="button" id="pickCamera">📸 카메라로 바로 찍기</button>
+        <button type="button" id="pickFile">📎 파일 (PDF·엑셀·문서)</button>
+      </div>
+      <input type="file" id="inPhoto" accept="image/*,video/*" multiple hidden>
+      <input type="file" id="inCamera" accept="image/*" capture="environment" hidden>
+      <input type="file" id="inFile" multiple hidden>
+      <div id="attachList" class="attach-list"></div>
+      <label class="chk"><input type="checkbox" id="toNami" checked> 나미에게도 전달 (사진·파일 그대로)</label>
+      <p class="hint" id="attachHint" hidden></p>
       <p class="hint" id="micState">🎤를 누르면 녹음이 시작되고, ⏹ 녹음 끝내기를 누를 때까지 계속 듣습니다(최대 5분). 끝나면 글자로 바꿔 보여 드리고, 확인한 뒤 [보내기]를 누르세요.</p>
       <p class="hint">아무렇게나 말해도 됩니다 — AI가 뜻을 알아듣습니다.<br>예) 지금 K16에 뭐 켜져 있어? · 스마트스토어 화면 확인해 봐 · 오늘 크롬 열린 창 뭐 있어? · 최근에 뭐 시켰어?</p>
     </div>
@@ -330,7 +362,10 @@ async function refreshK16(){
     if(j.alive){
       const min = Math.round((j.ago||0)/60);
       $("#k16Line").textContent = "K16 살아 있음" + (j.ver ? " (판 " + j.ver + ")" : "");
-      $("#k16Ago").textContent = (min <= 1 ? "방금 신호" : min + "분 전 신호");
+      const wk = (j.work_summary || "").trim();
+      const agoTxt = (min <= 1 ? "방금 신호" : min + "분 전 신호");
+      $("#k16Ago").textContent = wk ? ("지금: " + wk) : agoTxt;
+      try { $("#k16Ago").title = (j.work_title ? j.work_title + " · " : "") + agoTxt; } catch(e) {}
       setDot(true, "K16 연결됨");
     }else{
       $("#k16Line").textContent = "K16 신호가 없습니다";
@@ -732,6 +767,186 @@ $("#btnLiveShot").textContent = "🔄 실시간 화면 꺼짐 (누르면 켜짐)
   }
   showPin("");
 })();
+
+/* ── ＋ 첨부: 사진·동영상 / 카메라 / 파일 (2026-12-15 성남 님 지시)
+   · 고른 파일은 폰 안에서 미리보기만 하고, [보내기]를 눌렀을 때 서버로 올린다.
+   · 사진은 서울 일이 글자·내용으로 읽어 하람에게 넘기고, 하람이 답한다.
+   · "나미에게도 전달"을 켜면 같은 사진·파일이 나미에게도 그대로 간다. */
+const UI_BUILD = "20261215-1550";
+let PEND = [];                       // [{file, url, id}]
+const ATT_MAX = 25 * 1024 * 1024;    // 한 개 25MB
+
+function fmtSize(n){
+  n = Number(n) || 0;
+  if (n >= 1024 * 1024) return (n / 1024 / 1024).toFixed(1) + "MB";
+  if (n >= 1024) return Math.round(n / 1024) + "KB";
+  return n + "B";
+}
+function attachHint(t){ const e = $("#attachHint"); if(!e) return; e.textContent = t || ""; e.hidden = !t; }
+function toggleAttachMenu(force){
+  const m = $("#attachMenu"); if(!m) return;
+  const on = (typeof force === "boolean") ? force : m.hidden;
+  m.hidden = !on;
+}
+function renderAttach(){
+  const box = $("#attachList"); if(!box) return;
+  box.innerHTML = "";
+  PEND.forEach((it, i) => {
+    const row = el("div", "attach-item");
+    if (it.url){ const img = el("img"); img.src = it.url; img.alt = it.file.name; row.appendChild(img); }
+    else {
+      const ph = el("div", "ph");
+      const nm = (it.file.name || "").toLowerCase();
+      ph.textContent = nm.endsWith(".pdf") ? "📕"
+                     : (nm.endsWith(".xlsx") || nm.endsWith(".xls") || nm.endsWith(".csv")) ? "📊"
+                     : (nm.endsWith(".docx") || nm.endsWith(".doc") || nm.endsWith(".hwp") || nm.endsWith(".hwpx") || nm.endsWith(".txt") || nm.endsWith(".md")) ? "📄"
+                     : (nm.endsWith(".mp4") || nm.endsWith(".mov") || nm.endsWith(".webm")) ? "🎬" : "📎";
+      row.appendChild(ph);
+    }
+    const info = el("div", "info");
+    const nm = el("div", "nm"); nm.textContent = it.file.name; info.appendChild(nm);
+    const sz = el("div", "sz"); sz.textContent = fmtSize(it.file.size); info.appendChild(sz);
+    row.appendChild(info);
+    const del = el("button", "", "✕"); del.type = "button"; del.setAttribute("aria-label", "빼기");
+    del.onclick = () => { if (it.url) { try{ URL.revokeObjectURL(it.url); }catch(e){} }
+      PEND.splice(i, 1); renderAttach(); };
+    row.appendChild(del);
+    box.appendChild(row);
+  });
+}
+function addFiles(list){
+  const arr = Array.from(list || []);
+  let skipped = 0;
+  for (const f of arr){
+    if (PEND.length >= 5){ skipped++; continue; }
+    if (f.size > ATT_MAX){ skipped++; continue; }
+    const url = (f.type || "").startsWith("image/") ? URL.createObjectURL(f) : "";
+    PEND.push({file: f, url: url});
+  }
+  renderAttach();
+  attachHint(skipped ? "한 번에 5개, 한 개 25MB까지예요. 큰 파일 " + skipped + "개는 뺐습니다." : "");
+  toggleAttachMenu(false);
+}
+if ($("#attachBtn")){
+  $("#attachBtn").onclick = () => toggleAttachMenu();
+  $("#pickPhoto").onclick = () => { $("#inPhoto").click(); };
+  $("#pickCamera").onclick = () => { $("#inCamera").click(); };
+  $("#pickFile").onclick = () => { $("#inFile").click(); };
+  $("#inPhoto").onchange = (e) => { addFiles(e.target.files); e.target.value = ""; };
+  $("#inCamera").onchange = (e) => { addFiles(e.target.files); e.target.value = ""; };
+  $("#inFile").onchange = (e) => { addFiles(e.target.files); e.target.value = ""; };
+}
+
+async function uploadOne(f){
+  const h = {"Content-Type": f.type || "application/octet-stream",
+             "X-Filename": encodeURIComponent(f.name || "file")};
+  if (TOK) h["Authorization"] = "Bearer " + TOK;
+  const r = await fetch(BASE + "/api/file", {method: "POST", headers: h, body: f, cache: "no-store"});
+  let j = null; try { j = await r.json(); } catch(e) { j = {ok:false, error:"응답을 읽지 못했습니다."}; }
+  if (r.status === 401 && j && j.need_login){ logoutLocal(); showPin("다시 열려면 PIN 을 넣어 주세요."); throw new Error("need_login"); }
+  if (!j || !j.ok) throw new Error((j && j.error) || "올리지 못했습니다.");
+  return j.file;
+}
+
+async function sendWithFiles(){
+  const text = ($("#say").value || "").trim();
+  const files = PEND.map(x => x.file);
+  if (!files.length && !text) return;
+  const btn = $("#send"); btn.disabled = true;
+  $("#outTitle").textContent = "하람에게 보내는 중"; $("#outNote").textContent = "0 / " + files.length;
+  $("#out").innerHTML = '<span class="spinner"></span>사진·파일을 올리고 있어요…';
+  $("#chips").innerHTML = ""; $("#shotBox").innerHTML = "";
+  try {
+    const ids = [];
+    for (let i = 0; i < files.length; i++){
+      $("#outNote").textContent = (i + 1) + " / " + files.length + " 올리는 중";
+      const meta = await uploadOne(files[i]);
+      ids.push(meta.id);
+    }
+    $("#outTitle").textContent = "하람이 보고 있어요";
+    $("#outNote").textContent = "보통 10~60초 (사진·긴 문서는 조금 더)";
+    $("#out").textContent = "올렸습니다. 하람이 사진·파일을 읽고 답을 쓰는 중입니다…";
+    const h = {"Content-Type": "application/json"};
+    if (TOK) h["Authorization"] = "Bearer " + TOK;
+    const r = await fetch(BASE + "/api/ask_files", {method:"POST", headers:h, cache:"no-store",
+      body: JSON.stringify({text: text, ids: ids, to_nami: !!($("#toNami") && $("#toNami").checked)})});
+    let j = null; try { j = await r.json(); } catch(e) { j = {ok:false, error:"응답을 읽지 못했습니다."}; }
+    if (!j || !j.ok || !j.job) throw new Error((j && j.error) || "보내지 못했습니다.");
+    for (let i = 0; i < files.length; i++){ if (PEND[i] && PEND[i].url){ try{ URL.revokeObjectURL(PEND[i].url); }catch(e){} } }
+    PEND = []; renderAttach(); $("#say").value = ""; attachHint("");
+    const res = await pollAsk(j.job);
+    showFileAnswer(res, files.map(f => f.name));
+  } catch(e) {
+    if (String(e.message) === "need_login") return;
+    $("#outTitle").textContent = "보내지 못했습니다"; $("#outNote").textContent = "";
+    $("#out").textContent = "오류: " + e.message + "\n잠시 뒤 다시 눌러 주세요.";
+  } finally { btn.disabled = false; }
+}
+
+async function pollAsk(job){
+  const t0 = Date.now();
+  while (Date.now() - t0 < 300000){
+    await new Promise(r => setTimeout(r, 2500));
+    let r = null;
+    try {
+      const h = {}; if (TOK) h["Authorization"] = "Bearer " + TOK;
+      r = await fetch(BASE + "/api/ask_result?id=" + encodeURIComponent(job) + "&wait=1",
+                      {headers: h, cache: "no-store"});
+    } catch(e) { continue; }
+    let j = null; try { j = await r.json(); } catch(e) { continue; }
+    if (j && j.state === "running"){ $("#outNote").textContent = "하람 생각 중 · " + Math.round((Date.now()-t0)/1000) + "초"; continue; }
+    return j || {ok:false, error:"결과를 받지 못했습니다."};
+  }
+  return {ok:false, error:"5분 안에 답이 오지 않았습니다. 잠시 뒤 새로고침해 확인해 주세요."};
+}
+
+function showFileAnswer(j, names){
+  $("#outTitle").textContent = (j && j.title) || "하람 답변";
+  $("#outNote").textContent = (j && j.took ? j.took + "초 · " : "") + ((j && j.via) ? j.via : "");
+  let txt = (j && (j.text || j.error)) || "응답이 없습니다.";
+  if (j && j.files && j.files.length){
+    txt += "\n\n[보낸 것]";
+    for (const f of j.files){
+      txt += "\n· " + f.name + " (" + f.size_h + ")";
+      if (f.note) txt += " — " + f.note;
+    }
+  }
+  if (j && j.nami) txt += "\n\n📩 나미에게도 전달했습니다.";
+  if (j && j.nami === false && j.nami_error) txt += "\n\n(나미 전달 실패: " + j.nami_error + ")";
+  $("#out").textContent = txt;
+  const box = $("#chips"); box.innerHTML = "";
+  const again = el("button", "", "↻ 다시 보기"); again.type = "button";
+  again.onclick = () => { if (j) showFileAnswer(j, names); };
+  box.appendChild(again);
+}
+
+/* 보내기 — 붙인 것이 있으면 첨부 경로, 없으면 지금까지의 말로 시키기 경로(원래 함수 그대로) */
+(function(){
+  const b = $("#send"); if (!b) return;
+  const orig = b.onclick;
+  b.onclick = (ev) => {
+    if (PEND.length){ if (ev){ ev.preventDefault(); ev.stopPropagation(); } sendWithFiles(); return; }
+    if (typeof orig === "function") return orig.call(b, ev);
+  };
+})();
+
+/* 버전 감지 — 서버 /health 의 ui 값이 다르면 새 화면으로 바꾼다(기본 탑재 원칙) */
+async function checkUiVersion(){
+  try {
+    if (PEND.length || (window.VREC && VREC.state === "recording")) return;
+    const r = await fetch(BASE + "/health?x=" + Date.now(), {cache:"no-store"});
+    if (!r.ok) return;
+    const j = await r.json();
+    if (j && j.ui && j.ui !== UI_BUILD){
+      const st = $("#uiStamp"); if (st) st.textContent = "새 버전 받는 중…";
+      setTimeout(() => { try{ location.reload(true); }catch(e){ location.reload(); } }, 400);
+    }
+  } catch(e) {}
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkUiVersion(); });
+window.addEventListener("focus", checkUiVersion);
+setInterval(checkUiVersion, 60000);
+
 </script>
 </body>
 </html>
