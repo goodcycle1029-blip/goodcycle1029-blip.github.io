@@ -97,7 +97,7 @@ a{color:var(--point)}
 </head>
 <body>
 <header>
-  <div class="t">하람 지시창<span id="uiStamp">v20261215-2030</span></div>
+  <div class="t">하람 지시창<span id="uiStamp">v20261215-2045</span></div>
   <div id="dot"><b></b><span id="dotTxt">연결 확인 중</span></div>
 </header>
 
@@ -459,7 +459,9 @@ function ttsStop(){
   if($("#ttsStop")) $("#ttsStop").hidden = true;
 }
 function speakText(t){
-  return String(t || "").replace(/[•·]/g, " ").replace(/[#*_`>|]/g, " ")
+  return String(t || "")
+    .replace(/\[[^\]]{1,24}\]\s*/g, " ")      /* [qwen3:14b] 같은 모델 이름은 읽지 않는다 */
+    .replace(/[•·]/g, " ").replace(/[#*_`>|]/g, " ")
     .replace(/\s+/g, " ").trim().slice(0, 600);
 }
 function browserSpeak(t){
@@ -959,7 +961,7 @@ $("#btnLiveShot").textContent = "🔄 실시간 화면 꺼짐 (누르면 켜짐)
    · 고른 파일은 폰 안에서 미리보기만 하고, [보내기]를 눌렀을 때 서버로 올린다.
    · 사진은 서울 일이 글자·내용으로 읽어 하람에게 넘기고, 하람이 답한다.
    · "나미에게도 전달"을 켜면 같은 사진·파일이 나미에게도 그대로 간다. */
-const UI_BUILD = "20261215-2030";
+const UI_BUILD = "20261215-2045";
 let PEND = [];                       // [{file, url, id}]
 const ATT_MAX = 25 * 1024 * 1024;    // 한 개 25MB
 

@@ -60,7 +60,7 @@ textarea{width:100%;font-family:inherit;font-size:19px;line-height:1.5;padding:1
 </head>
 <body>
 <header>
-  <div class="t">하람 대화창<span id="uiStamp">v20261215-2040</span></div>
+  <div class="t">하람 대화창<span id="uiStamp">v20261215-2045</span></div>
   <div id="dot">연결 확인 중</div>
 </header>
 
@@ -121,7 +121,7 @@ textarea{width:100%;font-family:inherit;font-size:19px;line-height:1.5;padding:1
 
 <script>
 "use strict";
-const UI_BUILD = "20261215-2040";
+const UI_BUILD = "20261215-2045";
 const LS_T = "k16p_tok", LS_B = "k16p_base", LS_K = "k16p_key", LS_H = "k16_talk_history";
 const LS_TTS = "k16p_tts", LS_VOICE = "k16p_voice";
 let BASE = null, TOK = localStorage.getItem(LS_T) || "", PIN = "", PINLEN = 6;
@@ -260,7 +260,9 @@ function ttsStop(){
   $("#ttsStop").hidden = true;
 }
 function cleanText(t){
-  return String(t || "").replace(/[•·]/g," ").replace(/[#*_`>|]/g," ").replace(/\s+/g," ").trim().slice(0,600);
+  return String(t || "")
+    .replace(/\[[^\]]{1,24}\]\s*/g, " ")      /* [qwen3:14b] 같은 모델 이름은 읽지 않는다 */
+    .replace(/[•·]/g," ").replace(/[#*_`>|]/g," ").replace(/\s+/g," ").trim().slice(0,600);
 }
 function browserSpeak(t){
   try{
