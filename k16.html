@@ -18,7 +18,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;
-  font-size:19px;line-height:1.55}
+  font-size:19px;line-height:1.55;overflow-x:hidden}
 body{padding:0 0 40px 0}
 header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line);
   padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -26,7 +26,7 @@ header .t{font-size:23px;font-weight:800;letter-spacing:-.5px}
 #dot{font-size:15px;color:var(--sub);white-space:nowrap}
 #dot b{display:inline-block;width:12px;height:12px;border-radius:50%;background:#b3ada0;margin-right:6px;vertical-align:-1px}
 #dot.on b{background:var(--good)} #dot.off b{background:var(--bad)}
-main{padding:14px}
+main{padding:14px;max-width:640px;margin:0 auto;overflow-x:hidden}
 .card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px 0}
 h2{font-size:20px;margin:0 0 10px 0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -70,9 +70,9 @@ details summary{font-size:18px;font-weight:700;padding:6px 0;cursor:pointer}
 a{color:var(--point)}
 
 /* ── ＋ 첨부(사진·동영상 / 카메라 / 파일) — 2026-12-15 성남 님 지시 */
-#attachRow{display:flex;gap:10px;margin-top:10px;align-items:stretch}
-#attachRow button{flex:0 0 auto}
-#attachBtn{flex:0 0 92px;min-height:76px;font-size:30px;font-weight:800;background:#fff;border:2px dashed #b9ae97;color:var(--point)}
+#attachRow{display:flex;gap:8px;margin-top:10px;align-items:stretch;flex-wrap:wrap}
+#attachRow button{flex:1 1 0;min-width:0;width:auto;padding:14px 8px;font-size:18px}
+#attachBtn{flex:0 0 60px !important;width:60px !important;min-height:76px;font-size:28px !important;font-weight:800;background:#fff;border:2px dashed #b9ae97;color:var(--point);padding:0 !important}
 #attachMenu{margin-top:10px;padding:12px;border:2px solid var(--line);border-radius:16px;background:#fbf9f3}
 #attachMenu .am-t{font-size:16px;color:var(--sub);margin:0 0 10px 4px;font-weight:700}
 #attachMenu button{min-height:88px;font-size:21px;border-radius:16px}
