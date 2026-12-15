@@ -1072,7 +1072,7 @@ def main() -> int:
         st.pop("direct_ai_reply", None)
     # 실시간 통로 주소 — 터널이 다시 뜨면 주소가 바뀌므로 실측값으로 맞춘다
     lu = str(d.get("live_url") or "").strip()
-    if lu.startswith("https://") and ".trycloudflare.com" in lu:
+    if lu.startswith("https://") and (".trycloudflare.com" in lu or "goodcyclemall.com" in lu):
         full = lu.rstrip("/") + "/live/status.json"
         if st.get("live_url") != full:
             st["live_url"] = full

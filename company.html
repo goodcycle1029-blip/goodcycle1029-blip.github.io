@@ -593,7 +593,7 @@
       <div class="pinbox" id="aiPinBox" hidden>
         <div class="pt">처음 한 번만 숫자 4자리 PIN을 입력해 주세요 (위 주문 확인 버튼과 같은 PIN · 이 폰에만 저장)</div>
         <div class="prow">
-          <input id="aiPinInput" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4자리">
+          <input id="aiPinInput" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="4~6자리">
           <button type="button" id="aiPinSave">저장</button>
         </div>
       </div>
@@ -627,7 +627,7 @@
       <div class="pinbox" id="cmdPinBoxTop" hidden>
         <div class="pt">처음 한 번만 숫자 4자리 PIN을 입력해 주세요 (이 폰에만 저장)</div>
         <div class="prow">
-          <input id="cmdPinInputTop" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4자리">
+          <input id="cmdPinInputTop" type="password" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="4~6자리">
           <button type="button" id="cmdPinSaveTop">저장 후 실행</button>
         </div>
       </div>
@@ -1296,7 +1296,7 @@
      안 되면 지금까지처럼 status.json 정적 파일로 넘어갑니다. 두 곳 다 실패할 때만 안내 문구. */
   var busy = false, lastData = null;
   /* 실시간 주소 기본값 — status.json 의 live_url 값이 있으면 그것으로 자동 교체됩니다 */
-  var LIVE_URL_FALLBACK = 'https://notification-premier-outreach-trucks.trycloudflare.com/live/status.json';
+  var LIVE_URL_FALLBACK = 'https://live.goodcyclemall.com/live/status.json';
   var LIVE_KEY = 'gc.live.url.v2';
   function clockNow(){
     var d = new Date();
@@ -2111,7 +2111,7 @@
       });
       if (p.saveEl) p.saveEl.addEventListener('click', function(){
         var v = (p.inpEl && p.inpEl.value || '').trim();
-        if (!/^\d{4}$/.test(v)){ toast('숫자 4자리를 입력해 주세요'); return; }
+        if (!/^\d{4,6}$/.test(v)){ toast('숫자 4~6자리를 입력해 주세요'); return; }
         try { localStorage.setItem(PKEY, v); } catch(e){}
         if (p.boxEl) p.boxEl.hidden = true;
         if (p.inpEl) p.inpEl.value = '';
@@ -2438,7 +2438,7 @@
     });
     if (pinSave) pinSave.addEventListener('click', function(){
       var v = (pinInp && pinInp.value || '').trim();
-      if (!/^\d{4}$/.test(v)){ toast('숫자 4자리를 입력해 주세요'); return; }
+      if (!/^\d{4,6}$/.test(v)){ toast('숫자 4~6자리를 입력해 주세요'); return; }
       try { localStorage.setItem(PKEY, v); } catch(e){ toast('이 브라우저에서는 저장이 막혀 있습니다'); return; }
       if (pinInp) pinInp.value = '';
       if (pinBox) pinBox.hidden = true;
