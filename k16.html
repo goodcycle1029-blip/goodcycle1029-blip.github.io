@@ -91,7 +91,7 @@ a{color:var(--point)}
 </head>
 <body>
 <header>
-  <div class="t">K16 조종창<span id="uiStamp">v20261215-1640</span></div>
+  <div class="t">K16 조종창<span id="uiStamp">v20261215-1700</span></div>
   <div id="dot"><b></b><span id="dotTxt">연결 확인 중</span></div>
 </header>
 
@@ -772,7 +772,7 @@ $("#btnLiveShot").textContent = "🔄 실시간 화면 꺼짐 (누르면 켜짐)
    · 고른 파일은 폰 안에서 미리보기만 하고, [보내기]를 눌렀을 때 서버로 올린다.
    · 사진은 서울 일이 글자·내용으로 읽어 하람에게 넘기고, 하람이 답한다.
    · "나미에게도 전달"을 켜면 같은 사진·파일이 나미에게도 그대로 간다. */
-const UI_BUILD = "20261215-1640";
+const UI_BUILD = "20261215-1700";
 let PEND = [];                       // [{file, url, id}]
 const ATT_MAX = 25 * 1024 * 1024;    // 한 개 25MB
 
@@ -841,7 +841,8 @@ async function uploadOne(f){
   const h = {"Content-Type": f.type || "application/octet-stream",
              "X-Filename": encodeURIComponent(f.name || "file")};
   if (TOK) h["Authorization"] = "Bearer " + TOK;
-  const r = await fetch(BASE + "/api/file", {method: "POST", headers: h, body: f, cache: "no-store"});
+  const r = await fetch(BASE + "/api/file?name=" + encodeURIComponent(f.name || "file"),
+                        {method: "POST", headers: h, body: f, cache: "no-store"});
   let j = null; try { j = await r.json(); } catch(e) { j = {ok:false, error:"응답을 읽지 못했습니다."}; }
   if (r.status === 401 && j && j.need_login){ logoutLocal(); showPin("다시 열려면 PIN 을 넣어 주세요."); throw new Error("need_login"); }
   if (!j || !j.ok) throw new Error((j && j.error) || "올리지 못했습니다.");
