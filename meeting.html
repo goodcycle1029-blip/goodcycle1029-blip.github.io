@@ -108,7 +108,7 @@ var BASE = (function(){
 })();
 var PIN_KEY = 'gcu_company_pin_v1';
 var SALT = 'goodcycle-2026-pin:';
-var APP_VER = '20261215-0045';
+var APP_VER = '20261215-0930';
 var LOGS = [];
 
 var ROLE_ORDER = ['seoul_openai', 'seoul_pplx', 'seoul_claude', 'tokyo_gemini', 'k16_ollama'];
@@ -116,15 +116,15 @@ var ROLE_SHORT = {
   seoul_openai: 'OpenAI 실장',
   seoul_pplx: 'Perplexity 실장',
   seoul_claude: 'Claude 실장',
-  tokyo_gemini: 'Gemini',
-  k16_ollama: 'K16'
+  tokyo_gemini: 'Gemini 실장',
+  k16_ollama: '하람'
 };
 var ROLE_NAMES = {
   seoul_openai: '서울 일 · OpenAI 실장',
   seoul_pplx: '서울 일 · Perplexity 실장',
   seoul_claude: '서울 일 · Claude 실장',
   tokyo_gemini: '도쿄 이 · Gemini',
-  k16_ollama: 'K16 미니PC · 로컬 Ollama'
+  k16_ollama: '하람 (K16 미니PC) · 로컬 Ollama'
 };
 function roleShort(r){ return ROLE_SHORT[r] || ROLE_NAMES[r] || '실장'; }
 
@@ -194,7 +194,7 @@ function renderLogs(logs){
           '<textarea id="ta-' + i + '-' + role + '" placeholder="예: 그 방안 원가 기준으로 다시 계산하면 얼마 남아?"></textarea>' +
           '<div class="btn-row" style="margin-top:8px;">' +
             '<button type="button" class="voice tiny" id="mic-' + i + '-' + role + '" onclick="toggleMic(\'mic-' + i + '-' + role + '\',\'ta-' + i + '-' + role + '\',\'st-' + i + '-' + role + '\')">🎤 말로 입력</button>' +
-            '<button type="button" class="tiny" onclick="oneAsk(' + i + ',\'' + role + '\')">📨 이 실장에게만 보내기</button>' +
+            '<button type="button" class="tiny" onclick="oneAsk(' + i + ',\'' + role + '\')">📨 ' + esc(roleShort(role)) + '에게만 보내기</button>' +
           '</div>' +
           '<div class="status" id="st-' + i + '-' + role + '"></div>' +
         '</div>' +
@@ -275,7 +275,7 @@ async function startMeeting(){
   st.className = 'status';
   var tick = setInterval(function(){
     var sec = Math.round((Date.now() - t0) / 1000);
-    st.textContent = '⏳ 회의 중... ' + sec + '초 (K16 로컬 AI까지 기다리면 최대 3분)';
+    st.textContent = '⏳ 회의 중... ' + sec + '초 (하람 로컬 AI까지 기다리면 최대 3분)';
   }, 1000);
   try {
     var ph = await pinHash(pin);
@@ -316,7 +316,7 @@ async function oneAsk(ti, role){
   var pin = getPin();
   if (!pin) { setOneStatus(ti, role, 'PIN 번호를 먼저 넣어 주세요.', true); return; }
   var t0 = Date.now();
-  setOneStatus(ti, role, '⏳ ' + roleShort(role) + '에게만 묻는 중... (보통 5~20초, K16은 최대 3분)', false);
+  setOneStatus(ti, role, '⏳ ' + roleShort(role) + '에게만 묻는 중... (보통 5~20초, 하람은 최대 3분)', false);
   var tick = setInterval(function(){
     setOneStatus(ti, role, '⏳ ' + roleShort(role) + ' 답변 기다리는 중... ' + Math.round((Date.now()-t0)/1000) + '초', false);
   }, 1000);
