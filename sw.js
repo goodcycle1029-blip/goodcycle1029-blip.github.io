@@ -5,7 +5,7 @@
    · 화면(HTML)·이미지는 항상 네트워크를 먼저 확인해 새 버전을 받고, 실패할 때만 저장본을 씁니다.
    · 실시간 현황(status.json)은 캐시하지 않고 그대로 통과시킵니다.
    ========================================================================= */
-var CACHE = 'japanmartbox-shop-v6';
+var CACHE = 'japanmartbox-shop-v7-20261216';
 var CORE = [
   './index.html',
   './assets/hero_jmb_v3.jpg',
@@ -52,9 +52,9 @@ self.addEventListener('fetch', function (event) {
     return;
   }
 
-  /* 화면·이미지: 네트워크 우선 → 실패하면 저장본 */
+  /* 화면·이미지: 항상 서버 최신 확인(no-cache) → 실패할 때만 저장본 */
   event.respondWith(
-    fetch(req).then(function (res) {
+    fetch(req, { cache: 'no-cache' }).then(function (res) {
       if (res && res.ok) {
         var copy = res.clone();
         caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
