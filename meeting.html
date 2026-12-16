@@ -110,17 +110,11 @@
 </div>
 
 <script>
-var BASE = (function(){
-  try {
-    var u = localStorage.getItem('gcu_live_url') || 'https://notification-premier-outreach-trucks.trycloudflare.com/live/status.json';
-    return u.replace(/\/live\/status\.json.*$/, '').replace(/\/$/, '');
-  } catch(e) {
-    return 'https://notification-premier-outreach-trucks.trycloudflare.com';
-  }
-})();
+var BASE = 'https://live.goodcyclemall.com';
+try { localStorage.setItem('gcu_live_url', BASE + '/live/status.json'); } catch(e) {}
 var PIN_KEY = 'gcu_company_pin_v1';
 var SALT = 'goodcycle-2026-pin:';
-var APP_VER = '20261215-1600';
+var APP_VER = '20261216-0924';
 (function(){ var b = document.getElementById('verBadge'); if (b) b.textContent = 'v' + APP_VER; })();
 var LOGS = [];
 /* ── ＋ 첨부(사진·파일): 하람 1:1 창에서만 (2026-12-15 성남 님 지시) */

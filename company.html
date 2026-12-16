@@ -2229,10 +2229,14 @@
       if (send) send.disabled = true;
       bubble('user', text);
       var liveBase = (window.LIVE_URL_FALLBACK || 'https://live.goodcyclemall.com/live/status.json').replace(/\/live\/status\.json.*$/, '');
-      fetch(liveBase + '/live/emergency_ai', {
-        method:'POST',
-        headers:{ 'Content-Type':'application/json', 'X-GC-Pin': pin },
-        body: JSON.stringify({ provider: EM_PROV, prompt: text, role: role ? role.text.slice(0, 1200) : '' })
+      crypto.subtle.digest('SHA-256', new TextEncoder().encode('goodcycle-2026-pin:' + pin)).then(function(buf){
+        return [].map.call(new Uint8Array(buf), function(b){ return ('00' + b.toString(16)).slice(-2); }).join('');
+      }).then(function(ph){
+        return fetch(liveBase + '/live/emergency_ai', {
+          method:'POST',
+          headers:{ 'Content-Type':'application/json', 'X-GC-Pin': ph },
+          body: JSON.stringify({ provider: EM_PROV, prompt: text, role: role ? role.text.slice(0, 1200) : '' })
+        });
       }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return { status:r.status, d:d }; }); })
       .then(function(res){
         if (send) send.disabled = false;
