@@ -889,21 +889,29 @@
         </div>
         <div class="hcards" id="hoCards"></div>
 
-        <details class="acc">
-          <summary>💬 이 화면에서 바로 대화하기 (Gemini 키) — 하루 한도 있음<span class="sm-x" aria-hidden="true">▾</span></summary>
+        <details class="acc" open>
+          <summary>💬 비상 유료 AI 바로 대화 (ChatGPT · Claude · Gemini 서버 연결)<span class="sm-x" aria-hidden="true">▾</span></summary>
           <div class="acc-b">
-            <p class="gem-state" id="gemState">키를 넣지 않았습니다 — 위 복사 버튼으로 외부 AI를 쓰셔도 됩니다.</p>
-            <div class="gem-key">
-              <input type="password" id="gemKey" autocomplete="off" spellcheck="false" placeholder="Gemini API 키 (AIza…)" aria-label="Gemini API 키">
-              <button type="button" id="gemKeySave">저장</button>
-              <button type="button" id="gemKeyDel">지우기</button>
+            <p class="gem-state" id="gemState">확인 중…</p>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0" id="emProvBar">
+              <button type="button" data-emprov="openai" style="padding:7px 12px;border-radius:10px;border:1px solid #059669;background:#059669;color:#fff;font-weight:700;cursor:pointer">🟢 ChatGPT (유료)</button>
+              <button type="button" data-emprov="claude" style="padding:7px 12px;border-radius:10px;border:1px solid #d1d5db;background:#fff;color:#111;font-weight:700;cursor:pointer">🟠 Claude (유료)</button>
+              <button type="button" data-emprov="gemini" style="padding:7px 12px;border-radius:10px;border:1px solid #d1d5db;background:#fff;color:#111;font-weight:700;cursor:pointer">🔵 Gemini (서버)</button>
             </div>
-            <div id="gemOn" hidden>
+            <div id="gemOn">
               <select class="gem-role" id="gemRole" aria-label="역할 고르기"></select>
               <textarea class="gem-ta" id="gemMsg" placeholder="할 일이나 궁금한 것을 적어 주세요. 비워 두고 보내면 역할 지시서대로 시작합니다." aria-label="보낼 말"></textarea>
               <button type="button" class="askbtn" id="gemSend" style="margin-top:8px;justify-content:center"><span class="ic" aria-hidden="true">💬</span><span class="tx" style="flex:0">보내기</span></button>
               <div class="gem-log" id="gemLog" aria-live="polite"></div>
             </div>
+            <details style="margin-top:10px;font-size:12px;color:#666">
+              <summary style="cursor:pointer">🔑 개인 Gemini API 키 직접 넣기 (선택)</summary>
+              <div class="gem-key" style="margin-top:6px">
+                <input type="password" id="gemKey" autocomplete="off" spellcheck="false" placeholder="Gemini API 키 (AIza…)" aria-label="Gemini API 키">
+                <button type="button" id="gemKeySave">저장</button>
+                <button type="button" id="gemKeyDel">지우기</button>
+              </div>
+            </details>
           </div>
         </details>
       </div>
@@ -2155,18 +2163,33 @@
     paint();
   })();
 
-  /* ---------------- 비상 AI 직통 실행창 (Gemini 키) ---------------- */
+  /* ---------------- 비상 AI 직통 실행창 (서버 유료 API + 선택 Gemini 키) ---------------- */
   var GK = 'gc.gem.key.v2';
+  var EM_PROV = 'openai';
   var MODELS = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
   var gemHist = [];
   function gGet(){ try { return localStorage.getItem(GK) || ''; } catch(e){ return ''; } }
+  function pinGetEm(){ try { return localStorage.getItem('gc.cmd.pin.v1') || ''; } catch(e){ return ''; } }
+  function paintEmProv(){
+    var bar = document.getElementById('emProvBar');
+    if (!bar) return;
+    [].slice.call(bar.querySelectorAll('[data-emprov]')).forEach(function(b){
+      var on = b.getAttribute('data-emprov') === EM_PROV;
+      b.style.background = on ? '#059669' : '#fff';
+      b.style.color = on ? '#fff' : '#111';
+      b.style.borderColor = on ? '#059669' : '#d1d5db';
+    });
+  }
   function gPaint(){
     var k = gGet();
+    var pin = pinGetEm();
     var st = document.getElementById('gemState'), on = document.getElementById('gemOn'), inp = document.getElementById('gemKey');
     if (!st || !on) return;
-    if (k){ st.textContent = '키 저장됨 (끝 ' + k.slice(-4) + ') · 이 브라우저에만 있습니다'; on.hidden = false; }
-    else { st.textContent = '키를 넣지 않았습니다 — 위 복사 버튼으로 외부 AI를 쓰셔도 됩니다.'; on.hidden = true; }
+    if (pin){ st.textContent = '✅ 서버 유료 AI 연결됨 (PIN 인증 · ChatGPT / Claude / Gemini 바로 사용)'; on.hidden = false; }
+    else if (k){ st.textContent = '개인 Gemini 키 저장됨 (끝 ' + k.slice(-4) + ')'; on.hidden = false; }
+    else { st.textContent = '아래에서 PIN을 한 번 저장하면 서버 유료 ChatGPT·Claude·Gemini를 바로 씁니다.'; on.hidden = false; }
     if (inp){ inp.value = ''; inp.placeholder = k ? '키 저장됨 · 바꾸려면 새 키를 넣고 저장' : 'Gemini API 키 (AIza…)'; }
+    paintEmProv();
   }
   function fillRoles(){
     var sel = document.getElementById('gemRole');
@@ -2199,8 +2222,33 @@
     return '답변을 받지 못했습니다 (HTTP ' + code + '). ' + msg;
   }
   function gemAsk(text, roleId){
+    var pin = pinGetEm();
+    var role = hoById(roleId) || (window.HANDOVER || [])[0];
+    if (pin){
+      var send = document.getElementById('gemSend');
+      if (send) send.disabled = true;
+      bubble('user', text);
+      var liveBase = (window.LIVE_URL_FALLBACK || 'https://live.goodcyclemall.com/live/status.json').replace(/\/live\/status\.json.*$/, '');
+      fetch(liveBase + '/live/emergency_ai', {
+        method:'POST',
+        headers:{ 'Content-Type':'application/json', 'X-GC-Pin': pin },
+        body: JSON.stringify({ provider: EM_PROV, prompt: text, role: role ? role.text.slice(0, 1200) : '' })
+      }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return { status:r.status, d:d }; }); })
+      .then(function(res){
+        if (send) send.disabled = false;
+        if (res.status === 401){ toast('PIN이 맞지 않거나 비어 있습니다. 아래 PIN 칸에서 다시 저장해 주세요.'); bubble('err', 'PIN 인증 필요'); return; }
+        if (!res.d || !res.d.ok){ bubble('err', (res.d && (res.d.text || res.d.error)) || '서버 AI 응답 실패'); return; }
+        var tag = '[' + (res.d.name || EM_PROV) + (res.d.model ? ' · ' + res.d.model : '') + ']
+';
+        bubble('model', tag + (res.d.text || ''));
+      }).catch(function(){
+        if (send) send.disabled = false;
+        bubble('err', '서버 연결에 실패했습니다.');
+      });
+      return;
+    }
     var key = gGet();
-    if (!key){ toast('먼저 Gemini API 키를 넣어 주세요'); return; }
+    if (!key){ toast('먼저 아래에서 PIN을 저장하거나 Gemini 키를 넣어 주세요'); return; }
     var role = hoById(roleId) || (window.HANDOVER || [])[0];
     if (!role) return;
     var sys = role.text + '\n\n대표는 손이 불편해서 타이핑이 어렵다. 질문은 한 번에 하나, 선택지로 묻고, 답은 결론 → 근거 → 다음 행동 순서로 짧게. 비밀번호·API 키·계좌·전화번호는 묻지도 쓰지도 않는다.';
@@ -2260,6 +2308,13 @@
       if (!text){ var r = hoById(role && role.value); text = (r ? r.text.slice(0, 1200) : '') + '\n\n오늘 업무 시작해.'; }
       gemAsk(text, role && role.value);
       if (msg) msg.value = '';
+    });
+    var bar = document.getElementById('emProvBar');
+    if (bar) bar.addEventListener('click', function(e){
+      var b = e.target.closest('[data-emprov]');
+      if (!b) return;
+      EM_PROV = b.getAttribute('data-emprov') || 'openai';
+      paintEmProv();
     });
     gPaint();
   })();
