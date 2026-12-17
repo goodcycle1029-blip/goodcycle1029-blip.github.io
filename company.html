@@ -52,6 +52,10 @@
   .hrow:last-child{border-bottom:0}
   .btn-sm{padding:7px 11px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;font-size:13px;font-weight:700;cursor:pointer}
   .linkbtn{display:inline-block;padding:8px 12px;border-radius:10px;background:#1e293b;color:#fff;text-decoration:none;font-size:13px;font-weight:700;margin-top:6px}
+  .quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .qlink{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:10px 12px;border-radius:12px;background:#0f172a;color:#fff;text-decoration:none;font-size:15px;font-weight:800;text-align:center}
+  .qlink.acc{background:#059669}
+  .qlink.sub{background:#f8fafc;color:#0f172a;border:1px solid #cbd5e1}
 </style>
 </head>
 <body>
@@ -97,7 +101,22 @@
     </div>
   </div>
 
-  <!-- 4. 비상시 조정 방법 -->
+  <!-- 4. 바로가기 (자사몰 · 웹사이트) -->
+  <div class="card">
+    <h2><span>🌐 바로가기 · 웹사이트</span></h2>
+    <div class="quick-grid">
+      <a class="qlink acc" href="https://goodcyclemall.com/" target="_blank" rel="noopener">🛒 굳사이클 자사몰</a>
+      <a class="qlink" href="./index.html" target="_blank" rel="noopener">🏠 공식 홈페이지</a>
+      <a class="qlink" href="https://haram.goodcyclemall.com/" target="_blank" rel="noopener">🐰 하람 통합 창</a>
+      <a class="qlink acc" href="./meeting.html" target="_blank" rel="noopener">🏛️ 임원 회의실</a>
+      <a class="qlink sub" href="./games.html" target="_blank" rel="noopener">🎮 미니게임 4종</a>
+      <a class="qlink sub" href="./japan.html" target="_blank" rel="noopener">🗾 일본 여행 도우미</a>
+      <a class="qlink sub" href="./palette-play.html" target="_blank" rel="noopener">🎵 PALETTE 음악실</a>
+      <a class="qlink sub" href="./market-board.html?preset=goodcycle" target="_blank" rel="noopener">📈 내 마켓 현황판</a>
+    </div>
+  </div>
+
+  <!-- 5. 비상시 조정 방법 -->
   <div class="card">
     <h2><span>🚨 비상시 조정 방법</span></h2>
     <p style="margin:0 0 8px;font-size:14px;color:#334155">나미가 응답하지 않을 때 위 서버 구성원(ChatGPT·Claude·Gemini)에게 바로 지시하거나, 아래 비상 지시서를 복사해 외부 AI에 붙여넣으세요.</p>
@@ -115,7 +134,7 @@
 (function(){
   var LIVE = 'https://live.goodcyclemall.com';
   var PKEY = 'gc.cmd.pin.v1';
-  var APP_VER = '20261216-0940';
+  var APP_VER = '20261217-1305';
 
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(function(){});
