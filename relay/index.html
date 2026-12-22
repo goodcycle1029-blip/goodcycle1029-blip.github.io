@@ -222,7 +222,7 @@
   var API = 'https://live.goodcyclemall.com';
   var SALT = 'goodcycle-2026-pin:';
   var PKEY = 'gc.relay.pin.v1';
-  var APP_VER = '20261222-1930';
+  var APP_VER = '20261222-1940';
   var SHARE_CACHE = 'ai-relay-share-v1';
 
   var state = {
@@ -734,7 +734,11 @@
     var pin = pinGet();
     if (pin) {
       var r = await verifyPin(pin);
-      if (r.ok) { showMainView(); renderBoard(); checkAutoUpdate(); return; }
+      if (r.ok) {
+        showMainView(); renderBoard(); checkAutoUpdate();
+        if (state.pendingShared) { state.pendingShared = false; await doSubmit(true); }
+        return;
+      }
       pinSet('');
     }
     showPinView(pin ? 'PIN이 바뀌었어요. 다시 넣어 주세요.' : '');
