@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+<title>AI 비서 3인 중계창</title>
+<meta name="theme-color" content="#0b1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AI 중계창">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-relay-192.png?v=1">
+<link rel="apple-touch-icon" href="./icon-relay-512.png?v=1">
+<link rel="manifest" href="./manifest.json?v=1">
+<style>
+  :root{
+    --bg:#f4f1ea; --card:#fff; --ink:#1b1b1b; --sub:#5d5a53; --line:#dcd6c8;
+    --good:#1f7a4d; --bad:#a5342c; --point:#2b5c8a; --press:#e8e2d4;
+    --jmb:#c2410c; --gc:#0f766e;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif}
+  body{font-size:19px;line-height:1.55;padding-bottom:calc(30px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
+  header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:#0b1220;color:#fff;
+    position:sticky;top:0;z-index:20}
+  header h1{margin:0;font-size:21px;font-weight:900;line-height:1.25}
+  .ver{display:inline-block;font-size:12px;font-weight:700;background:#24344d;color:#cfe0f5;padding:2px 7px;border-radius:6px;vertical-align:middle;margin-left:6px}
+  .pin-chip{font-family:inherit;font-size:15px;font-weight:800;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;border-radius:10px;padding:9px 12px;min-height:44px}
+  main{padding:12px 12px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:14px}
+  .card h2{font-size:21px;margin:0 0 6px;font-weight:900;line-height:1.3}
+  .card-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .hint{font-size:15px;color:var(--sub);line-height:1.5;margin:6px 0}
+  .notice{background:#fff7e6;border:1.5px solid #f0d9a8;border-radius:14px;padding:11px 13px;font-size:15px;line-height:1.5;margin-bottom:14px;color:#4a3b1a}
+  .notice b{color:#7a2e0e}
+  button{font-family:inherit;cursor:pointer}
+  .sm{font-size:15px;font-weight:800;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:10px 13px;min-height:46px}
+  .sm:active{background:var(--press)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+
+  /* PIN */
+  #pinView .dots{display:flex;gap:12px;justify-content:center;margin:14px 0 6px}
+  #pinView .dots i{width:16px;height:16px;border-radius:50%;background:var(--line);display:inline-block}
+  #pinView .dots i.f{background:var(--point)}
+  .pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+  .pad button{min-height:76px;font-size:27px;font-weight:800;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:14px}
+  .pad button:active{background:var(--press)}
+  .pad button.p{background:var(--point);color:#fff;border-color:var(--point)}
+  #pinMsg{min-height:24px;font-weight:700}
+
+  /* 보내기 */
+  .asst{border:2px solid var(--line);border-radius:16px;padding:12px 13px;margin-top:12px;background:#fff}
+  .asst:first-child{margin-top:0}
+  .asst.ivar{--c:#1f7a4d;--cl:#e9f5ee;border-color:#bfe0cc}
+  .asst.meta_ai{--c:#22588f;--cl:#e8f1fb;border-color:#bfd3ea}
+  .asst.cheokcheoki{--c:#6b3fa0;--cl:#f2eafc;border-color:#d6c2ef}
+  .asst-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .asst-name{font-size:27px;font-weight:900;color:var(--c)}
+  .asst-sub{font-size:16px;font-weight:800;color:var(--c);background:var(--cl);border-radius:8px;padding:2px 8px;margin-left:6px}
+  .openlink{font-size:15px;font-weight:800;color:var(--c);text-decoration:none;border:1.5px solid var(--c);border-radius:10px;padding:8px 10px;min-height:44px;display:inline-flex;align-items:center}
+  .asst-role{font-size:15px;color:var(--sub);font-weight:700;margin-top:2px}
+  .asst-hint{font-size:14px;color:var(--sub);margin-top:2px}
+  .instr{margin-top:9px;background:var(--cl);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:18px;line-height:1.55;
+    white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto}
+  .instr.empty{color:var(--sub);font-size:16px;background:#faf8f3}
+  .copybtn{width:100%;margin-top:10px;min-height:66px;font-size:22px;font-weight:900;border-radius:14px;border:0;background:var(--c);color:#fff}
+  .copybtn:active{filter:brightness(.9)}
+  .copybtn.done{background:#1f7a4d}
+  .copybtn:disabled{background:#c9c3b6}
+
+  /* 받기 */
+  textarea{width:100%;font-family:inherit;font-size:19px;line-height:1.5;padding:12px;border:2px solid var(--line);border-radius:14px;min-height:110px;resize:vertical;background:#fff;color:var(--ink)}
+  .row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+  .row2 button{flex:1 1 0;min-width:140px;min-height:54px;font-size:18px}
+  .qline{font-size:16px;font-weight:800;margin:14px 0 6px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:17px;font-weight:800;border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:10px 14px;min-height:50px}
+  .chip:active{background:var(--press)}
+  .chip.on{background:#1b365d;color:#fff;border-color:#1b365d}
+  .chip.biz.on{background:#0f766e;border-color:#0f766e}
+  .filechip{display:inline-flex;align-items:center;gap:6px;font-size:15px;font-weight:700;border:1.5px solid var(--line);background:#f8f5ee;border-radius:10px;padding:7px 10px}
+  .filechip button{border:0;background:transparent;font-size:18px;color:var(--bad);padding:0 4px;min-height:32px}
+  .bigbtn{width:100%;margin-top:14px;min-height:70px;font-size:24px;font-weight:900;border-radius:16px;border:0;background:#1f7a4d;color:#fff}
+  .bigbtn:active{filter:brightness(.9)}
+  .result{margin-top:12px;padding:12px 13px;border-radius:12px;font-size:17px;font-weight:700;line-height:1.55;white-space:pre-wrap;display:none}
+  .result.show{display:block}
+  .result.ok{background:#e9f7ef;border:1.5px solid #9ed4b3;color:#14532d}
+  .result.err{background:#fdeeee;border:1.5px solid #edb2ac;color:#7f1d1d}
+  .result.info{background:#eaf2fb;border:1.5px solid #b8d0ea;color:#16365c}
+
+  /* 수신함 */
+  .item{border:1.5px solid var(--line);border-radius:14px;padding:11px 12px;margin-top:10px;background:#fdfcf9}
+  .item-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .badge{display:inline-block;font-size:14px;font-weight:900;border-radius:8px;padding:3px 8px;border:1.5px solid transparent}
+  .b-ivar{background:#e9f5ee;color:#1f7a4d;border-color:#bfe0cc}
+  .b-meta_ai{background:#e8f1fb;color:#22588f;border-color:#bfd3ea}
+  .b-cheokcheoki{background:#f2eafc;color:#6b3fa0;border-color:#d6c2ef}
+  .b-unknown{background:#f1eee6;color:#5d5a53;border-color:var(--line)}
+  .b-japan{background:#fdeee4;color:#c2410c;border-color:#f3c8ab}
+  .b-gc{background:#e6f4f2;color:#0f766e;border-color:#b7ddd7}
+  .item-time{font-size:14px;color:var(--sub);margin-left:auto;white-space:nowrap}
+  .item-text{font-size:17px;line-height:1.5;margin-top:7px;white-space:pre-wrap;word-break:break-word}
+  .item-link{font-size:15px;color:#22588f;word-break:break-all;margin-top:4px}
+  .item-status{font-size:16px;font-weight:800;margin-top:7px}
+  .st-received{color:#a16207} .st-working{color:#22588f} .st-done{color:#1f7a4d} .st-failed{color:#a5342c}
+  .item-reply{margin-top:7px;background:#fff;border:1.5px solid #cfe3d4;border-radius:10px;padding:9px 11px;font-size:16px;white-space:pre-wrap;word-break:break-word}
+  .item-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+  .item-btns button{min-height:50px;font-size:16px;font-weight:800;border-radius:12px;padding:8px 12px}
+  .btn-cand{flex:1 1 200px;border:2px solid #6b3fa0;background:#f2eafc;color:#4c2a78}
+  .btn-del{border:1.5px solid var(--line);background:#fff;color:var(--sub)}
+  .btn-cand:disabled{border-color:#9ed4b3;background:#e9f7ef;color:#1f7a4d}
+
+  /* 교과서 후보 */
+  .cand{border:1.5px solid #d6c2ef;border-radius:14px;padding:11px 12px;margin-top:10px;background:#faf7ff}
+  .cand.approved{border-color:#9ed4b3;background:#f3fbf6}
+  .cand.rejected{border-color:var(--line);background:#f6f4ef;opacity:.8}
+  .cand-top{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .folder{font-size:14px;font-weight:900;border-radius:8px;padding:3px 8px;background:#6b3fa0;color:#fff}
+  .cand-file{font-size:15px;font-weight:800;word-break:break-all;margin-top:5px}
+  .cand-meta{font-size:14px;color:var(--sub);margin-top:3px}
+  .cand-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .cand-btns button{min-height:48px;font-size:15px;font-weight:800;border-radius:12px;padding:8px 12px;border:1.5px solid var(--line);background:#fff}
+
+  .foot{font-size:14px;color:var(--sub);text-align:center;margin:16px 0 6px;line-height:1.5}
+  #toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);
+    background:#0b1220;color:#fff;font-size:17px;font-weight:800;padding:13px 18px;border-radius:14px;max-width:92vw;text-align:center;
+    opacity:0;pointer-events:none;transition:all .18s ease;z-index:99}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🔗 AI 비서 3인 중계창<span id="verBadge" class="ver">v</span></h1>
+  <button type="button" id="pinBtn" class="pin-chip" hidden>PIN 바꾸기</button>
+</header>
+
+<main>
+  <!-- ── PIN ── -->
+  <section id="pinView" hidden>
+    <div class="card">
+      <h2>🔒 본사 PIN 넣기</h2>
+      <p class="hint">본사 앱·회의실과 같은 6자리 숫자 PIN이에요.</p>
+      <p class="hint" id="sharedPinHint" hidden style="color:#22588f;font-weight:800">📲 공유한 내용을 받았어요. PIN을 넣으면 바로 나미에게 보내요.</p>
+      <div id="pinDots" class="dots"></div>
+      <div class="pad" id="pad">
+        <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
+        <button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button>
+        <button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button>
+        <button type="button" data-k="del">← 지움</button><button type="button" data-k="0">0</button><button type="button" data-k="ok" class="p">열기</button>
+      </div>
+      <p class="hint" id="pinMsg"></p>
+    </div>
+  </section>
+
+  <!-- ── 본 화면 ── -->
+  <section id="mainView" hidden>
+    <div class="notice">🔒 본사 PIN으로만 들어오는 화면이에요. <b>개인정보·비밀번호·원가·소송·건강 정보는 넣지 마세요.</b></div>
+
+    <section class="card" id="sendCard">
+      <div class="card-h">
+        <h2>📤 보내기 · 다음 지시문 복사</h2>
+        <button type="button" class="sm" id="refBtn">🔄 새로고침</button>
+      </div>
+      <p class="hint">나미가 올려 둔 다음 지시문이에요. 큰 버튼 한 번이면 복사돼요.</p>
+      <div id="assistantList"></div>
+    </section>
+
+    <section class="card" id="recvCard">
+      <h2>📥 받기 · 결과를 나미에게</h2>
+      <p class="hint">비서 앱에서 받은 답·링크·사진을 여기에 붙여넣고 <b>[📨 나미에게 보내기]</b>를 누르면, 서울 일이 어느 비서·어느 사업인지 자동으로 가려 나미에게 넘겨요.</p>
+      <textarea id="inText" maxlength="20000" placeholder="여기에 붙여넣으세요. (또는 안드로이드 공유 버튼으로 이 중계창에 보내기)"></textarea>
+      <div class="row2">
+        <button type="button" id="pickPhoto" class="sm">📷 사진 고르기</button>
+        <button type="button" id="pickFile" class="sm">📎 파일 고르기</button>
+      </div>
+      <input type="file" id="photoInput" accept="image/*" multiple hidden>
+      <input type="file" id="fileInput" multiple hidden>
+      <div id="fileChips" class="chips" style="margin-top:10px"></div>
+
+      <div class="qline">누가 준 결과인가요?</div>
+      <div class="chips" id="assistChips">
+        <button type="button" class="chip on" data-a="auto">자동으로</button>
+        <button type="button" class="chip" data-a="ivar">이버</button>
+        <button type="button" class="chip" data-a="meta_ai">메타 AI</button>
+        <button type="button" class="chip" data-a="cheokcheoki">척척이</button>
+      </div>
+      <div class="qline">어느 사업인가요?</div>
+      <div class="chips" id="bizChips">
+        <button type="button" class="chip biz on" data-b="auto">자동으로</button>
+        <button type="button" class="chip biz" data-b="japan">일본 직구 · 재팬마트박스</button>
+        <button type="button" class="chip biz" data-b="blog">정보 블로그 · 굳사이클</button>
+        <button type="button" class="chip biz" data-b="drama">드라마 한 스푼 · 굳사이클</button>
+        <button type="button" class="chip biz" data-b="palette">PALETTE 음악 · 굳사이클</button>
+        <button type="button" class="chip biz" data-b="digital">디지털·맞춤 인쇄 · 굳사이클</button>
+        <button type="button" class="chip biz" data-b="etc">기타 · 굳사이클</button>
+      </div>
+      <button type="button" id="sendBtn" class="bigbtn">📨 나미에게 보내기</button>
+      <div id="sendResult" class="result"></div>
+    </section>
+
+    <section class="card" id="inboxCard">
+      <div class="card-h"><h2>📮 최근 보낸 것</h2><span class="hint" id="inboxCount"></span></div>
+      <div id="inboxList"><p class="hint">불러오는 중…</p></div>
+    </section>
+
+    <section class="card" id="candCard">
+      <div class="card-h"><h2>🧠 하람이 교과서 반영 대기</h2><span class="hint" id="candCount"></span></div>
+      <p class="hint">좋은 결과물은 [최근 보낸 것]에서 <b>🧠 하람이 교과서 후보로 담기</b>를 누르면 비서·분야별 폴더에 .md 로 저장돼요. 승인하면 다음 05:10 지식창고 반영에 실려요.</p>
+      <div id="candList"></div>
+    </section>
+
+    <p class="foot">화면을 두 번 톡톡 치면 100% 크기로 돌아와요.</p>
+  </section>
+</main>
+
+<div id="toast"></div>
+
+<script>
+(function(){
+  'use strict';
+  var API = 'https://live.goodcyclemall.com';
+  var SALT = 'goodcycle-2026-pin:';
+  var PKEY = 'gc.relay.pin.v1';
+  var APP_VER = '20261222-1930';
+  var SHARE_CACHE = 'ai-relay-share-v1';
+
+  var state = {
+    ph: '', authed: false, board: null,
+    pinBuf: '', selAssistant: 'auto', selBusiness: 'auto',
+    files: [], pendingShared: false, sharedTitle: '', busy: false,
+    delArmed: ''
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  var toastTimer = null;
+  function showToast(msg){
+    var t = $('toast'); t.textContent = msg; t.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+
+  /* ── PIN ── */
+  function pinGet(){ try{ return localStorage.getItem(PKEY) || ''; }catch(e){ return ''; } }
+  function pinSet(v){ try{ if (v) localStorage.setItem(PKEY, v); else localStorage.removeItem(PKEY); }catch(e){} }
+  async function pinHash(pin){
+    var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(SALT + pin));
+    return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ('00' + b.toString(16)).slice(-2); }).join('');
+  }
+  function paintDots(){
+    var n = Math.max(6, state.pinBuf.length);
+    var h = '';
+    for (var i = 0; i < n; i++) h += '<i class="' + (i < state.pinBuf.length ? 'f' : '') + '"></i>';
+    $('pinDots').innerHTML = h;
+  }
+  function showPinView(msg){
+    state.authed = false;
+    $('mainView').hidden = true; $('pinView').hidden = false; $('pinBtn').hidden = true;
+    $('sharedPinHint').hidden = !state.pendingShared;
+    $('pinMsg').textContent = msg || '';
+    paintDots();
+  }
+  function showMainView(){
+    $('pinView').hidden = true; $('mainView').hidden = false; $('pinBtn').hidden = false;
+    $('pinMsg').textContent = '';
+  }
+
+  async function api(path, opts, timeoutMs){
+    opts = opts || {};
+    var headers = {};
+    if (state.ph) headers['X-GC-Pin'] = state.ph;
+    if (opts.body) headers['Content-Type'] = 'application/json';
+    var ctl = new AbortController();
+    var tid = setTimeout(function(){ ctl.abort(); }, timeoutMs || 60000);
+    try {
+      var r = await fetch(API + path, {
+        method: opts.method || 'GET', headers: headers,
+        body: opts.body ? JSON.stringify(opts.body) : undefined,
+        cache: 'no-store', signal: ctl.signal
+      });
+      var d = null;
+      try { d = await r.json(); } catch(e){}
+      return { status: r.status, ok: r.ok, data: d || {} };
+    } catch(e){
+      return { status: 0, ok: false, data: { error: '서버에 연결하지 못했어요. 잠시 뒤 다시 눌러 주세요.' } };
+    } finally {
+      clearTimeout(tid);
+    }
+  }
+
+  async function verifyPin(pin){
+    var ph;
+    try { ph = await pinHash(pin); } catch(e){ return { ok:false, error:'이 브라우저에서는 PIN 확인을 할 수 없어요.' }; }
+    state.ph = ph;
+    var res = await api('/live/relay/board', {}, 30000);
+    if (res.status === 401) { state.ph = ''; return { ok:false, error:'PIN이 맞지 않아요. 다시 넣어 주세요.' }; }
+    if (!res.ok) { state.ph = ''; return { ok:false, error: (res.data && res.data.error) || '연결하지 못했어요.' }; }
+    pinSet(pin); state.authed = true; state.board = res.data;
+    return { ok:true };
+  }
+
+  async function submitPin(){
+    if (state.pinBuf.length < 4) { $('pinMsg').textContent = 'PIN을 다 넣어 주세요.'; return; }
+    $('pinMsg').textContent = '확인 중…';
+    var r = await verifyPin(state.pinBuf);
+    if (!r.ok) { $('pinMsg').textContent = r.error; state.pinBuf = ''; paintDots(); return; }
+    state.pinBuf = '';
+    showMainView();
+    renderBoard();
+    if (state.pendingShared) { state.pendingShared = false; await doSubmit(true); }
+  }
+
+  $('pad').addEventListener('click', function(e){
+    var b = e.target.closest('button'); if (!b) return;
+    var k = b.getAttribute('data-k');
+    if (k === 'del') { state.pinBuf = state.pinBuf.slice(0, -1); paintDots(); $('pinMsg').textContent=''; return; }
+    if (k === 'ok') { submitPin(); return; }
+    if (state.pinBuf.length >= 8) return;
+    state.pinBuf += k; $('pinMsg').textContent = ''; paintDots();
+    if (state.pinBuf.length === 6 || state.pinBuf.length === 8) submitPin();
+  });
+  $('pinBtn').addEventListener('click', function(){
+    pinSet(''); state.ph = ''; state.pinBuf = ''; state.board = null;
+    showPinView('PIN을 새로 넣어 주세요.');
+  });
+
+  /* ── 공유로 들어온 내용 받기(SW 가 넣어 둔 것) ── */
+  async function takePendingShare(){
+    try {
+      if (!('caches' in window)) return null;
+      var c = await caches.open(SHARE_CACHE);
+      var key = new URL('./_pending_share', location.href).href;
+      var res = await c.match(key);
+      if (!res) return null;
+      await c.delete(key);
+      var d = await res.json();
+      if (!d || (!d.text && !d.title && !d.url && !(d.files || []).length)) return null;
+      return d;
+    } catch(e){ return null; }
+  }
+  function applyShared(s){
+    var title = String(s.title || '').trim();
+    var body = String(s.text || '').trim();
+    var url = String(s.url || '').trim();
+    var parts = [];
+    if (body) parts.push(body);
+    if (url && body.indexOf(url) < 0) parts.push(url);
+    if (!parts.length && title) { parts.push(title); title = ''; }
+    var t = parts.join('\n').slice(0, 20000);
+    if (t) {
+      var cur = $('inText').value || '';
+      $('inText').value = cur ? (cur + '\n' + t) : t;
+    }
+    state.sharedTitle = title;
+    (s.files || []).forEach(function(f){
+      if (f && f.b64) addFileData(f.name || 'file', f.type || 'application/octet-stream', f.b64, f.size || 0);
+    });
+    state.pendingShared = true;
+    showSendBanner('📲 공유한 내용을 받았어요. 나미에게 보내는 중…', 'info');
+  }
+
+  /* ── 파일·사진 첨부 ── */
+  function addFileData(name, mime, b64, size){
+    if (state.files.length >= 6) { showToast('파일은 한 번에 6개까지 보낼 수 있어요.'); return; }
+    var total = state.files.reduce(function(a, f){ return a + (f.size || 0); }, 0) + (size || 0);
+    if ((size || 0) > 12 * 1024 * 1024) { showToast('12MB 넘는 파일은 보낼 수 없어요: ' + name); return; }
+    if (total > 24 * 1024 * 1024) { showToast('첨부 전체가 24MB를 넘어요.'); return; }
+    state.files.push({ name: name, mime: mime || '', b64: b64, size: size || 0 });
+    renderFileChips();
+  }
+  function fileToB64(file){
+    return new Promise(function(resolve, reject){
+      var fr = new FileReader();
+      fr.onload = function(){ var s = String(fr.result || ''); var i = s.indexOf(','); resolve(i >= 0 ? s.slice(i + 1) : s); };
+      fr.onerror = function(){ reject(new Error('파일을 읽지 못했어요')); };
+      fr.readAsDataURL(file);
+    });
+  }
+  async function addFilesFromInput(input){
+    var fs = Array.prototype.slice.call(input.files || []);
+    for (var i = 0; i < fs.length; i++) {
+      var f = fs[i];
+      if (f.size > 12 * 1024 * 1024) { showToast('12MB 넘는 파일은 보낼 수 없어요: ' + f.name); continue; }
+      try {
+        var b64 = await fileToB64(f);
+        addFileData(f.name || 'file', f.type || 'application/octet-stream', b64, f.size || 0);
+      } catch(e){ showToast('파일을 읽지 못했어요: ' + f.name); }
+    }
+    input.value = '';
+  }
+  function renderFileChips(){
+    var box = $('fileChips');
+    if (!state.files.length) { box.innerHTML = ''; return; }
+    box.innerHTML = state.files.map(function(f, i){
+      return '<span class="filechip">' + (String(f.mime).indexOf('image/') === 0 ? '🖼️' : '📄') + ' ' + esc(f.name) +
+             ' (' + Math.max(1, Math.round(f.size / 1024)) + 'KB)' +
+             ' <button type="button" data-rm="' + i + '" aria-label="빼기">✕</button></span>';
+    }).join('');
+  }
+  $('fileChips').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-rm]'); if (!b) return;
+    state.files.splice(parseInt(b.getAttribute('data-rm'), 10), 1); renderFileChips();
+  });
+  $('pickPhoto').addEventListener('click', function(){ $('photoInput').click(); });
+  $('pickFile').addEventListener('click', function(){ $('fileInput').click(); });
+  $('photoInput').addEventListener('change', function(){ addFilesFromInput(this); });
+  $('fileInput').addEventListener('change', function(){ addFilesFromInput(this); });
+
+  /* ── 선택 칩 ── */
+  $('assistChips').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (!b) return;
+    state.selAssistant = b.getAttribute('data-a');
+    Array.prototype.forEach.call($('assistChips').querySelectorAll('.chip'), function(c){ c.classList.toggle('on', c === b); });
+  });
+  $('bizChips').addEventListener('click', function(e){
+    var b = e.target.closest('.chip'); if (!b) return;
+    state.selBusiness = b.getAttribute('data-b');
+    Array.prototype.forEach.call($('bizChips').querySelectorAll('.chip'), function(c){ c.classList.toggle('on', c === b); });
+  });
+
+  /* ── 보내기 ── */
+  function showSendBanner(msg, cls){
+    var el = $('sendResult');
+    el.className = 'result show ' + (cls || 'info');
+    el.textContent = msg;
+  }
+  function extractLink(text){
+    var t = String(text || '').trim();
+    return /^https?:\/\/\S+$/.test(t) ? t : '';
+  }
+  async function doSubmit(auto){
+    if (state.busy) return;
+    var text = ($('inText').value || '').trim();
+    if (!text && !state.files.length) {
+      showSendBanner('⚠️ 보낼 내용이 없어요. 내용을 붙여넣거나 사진·파일을 골라 주세요.', 'err');
+      return;
+    }
+    state.busy = true;
+    $('sendBtn').disabled = true; $('sendBtn').textContent = '📨 보내는 중…';
+    var payload = {
+      text: text, title: state.sharedTitle || '', link: extractLink(text),
+      assistant: state.selAssistant, business: state.selBusiness,
+      source: auto ? 'share' : 'app',
+      files: state.files.map(function(f){ return { name: f.name, mime: f.mime, data: f.b64 }; })
+    };
+    var res = await api('/live/relay/submit', { method: 'POST', body: payload }, 120000);
+    state.busy = false;
+    $('sendBtn').disabled = false; $('sendBtn').textContent = '📨 나미에게 보내기';
+    if (!res.ok) {
+      showSendBanner('⚠️ ' + ((res.data && res.data.error) || '보내지 못했어요. 다시 눌러 주세요.'), 'err');
+      return;
+    }
+    var it = res.data.item || {};
+    state.files = []; state.sharedTitle = ''; state.pendingShared = false;
+    $('inText').value = '';
+    renderFileChips();
+    var how = it.assistant_auto ? '자동 분류' : '직접 선택';
+    var why = (it.matched && it.matched.length) ? (' · 근거: ' + it.matched.slice(0, 5).join(', ')) : '';
+    showSendBanner('✅ 나미에게 전달했어요 — ' + (it.assistant_name || '') + ' · ' + (it.business_tag || '') +
+      ' (' + how + ')' + why + '\n나미가 5분 안에 확인해서 결과를 아래 [최근 보낸 것]에 보여 줘요.', 'ok');
+    await refreshBoard(true);
+  }
+  $('sendBtn').addEventListener('click', function(){ doSubmit(false); });
+
+  /* ── 보드(지시문 + 수신함 + 후보) 그리기 ── */
+  function fmtTime(iso){
+    if (!iso) return '';
+    var m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+    if (!m) return String(iso).slice(0, 16);
+    return m[2] + '.' + m[3] + ' ' + m[4] + ':' + m[5];
+  }
+  function renderAssistants(){
+    var list = (state.board && state.board.assistants) || [];
+    var box = $('assistantList');
+    box.innerHTML = list.map(function(a){
+      var has = !!a.instruction;
+      var instr = has
+        ? esc(a.instruction)
+        : '나미가 아직 다음 지시문을 올리지 않았어요.\n[🔄 새로고침]을 누르거나, 나미에게 “다음 지시문 올려 줘”라고 말해 주세요.';
+      return '' +
+        '<div class="asst ' + esc(a.id) + '">' +
+          '<div class="asst-top">' +
+            '<div><span class="asst-name">' + esc(a.name) + '</span><span class="asst-sub">' + esc(a.sub) + '</span></div>' +
+            '<a class="openlink" href="' + esc(a.app_url) + '" target="_blank" rel="noopener">앱 열기 ↗</a>' +
+          '</div>' +
+          '<div class="asst-role">' + esc(a.role) + '</div>' +
+          (a.app_hint ? '<div class="asst-hint">' + esc(a.app_hint) + '</div>' : '') +
+          '<div class="instr' + (has ? '' : ' empty') + '" id="instr-' + esc(a.id) + '">' + instr + '</div>' +
+          '<button type="button" class="copybtn" data-copy="' + esc(a.id) + '"' + (has ? '' : ' disabled') + '>' +
+            (has ? '📋 지시문 복사' : '지시문 기다리는 중') + '</button>' +
+        '</div>';
+    }).join('');
+  }
+  async function copyText(text, btn){
+    var ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch(e){}
+    if (!ok) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.top = '-1000px';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        ok = document.execCommand('copy'); ta.remove();
+      } catch(e){}
+    }
+    if (ok) {
+      showToast('복사했어요! [앱 열기]를 눌러 길게 눌러 붙여넣으세요.');
+      if (btn) {
+        var orig = btn.textContent;
+        btn.classList.add('done'); btn.textContent = '✅ 복사됨! 앱에 붙여넣으세요';
+        setTimeout(function(){ btn.classList.remove('done'); btn.textContent = orig; }, 2200);
+      }
+    } else {
+      showToast('복사가 안 됐어요. 지시문을 길게 눌러 직접 복사해 주세요.');
+    }
+  }
+  $('assistantList').addEventListener('click', function(e){
+    var b = e.target.closest('button[data-copy]'); if (!b || b.disabled) return;
+    var id = b.getAttribute('data-copy');
+    var list = (state.board && state.board.assistants) || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].id === id) { copyText(list[i].instruction || '', b); break; }
+    }
+  });
+
+  function badgeA(aid, name){
+    var cls = (aid === 'ivar' || aid === 'meta_ai' || aid === 'cheokcheoki') ? ('b-' + aid) : 'b-unknown';
+    return '<span class="badge ' + cls + '">' + esc(name || '비서 미정') + '</span>';
+  }
+  function badgeB(it){
+    var cls = it.business === 'japan' ? 'b-japan' : (it.business === 'unknown' ? 'b-unknown' : 'b-gc');
+    return '<span class="badge ' + cls + '">' + esc(it.business_tag || '미분류') + '</span>';
+  }
+  function kindLabel(it){
+    if (it.kind === 'photo') return '🖼️ 사진 ' + (it.files ? it.files.length : 0) + '장';
+    if (it.kind === 'file') return '📄 파일 ' + (it.files ? it.files.length : 0) + '개';
+    if (it.kind === 'link') return '🔗 링크';
+    return '📝 글';
+  }
+  function renderInbox(){
+    var items = (state.board && state.board.inbox) || [];
+    $('inboxCount').textContent = items.length ? ('최근 ' + items.length + '건') : '';
+    if (!items.length) {
+      $('inboxList').innerHTML = '<p class="hint">아직 보낸 것이 없어요. 위 [📥 받기]에서 첫 결과를 보내 보세요.</p>';
+      return;
+    }
+    $('inboxList').innerHTML = items.map(function(it){
+      var st = it.status || 'received';
+      var cand = it.candidate;
+      var candBtn = cand
+        ? '<button type="button" class="btn-cand" disabled>✅ 교과서 후보에 담김</button>'
+        : '<button type="button" class="btn-cand" data-act="cand" data-id="' + esc(it.id) + '">🧠 하람이 교과서 후보로 담기</button>';
+      var reply = it.reply ? '<div class="item-reply">' + esc(it.reply) + '</div>' : '';
+      return '' +
+        '<div class="item">' +
+          '<div class="item-top">' + badgeA(it.assistant, it.assistant_name) + badgeB(it) +
+            '<span class="item-time">' + esc(fmtTime(it.at)) + ' · ' + esc(kindLabel(it)) + '</span></div>' +
+          '<div class="item-text">' + esc((it.preview || '').slice(0, 300)) + (String(it.preview || '').length >= 140 ? '…' : '') + '</div>' +
+          (it.link ? '<div class="item-link">' + esc(it.link) + '</div>' : '') +
+          '<div class="item-status st-' + esc(st) + '">' + esc(it.status_label || st) + '</div>' +
+          reply +
+          '<div class="item-btns">' + candBtn +
+            '<button type="button" class="btn-del" data-act="del" data-id="' + esc(it.id) + '">' +
+              (state.delArmed === it.id ? '한 번 더 누르면 지워져요' : '지우기') + '</button>' +
+          '</div>' +
+        '</div>';
+    }).join('');
+  }
+  function renderCandidates(){
+    var all = (state.board && state.board.candidates) || [];
+    var pending = all.filter(function(c){ return c.status === 'pending'; });
+    var recent = all.filter(function(c){ return c.status !== 'pending'; }).slice(0, 5);
+    $('candCount').textContent = pending.length ? ('반영 대기 ' + pending.length + '건') : '반영 대기 0건';
+    if (!all.length) {
+      $('candList').innerHTML = '<p class="hint">아직 담긴 후보가 없어요. 위 [최근 보낸 것]에서 <b>🧠 하람이 교과서 후보로 담기</b>를 눌러 주세요.</p>';
+      return;
+    }
+    function row(c){
+      var btns = '';
+      if (c.status === 'pending') {
+        btns = '<div class="cand-btns">' +
+          '<button type="button" data-cact="approve" data-id="' + esc(c.id) + '">✅ 지식창고 반영 승인 요청</button>' +
+          '<button type="button" data-cact="del" data-id="' + esc(c.id) + '">' +
+            (state.delArmed === 'c:' + c.id ? '한 번 더 누르면 지워져요' : '후보 빼기') + '</button>' +
+        '</div>';
+      }
+      return '<div class="cand ' + esc(c.status) + '">' +
+        '<div class="cand-top"><span class="folder">' + esc(c.folder_label || c.folder) + '</span>' +
+          badgeA(c.assistant, c.assistant_name) + badgeB(c) +
+          '<span class="item-time">' + esc(fmtTime(c.created_at)) + '</span></div>' +
+        '<div class="cand-file">' + esc(c.file) + '</div>' +
+        '<div class="cand-meta">' + esc(c.status_label || c.status) + (c.promoted_to ? (' · ' + esc(c.promoted_to)) : '') + '</div>' +
+        btns + '</div>';
+    }
+    var html = pending.map(row).join('');
+    if (recent.length) {
+      html += '<div class="qline">최근 처리된 후보</div>' + recent.map(row).join('');
+    }
+    $('candList').innerHTML = html;
+  }
+  function renderBoard(){
+    renderAssistants();
+    renderInbox();
+    renderCandidates();
+  }
+
+  async function refreshBoard(quiet){
+    if (!state.authed) return;
+    var res = await api('/live/relay/board', {}, 30000);
+    if (res.status === 401) { showPinView('PIN이 바뀌었어요. 다시 넣어 주세요.'); return; }
+    if (res.ok && res.data && res.data.ok) {
+      state.board = res.data;
+      renderBoard();
+      if (!quiet) showToast('새로 불러왔어요.');
+    } else if (!quiet) {
+      showToast((res.data && res.data.error) || '불러오지 못했어요.');
+    }
+  }
+  $('refBtn').addEventListener('click', function(){ refreshBoard(false); });
+
+  /* ── 수신함 버튼: 교과서 후보 담기 / 지우기 ── */
+  $('inboxList').addEventListener('click', async function(e){
+    var b = e.target.closest('button[data-act]'); if (!b) return;
+    var act = b.getAttribute('data-act'), id = b.getAttribute('data-id');
+    if (act === 'del') {
+      if (state.delArmed !== id) {
+        state.delArmed = id; renderInbox();
+        setTimeout(function(){ if (state.delArmed === id) { state.delArmed = ''; renderBoard(); } }, 3500);
+        return;
+      }
+      state.delArmed = '';
+      b.disabled = true;
+      var res = await api('/live/relay/inbox_delete', { method: 'POST', body: { id: id } }, 20000);
+      if (res.ok) { showToast('목록에서 지웠어요.'); await refreshBoard(true); }
+      else { showToast((res.data && res.data.error) || '지우지 못했어요.'); b.disabled = false; }
+      return;
+    }
+    if (act === 'cand') {
+      b.disabled = true; b.textContent = '담는 중…';
+      var r2 = await api('/live/relay/candidate', { method: 'POST', body: { item_id: id } }, 30000);
+      if (r2.ok) {
+        var c = (r2.data && r2.data.candidate) || {};
+        showToast(r2.data.already ? '이미 교과서 후보에 담겨 있어요.' : ('교과서 후보로 담았어요: ' + (c.file || '')));
+        await refreshBoard(true);
+      } else {
+        b.disabled = false; b.textContent = '🧠 하람이 교과서 후보로 담기';
+        showToast((r2.data && r2.data.error) || '담지 못했어요.');
+      }
+    }
+  });
+
+  /* ── 후보 목록 버튼: 승인 요청 / 빼기 ── */
+  $('candList').addEventListener('click', async function(e){
+    var b = e.target.closest('button[data-cact]'); if (!b) return;
+    var act = b.getAttribute('data-cact'), id = b.getAttribute('data-id');
+    if (act === 'del') {
+      if (state.delArmed !== 'c:' + id) {
+        state.delArmed = 'c:' + id; renderCandidates();
+        setTimeout(function(){ if (state.delArmed === 'c:' + id) { state.delArmed = ''; renderCandidates(); } }, 3500);
+        return;
+      }
+      state.delArmed = ''; b.disabled = true;
+      var r = await api('/live/relay/candidate_delete', { method: 'POST', body: { id: id } }, 20000);
+      if (r.ok) { showToast('후보를 뺐어요.'); await refreshBoard(true); }
+      else { showToast((r.data && r.data.error) || '빼지 못했어요.'); b.disabled = false; }
+      return;
+    }
+    if (act === 'approve') {
+      b.disabled = true; b.textContent = '보내는 중…';
+      var r2 = await api('/live/relay/candidate_approve_request', { method: 'POST', body: { id: id } }, 20000);
+      if (r2.ok) { showToast('나미에게 승인 요청을 보냈어요. 나미가 확인하고 지식창고 반영을 승인해요.'); }
+      else { showToast((r2.data && r2.data.error) || '요청을 보내지 못했어요.'); }
+      b.disabled = false; b.textContent = '✅ 지식창고 반영 승인 요청';
+    }
+  });
+
+  /* ── 버전 감지 · 자동 새로고침 ── */
+  function checkAutoUpdate(){
+    fetch('./version.json?cb=' + Date.now(), { cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(d){
+        if (d && d.version && d.version !== APP_VER && !state.busy) {
+          var b = $('verBadge'); if (b) b.textContent = '새 버전 받는 중…';
+          setTimeout(function(){ location.replace(location.pathname + '?v=' + encodeURIComponent(d.version)); }, 300);
+        }
+      }).catch(function(){});
+  }
+  document.addEventListener('visibilitychange', function(){
+    if (document.visibilityState === 'visible') {
+      checkAutoUpdate();
+      if (state.authed) refreshBoard(true);
+    }
+  });
+  window.addEventListener('focus', checkAutoUpdate);
+  setInterval(checkAutoUpdate, 45000);
+  setInterval(function(){ if (state.authed && document.visibilityState === 'visible') refreshBoard(true); }, 20000);
+
+  /* ── 크기 변형 화면 더블 탭 → 100% 원배율 복귀 ── */
+  var _lastTap = 0, _lastTapEl = null;
+  function isControl(el){ return !!(el && el.closest && el.closest('button,a,input,textarea,select,label')); }
+  function resetZoom(){
+    try {
+      document.documentElement.style.zoom = '1';
+      document.documentElement.style.webkitTextSizeAdjust = '100%';
+      document.body.style.zoom = '1';
+      document.body.style.transform = '';
+      document.body.style.fontSize = '';
+    } catch(e){}
+    var m = document.querySelector('meta[name="viewport"]');
+    if (m) {
+      var v = 'width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover';
+      m.setAttribute('content', v);
+      setTimeout(function(){ m.setAttribute('content', v); }, 60);
+    }
+    showToast('화면 크기를 100%로 되돌렸어요');
+  }
+  document.addEventListener('touchend', function(e){
+    var el = e.target;
+    if (isControl(el)) { _lastTap = 0; return; }
+    var now = Date.now();
+    if (now - _lastTap < 320 && _lastTapEl === el) { _lastTap = 0; _lastTapEl = null; resetZoom(); }
+    else { _lastTap = now; _lastTapEl = el; }
+  }, { passive: true });
+  document.addEventListener('dblclick', function(e){ if (!isControl(e.target)) resetZoom(); });
+
+  /* ── 시작 ── */
+  async function boot(){
+    $('verBadge').textContent = 'v' + APP_VER;
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(function(){});
+    }
+    var shared = await takePendingShare();
+    if (shared) applyShared(shared);
+    var pin = pinGet();
+    if (pin) {
+      var r = await verifyPin(pin);
+      if (r.ok) { showMainView(); renderBoard(); checkAutoUpdate(); return; }
+      pinSet('');
+    }
+    showPinView(pin ? 'PIN이 바뀌었어요. 다시 넣어 주세요.' : '');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+</script>
+</body>
+</html>
