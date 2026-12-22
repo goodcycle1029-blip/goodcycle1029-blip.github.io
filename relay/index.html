@@ -61,12 +61,22 @@
   .openlink{font-size:15px;font-weight:800;color:var(--c);text-decoration:none;border:1.5px solid var(--c);border-radius:10px;padding:8px 10px;min-height:44px;display:inline-flex;align-items:center}
   .asst-role{font-size:15px;color:var(--sub);font-weight:700;margin-top:2px}
   .asst-hint{font-size:14px;color:var(--sub);margin-top:2px}
+  .st-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .sbadge{display:inline-flex;align-items:center;font-size:16px;font-weight:900;border-radius:999px;padding:5px 12px;line-height:1.25;border:2px solid transparent;letter-spacing:.2px}
+  .sbadge.new{background:#d92d20;color:#fff;border-color:#d92d20;box-shadow:0 0 0 3px rgba(217,45,32,.18);animation:newpulse 1.5s ease-in-out infinite}
+  .sbadge.copied{background:#ebe9e3;color:#625e56;border-color:#d8d4ca}
+  .stime{font-size:16px;font-weight:900;color:#b42318;white-space:nowrap}
+  .stime.copied{color:#7a766c;font-weight:800}
+  @keyframes newpulse{0%,100%{box-shadow:0 0 0 3px rgba(217,45,32,.18)}50%{box-shadow:0 0 0 7px rgba(217,45,32,.07)}}
+  @media (prefers-reduced-motion: reduce){ .sbadge.new{animation:none} }
   .instr{margin-top:9px;background:var(--cl);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-size:18px;line-height:1.55;
     white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto}
   .instr.empty{color:var(--sub);font-size:16px;background:#faf8f3}
   .copybtn{width:100%;margin-top:10px;min-height:66px;font-size:22px;font-weight:900;border-radius:14px;border:0;background:var(--c);color:#fff}
   .copybtn:active{filter:brightness(.9)}
   .copybtn.done{background:#1f7a4d}
+  .copybtn.copied{background:#8d887e}
+  .copybtn.copied:active{filter:brightness(.92)}
   .copybtn:disabled{background:#c9c3b6}
 
   /* 받기 */
@@ -222,8 +232,9 @@
   var API = 'https://live.goodcyclemall.com';
   var SALT = 'goodcycle-2026-pin:';
   var PKEY = 'gc.relay.pin.v1';
-  var APP_VER = '20261222-1940';
+  var APP_VER = '20261222-2045';
   var SHARE_CACHE = 'ai-relay-share-v1';
+  var CKEY = 'gc.relay.lastCopiedInstructionAt.v1';
 
   var state = {
     ph: '', authed: false, board: null,
@@ -470,29 +481,60 @@
     if (!m) return String(iso).slice(0, 16);
     return m[2] + '.' + m[3] + ' ' + m[4] + ':' + m[5];
   }
+  function copiedMap(){
+    try {
+      var d = JSON.parse(localStorage.getItem(CKEY) || '{}');
+      return (d && typeof d === 'object') ? d : {};
+    } catch(e){ return {}; }
+  }
+  function lastCopiedAt(aid){ return String(copiedMap()[aid] || ''); }
+  function setLastCopiedAt(aid, at){
+    try {
+      var m = copiedMap();
+      m[aid] = String(at || '');
+      localStorage.setItem(CKEY, JSON.stringify(m));
+    } catch(e){}
+  }
+  function fmtStamp(iso){
+    if (!iso) return '';
+    var m = String(iso).match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+    if (!m) return String(iso).slice(0, 16);
+    return m[2] + '/' + m[3] + ' ' + m[4] + ':' + m[5];
+  }
   function renderAssistants(){
     var list = (state.board && state.board.assistants) || [];
     var box = $('assistantList');
     box.innerHTML = list.map(function(a){
       var has = !!a.instruction;
+      var at = String(a.instruction_at || '');
+      var isNew = has && at !== '' && at !== lastCopiedAt(a.id);
       var instr = has
         ? esc(a.instruction)
         : '나미가 아직 다음 지시문을 올리지 않았어요.\n[🔄 새로고침]을 누르거나, 나미에게 “다음 지시문 올려 줘”라고 말해 주세요.';
+      var stamp = fmtStamp(at);
+      var statusHtml = '';
+      if (has) {
+        statusHtml = isNew
+          ? '<div class="st-line" id="st-' + esc(a.id) + '"><span class="sbadge new">NEW 새 지시</span><span class="stime">' + esc(stamp) + '</span></div>'
+          : '<div class="st-line" id="st-' + esc(a.id) + '"><span class="sbadge copied">✓ 복사함</span><span class="stime copied">' + esc(stamp) + '</span></div>';
+      }
+      var btnLabel = !has ? '지시문 기다리는 중' : (isNew ? '📋 지시문 복사' : '✓ 복사함 · 다시 복사');
+      var btnCls = 'copybtn' + ((has && !isNew) ? ' copied' : '');
       return '' +
-        '<div class="asst ' + esc(a.id) + '">' +
+        '<div class="asst ' + esc(a.id) + '" data-aid="' + esc(a.id) + '">' +
           '<div class="asst-top">' +
             '<div><span class="asst-name">' + esc(a.name) + '</span><span class="asst-sub">' + esc(a.sub) + '</span></div>' +
             '<a class="openlink" href="' + esc(a.app_url) + '" target="_blank" rel="noopener">앱 열기 ↗</a>' +
           '</div>' +
+          statusHtml +
           '<div class="asst-role">' + esc(a.role) + '</div>' +
           (a.app_hint ? '<div class="asst-hint">' + esc(a.app_hint) + '</div>' : '') +
           '<div class="instr' + (has ? '' : ' empty') + '" id="instr-' + esc(a.id) + '">' + instr + '</div>' +
-          '<button type="button" class="copybtn" data-copy="' + esc(a.id) + '"' + (has ? '' : ' disabled') + '>' +
-            (has ? '📋 지시문 복사' : '지시문 기다리는 중') + '</button>' +
+          '<button type="button" class="' + btnCls + '" data-copy="' + esc(a.id) + '" data-at="' + esc(at) + '"' + (has ? '' : ' disabled') + '>' + btnLabel + '</button>' +
         '</div>';
     }).join('');
   }
-  async function copyText(text, btn){
+  async function copyToClipboard(text){
     var ok = false;
     try { await navigator.clipboard.writeText(text); ok = true; } catch(e){}
     if (!ok) {
@@ -503,24 +545,22 @@
         ok = document.execCommand('copy'); ta.remove();
       } catch(e){}
     }
-    if (ok) {
-      showToast('복사했어요! [앱 열기]를 눌러 길게 눌러 붙여넣으세요.');
-      if (btn) {
-        var orig = btn.textContent;
-        btn.classList.add('done'); btn.textContent = '✅ 복사됨! 앱에 붙여넣으세요';
-        setTimeout(function(){ btn.classList.remove('done'); btn.textContent = orig; }, 2200);
-      }
-    } else {
-      showToast('복사가 안 됐어요. 지시문을 길게 눌러 직접 복사해 주세요.');
-    }
+    return ok;
+  }
+  async function handleCopy(id){
+    var list = (state.board && state.board.assistants) || [];
+    var a = null;
+    for (var i = 0; i < list.length; i++) { if (list[i].id === id) { a = list[i]; break; } }
+    if (!a || !a.instruction) return;
+    var ok = await copyToClipboard(a.instruction || '');
+    if (!ok) { showToast('복사가 안 됐어요. 지시문을 길게 눌러 직접 복사해 주세요.'); return; }
+    setLastCopiedAt(id, String(a.instruction_at || ''));
+    renderAssistants();
+    showToast('복사했어요! [앱 열기 ↗]를 누른 뒤 길게 눌러 붙여넣으세요.');
   }
   $('assistantList').addEventListener('click', function(e){
     var b = e.target.closest('button[data-copy]'); if (!b || b.disabled) return;
-    var id = b.getAttribute('data-copy');
-    var list = (state.board && state.board.assistants) || [];
-    for (var i = 0; i < list.length; i++) {
-      if (list[i].id === id) { copyText(list[i].instruction || '', b); break; }
-    }
+    handleCopy(b.getAttribute('data-copy'));
   });
 
   function badgeA(aid, name){

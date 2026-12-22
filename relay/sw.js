@@ -2,7 +2,7 @@
    · 안드로이드 공유 메뉴(Web Share Target): POST /relay/share 로 들어온 글·링크·사진을 받아
      중계창 화면(/relay/index.html?shared=1)으로 보낸다(303).
    · 화면·아이콘은 네트워크 우선, 실패할 때만 저장본. version.json 은 항상 네트워크. */
-var CACHE = 'ai-relay-v1-20261222';
+var CACHE = 'ai-relay-v1-20261222b';
 var SHARE_CACHE = 'ai-relay-share-v1';
 var CORE = ['./', './index.html', './manifest.json', './icon-relay-192.png', './icon-relay-512.png'];
 
@@ -17,7 +17,13 @@ self.addEventListener('install', function (e) {
 });
 
 self.addEventListener('activate', function (e) {
-  e.waitUntil(self.clients.claim());
+  e.waitUntil(
+    caches.keys().then(function (keys) {
+      return Promise.all(keys.filter(function (k) {
+        return k.indexOf('ai-relay-v1-') === 0 && k !== CACHE;   /* 공유 캐시(ai-relay-share-v1)는 지우지 않음 */
+      }).map(function (k) { return caches.delete(k); }));
+    }).then(function () { return self.clients.claim(); })
+  );
 });
 
 function sharePath() {
