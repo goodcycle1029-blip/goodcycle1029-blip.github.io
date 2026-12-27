@@ -936,8 +936,16 @@ if ('serviceWorker' in navigator) {
     <div id="detailUnit" style="font-size:14px;color:var(--muted);margin-bottom:8px;"></div>
     <div id="detailPrice" style="font-size:24px;font-weight:900;color:var(--accent-dark);margin-bottom:12px;"></div>
     <div id="detailDesc" style="font-size:14px;line-height:1.6;color:var(--text);background:var(--bg);border-radius:12px;padding:12px;margin-bottom:14px;"></div>
-    <div style="font-size:13px;color:var(--muted);margin-bottom:14px;">🚚 상품별 배송비 지원 — 상품별 이익 안에서 배송비를 1,000~2,000원 지원(인하)해 드려요(최종 금액은 주문 확인 시 안내).</div>
-    <button type="button" id="detailAddBtn" style="width:100%;height:52px;border-radius:12px;border:none;background:var(--accent);color:#fff;font-size:17px;font-weight:900;cursor:pointer;">장바구니 담기</button>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:12px;">🚚 상품별 배송비 지원 — 상품별 이익 안에서 배송비를 1,000~2,000원 지원(인하)해 드려요(최종 금액은 주문 확인 시 안내).</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:12px;">
+      <span style="font-size:14px;font-weight:800;color:var(--text);">담은 수량</span>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" onclick="stepDetailQty(-1)" style="width:36px;height:36px;border-radius:9px;border:1.5px solid var(--line);background:#fff;color:var(--text);font-size:20px;font-weight:800;cursor:pointer;">−</button>
+        <span id="detailQtyVal" style="min-width:28px;text-align:center;font-size:18px;font-weight:900;color:var(--text);">1</span>
+        <button type="button" onclick="stepDetailQty(1)" style="width:36px;height:36px;border-radius:9px;border:1.5px solid var(--line);background:#fff;color:var(--text);font-size:20px;font-weight:800;cursor:pointer;">+</button>
+      </div>
+    </div>
+    <button type="button" id="detailAddBtn" style="width:100%;height:52px;border-radius:12px;border:none;background:var(--accent);color:#fff;font-size:17px;font-weight:900;cursor:pointer;">장바구니 반영하기</button>
   </div>
 </div>
 <script>
@@ -952,17 +960,31 @@ const PRODUCT_DESCS = {
   f3: "가정·사무실 휴게용 맥심 모카골드 커피믹스 100T(1박스)예요.",
   h1: "위생적으로 꺼내 쓰기 좋은 195ml(6.5온스) 종이컵 1,000개입(1박스)이에요."
 };
+let detailItemId = null;
+let detailQty = 1;
+function stepDetailQty(delta) {
+  detailQty = Math.max(0, detailQty + delta);
+  const el = document.getElementById("detailQtyVal");
+  if (el) el.textContent = detailQty;
+}
 function openDetail(id) {
   const item = getAllItems().find(x => x.id === id);
   if (!item) return;
+  detailItemId = item.id;
+  detailQty = (cart[item.id] && cart[item.id] > 0) ? cart[item.id] : 1;
   document.getElementById("detailCat").textContent = item.cat || "상품";
   document.getElementById("detailMedia").innerHTML = item.img ? `<img src="${item.img}" alt="${escapeAttr(item.name)}" style="width:100%;height:100%;object-fit:contain;">` : item.emoji;
   document.getElementById("detailName").textContent = item.name;
   document.getElementById("detailUnit").textContent = item.unit || "";
   document.getElementById("detailPrice").textContent = item.price > 0 ? `${item.price.toLocaleString()}원` : "확인 후 안내";
   document.getElementById("detailDesc").textContent = PRODUCT_DESCS[item.id] || (item.note || "선택하신 상품이에요. 장바구니에 담아 간편하게 주문해 주세요.");
+  document.getElementById("detailQtyVal").textContent = detailQty;
   const btn = document.getElementById("detailAddBtn");
-  btn.onclick = () => { changeQty(item.id, 1); closeDetail(); };
+  btn.onclick = () => {
+    if (detailQty <= 0) delete cart[detailItemId];
+    else cart[detailItemId] = detailQty;
+    saveCart(); renderItems(); renderBottom(); closeDetail();
+  };
   document.getElementById("detailBg").style.display = "flex";
 }
 function closeDetail() { document.getElementById("detailBg").style.display = "none"; }
