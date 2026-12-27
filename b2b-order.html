@@ -957,8 +957,16 @@ if ('serviceWorker' in navigator) {
     <div id="detailName" style="font-size:20px;font-weight:900;color:var(--text);margin-bottom:4px;"></div>
     <div id="detailUnit" style="font-size:14px;color:var(--muted);margin-bottom:8px;"></div>
     <div id="detailPrice" style="font-size:24px;font-weight:900;color:var(--accent-dark);margin-bottom:12px;"></div>
-    <div id="detailDesc" style="font-size:14px;line-height:1.6;color:var(--text);background:var(--bg);border-radius:12px;padding:12px;margin-bottom:14px;"></div>
-    <div style="font-size:13px;color:var(--muted);margin-bottom:12px;">🚚 현장 앱 무료배송 (평일 정기 묶음 기준 · 긴급 퀵·주말 할증은 사전 안내)</div>
+    <div id="detailSpecTable" style="border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px;font-size:13px;"></div>
+    <div style="font-size:14px;font-weight:900;color:var(--text);margin-bottom:8px;">핵심 특징</div>
+    <div id="detailPoints" style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px;font-size:13px;line-height:1.5;"></div>
+    <div id="detailDesc" style="font-size:13px;line-height:1.6;color:var(--text);background:var(--bg);border-radius:12px;padding:12px;margin-bottom:14px;"></div>
+    <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:12px;margin-bottom:12px;font-size:12px;line-height:1.6;color:#14532d;">
+      <strong>🚚 배송·교환 안내 (현장 앱 기준)</strong><br>
+      · 평일 정기 묶음 기준 무료배송 (긴급 퀵·주말 할증은 주문 전 별도 안내)<br>
+      · 파손·오배송 수령 후 7일 이내 교환/환불 상담 가능<br>
+      · 사업자 세금계산서·거래명세서 발급 가능
+    </div>
     <div style="display:flex;align-items:center;justify-content:space-between;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:12px;">
       <span style="font-size:14px;font-weight:800;color:var(--text);">담은 수량</span>
       <div style="display:flex;align-items:center;gap:10px;">
@@ -982,6 +990,17 @@ const PRODUCT_DESCS = {
   f3: "휴대·배분하기 편한 생수 500ml 20병(스파클 기준 1묶음)이에요. 삼다수는 별도 규격으로 확인됩니다.",
   s1: "현장·사무실 공용 195ml(6.5온스) 위생 종이컵 1,000개입(1박스)이에요."
 };
+const PRODUCT_POINTS = {
+  g1: ["니트릴 코팅으로 기름·물기 작업 시 미끄럼 방지", "손등 통기성이 좋아 장시간 착용에 편함", "1묶음 10켤레 구성으로 현장 일괄 지급 적합"],
+  g2: ["가볍고 유연한 기본 면장갑(수입)", "운반·정리·단순 작업 소모용으로 적합", "10켤레 묶음 단위 간편 발주"],
+  g3: ["두께감이 있는 국내산 면장갑", "마찰이 많은 반복 작업에 내구성 유리", "현장 상시 비치용으로 인기"],
+  g4: ["2급 방진마스크 10개입 1통 구성", "배기 밸브 장착으로 호흡이 한결 편안함", "분진 발생 현장 작업 시 활용"],
+  g5: ["교체형 필터를 끼워 쓰는 반면형 면체", "장기 반복 작업 시 경제적 관리 가능", "사용 환경에 맞는 필터 별도 확인"],
+  f1: ["사무실·현장 휴게실 상시 비치용 100T", "개별 스틱 포장으로 위생적 보관·나눔", "박스 단위 묶음 발주 가능"],
+  f2: ["114g 큰사발 16개입 1박스 구성", "현장 야식·비상 간식으로 빠른 소비", "박스 단위 간편 적재"],
+  f3: ["500ml 휴대용 20병 1묶음 구성", "작업자별 1병씩 배분하기 쉬움", "삼다수 등 타 브랜드는 별도 확인"],
+  s1: ["195ml(6.5온스) 표준 위생 종이컵", "1박스 1,000개입 대용량 구성", "정수기·커피믹스 옆 상시 비치용"]
+};
 let detailItemId = null;
 let detailQty = 1;
 function stepDetailQty(delta) {
@@ -999,6 +1018,14 @@ function openDetail(id) {
   document.getElementById("detailName").textContent = item.name;
   document.getElementById("detailUnit").textContent = item.unit || "";
   document.getElementById("detailPrice").textContent = item.price > 0 ? `${item.price.toLocaleString()}원` : "확인 후 안내";
+  document.getElementById("detailSpecTable").innerHTML = [
+    ["분류", item.cat || "-"],
+    ["규격·구성", item.unit || "-"],
+    ["배송 구분", "현장 앱 무료배송 (평일 정기 묶음)"],
+    ["증빙", "세금계산서·거래명세서 발급 가능"]
+  ].map(([k, v], i) => `<div style="display:flex;${i ? "border-top:1px solid var(--line);" : ""}"><div style="width:92px;background:var(--bg);padding:8px 10px;font-weight:800;color:var(--muted);flex-shrink:0;">${k}</div><div style="flex:1;padding:8px 10px;color:var(--text);">${escapeAttr(v)}</div></div>`).join("");
+  const pts = PRODUCT_POINTS[item.id] || ["수량·규격을 확인해 장바구니에 담아 주세요", "현장 정기 묶음 주문 시 편리하게 관리됩니다"];
+  document.getElementById("detailPoints").innerHTML = pts.map(p => `<div style="background:var(--bg);border-radius:10px;padding:8px 10px;color:var(--text);">✔ ${escapeAttr(p)}</div>`).join("");
   document.getElementById("detailDesc").textContent = PRODUCT_DESCS[item.id] || (item.priceNote || "선택하신 상품이에요. 수량 확인 후 장바구니에 담아 주문해 주세요.");
   document.getElementById("detailQtyVal").textContent = detailQty;
   const btn = document.getElementById("detailAddBtn");
