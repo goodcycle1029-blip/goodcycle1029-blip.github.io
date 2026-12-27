@@ -650,20 +650,17 @@ function renderItems() {
   const safeQ = escapeAttr(qText);
   const encQ = encodeURIComponent(qText);
   const customCard = qText
-    ? `<div class="item-card" style="grid-column:1/-1;border-style:dashed;border-color:var(--accent);background:var(--accent-soft);flex-direction:column;align-items:stretch;gap:10px;">
-         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
-           <div class="item-left">
-             <div class="item-thumb" style="background:var(--card);">🔎</div>
-             <div class="item-info">
-               <span class="disc-tag" style="background:var(--accent);color:#fff;">없는 상품 바로 찾기</span>
-               <div class="item-name">“${safeQ}” 검색 결과</div>
-               <div class="item-unit">${list.length ? `앱 내 ${list.length}종 외 ` : "현재 앱 목록에 없어요 · "}쿠팡에서 바로 보거나 요청으로 담을 수 있어요</div>
-             </div>
+    ? `<div class="item-card" style="grid-column:1/-1;border-style:dashed;border-color:var(--accent);background:var(--accent-soft);">
+         <div class="item-left">
+           <div class="item-thumb" style="background:var(--card);">🔎</div>
+           <div class="item-info">
+             <span class="disc-tag" style="background:var(--accent);color:#fff;">없는 상품 바로 담기</span>
+             <div class="item-name">“${safeQ}”</div>
+             <div class="item-unit">${list.length ? `목록 내 ${list.length}종 외 · ` : ""}이 상품도 담아서 바로 주문·문의할 수 있어요</div>
            </div>
-           <button class="add-pill" style="background:var(--accent);color:#fff;flex-shrink:0;" data-q="${safeQ}" onclick="addCustomFromSearch(this.dataset.q)">+ 요청 담기</button>
          </div>
-         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-           <a href="https://www.coupang.com/np/search?q=${encQ}" target="_blank" rel="noopener" style="flex:1;min-width:130px;text-align:center;padding:10px 12px;border-radius:10px;background:#fff;border:1.5px solid #e5e7eb;color:#111827;font-size:13px;font-weight:800;text-decoration:none;">쿠팡에서 바로 보기 ↗</a>
+         <div class="item-right">
+           <button class="add-pill" style="background:var(--accent);color:#fff;flex-shrink:0;" data-q="${safeQ}" onclick="addCustomFromSearch(this.dataset.q)">+ 담기</button>
          </div>
        </div>`
     : (!list.length
