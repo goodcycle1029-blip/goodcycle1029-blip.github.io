@@ -250,7 +250,10 @@
       </div>
     </div>
     <div id="orderHeaderExtras">
-      <input class="search-box" id="searchInput" type="search" placeholder="🔍 초성·이름 검색 (예: ㅅㅅ, ㄹㅁ, ㅈㄱ, 커피)" oninput="renderItems()">
+      <div style="display:flex;gap:6px;margin-bottom:10px;">
+        <input class="search-box" id="searchInput" type="search" style="margin-bottom:0;flex:1;" placeholder="🔍 상품·초성 검색 (없는 상품은 바로 추가)" oninput="renderItems()">
+        <button type="button" onclick="addCustomFromSearch()" style="flex:0 0 auto;height:46px;padding:0 12px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent-dark);font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;">+ 없는 상품</button>
+      </div>
       <div class="cats" id="catBar"></div>
     </div>
   </div>
@@ -345,11 +348,61 @@ const PAY_PRESETS = ["계좌이체", "계좌이체 + 현금영수증", "카드�
 
 let activeCat = "전체";
 let cart = {};
+let customItems = [];
 let payMethod = localStorage.getItem("b2c_pay_method") || PAY_PRESETS[0];
 try {
   const saved = localStorage.getItem("b2c_cart");
   if (saved) cart = JSON.parse(saved);
+  const savedCustom = localStorage.getItem("b2c_custom_items");
+  if (savedCustom) customItems = JSON.parse(savedCustom);
 } catch (e) {}
+
+function getAllItems() {
+  return [...ITEMS, ...customItems];
+}
+function saveCustomItems() {
+  try { localStorage.setItem("b2c_custom_items", JSON.stringify(customItems)); } catch (e) {}
+}
+function addCustomItem(nameRaw, unitRaw) {
+  const name = (nameRaw || "").trim();
+  if (!name) return;
+  const unit = (unitRaw || "").trim() || "규격·수량 요청";
+  let found = getAllItems().find(x => x.name.toLowerCase() === name.toLowerCase());
+  if (!found) {
+    found = {
+      id: "c_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+      cat: "직접 요청",
+      emoji: "📝",
+      name,
+      unit,
+      price: 0,
+      ref: 0,
+      custom: true
+    };
+    customItems.unshift(found);
+    saveCustomItems();
+  }
+  cart[found.id] = (cart[found.id] || 0) + 1;
+  saveCart();
+  const sEl = document.getElementById("searchInput");
+  if (sEl) sEl.value = "";
+  activeCat = "전체";
+  renderCats();
+  renderItems();
+  renderBottom();
+}
+function addCustomFromSearch(presetName) {
+  const sEl = document.getElementById("searchInput");
+  const initial = (presetName !== undefined ? presetName : (sEl ? sEl.value : "")).trim();
+  const name = window.prompt("찾으시는 상품 이름을 입력해 주세요 (예: 물티슈 10팩, 커피믹스)", initial);
+  if (name === null || !name.trim()) return;
+  const unit = window.prompt("규격이나 수량을 적어 주세요 (모르면 그대로 확인)", "1개 / 규격 미정");
+  if (unit === null) return;
+  addCustomItem(name, unit);
+}
+function escapeAttr(str) {
+  return String(str || "").replace(/&/g, "&amp;").replace(/'/g, "&#39;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
 
 function getHistory() {
   try { return JSON.parse(localStorage.getItem("b2c_order_history") || "[]"); } catch (e) { return []; }
@@ -370,8 +423,13 @@ function reorderIndex(idx) {
   if (!target) return;
   cart = {};
   target.items.forEach(it => {
-    const found = ITEMS.find(x => x.name === it.name);
-    if (found) cart[found.id] = it.qty;
+    let found = getAllItems().find(x => x.name === it.name);
+    if (!found) {
+      found = { id: "c_" + Date.now() + "_" + Math.floor(Math.random() * 1000), cat: "직접 요청", emoji: "📝", name: it.name, unit: it.unit || "규격·수량 요청", price: 0, ref: 0, custom: true };
+      customItems.unshift(found);
+      saveCustomItems();
+    }
+    cart[found.id] = it.qty;
   });
   saveCart();
   switchTab("order");
@@ -396,7 +454,7 @@ function renderReorderBanner() {
 }
 
 function renderCats() {
-  const cats = ["전체", "생활·위생", "먹거리·음료", "안전·공구"];
+  const cats = customItems.length ? ["전체", "직접 요청", "생활·위생", "먹거리·음료", "안전·공구"] : ["전체", "생활·위생", "먹거리·음료", "안전·공구"];
   document.getElementById("catBar").innerHTML = cats.map(c =>
     `<button class="cat-btn ${c === activeCat ? "active" : ""}" onclick="activeCat='${c}';renderCats();renderItems();">${c}</button>`
   ).join("");
@@ -422,22 +480,24 @@ function matchQuery(text, q) {
 
 function renderItems() {
   const qText = (document.getElementById("searchInput").value || "").trim();
-  const list = ITEMS.filter(x => (activeCat === "전체" || x.cat === activeCat) && (matchQuery(x.name, qText) || matchQuery(x.cat, qText)));
-  document.getElementById("itemGrid").innerHTML = list.map(item => {
+  const list = getAllItems().filter(x => (activeCat === "전체" || x.cat === activeCat) && (matchQuery(x.name, qText) || matchQuery(x.cat, qText)));
+  const cardsHtml = list.map(item => {
     const q = cart[item.id] || 0;
-    const disc = Math.round((1 - item.price / item.ref) * 100);
+    const tagHtml = item.price > 0 && item.ref > item.price
+      ? `<span class="disc-tag">시중가 대비 ${Math.round((1 - item.price / item.ref) * 100)}%↓</span>`
+      : `<span class="disc-tag" style="background:var(--accent-soft);color:var(--accent-dark);">직접 요청</span>`;
+    const priceHtml = item.price > 0
+      ? `<span class="item-price">${item.price.toLocaleString()}원</span>${item.ref > item.price ? `<span class="item-ref">${item.ref.toLocaleString()}원</span>` : ""}`
+      : `<span class="item-price" style="font-size:14px;color:var(--muted);">단가 확인 후 안내</span>`;
     return `
       <div class="item-card ${q > 0 ? "selected" : ""}">
         <div class="item-left">
           <div class="item-thumb">${item.emoji}</div>
           <div class="item-info">
-            <span class="disc-tag">시중가 대비 ${disc}%↓</span>
-            <div class="item-name">${item.name}</div>
-            <div class="item-unit">${item.unit}</div>
-            <div class="item-price-row">
-              <span class="item-price">${item.price.toLocaleString()}원</span>
-              <span class="item-ref">${item.ref.toLocaleString()}원</span>
-            </div>
+            ${tagHtml}
+            <div class="item-name">${escapeAttr(item.name)}</div>
+            <div class="item-unit">${escapeAttr(item.unit)}</div>
+            <div class="item-price-row">${priceHtml}</div>
           </div>
         </div>
         <div class="item-right">
@@ -453,23 +513,49 @@ function renderItems() {
       </div>
     `;
   }).join("");
+  const safeQ = escapeAttr(qText);
+  const customCard = qText
+    ? `<div class="item-card" style="border-style:dashed;border-color:var(--accent);background:var(--accent-soft);">
+         <div class="item-left">
+           <div class="item-thumb" style="background:var(--card);">➕</div>
+           <div class="item-info">
+             <span class="disc-tag" style="background:var(--accent);color:#fff;">없는 상품 바로 찾기</span>
+             <div class="item-name">“${safeQ}” 직접 추가 요청</div>
+             <div class="item-unit">목록에 없어도 담아서 주문·문의할 수 있어요</div>
+           </div>
+         </div>
+         <div class="item-right">
+           <button class="add-pill" style="background:var(--accent);color:#fff;" data-q="${safeQ}" onclick="addCustomFromSearch(this.dataset.q)">+ 추가</button>
+         </div>
+       </div>`
+    : (!list.length
+      ? `<div class="empty-box" style="grid-column:1/-1;">표시할 상품이 없어요.<br><br><button type="button" class="add-pill" onclick="addCustomFromSearch()">➕ 없는 상품 직접 추가하기</button></div>`
+      : "");
+  document.getElementById("itemGrid").innerHTML = cardsHtml + customCard;
 }
 
 function renderBottom() {
-  let count = 0, total = 0, saved = 0;
-  ITEMS.forEach(item => {
+  let count = 0, total = 0, saved = 0, quoteCount = 0;
+  getAllItems().forEach(item => {
     const q = cart[item.id] || 0;
     if (q > 0) {
       count += q;
-      total += q * item.price;
-      saved += q * (item.ref - item.price);
+      if (item.price > 0) {
+        total += q * item.price;
+        if (item.ref > item.price) saved += q * (item.ref - item.price);
+      } else {
+        quoteCount += q;
+      }
     }
   });
   document.getElementById("ctaBadge").textContent = count;
-  document.getElementById("ctaTotal").textContent = `${total.toLocaleString()}원`;
+  document.getElementById("ctaTotal").textContent = count === 0 ? "0원" : (total > 0 && quoteCount > 0 ? `${total.toLocaleString()}원 + 확인` : (total > 0 ? `${total.toLocaleString()}원` : "가격 확인 요청"));
   document.getElementById("openSheetBtn").disabled = count === 0;
   const strip = document.getElementById("saveStrip");
-  if (count > 0 && saved > 0) {
+  if (count > 0 && quoteCount > 0) {
+    strip.style.display = "block";
+    strip.textContent = `📌 직접 요청 ${quoteCount}건 포함 — 확인 후 최종 가격을 안내해 드려요`;
+  } else if (count > 0 && saved > 0) {
     strip.style.display = "block";
     strip.textContent = `🎉 시중가보다 약 ${saved.toLocaleString()}원 절약!`;
   } else {
@@ -503,20 +589,26 @@ function closeSheet() { document.getElementById("sheetBackdrop").classList.remov
 
 function syncOrderState() {
   const lines = [];
-  let total = 0;
-  ITEMS.forEach(item => {
+  let total = 0, quoteCount = 0;
+  getAllItems().forEach(item => {
     const q = cart[item.id] || 0;
     if (q > 0) {
-      total += q * item.price;
-      lines.push(`• ${item.name} × ${q} (${(q * item.price).toLocaleString()}원)`);
+      if (item.price > 0) {
+        total += q * item.price;
+        lines.push(`• ${item.name} × ${q} (${(q * item.price).toLocaleString()}원)`);
+      } else {
+        quoteCount += q;
+        lines.push(`• ${item.name} × ${q} (단가 확인 후 안내)`);
+      }
     }
   });
   const name = document.getElementById("nameInput").value.trim() || "미입력";
   const phone = document.getElementById("phoneInput").value.trim() || "미입력";
   const addr = document.getElementById("addrInput").value.trim() || "미입력";
   const note = document.getElementById("noteInput").value.trim() || "없음";
+  const sumLabel = total > 0 && quoteCount > 0 ? `${total.toLocaleString()}원 + 확인 ${quoteCount}건` : (total > 0 ? `${total.toLocaleString()}원` : "단가 확인 후 안내");
   document.getElementById("orderSummary").innerHTML = lines.length
-    ? lines.join("<br>") + `<br><br><strong>합계(예상): ${total.toLocaleString()}원</strong> · ${payMethod}<br>받는 분: ${name} (${phone})<br>배송지: ${addr}<br>요청: ${note}`
+    ? lines.join("<br>") + `<br><br><strong>합계(예상): ${sumLabel}</strong> · ${payMethod}<br>받는 분: ${name} (${phone})<br>배송지: ${addr}<br>요청: ${note}`
     : "아직 담은 품목이 없어요. 먼저 담아 주세요!";
   const ok = lines.length > 0 && name !== "미입력" && phone !== "미입력" && addr !== "미입력" && document.getElementById("consentChk").checked;
   document.getElementById("copyOrderBtn").classList.toggle("disabled", !ok);
@@ -527,22 +619,28 @@ function syncOrderState() {
 
 function buildOrderText() {
   const items = [];
-  let total = 0;
-  ITEMS.forEach(item => {
+  let total = 0, quoteCount = 0;
+  getAllItems().forEach(item => {
     const q = cart[item.id] || 0;
     if (q > 0) {
-      items.push(`- ${item.name} (${item.unit}) × ${q} = ${(q * item.price).toLocaleString()}원`);
-      total += q * item.price;
+      if (item.price > 0) {
+        items.push(`- ${item.name} (${item.unit}) × ${q} = ${(q * item.price).toLocaleString()}원`);
+        total += q * item.price;
+      } else {
+        items.push(`- ${item.name} (${item.unit}) × ${q} = 단가 확인 요청`);
+        quoteCount += q;
+      }
     }
   });
   const name = (document.getElementById("nameInput").value || "").trim() || "미입력";
   const phone = (document.getElementById("phoneInput").value || "").trim() || "미입력";
   const addr = (document.getElementById("addrInput").value || "").trim() || "미입력";
   const note = (document.getElementById("noteInput").value || "").trim() || "-";
+  const sumLabel = total > 0 && quoteCount > 0 ? `${total.toLocaleString()}원 + 확인 ${quoteCount}건` : (total > 0 ? `${total.toLocaleString()}원` : "단가 확인 후 안내");
   return [
     "[굿사이클 간편주문 요청 (개인용 · 샘플)]",
     ...items,
-    `합계(예상): ${total.toLocaleString()}원`,
+    `합계(예상): ${sumLabel}`,
     `받는 분: ${name} / ${phone}`,
     `배송지: ${addr}`,
     `요청사항: ${note}`,
@@ -596,7 +694,7 @@ function sendShareOrder(mode) {
 function saveCurrentOrder() {
   const items = [];
   let total = 0;
-  ITEMS.forEach(item => {
+  getAllItems().forEach(item => {
     const q = cart[item.id] || 0;
     if (q > 0) { items.push({ name: item.name, unit: item.unit, qty: q, subtotal: q * item.price }); total += q * item.price; }
   });
