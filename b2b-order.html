@@ -1299,8 +1299,8 @@ function _onDetailScroll() {
 function _buildDetailGalleryHtml(item) {
   if (!item.img) return `<div class="detail-slide" style="font-size:64px;">${item.emoji || "📦"}</div>`;
   const base = item.img.replace(/\.jpg$/, "");
-  const imgs = [item.img, base + "_d2.jpg", base + "_d3.jpg"];
-  const labels = ["대표 패키지", "확대 디테일", "구성·단가 요약"];
+  const imgs = [item.img, base + "_d2.jpg?v=39", base + "_d3.jpg?v=39"];
+  const labels = ["대표 패키지", "다른 각도 · 디테일", "구성·단가 요약"];
   return `<div class="detail-gallery">
     <div class="detail-track" id="detailTrack" onscroll="_onDetailScroll()">
       ${imgs.map((src, i) => `<div class="detail-slide"><img src="${src}" alt="${escapeAttr(item.name)} ${labels[i]}"></div>`).join("")}
