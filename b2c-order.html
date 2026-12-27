@@ -602,10 +602,21 @@ function syncOrderState() {
       }
     }
   });
-  const name = document.getElementById("nameInput").value.trim() || "미입력";
-  const phone = document.getElementById("phoneInput").value.trim() || "미입력";
-  const addr = document.getElementById("addrInput").value.trim() || "미입력";
-  const note = document.getElementById("noteInput").value.trim() || "없음";
+  const nameRaw = document.getElementById("nameInput").value.trim();
+  const phoneRaw = document.getElementById("phoneInput").value.trim();
+  const addrRaw = document.getElementById("addrInput").value.trim();
+  const noteRaw = document.getElementById("noteInput").value.trim();
+  try {
+    if (nameRaw) localStorage.setItem("b2c_last_name", nameRaw);
+    if (phoneRaw) localStorage.setItem("b2c_last_phone", phoneRaw);
+    if (addrRaw) localStorage.setItem("b2c_last_addr", addrRaw);
+    if (noteRaw) localStorage.setItem("b2c_last_note", noteRaw);
+  } catch (e) {}
+  document.getElementById("topAddrText").textContent = addrRaw || localStorage.getItem("b2c_last_addr") || "받는 곳 입력하기";
+  const name = nameRaw || "미입력";
+  const phone = phoneRaw || "미입력";
+  const addr = addrRaw || "미입력";
+  const note = noteRaw || "없음";
   const sumLabel = total > 0 && quoteCount > 0 ? `${total.toLocaleString()}원 + 확인 ${quoteCount}건` : (total > 0 ? `${total.toLocaleString()}원` : "단가 확인 후 안내");
   document.getElementById("orderSummary").innerHTML = lines.length
     ? lines.join("<br>") + `<br><br><strong>합계(예상): ${sumLabel}</strong> · ${payMethod}<br>받는 분: ${name} (${phone})<br>배송지: ${addr}<br>요청: ${note}`

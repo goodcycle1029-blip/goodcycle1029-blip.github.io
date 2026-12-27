@@ -641,8 +641,15 @@ function syncOrderState() {
       }
     }
   });
-  const addr = document.getElementById("addrInput").value.trim() || "미입력";
-  const note = document.getElementById("noteInput").value.trim() || "없음";
+  const addrRaw = document.getElementById("addrInput").value.trim();
+  const noteRaw = document.getElementById("noteInput").value.trim();
+  try {
+    if (addrRaw) localStorage.setItem("b2b_last_addr", addrRaw);
+    if (noteRaw) localStorage.setItem("b2b_last_note", noteRaw);
+  } catch (e) {}
+  document.getElementById("topAddrText").textContent = addrRaw || localStorage.getItem("b2b_last_addr") || ADDR_PRESETS[0];
+  const addr = addrRaw || "미입력";
+  const note = noteRaw || "없음";
   const sumLabel = total > 0 && quoteCount > 0
     ? `${total.toLocaleString()}원 + 견적 ${quoteCount}건`
     : (total > 0 ? `${total.toLocaleString()}원 (배송비·재고 확인 전)` : "단가 확인 후 확정");
