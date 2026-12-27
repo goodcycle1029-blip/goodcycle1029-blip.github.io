@@ -396,19 +396,19 @@
 <script>
 const ITEMS = [
   // 안전·장갑
-  { id: "g1", cat: "안전·장갑", emoji: "🧤", img: "img/prod_g1_supergrip.jpg", name: "3M 슈퍼그립 200 코팅장갑", unit: "1묶음 (10켤레)", price: 21890, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
-  { id: "g2", cat: "안전·장갑", emoji: "🧤", img: "img/prod_g2_cotton_import.jpg", name: "목장갑 (면장갑 수입)", unit: "1묶음 (10켤레)", price: 2189, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
-  { id: "g3", cat: "안전·장갑", emoji: "🧤", img: "img/prod_g3_cotton_kr.jpg", name: "목장갑 (면장갑 국내산)", unit: "1묶음 (10켤레)", price: 2519, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
-  { id: "g4", cat: "안전·장갑", emoji: "😷", img: "img/prod_g4_mask8822.jpg", name: "3M 방진마스크 8822 (2급)", unit: "1통 (10개입)", price: 14500, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "g5", cat: "안전·장갑", emoji: "😷", img: "img/prod_g5_mask6200.jpg", name: "3M 반면형 면체 6200", unit: "1개", price: 17000, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "g1", cat: "안전·장갑", emoji: "🧤", img: "img/v2_g1.jpg", name: "3M 슈퍼그립 200 코팅장갑", unit: "1묶음 (10켤레)", price: 21890, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
+  { id: "g2", cat: "안전·장갑", emoji: "🧤", img: "img/v2_g2.jpg", name: "목장갑 (면장갑 수입)", unit: "1묶음 (10켤레)", price: 2189, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
+  { id: "g3", cat: "안전·장갑", emoji: "🧤", img: "img/v2_g3.jpg", name: "목장갑 (면장갑 국내산)", unit: "1묶음 (10켤레)", price: 2519, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
+  { id: "g4", cat: "안전·장갑", emoji: "😷", img: "img/v2_g4.jpg", name: "3M 방진마스크 8822 (2급)", unit: "1통 (10개입)", price: 14500, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "g5", cat: "안전·장갑", emoji: "😷", img: "img/v2_g5.jpg", name: "3M 반면형 면체 6200", unit: "1개", price: 17000, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
   { id: "g6", cat: "안전·장갑", emoji: "🔥", name: "용접용 가죽 장갑", unit: "1묶음 (10켤레)", price: 0, priceNote: "", src: "매일안전물산·OK산업안전·한성안전", tag: "단가확인 대기", warn: true },
   { id: "g7", cat: "안전·장갑", emoji: "⛑️", name: "안전모 (ABS·턱끈 포함)", unit: "1개", price: 0, priceNote: "", src: "매일안전물산·갑을안전·광개토", tag: "단가확인 대기", warn: true },
   { id: "g8", cat: "안전·장갑", emoji: "🦺", name: "형광 안전조끼 (신호수)", unit: "1벌", price: 0, priceNote: "", src: "매일안전물산·울산 로컬 안전", tag: "단가확인 대기", warn: true },
   { id: "g9", cat: "안전·장갑", emoji: "🥽", name: "보안경 (투명·김서림방지)", unit: "1개", price: 0, priceNote: "", src: "태영에이치앤에스·매일안전물산", tag: "단가확인 대기", warn: true },
 
   // 공구·작업
-  { id: "t1", cat: "공구·작업", emoji: "🔧", img: "img/prod_t_wrench.jpg", name: "몽키스패너 10인치 (250mm)", unit: "1개 (540510)", price: 6919, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
-  { id: "t1b", cat: "공구·작업", emoji: "🔧", img: "img/prod_t_wrench.jpg", name: "몽키스패너 12인치 (300mm)", unit: "1개 (540512)", price: 8129, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
+  { id: "t1", cat: "공구·작업", emoji: "🔧", img: "img/v2_t1.jpg", name: "몽키스패너 10인치 (250mm)", unit: "1개 (540510)", price: 6919, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
+  { id: "t1b", cat: "공구·작업", emoji: "🔧", img: "img/v2_t1b.jpg", name: "몽키스패너 12인치 (300mm)", unit: "1개 (540512)", price: 8129, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
   { id: "t2", cat: "공구·작업", emoji: "🔩", name: "임팩트 드라이버·소켓 세트", unit: "1세트", price: 0, priceNote: "", src: "울산산업공구월드·나비엠알오", tag: "공구·월요일확인", warn: true },
   { id: "t3", cat: "공구·작업", emoji: "🪚", name: "그라인더 절단석 (4인치)", unit: "1통 (규격 기재)", price: 0, priceNote: "", src: "울산산업공구월드·나비엠알오", tag: "공구·월요일확인", warn: true },
   { id: "t4", cat: "공구·작업", emoji: "🪛", name: "드라이버·육각렌치 세트", unit: "1세트", price: 0, priceNote: "", src: "울산산업공구월드·나비엠알오", tag: "공구·월요일확인", warn: true },
@@ -417,25 +417,25 @@ const ITEMS = [
   { id: "t7", cat: "공구·작업", emoji: "🔗", name: "배관 피팅·밸브·가스켓 (규격)", unit: "요청 규격", price: 0, priceNote: "", src: "건호이엔씨·하이록·국일인토트·NS가스켓", tag: "특수자재 견적", warn: true },
 
   // 라면·음료
-  { id: "f1", cat: "라면·음료", emoji: "☕", img: "img/prod_f3_coffee.jpg", name: "맥심 모카골드 커피믹스 (100T)", unit: "1박스 (100T)", price: 22200, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "f2", cat: "라면·음료", emoji: "🍜", img: "img/prod_f2_ramen.jpg", name: "신라면 큰사발 (114g)", unit: "1박스 (16개입)", price: 23550, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "w1", cat: "라면·음료", emoji: "💧", img: "img/prod_w_samdasoo.jpg", name: "제주 삼다수 500ml", unit: "1묶음 (20병)", price: 9490, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "w2", cat: "라면·음료", emoji: "💧", img: "img/prod_w_icis.jpg", name: "아이시스 8.0 무라벨 500ml", unit: "1묶음 (20병)", price: 10820, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "w3", cat: "라면·음료", emoji: "💧", img: "img/prod_w_baeksansu.jpg", name: "농심 백산수 500ml", unit: "1묶음 (20병)", price: 10030, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "f3", cat: "라면·음료", emoji: "💧", img: "img/prod_f1_water.jpg", name: "스파클 생수 500ml", unit: "1묶음 (20병)", price: 7570, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "f1", cat: "라면·음료", emoji: "☕", img: "img/v2_f3.jpg", name: "맥심 모카골드 커피믹스 (100T)", unit: "1박스 (100T)", price: 22200, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "f2", cat: "라면·음료", emoji: "🍜", img: "img/v2_f2.jpg", name: "신라면 큰사발 (114g)", unit: "1박스 (16개입)", price: 23550, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "w1", cat: "라면·음료", emoji: "💧", img: "img/v2_w1.jpg", name: "제주 삼다수 500ml", unit: "1묶음 (20병)", price: 9490, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "w2", cat: "라면·음료", emoji: "💧", img: "img/v2_w2.jpg", name: "아이시스 8.0 무라벨 500ml", unit: "1묶음 (20병)", price: 10820, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "w3", cat: "라면·음료", emoji: "💧", img: "img/v2_w3.jpg", name: "농심 백산수 500ml", unit: "1묶음 (20병)", price: 10030, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "f3", cat: "라면·음료", emoji: "💧", img: "img/v2_f1.jpg", name: "스파클 생수 500ml", unit: "1묶음 (20병)", price: 7570, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
   { id: "f4", cat: "라면·음료", emoji: "🥤", name: "캔음료·이온음료 (박스)", unit: "1박스 (24~30캔)", price: 0, priceNote: "", src: "코카콜라·롯데칠성 대리점·까까하우스", tag: "당일/주말 대체", warn: true },
 
   // 현장 소모품
-  { id: "s1", cat: "현장 소모품", emoji: "🥤", img: "img/prod_h1_papercup.jpg", name: "종이컵 (195ml·6.5온스)", unit: "1박스 (1,000개)", price: 18738, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "c1", cat: "현장 소모품", emoji: "🥛", img: "img/prod_h1_papercup.jpg", name: "소주컵 (2.5온스)", unit: "1박스 (2,000개)", price: 24550, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "c2", cat: "현장 소모품", emoji: "☕", img: "img/prod_cup_takeout.jpg", name: "테이크아웃 종이컵 (10온스·무지)", unit: "1박스 (1,000개)", price: 31500, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "c3", cat: "현장 소모품", emoji: "☕", img: "img/prod_cup_takeout.jpg", name: "테이크아웃 종이컵 (13온스·무지)", unit: "1박스 (1,000개)", price: 33000, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "c4", cat: "현장 소모품", emoji: "🧋", img: "img/prod_cup_ice.jpg", name: "투명 아이스컵 PET (14온스·Ø92)", unit: "1박스 (1,000개)", price: 42900, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "c5", cat: "현장 소모품", emoji: "🧋", img: "img/prod_cup_ice.jpg", name: "투명 아이스컵 PET (16온스·Ø92)", unit: "1박스 (1,000개)", price: 56000, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "c6", cat: "현장 소모품", emoji: "🥤", img: "img/prod_cup_ice.jpg", name: "아이스컵 뚜껑 평형 (Ø92)", unit: "1박스 (1,000개)", price: 24000, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "s1", cat: "현장 소모품", emoji: "🥤", img: "img/v2_h1.jpg", name: "종이컵 (195ml·6.5온스)", unit: "1박스 (1,000개)", price: 18738, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "c1", cat: "현장 소모품", emoji: "🥛", img: "img/v2_c1.jpg", name: "소주컵 (2.5온스)", unit: "1박스 (2,000개)", price: 24550, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "c2", cat: "현장 소모품", emoji: "☕", img: "img/v2_c2.jpg", name: "테이크아웃 종이컵 (10온스·무지)", unit: "1박스 (1,000개)", price: 31500, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "c3", cat: "현장 소모품", emoji: "☕", img: "img/v2_c3.jpg", name: "테이크아웃 종이컵 (13온스·무지)", unit: "1박스 (1,000개)", price: 33000, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "c4", cat: "현장 소모품", emoji: "🧋", img: "img/v2_c4.jpg", name: "투명 아이스컵 PET (14온스·Ø92)", unit: "1박스 (1,000개)", price: 42900, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "c5", cat: "현장 소모품", emoji: "🧋", img: "img/v2_c5.jpg", name: "투명 아이스컵 PET (16온스·Ø92)", unit: "1박스 (1,000개)", price: 56000, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "c6", cat: "현장 소모품", emoji: "🥤", img: "img/v2_c6.jpg", name: "아이스컵 뚜껑 평형 (Ø92)", unit: "1박스 (1,000개)", price: 24000, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
   { id: "s2", cat: "현장 소모품", emoji: "🧻", name: "물티슈·점보롤 화장지", unit: "1박스", price: 0, priceNote: "", src: "장보고·24시킹콩·나비엠알오", tag: "당일/주말 대체", warn: true },
-  { id: "s3", cat: "현장 소모품", emoji: "📦", img: "img/prod_s_tape.jpg", name: "3M 전기절연테이프 170 (10롤)", unit: "1묶음 (19mm×10m×10롤)", price: 6039, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
-  { id: "s4", cat: "현장 소모품", emoji: "🪢", img: "img/prod_s_cabletie.jpg", name: "케이블타이 흑색 200mm×4.8mm", unit: "1팩 (1,000개입)", price: 16500, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false }
+  { id: "s3", cat: "현장 소모품", emoji: "📦", img: "img/v2_s3.jpg", name: "3M 전기절연테이프 170 (10롤)", unit: "1묶음 (19mm×10m×10롤)", price: 6039, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
+  { id: "s4", cat: "현장 소모품", emoji: "🪢", img: "img/v2_s4.jpg", name: "케이블타이 흑색 200mm×4.8mm", unit: "1팩 (1,000개입)", price: 16500, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false }
 ];
 
 const ADDR_PRESETS = ["울산 온산공단 현장 (한진전설)", "울산 남구 매암동 현장", "청량·용연 공단 현장"];
@@ -450,7 +450,8 @@ try {
   const saved = localStorage.getItem("b2b_cart");
   if (saved) cart = JSON.parse(saved);
   const savedCustom = localStorage.getItem("b2b_custom_items");
-  if (savedCustom) customItems = JSON.parse(savedCustom);
+  if (savedCustom) customItems = JSON.parse(savedCustom).filter(x => x && cart[x.id] > 0 && !/^[ㄱ-ㅎㅏ-ㅣ\s]+$/.test(String(x.name || "").trim()));
+  localStorage.setItem("b2b_custom_items", JSON.stringify(customItems));
 } catch (e) {}
 
 function getAllItems() {
@@ -462,6 +463,7 @@ function saveCustomItems() {
 function addCustomItem(nameRaw, unitRaw) {
   const name = (nameRaw || "").trim();
   if (!name) return;
+  if (/^[ㄱ-ㅎㅏ-ㅣ\s]+$/.test(name)) { showShareNotice("초성이 아닌 정확한 상품명을 입력해 주세요."); toggleInlineCustom(""); return; }
   const unit = (unitRaw || "").trim() || "규격·수량 요청";
   let found = getAllItems().find(x => x.name.toLowerCase() === name.toLowerCase());
   if (!found) {
@@ -581,7 +583,7 @@ function renderReorderBanner() {
 }
 
 function renderCats() {
-  const cats = customItems.length ? ["전체", "직접 요청", "안전·장갑", "공구·작업", "라면·음료", "현장 소모품"] : ["전체", "안전·장갑", "공구·작업", "라면·음료", "현장 소모품"];
+  const cats = ["전체", "안전·장갑", "공구·작업", "라면·음료", "현장 소모품"];
   document.getElementById("catBar").innerHTML = cats.map(c =>
     `<button class="cat-btn ${c === activeCat ? "active" : ""}" onclick="activeCat='${c}';renderCats();renderItems();">${c}</button>`
   ).join("");
@@ -668,7 +670,7 @@ function addPhotoRequest() {
 function renderItems() {
   const qText = (document.getElementById("searchInput").value || "").trim();
   const all = getAllItems();
-  const list = all.filter(x => (x.price > 0 || x.custom) && (activeCat === "전체" || x.cat === activeCat) && (matchQuery(x.name, qText) || matchQuery(x.cat, qText) || matchQuery(x.src || "", qText)));
+  const list = ITEMS.filter(x => x.price > 0 && (activeCat === "전체" || x.cat === activeCat) && (matchQuery(x.name, qText) || matchQuery(x.cat, qText) || matchQuery(x.src || "", qText)));
   const cardsHtml = list.map(item => {
     const q = cart[item.id] || 0;
     const priceHtml = item.price > 0
@@ -770,6 +772,8 @@ function closeSheet() { document.getElementById("sheetBackdrop").classList.remov
 
 function removeCartItem(id) {
   delete cart[id];
+  customItems = customItems.filter(x => cart[x.id] > 0);
+  saveCustomItems();
   saveCart(); renderItems(); renderBottom(); syncOrderState();
 }
 function clearCartAll() {
@@ -997,7 +1001,7 @@ function saveCurrentOrder(receiptId) {
     const hist = getHistory();
     hist.unshift(orderObj);
     localStorage.setItem("b2b_order_history", JSON.stringify(hist.slice(0, 30)));
-    cart = {}; saveCart();
+    cart = {}; customItems = []; saveCustomItems(); saveCart();
   } catch (e) {}
   setTimeout(() => { closeSheet(); showShareNotice(""); renderReorderBanner(); renderItems(); renderBottom(); renderHistory(); }, 1100);
 }
