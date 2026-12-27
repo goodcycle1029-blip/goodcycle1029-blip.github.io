@@ -286,7 +286,7 @@
     </div>
     <div id="orderHeaderExtras">
       <div style="display:flex;gap:6px;margin-bottom:8px;align-items:center;">
-        <input id="searchInput" type="text" enterkeyhint="search" placeholder="상품명·초성 검색 (예: ㅅㅅ, 신라면)" oninput="onSearchInput()" onkeydown="if(event.key==='Enter'){doSearch();}" style="flex:1;min-width:0;height:44px;padding:0 12px;margin:0;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--text);font-size:15px;font-family:inherit;outline:none;">
+        <input id="searchInput" type="text" enterkeyhint="search" placeholder="상품명 검색" oninput="onSearchInput()" onkeydown="if(event.key==='Enter'){doSearch();}" style="flex:1;min-width:0;height:44px;padding:0 12px;margin:0;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--text);font-size:15px;font-family:inherit;outline:none;">
         <button type="button" id="searchClearBtn" aria-label="검색어 지우기" onclick="clearSearch()" style="display:none;flex:0 0 34px;height:44px;border-radius:10px;border:1px solid var(--line);background:#f1f5f9;color:var(--text);font-size:15px;font-weight:800;cursor:pointer;padding:0;">×</button>
         <button type="button" aria-label="사진으로 찾기" title="사진 찍거나 이미지 선택해서 찾기" onclick="document.getElementById('photoSearchInput').click()" style="flex:0 0 42px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--text);font-size:18px;cursor:pointer;padding:0;">📷</button>
         <input id="photoSearchInput" type="file" accept="image/*" style="display:none;" onchange="onPhotoSelected(this)">
@@ -1103,7 +1103,7 @@ renderHistory();
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./b2c-sw.js?v=40', { scope: './b2c-order.html' }).catch(function () {});
+    navigator.serviceWorker.register('./b2c-sw.js?v=41', { scope: './b2c-order.html' }).catch(function () {});
   });
 }
 </script>

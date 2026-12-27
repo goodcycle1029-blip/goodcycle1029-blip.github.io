@@ -301,7 +301,7 @@
     </div>
     <div id="orderHeaderExtras">
       <div style="display:flex;gap:6px;margin-bottom:8px;align-items:center;">
-        <input id="searchInput" type="text" enterkeyhint="search" placeholder="상품명·초성 검색 (예: ㅈㄱ, 목장갑)" oninput="onSearchInput()" onkeydown="if(event.key==='Enter'){doSearch();}" style="flex:1;min-width:0;height:44px;padding:0 12px;margin:0;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--text);font-size:15px;font-family:inherit;outline:none;">
+        <input id="searchInput" type="text" enterkeyhint="search" placeholder="상품명 검색" oninput="onSearchInput()" onkeydown="if(event.key==='Enter'){doSearch();}" style="flex:1;min-width:0;height:44px;padding:0 12px;margin:0;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--text);font-size:15px;font-family:inherit;outline:none;">
         <button type="button" id="searchClearBtn" aria-label="검색어 지우기" onclick="clearSearch()" style="display:none;flex:0 0 34px;height:44px;border-radius:10px;border:1px solid var(--line);background:#f1f5f9;color:var(--text);font-size:15px;font-weight:800;cursor:pointer;padding:0;">×</button>
         <button type="button" aria-label="사진으로 찾기" title="사진 찍거나 이미지 선택해서 찾기" onclick="document.getElementById('photoSearchInput').click()" style="flex:0 0 42px;height:44px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:var(--text);font-size:18px;cursor:pointer;padding:0;">📷</button>
         <input id="photoSearchInput" type="file" accept="image/*" style="display:none;" onchange="onPhotoSelected(this)">
@@ -1121,7 +1121,7 @@ renderHistory();
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./b2b-sw.js?v=36', { scope: './b2b-order.html' }).catch(function () {});
+    navigator.serviceWorker.register('./b2b-sw.js?v=37', { scope: './b2b-order.html' }).catch(function () {});
   });
 }
 </script>
@@ -1329,7 +1329,7 @@ const TECH_SPECS = {
     ["최대 체결 토크", "155Nm"],
     ["무부하 회전수", "0 ~ 2,500 rpm"],
     ["분당 타격수", "0 ~ 3,000 ipm"],
-    ["척·볼트 규격", "6.35mm(1/4") 육각 · 표준볼트 M5~M14"],
+    ["척·볼트 규격", "6.35mm(1/4인치) 육각 · 표준볼트 M5~M14"],
     ["전장·중량", "전장 143mm · 본체 약 1.0kg (배터리 포함 1.3~1.6kg)"],
     ["주의사항", "배터리·충전기 별도 구매 (LXT 18V 호환)"],
   ],
@@ -1372,7 +1372,7 @@ function openDetail(id) {
     ...extraSpecs,
     ["분류", item.cat || "-"],
     ["규격·구성", item.unit || "-"],
-    ["배송 구분", "현장 앱 무료배송 (평일 정기 묶음)"],
+    ["배송 구분", "전국 택배 및 협의 배송"],
     ["증빙", "세금계산서·거래명세서 발급 가능"]
   ].map(([k, v], i) => `<div style="display:flex;${i ? "border-top:1px solid var(--line);" : ""}"><div style="width:92px;background:var(--bg);padding:8px 10px;font-weight:800;color:var(--muted);flex-shrink:0;">${k}</div><div style="flex:1;padding:8px 10px;color:var(--text);">${escapeAttr(v)}</div></div>`).join("");
   const pts = PRODUCT_POINTS[item.id] || ["수량·규격을 확인해 장바구니에 담아 주세요", "현장 정기 묶음 주문 시 편리하게 관리됩니다"];
