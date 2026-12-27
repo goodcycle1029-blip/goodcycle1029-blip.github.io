@@ -291,7 +291,7 @@
     <div class="addr-bar">
       <button class="addr-pill" onclick="openSheet()">
         <span>📍</span>
-        <span id="topAddrText">울산 온산공단 현장</span>
+        <span id="topAddrText">배송지 선택 · 입력</span>
         <span class="addr-sub">변경 ▾</span>
       </button>
       <div class="mode-tabs">
@@ -334,7 +334,7 @@
     <button type="button" id="pwaInstallBtn" style="flex:0 0 auto;height:38px;padding:0 12px;border-radius:10px;border:none;background:var(--text);color:var(--bg);font-size:13px;font-weight:800;cursor:pointer;">앱 설치</button>
   </div>
   <div id="viewOrder">
-    <div class="notice-bar">🚚 <strong>현장 앱 무료배송</strong> (평일 정기 묶음 기준 · 긴급 퀵·주말 할증은 사전 안내) · 📋 <strong>22종 즉시 보기</strong></div>
+    <div class="notice-bar">🚚 <strong>택배·협의 배송</strong> (임시 안전가 · 최종 배송비·일정은 확인 후 확정) · 📋 <strong>38종 즉시 보기</strong></div>
     <div id="reorderSlot"></div>
     <div class="grid" id="itemGrid"></div>
   </div>
@@ -363,7 +363,7 @@
 
     <div class="section-lbl">1. 현장 주소</div>
     <div class="chip-row" id="addrPresets"></div>
-    <input type="text" id="addrInput" placeholder="예: 울산 온산공단 ○○현장 정문 앞" oninput="syncOrderState()">
+    <input type="text" id="addrInput" placeholder="예: ○○시 ○○공단 ○○현장 정문 앞" oninput="syncOrderState()">
 
     <div class="section-lbl">2. 도착 요청사항</div>
     <div class="chip-row" id="notePresets"></div>
@@ -454,7 +454,7 @@ const ITEMS = [
   { id: "w2", cat: "라면·음료", emoji: "💧", img: "img/v2_w2.jpg", name: "아이시스 8.0 무라벨 500ml", unit: "1묶음 (20병)", price: 15100, basePrice: 10820, shipAdd: 3500, marginRate: 5, estMargin: 780, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "확인중", warn: false },
   { id: "w3", cat: "라면·음료", emoji: "💧", img: "img/v2_w3.jpg", name: "농심 백산수 500ml", unit: "1묶음 (20병)", price: 14300, basePrice: 10030, shipAdd: 3500, marginRate: 5, estMargin: 770, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "확인중", warn: false },
   { id: "f3", cat: "라면·음료", emoji: "💧", img: "img/v2_f1.jpg", name: "스파클 생수 500ml", unit: "1묶음 (20병)", price: 11700, basePrice: 7570, shipAdd: 3500, marginRate: 5, estMargin: 630, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "확인중", warn: false },
-  { id: "f4", cat: "라면·음료", emoji: "🥤", name: "캔음료·이온음료 (박스)", unit: "1박스 (24~30캔)", price: 0, priceNote: "", src: "코카콜라·롯데칠성 대리점·까까하우스", tag: "당일/주말 대체", warn: true },
+  { id: "f4", cat: "라면·음료", emoji: "🥤", name: "캔음료·이온음료 (박스)", unit: "1박스 (24~30캔)", price: 0, priceNote: "", src: "코카콜라·롯데칠성 대리점·도매처", tag: "견적·배송 확인", warn: true },
 
   // 현장 소모품
   { id: "s1", cat: "현장 소모품", emoji: "🥤", img: "img/v2_h1.jpg", name: "종이컵 (195ml·6.5온스)", unit: "1박스 (1,000개)", price: 23400, basePrice: 18738, shipAdd: 3500, marginRate: 5, estMargin: 1162, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "확인중", warn: false },
@@ -464,7 +464,7 @@ const ITEMS = [
   { id: "c4", cat: "현장 소모품", emoji: "🧋", img: "img/v2_c4.jpg", name: "투명 아이스컵 PET (14온스·Ø92)", unit: "1박스 (1,000개)", price: 48800, basePrice: 42900, shipAdd: 3500, marginRate: 5, estMargin: 2400, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "확인중", warn: false },
   { id: "c5", cat: "현장 소모품", emoji: "🧋", img: "img/v2_c5.jpg", name: "투명 아이스컵 PET (16온스·Ø92)", unit: "1박스 (1,000개)", price: 62500, basePrice: 56000, shipAdd: 3500, marginRate: 5, estMargin: 3000, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "확인중", warn: false },
   { id: "c6", cat: "현장 소모품", emoji: "🥤", img: "img/v2_c6.jpg", name: "아이스컵 뚜껑 평형 (Ø92)", unit: "1박스 (1,000개)", price: 28900, basePrice: 24000, shipAdd: 3500, marginRate: 5, estMargin: 1400, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "확인중", warn: false },
-  { id: "s2", cat: "현장 소모품", emoji: "🧻", name: "물티슈·점보롤 화장지", unit: "1박스", price: 0, priceNote: "", src: "장보고·24시킹콩·나비엠알오", tag: "당일/주말 대체", warn: true },
+  { id: "s2", cat: "현장 소모품", emoji: "🧻", name: "물티슈·점보롤 화장지", unit: "1박스", price: 0, priceNote: "", src: "장보고·24시킹콩·나비엠알오", tag: "견적·배송 확인", warn: true },
   { id: "s3", cat: "현장 소모품", emoji: "📦", img: "img/v2_s3.jpg", name: "3M 전기절연테이프 170 (10롤)", unit: "1묶음 (19mm×10m×10롤)", price: 10100, basePrice: 6039, shipAdd: 3500, marginRate: 5, estMargin: 561, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "바로주문가능", warn: false },
   { id: "s4", cat: "현장 소모품", emoji: "🪢", img: "img/v2_s4.jpg", name: "케이블타이 흑색 200mm×4.8mm", unit: "1팩 (1,000개입)", price: 21000, basePrice: 16500, shipAdd: 3500, marginRate: 5, estMargin: 1000, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "바로주문가능", warn: false },
   { id: "g10", cat: "안전·장갑", emoji: "🎧", img: "img/v2_g10.jpg", name: "3M 귀마개 1100 (폼타입·200쌍)", unit: "1팩 (200쌍·끈없음)", price: 45700, basePrice: 41460, shipAdd: 0, marginRate: 10, estMargin: 4240, priceNote: "임시 안전가 (택배포함·마진 10% 반영)", src: "G마켓 3M 스타배송 참고가", tag: "바로주문가능", warn: false },
@@ -472,7 +472,7 @@ const ITEMS = [
   { id: "t8", cat: "공구·작업", emoji: "⚙️", img: "img/v2_t8.jpg", name: "보쉬 4인치 스테인리스 절단석 534", unit: "1통 (50매·105×1.0×16mm)", price: 36500, basePrice: 33150, shipAdd: 0, marginRate: 10, estMargin: 3350, priceNote: "임시 안전가 (택배포함·마진 10% 반영)", src: "에누리/G마켓 2026-12-28 참고가", tag: "바로주문가능", warn: false }
 ];
 
-const ADDR_PRESETS = ["울산 온산공단 현장", "울산 남구 매암동 현장", "청량·용연 공단 현장"];
+const ADDR_PRESETS = ["현장 정문 경비실", "사무실·창고 앞", "직접 입력 (전국 배송)"];
 const NOTE_PRESETS = ["오전 8시 전 도착 희망", "정문 경비실 앞 보관", "도착 전 담당자 전화"];
 const PAY_PRESETS = ["현장 계좌이체", "월말 정산", "선입금"];
 
@@ -509,7 +509,7 @@ function addCustomItem(nameRaw, unitRaw) {
       unit,
       price: 0,
       priceNote: "직접 요청 품목 — 최저가·재고 확인 후 확정",
-      src: "울산 현지·도매처 확인",
+      src: "협력 도매처 확인",
       tag: "직접 요청",
       warn: true,
       custom: true
@@ -587,7 +587,7 @@ function reorderIndex(idx) {
   target.items.forEach(it => {
     let found = getAllItems().find(x => x.name === it.name);
     if (!found) {
-      found = { id: "c_" + Date.now() + "_" + Math.floor(Math.random() * 1000), cat: "직접 요청", emoji: "📝", name: it.name, unit: it.unit || "규격·수량 요청", price: 0, priceNote: "직접 요청 품목 — 최저가·재고 확인 후 확정", src: "울산 현지·도매처 확인", tag: "직접 요청", warn: true, custom: true };
+      found = { id: "c_" + Date.now() + "_" + Math.floor(Math.random() * 1000), cat: "직접 요청", emoji: "📝", name: it.name, unit: it.unit || "규격·수량 요청", price: 0, priceNote: "직접 요청 품목 — 최저가·재고 확인 후 확정", src: "협력 도매처 확인", tag: "직접 요청", warn: true, custom: true };
       customItems.unshift(found);
       saveCustomItems();
     }
@@ -1121,7 +1121,7 @@ renderHistory();
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./b2b-sw.js?v=34', { scope: './b2b-order.html' }).catch(function () {});
+    navigator.serviceWorker.register('./b2b-sw.js?v=35', { scope: './b2b-order.html' }).catch(function () {});
   });
 }
 </script>
@@ -1175,7 +1175,7 @@ if ('serviceWorker' in navigator) {
     <div style="font-size:11px;color:var(--muted);margin-bottom:12px;">※ 이미지는 이해를 돕기 위한 대표 이미지이며 실제 납품 패키지·디자인과 다를 수 있어요.</div>
     <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:12px;margin-bottom:12px;font-size:12px;line-height:1.6;color:#14532d;">
       <strong>🚚 배송·교환 안내 (현장 앱 기준)</strong><br>
-      · 평일 정기 묶음 기준 무료배송 (긴급 퀵·주말 할증은 주문 전 별도 안내)<br>
+      · 전국 택배 및 협의 배송 (긴급·특수 화물 비용은 주문 전 별도 안내)<br>
       · 파손·오배송 수령 후 7일 이내 교환/환불 상담 가능<br>
       · 사업자 세금계산서·거래명세서 발급 가능
     </div>

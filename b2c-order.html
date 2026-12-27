@@ -355,7 +355,7 @@
     <input type="tel" id="phoneInput" placeholder="연락처 (예: 010-1234-5678)" oninput="syncOrderState()">
 
     <div class="section-lbl">2. 배송지 주소</div>
-    <input type="text" id="addrInput" placeholder="예: 울산 남구 ○○로 123, ○동 ○호" oninput="syncOrderState()">
+    <input type="text" id="addrInput" placeholder="예: ○○시 ○○구 ○○로 123, ○동 ○호" oninput="syncOrderState()">
 
     <div class="section-lbl">3. 배송 요청사항</div>
     <div class="chip-row" id="notePresets"></div>
@@ -1103,7 +1103,7 @@ renderHistory();
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./b2c-sw.js?v=38', { scope: './b2c-order.html' }).catch(function () {});
+    navigator.serviceWorker.register('./b2c-sw.js?v=39', { scope: './b2c-order.html' }).catch(function () {});
   });
 }
 </script>
