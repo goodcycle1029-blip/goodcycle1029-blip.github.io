@@ -334,7 +334,7 @@
     <button type="button" id="pwaInstallBtn" style="flex:0 0 auto;height:38px;padding:0 12px;border-radius:10px;border:none;background:var(--text);color:var(--bg);font-size:13px;font-weight:800;cursor:pointer;">앱 설치</button>
   </div>
   <div id="viewOrder">
-    <div class="notice-bar">🚚 <strong>택배·협의 배송</strong> (최종 금액·배송 일정은 확인 후 확정) · 📋 <strong>38종 즉시 보기</strong></div>
+    <div class="notice-bar">🚚 <strong>택배·협의 배송</strong> (최종 금액·배송 일정은 확인 후 확정) · 📋 <strong>50종 즉시 보기</strong></div>
     <div id="reorderSlot"></div>
     <div class="grid" id="itemGrid"></div>
   </div>
@@ -469,7 +469,19 @@ const ITEMS = [
   { id: "s4", cat: "현장 소모품", emoji: "🪢", img: "img/v2_s4.jpg", name: "케이블타이 흑색 200mm×4.8mm", unit: "1팩 (1,000개입)", price: 21000, priceNote: "최종 금액·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
   { id: "g10", cat: "안전·장갑", emoji: "🎧", img: "img/v2_g10.jpg", name: "3M 귀마개 1100 (폼타입·200쌍)", unit: "1팩 (200쌍·끈없음)", price: 45700, priceNote: "최종 금액·배송 조건 확인 후 확정", src: "G마켓 3M 스타배송 참고가", tag: "바로주문가능", warn: false },
   { id: "s5", cat: "현장 소모품", emoji: "🧴", img: "img/v2_s5.jpg", name: "WD-40 방청윤활제 스마트스트로우 (360ml)", unit: "1캔 (360ml)", price: 9900, priceNote: "최종 금액·배송 조건 확인 후 확정", src: "G마켓 스타배송 참고가", tag: "바로주문가능", warn: false },
-  { id: "t8", cat: "공구·작업", emoji: "⚙️", img: "img/v2_t8.jpg", name: "보쉬 4인치 스테인리스 절단석 534", unit: "1통 (50매·105×1.0×16mm)", price: 36500, priceNote: "최종 금액·배송 조건 확인 후 확정", src: "에누리/G마켓 2026-12-28 참고가", tag: "바로주문가능", warn: false }
+  { id: "t8", cat: "공구·작업", emoji: "⚙️", img: "img/v2_t8.jpg", name: "보쉬 4인치 스테인리스 절단석 534", unit: "1통 (50매·105×1.0×16mm)", price: 36500, priceNote: "최종 금액·배송 조건 확인 후 확정", src: "에누리/G마켓 2026-12-28 참고가", tag: "바로주문가능", warn: false },
+  { id: "p_yak405", cat: "안전·장갑", emoji: "🥾", img: "img/v2_p_yak405.jpg", name: "블랙야크 보아다이얼 안전화 YAK-405D", unit: "1켤레 (240~285mm)", price: 79700, priceNote: "최종 금액·배송 조건 확인 후 확정", src: "에누리/G마켓 2026-12 참고가", tag: "바로주문가능", warn: false },
+  { id: "p_k051", cat: "안전·장갑", emoji: "🦺", img: "img/v2_p_k051.jpg", name: "국제안전 전체식 안전벨트 K051-31", unit: "1세트 (AL대구경 엘라스틱)", price: 38000, priceNote: "최종 금액·배송 조건 확인 후 확정", src: "다나와 2026-12 참고가", tag: "바로주문가능", warn: false },
+  { id: "p_3m6001", cat: "안전·장갑", emoji: "😷", img: "img/v2_p_3m6001.jpg", name: "3M 방독 정화통 6001 (유기화합물용)", unit: "1세트 (2개입)", price: 14000, priceNote: "최종 금액·배송 조건 확인 후 확정", src: "다나와 2026-12 참고가", tag: "바로주문가능", warn: false },
+  { id: "p_3m2091", cat: "안전·장갑", emoji: "🩷", img: "img/v2_p_3m2091.jpg", name: "3M 방진필터 특급 2091K (P100)", unit: "1봉 (2개입)", price: 8300, priceNote: "최종 금액·배송 조건 확인 후 확정", src: "G마켓 2026-12 참고가", tag: "바로주문가능", warn: false },
+  { id: "p_prox1", cat: "안전·장갑", emoji: "🛡️", img: "img/v2_p_prox1.jpg", name: "세다 자동차광 용접면 PROX1", unit: "1개 (헬멧형)", price: 40000, priceNote: "최종 금액·배송 조건 확인 후 확정", src: "G마켓 2026-12 참고가", tag: "바로주문가능", warn: false },
+  { id: "pt_dcb184", cat: "공구·작업", emoji: "🔋", img: "img/v2_pt_dcb184.jpg", name: "디월트 18V/20V MAX 배터리 DCB184", unit: "1개 (5.0Ah 리튬이온)", price: 121300, priceNote: "최종 금액·배송 조건 확인 후 확정", src: "두일공구/11번가 2026-12 참고가", tag: "바로주문가능", warn: false },
+  { id: "pt_bl1850", cat: "공구·작업", emoji: "🔋", img: "img/v2_pt_bl1850.jpg", name: "마끼다 18V LXT 배터리 BL1850B", unit: "1개 (5.0Ah 리튬이온)", price: 102800, priceNote: "최종 금액·배송 조건 확인 후 확정", src: "다나와/에누리 2026-12 참고가", tag: "바로주문가능", warn: false },
+  { id: "t_hex9", cat: "공구·작업", emoji: "🔧", img: "img/v2_t_hex9.jpg", name: "스탠리 볼포인트 육각렌치 세트 69-256", unit: "1세트 (9PCS)", price: 19300, priceNote: "최종 금액·배송 조건 확인 후 확정", src: "대교종합기계 2026-12 참고가", tag: "바로주문가능", warn: false },
+  { id: "t_dwdrv", cat: "공구·작업", emoji: "🪛", img: "img/v2_t_dwdrv.jpg", name: "디월트 터프시리즈 드라이버 세트 DWHT65104", unit: "1세트 (27PCS)", price: 27900, priceNote: "최종 금액·배송 조건 확인 후 확정", src: "에누리/다나와 2026-12 참고가", tag: "바로주문가능", warn: false },
+  { id: "s_duct30", cat: "현장 소모품", emoji: "🟢", img: "img/v2_s_duct30.jpg", name: "서경 청면테이프 DT35 (48mm×25m)", unit: "1박스 (30롤·녹색)", price: 88200, priceNote: "최종 금액·배송 조건 확인 후 확정", src: "다나와/아이마켓 2026-12 참고가", tag: "바로주문가능", warn: false },
+  { id: "s_opp50", cat: "현장 소모품", emoji: "📦", img: "img/v2_s_opp50.jpg", name: "3M 러버 OPP 박스테이프 372KS (48mm×50m)", unit: "1박스 (50롤·투명)", price: 64300, priceNote: "최종 금액·배송 조건 확인 후 확정", src: "아이마켓 2026-12 참고가", tag: "바로주문가능", warn: false },
+  { id: "t_led30w", cat: "공구·작업", emoji: "💡", img: "img/v2_t_led30w.jpg", name: "LED 방수 작업등 30W (2m 전선)", unit: "1개 (정비·공장용)", price: 63300, priceNote: "최종 금액·배송 조건 확인 후 확정", src: "G마켓 2026-12 참고가", tag: "바로주문가능", warn: false }
 ];
 
 const ADDR_PRESETS = ["현장 정문 경비실", "사무실·창고 앞", "직접 입력 (전국 배송)"];
@@ -1121,7 +1133,7 @@ renderHistory();
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./b2b-sw.js?v=37', { scope: './b2b-order.html' }).catch(function () {});
+    navigator.serviceWorker.register('./b2b-sw.js?v=38', { scope: './b2b-order.html' }).catch(function () {});
   });
 }
 </script>
@@ -1355,6 +1367,134 @@ const TECH_SPECS = {
   g9: [["모델명", "3M 1611 투명 보안경"], ["특징", "안경 위 겸착용 가능 · 이마/측면 보호"]],
   s3: [["모델명", "3M 170 전기절연테이프"], ["규격", "19mm × 10m × 0.18mm (10롤)"]],
   s4: [["규격", "흑색 200mm × 4.8mm (1,000개입)"], ["특징", "신재 원료 · 겨울철 저온 내성"]],
+  p_yak405: [["모델명", "블랙야크 YAK-405D (4인치·블랙)"], ["소재", "합성가죽 64% + 메쉬 36% · 파일론/합성고무창"], ["체결방식", "보아핏 다이얼 시스템 (원터치 착탈)"], ["사이즈", "240 ~ 285mm (주문 메모에 사이즈 기재)"], ["안전특징", "토캡 포함 · 충격흡수 · 3M 반사 · 통풍 메쉬"], ["인증", "KCs 산업안전보건 인증"]],
+  p_k051: [["모델명", "국제안전물산 K051-31 (10-0262)"], ["유형", "전체식 안전그네 (하네스형)"], ["죔줄·후크", "엘라스틱 싱글 죔줄 · 알루미늄(AL) 대구경 훅"], ["체결부", "삼각 구조 · 원터치 버클"], ["인증", "KCs 안전대 인증 규격 (제조사 기준)"]],
+  p_3m6001: [["모델명", "3M 6001 (6000시리즈 양구형)"], ["대상 가스", "유기화합물(유기증기·도장·신너류)"], ["결합 방식", "3M 베이요넷 원터치 회전 결합"], ["구성", "1세트 (좌/우 2개입)"]],
+  p_3m2091: [["모델명", "3M 2091K (6000시리즈)"], ["등급", "특급 방진 (P100 상당 · 미세분진/흄 차단)"], ["결합 방식", "3M 베이요넷 원터치 결합"], ["구성", "1봉 (좌/우 2개입)"]],
+  p_prox1: [["모델명", "세다프로(SEDA) PROX1"], ["유형", "헬멧형 자동차광(오토) 용접면"], ["인증번호", "19-AV4CA-0007 (한국산업안전보건공단)"], ["제조/수입", "(주)한국웰딩테크 (OEM)"]],
+  pt_dcb184: [["모델명", "DeWALT DCB184"], ["전압·용량", "18V (20V MAX 호환) · 5.0Ah"], ["셀 종류", "리튬이온 (메모리 효과 없음)"], ["편의기능", "LED 잔량 표시등 내장"], ["구성", "배터리 단품 1개 (충전기 별도)"]],
+  pt_bl1850: [["모델명", "Makita BL1850B (197286-6)"], ["전압·용량", "18V LXT · 5.0Ah"], ["무게", "약 640g"], ["편의기능", "4단계 LED 잔량 표시"], ["안전인증", "ZU12029-14006 (KC 안전확인)"]],
+  t_hex9: [["모델명", "STANLEY 69-256"], ["구성", "9PCS (1.5 / 2 / 2.5 / 3 / 4 / 5 / 6 / 8 / 10mm)"], ["형태", "롱타입 볼포인트 (경사 체결 가능)"], ["보관", "전용 플라스틱 홀더 포함"]],
+  t_dwdrv: [["모델명", "DeWALT DWHT65104 (터프시리즈)"], ["구성", "27PCS 멀티비트·드라이버 세트"], ["두형", "(+)십자 · (-)일자 · 별(Torx) · 육각"], ["특징", "자성 팁 · 블랙크롬/니켈코팅 내부식성 강화"]],
+  s_duct30: [["모델명", "서경테이프 DT35 (국산)"], ["규격", "폭 48mm × 길이 25m"], ["색상/입수", "녹색(청면) · 1박스 30롤"], ["제조사", "서경티앤에프 (대한민국)"]],
+  s_opp50: [["모델명", "3M 372KS (러버/고무계 점착)"], ["규격", "폭 48mm × 길이 50m"], ["색상/입수", "투명 · 1박스 50롤"], ["용도", "중량 박스 포장·저온 창고·출하 작업"]],
+  t_led30w: [["소비전력", "30W 고휘도 LED"], ["전원 케이블", "약 2m 유선 전선 일체형"], ["특징", "방수 설계 · 스탠드형 거치"], ["용도", "야간 작업·정비소·공장·지하실 보조 조명"]],
+};
+
+
+const DETAIL_RICH = {
+  "p_yak405": {
+    "usage": "건설·플랜트·물류·제조 경작업 현장 출입 및 장시간 보행 작업",
+    "included": "안전화 1켤레 (좌/우 1족) · 사이즈 메모 필수",
+    "compat": "사이즈 240·245·250·255·260·265·270·275·280·285mm 선택",
+    "caution": "발끝 토캡 부위 과도한 충격 후 즉시 교체 · 고전압 절연화 용도 사용 불가",
+    "cert": "KCs 안전인증 · 제조/수입 (주)블랙야크 · 초기 불량 교환 가능"
+  },
+  "p_k051": {
+    "usage": "고소작업·철골·비계·배관 상부 등 2m 이상 추락 위험 작업",
+    "included": "전체식 안전그네 본체 + 엘라스틱 싱글 죔줄 + AL 대구경 훅",
+    "compat": "보조 로프·생명줄·안전블록과 함께 사용 가능",
+    "caution": "사용 전 웨빙 손상·박음질·훅 잠금장치 이상 유무 필수 점검 · 추락 충격 이력 시 즉시 폐기",
+    "cert": "국제안전물산 정품 · 제조사 규격 기준 KCs 확인"
+  },
+  "p_3m6001": {
+    "usage": "도장·페인트·용제 취급·플랜트 보수 등 유기증기 발생 작업",
+    "included": "정화통 2개입 (1세트) — 면체 별도",
+    "compat": "3M 6200 반면형 면체(앱 내 판매 중) · 6000/7500 시리즈 호환",
+    "caution": "산소농도 18% 미만 밀폐공간 사용 불가 · 냄새 감지 또는 호흡 저항 증가 시 즉시 교체",
+    "cert": "3M 정품 · 소모성 위생안전품(개봉 후 반품 불가)"
+  },
+  "p_3m2091": {
+    "usage": "용접 흄·연마 분진·석면 해체 보조·미세 입자 발생 현장",
+    "included": "특급 방진필터 2개입 (1봉) — 면체 별도",
+    "compat": "3M 6200 반면형 면체(앱 내 판매 중) 및 6000/7500 시리즈 호환",
+    "caution": "유기증기·산성가스 차단 용도 아님(가스 작업 시 6001 등 방독 정화통 사용)",
+    "cert": "3M 정품 · 위생안전 소모품(개봉 후 반품 불가)"
+  },
+  "p_prox1": {
+    "usage": "아크(피복)·TIG(알곤)·CO2 용접 및 그라인딩 보조 작업",
+    "included": "자동 용접면 본체 + 헤드기어 (1개)",
+    "compat": "용접 알곤 가죽장갑(앱 내 판매 중)과 함께 세트 구성 권장",
+    "caution": "작업 전 보호필름 제거 및 차광 반응 테스트 필수 · 레이저 용접 사용 불가",
+    "cert": "한국산업안전보건공단 안전인증 19-AV4CA-0007"
+  },
+  "pt_dcb184": {
+    "usage": "디월트 충전드릴·임팩트·그라인더 등 현장 무선 전동공구 전원",
+    "included": "DCB184 5.0Ah 배터리 단품 1개",
+    "compat": "디월트 DCD708N(앱 내 판매 중) 및 18V/20V MAX XR 전 시리즈",
+    "caution": "정품 충전기 사용 · 고온(직사광선 차량 내부)·수분·충격 보관 금지",
+    "cert": "디월트 정품 · 초기 불량 교환 및 제조사 A/S 기준 적용"
+  },
+  "pt_bl1850": {
+    "usage": "마끼다 18V LXT 충전임팩트·드릴·원형톱 등 현장 전동공구 전원",
+    "included": "BL1850B 5.0Ah 배터리 단품 1개 (충전기 별도)",
+    "compat": "마끼다 DTD156Z(앱 내 판매 중) 및 18V LXT 전 기종",
+    "caution": "비정품 급속충전기 사용 금지 · 방전 상태 장기 방치 주의",
+    "cert": "KC 안전확인 ZU12029-14006 · 마끼다 정품"
+  },
+  "t_hex9": {
+    "usage": "플랜트 설비·배관 플랜지 커버·기계 정비·볼트 체결 작업",
+    "included": "육각렌치 9개입 + 전용 홀더 (1세트)",
+    "compat": "미리(mm) 규격 육각 소켓 볼트 전반",
+    "caution": "파이프 연장 과토크 사용 금지(파손 위험) · 볼포인트 측 고토크 풀림 주의",
+    "cert": "스탠리 정품 · 수공구 소모성/파손 기준 적용"
+  },
+  "t_dwdrv": {
+    "usage": "전기 판넬·제어함·배선 기구·기계 커버 조립 및 유지보수",
+    "included": "드라이버 핸들 + 27PCS 구성 세트 + 하드 보관 케이스",
+    "compat": "일반 십자/일자/별/육각 나사 전반",
+    "caution": "활선(전기가 흐르는) 작업 시 절연 드라이버 별도 사용 필수",
+    "cert": "디월트 정품"
+  },
+  "s_duct30": {
+    "usage": "파이프·전선관 표면 보호, 중량 박스 포장, 임시 고정·보양·결속",
+    "included": "DT35 청면테이프 30롤 (1박스 완포장)",
+    "compat": "손으로 쉽게 직선 절단 가능(가위·칼 불필요)",
+    "caution": "도장면·고온 표면 장기 부착 시 점착제 잔여물 주의 · 직사광선 피해서 보관",
+    "cert": "대한민국 국산 · 서경테이프 정품"
+  },
+  "s_opp50": {
+    "usage": "자재 출하 박스 밀봉, 겨울철 야외/저온 창고 포장, 물류 대량 포장",
+    "included": "3M 372KS 투명 OPP 테이프 50롤 (1박스)",
+    "compat": "일반 48~50mm 테이프 디스펜서(커터기) 호환",
+    "caution": "먼지·유분이 있는 표면은 닦은 후 부착 · 50롤 박스 단위 출고",
+    "cert": "3M 정품"
+  },
+  "t_led30w": {
+    "usage": "야간 설비 점검·정비·실내 마감·전기가 어두운 공장/창고 구역",
+    "included": "30W LED 방수 작업등 본체 + 거치 스탠드 + 2m 전선",
+    "compat": "일반 220V 콘센트 및 현장 릴선 연결 사용",
+    "caution": "고정 시 전선 피복 손상 점검 · 물속 완전 침수 사용 금지",
+    "cert": "전기용품 안전 기준 확인 대상 (입고 시 KC 라벨 확인)"
+  },
+  "pt_bosch_g": {
+    "usage": "철재·파이프·스테인리스 절단 및 용접 비드 연마",
+    "included": "그라인더 본체(GWS7-100) + 보호가드 + 사이드핸들 + 렌치 (날 별도)",
+    "compat": "보쉬 4인치 스테인리스 절단석 534(앱 내 판매 중) 및 100mm/M10 날 호환",
+    "caution": "보호가드·보안경·귀마개 필수 착용 · 100mm 초과 날 장착 절대 금지",
+    "cert": "보쉬 정품 · 220V 유선 720W · KC 안전인증 대상"
+  },
+  "pt_dewalt_d": {
+    "usage": "목재·금속·판넬 타공 및 스크류 체결 작업",
+    "included": "DCD708N 본체만 (베어툴 — 배터리·충전기 별도)",
+    "compat": "디월트 DCB184 5.0Ah 배터리(앱 내 판매 중) 및 18V/20V MAX XR 호환",
+    "caution": "척에 비트 완전 체결 후 회전 · 장갑 말림 주의",
+    "cert": "디월트 정품 · 브러시리스 65Nm"
+  },
+  "pt_makita_i": {
+    "usage": "철판 피스·데크·앙카·볼트 고속 체결/해체",
+    "included": "DTD156Z 본체만 (베어툴 — 배터리·충전기 별도)",
+    "compat": "마끼다 BL1850B 5.0Ah 배터리(앱 내 판매 중) 및 18V LXT 호환",
+    "caution": "1/4인치(6.35mm) 임팩트 전용 비트 사용 권장",
+    "cert": "마끼다 정품 · 18V LXT · 최대 155Nm"
+  },
+  "g5": {
+    "usage": "도장·용접·분진·유기증기 작업용 양구형 반면형 면체",
+    "included": "3M 6200 면체 본체 단품 (정화통·방진필터 별도)",
+    "compat": "3M 방독 정화통 6001 · 3M 방진필터 2091K(모두 앱 내 판매 중) 호환",
+    "caution": "밀착 테스트 후 작업 · 산소 18% 미만 밀폐공간 사용 불가",
+    "cert": "3M 정품 · 위생안전품"
+  }
 };
 
 function openDetail(id) {
@@ -1375,9 +1515,34 @@ function openDetail(id) {
     ["배송 구분", "전국 택배 및 협의 배송"],
     ["증빙", "세금계산서·거래명세서 발급 가능"]
   ].map(([k, v], i) => `<div style="display:flex;${i ? "border-top:1px solid var(--line);" : ""}"><div style="width:92px;background:var(--bg);padding:8px 10px;font-weight:800;color:var(--muted);flex-shrink:0;">${k}</div><div style="flex:1;padding:8px 10px;color:var(--text);">${escapeAttr(v)}</div></div>`).join("");
+  PRODUCT_POINTS["p_yak405"] = ["보아 다이얼로 장갑 낀 상태에서도 빠르게 조임·해제", "메쉬 통풍 구조와 파일론 쿠션으로 장시간 작업 피로 감소", "주문 시 발 사이즈(240~285mm)를 메모에 꼭 남겨 주세요"];
+  PRODUCT_POINTS["p_k051"] = ["경량 알루미늄(AL) 대구경 훅으로 작업 중 휴대 부담 감소", "원터치 버클로 착용·탈의가 빠르고 편리함", "고소작업 전 D링·훅 잠금 상태 반드시 확인하세요"];
+  PRODUCT_POINTS["p_3m6001"] = ["3M 6200 반면형 면체와 바로 결합해 쓰는 정품 양구형 정화통", "좌/우 1세트(2개입) 구성으로 교체 주기 관리 편리", "밀봉 보관 시 보관 수명 유지 (개봉 시 즉시 사용 권장)"];
+  PRODUCT_POINTS["p_3m2091"] = ["초경량 원반형 필터로 용접면 안쪽 착용 시 간섭 최소화", "3M 6200 면체에 바로 돌려 끼우는 간편한 교체 방식", "호흡이 답답해지거나 오염되면 지체 없이 새 필터로 교체하세요"];
+  PRODUCT_POINTS["p_prox1"] = ["아크 발생 즉시 자동 차광돼 양손을 자유롭게 쓰는 작업 효율", "안전보건공단 인증번호 확인 완료 제품", "장시간 용접 시 알곤 가죽장갑·방진필터와 함께 착용하세요"];
+  PRODUCT_POINTS["pt_dcb184"] = ["앱 내 판매 중인 디월트 충전드릴 DCD708N(베어툴) 바로 호환", "대용량 5.0Ah로 장시간 연속 작업에 유리", "측면 LED 버튼으로 남은 배터리 잔량 즉시 확인"];
+  PRODUCT_POINTS["pt_bl1850"] = ["앱 내 판매 중인 마끼다 충전임팩트 DTD156Z(베어툴) 바로 호환", "4단계 LED 게이지로 교체 시점 한눈에 확인", "무게 640g 경량 5.0Ah 표준 배터리"];
+  PRODUCT_POINTS["t_hex9"] = ["볼포인트 팁으로 최대 25도 각도의 좁은 틈새 볼트도 쉽게 체결", "자주 쓰는 1.5~10mm 9종을 전용 홀더에 깔끔하게 수납", "현장 공구함에 필수 기본 세트"];
+  PRODUCT_POINTS["t_dwdrv"] = ["십자·일자·별·육각까지 한 케이스에 모은 올인원 27PCS 구성", "내부식성 블랙크롬 도금·자성 팁으로 나사 낙하 방지", "공구 가방에 쏙 들어가는 슬림 하드 케이스"];
+  PRODUCT_POINTS["s_duct30"] = ["두께감 있는 면 원단으로 파이프·자재 표면 보호에 우수", "손으로 톡 끊어 쓸 수 있어 현장 작업 속도 향상", "1박스 30롤 대용량 구성으로 팀 단위 상비 재고용 적합"];
+  PRODUCT_POINTS["s_opp50"] = ["아크릴 대비 초기 접착력이 뛰어난 러버(고무계) 점착제", "겨울철 찬 공기 속에서도 들뜸이 적어 현장 출하용으로 안정적", "1박스 50롤 대용량 구성으로 개당 단가 절감"];
+  PRODUCT_POINTS["t_led30w"] = ["어두운 배관·정비 구역을 넓게 비추는 30W 고휘도 LED", "습기·분진 많은 현장에 적합한 방수 하우징", "2m 일체형 케이블로 릴선에 바로 연결해 사용"];
   const pts = PRODUCT_POINTS[item.id] || ["수량·규격을 확인해 장바구니에 담아 주세요", "현장 정기 묶음 주문 시 편리하게 관리됩니다"];
   document.getElementById("detailPoints").innerHTML = pts.map(p => `<div style="background:var(--bg);border-radius:10px;padding:8px 10px;color:var(--text);">✔ ${escapeAttr(p)}</div>`).join("");
-  document.getElementById("detailDesc").textContent = PRODUCT_DESCS[item.id] || (item.priceNote || "선택하신 상품이에요. 수량 확인 후 장바구니에 담아 주문해 주세요.");
+  const rich = DETAIL_RICH[item.id];
+  const baseDesc = PRODUCT_DESCS[item.id] || "현장 규격·구성품을 확인해 장바구니에 담아 주세요. 대량·정기 주문 시 메모를 남겨 주시면 빠르게 안내해 드립니다.";
+  if (rich) {
+    document.getElementById("detailDesc").innerHTML =
+      `<div style="display:grid;gap:8px;margin-top:2px;">` +
+      `<div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;"><div style="font-size:12px;font-weight:800;color:#2563eb;margin-bottom:3px;">🛠 현장 사용 용도</div><div style="font-size:13px;color:var(--text);line-height:1.45;">${escapeAttr(rich.usage)}</div></div>` +
+      `<div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;"><div style="font-size:12px;font-weight:800;color:#0f766e;margin-bottom:3px;">📦 구성품 · 별도 구매</div><div style="font-size:13px;color:var(--text);line-height:1.45;">${escapeAttr(rich.included)}</div></div>` +
+      `<div style="background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:10px 12px;"><div style="font-size:12px;font-weight:800;color:#4f46e5;margin-bottom:3px;">🔗 호환 · 함께 쓰면 좋은 품목</div><div style="font-size:13px;color:var(--text);line-height:1.45;">${escapeAttr(rich.compat)}</div></div>` +
+      `<div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:10px;padding:10px 12px;"><div style="font-size:12px;font-weight:800;color:#c2410c;margin-bottom:3px;">⚠ 안전 · 사용 주의사항</div><div style="font-size:13px;color:#7c2d12;line-height:1.45;">${escapeAttr(rich.caution)}</div></div>` +
+      `<div style="background:#f1f5f9;border:1px solid var(--line);border-radius:10px;padding:10px 12px;"><div style="font-size:12px;font-weight:800;color:#334155;margin-bottom:3px;">✅ 인증 · A/S 안내</div><div style="font-size:13px;color:#334155;line-height:1.45;">${escapeAttr(rich.cert)}</div></div>` +
+      `</div>`;
+  } else {
+    document.getElementById("detailDesc").textContent = baseDesc;
+  }
   document.getElementById("detailQtyVal").textContent = detailQty;
   const btn = document.getElementById("detailAddBtn");
   btn.onclick = () => {
