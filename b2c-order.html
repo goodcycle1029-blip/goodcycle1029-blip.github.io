@@ -89,6 +89,11 @@
     background: var(--line); color: var(--text); font-size: 14px; font-weight: 800;
     cursor: pointer; flex-shrink: 0; padding: 0; line-height: 28px; text-align: center;
   }
+  .search-cam {
+    width: 34px; height: 34px; border-radius: 8px; border: none;
+    background: transparent; color: var(--text); font-size: 18px; cursor: pointer;
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center; padding: 0;
+  }
   .search-go {
     width: 38px; height: 38px; border-radius: 10px; border: none;
     background: var(--accent); color: #fff; font-size: 17px; cursor: pointer;
@@ -274,9 +279,20 @@
         <div class="search-wrap">
           <input id="searchInput" type="text" enterkeyhint="search" placeholder="상품명·초성 검색 (예: ㅅㅅ, 신라면)" oninput="onSearchInput()" onkeydown="if(event.key==='Enter'){doSearch();}">
           <button type="button" class="search-clear" id="searchClearBtn" aria-label="검색어 지우기" onclick="clearSearch()">×</button>
+          <button type="button" class="search-cam" aria-label="사진으로 찾기" title="사진 찍거나 이미지 선택해서 찾기" onclick="document.getElementById('photoSearchInput').click()">📷</button>
+          <input id="photoSearchInput" type="file" accept="image/*" style="display:none;" onchange="onPhotoSelected(this)">
           <button type="button" class="search-go" aria-label="검색" onclick="doSearch()">🔍</button>
         </div>
         <button type="button" onclick="toggleInlineCustom()" style="flex:0 0 auto;height:46px;padding:0 12px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent-dark);font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;">+ 없는 상품</button>
+      </div>
+      <div id="photoPreviewBar" style="display:none;background:var(--card);border:1.5px solid var(--accent);border-radius:12px;padding:10px;margin-bottom:10px;gap:10px;align-items:center;">
+        <img id="photoPreviewImg" alt="선택한 상품 사진" style="width:52px;height:52px;object-fit:cover;border-radius:8px;flex-shrink:0;">
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:13px;font-weight:800;color:var(--text);">사진 첨부됨</div>
+          <div id="photoPreviewName" style="font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;"></div>
+        </div>
+        <button type="button" onclick="addPhotoRequest()" style="height:36px;padding:0 12px;border-radius:9px;border:none;background:var(--accent);color:#fff;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;">요청 담기</button>
+        <button type="button" onclick="clearPhotoPreview()" aria-label="사진 닫기" style="width:30px;height:30px;border-radius:999px;border:none;background:var(--line);color:var(--text);font-size:14px;font-weight:800;cursor:pointer;">×</button>
       </div>
       <div id="inlineCustomBox" style="display:none;background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:12px;padding:10px;margin-bottom:10px;gap:6px;flex-wrap:wrap;align-items:center;">
         <input id="customNameInput" type="text" placeholder="상품명 (예: 치약, 햇반)" style="flex:1;min-width:120px;padding:10px 12px;font-size:15px;">
@@ -567,6 +583,32 @@ function doSearch() {
   if (el) el.blur();
   renderItems();
 }
+let selectedPhotoLabel = "";
+function onPhotoSelected(input) {
+  const file = input && input.files && input.files[0];
+  if (!file) return;
+  selectedPhotoLabel = file.name || "사진 첨부 상품";
+  const bar = document.getElementById("photoPreviewBar");
+  const img = document.getElementById("photoPreviewImg");
+  const nm = document.getElementById("photoPreviewName");
+  if (img) img.src = URL.createObjectURL(file);
+  if (nm) nm.textContent = selectedPhotoLabel;
+  if (bar) bar.style.display = "flex";
+}
+function clearPhotoPreview() {
+  const bar = document.getElementById("photoPreviewBar");
+  const inp = document.getElementById("photoSearchInput");
+  if (bar) bar.style.display = "none";
+  if (inp) inp.value = "";
+  selectedPhotoLabel = "";
+}
+function addPhotoRequest() {
+  const qEl = document.getElementById("searchInput");
+  const q = qEl && qEl.value ? qEl.value.trim() : "";
+  const label = q ? `[사진] ${q}` : `[사진 요청] ${selectedPhotoLabel || "첨부 이미지"}`;
+  addCustomItem(label, "사진 확인 후 단가 안내");
+  clearPhotoPreview();
+}
 
 function renderItems() {
   const qText = (document.getElementById("searchInput").value || "").trim();
@@ -604,22 +646,26 @@ function renderItems() {
     `;
   }).join("");
   const safeQ = escapeAttr(qText);
+  const encQ = encodeURIComponent(qText);
   const customCard = qText
-    ? `<div class="item-card" style="border-style:dashed;border-color:var(--accent);background:var(--accent-soft);">
-         <div class="item-left">
-           <div class="item-thumb" style="background:var(--card);">➕</div>
-           <div class="item-info">
-             <span class="disc-tag" style="background:var(--accent);color:#fff;">없는 상품 바로 찾기</span>
-             <div class="item-name">“${safeQ}” 직접 추가 요청</div>
-             <div class="item-unit">목록에 없어도 담아서 주문·문의할 수 있어요</div>
+    ? `<div class="item-card" style="grid-column:1/-1;border-style:dashed;border-color:var(--accent);background:var(--accent-soft);flex-direction:column;align-items:stretch;gap:10px;">
+         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+           <div class="item-left">
+             <div class="item-thumb" style="background:var(--card);">🔎</div>
+             <div class="item-info">
+               <span class="disc-tag" style="background:var(--accent);color:#fff;">없는 상품 바로 찾기</span>
+               <div class="item-name">“${safeQ}” 검색 결과</div>
+               <div class="item-unit">${list.length ? `앱 내 ${list.length}종 외 ` : "현재 앱 목록에 없어요 · "}쿠팡에서 바로 보거나 요청으로 담을 수 있어요</div>
+             </div>
            </div>
+           <button class="add-pill" style="background:var(--accent);color:#fff;flex-shrink:0;" data-q="${safeQ}" onclick="addCustomFromSearch(this.dataset.q)">+ 요청 담기</button>
          </div>
-         <div class="item-right">
-           <button class="add-pill" style="background:var(--accent);color:#fff;" data-q="${safeQ}" onclick="addCustomFromSearch(this.dataset.q)">+ 추가</button>
+         <div style="display:flex;gap:8px;flex-wrap:wrap;">
+           <a href="https://www.coupang.com/np/search?q=${encQ}" target="_blank" rel="noopener" style="flex:1;min-width:130px;text-align:center;padding:10px 12px;border-radius:10px;background:#fff;border:1.5px solid #e5e7eb;color:#111827;font-size:13px;font-weight:800;text-decoration:none;">쿠팡에서 바로 보기 ↗</a>
          </div>
        </div>`
     : (!list.length
-      ? `<div class="empty-box" style="grid-column:1/-1;">표시할 상품이 없어요.<br><br><button type="button" class="add-pill" onclick="addCustomFromSearch()">➕ 없는 상품 직접 추가하기</button></div>`
+      ? `<div class="empty-box" style="grid-column:1/-1;">표시할 상품이 없어요.<br><br><button type="button" class="add-pill" onclick="toggleInlineCustom('')">➕ 없는 상품 직접 추가하기</button></div>`
       : "");
   document.getElementById("itemGrid").innerHTML = cardsHtml + customCard;
 }
