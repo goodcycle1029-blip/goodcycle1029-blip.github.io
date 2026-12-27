@@ -355,14 +355,33 @@
     </label>
 
     <div style="display:flex;gap:8px;flex-direction:column;">
-      <button type="button" id="copyOrderBtn" class="submit-link" style="border:none;cursor:pointer;width:100%;" onclick="sendShareOrder('copy')">
+      <button type="button" id="liveOrderBtn" class="submit-link" style="border:none;cursor:pointer;width:100%;background:#16a34a;" onclick="submitLiveOrder()">
+        ✅ 바로 주문 접수하기 (즉시 전달)
+      </button>
+      <button type="button" id="copyOrderBtn" class="submit-link" style="border:none;cursor:pointer;width:100%;background:#2563eb;" onclick="sendShareOrder('copy')">
         📋 주문 내용 복사하기 (카톡 전송용)
       </button>
-      <a id="smsOrderLink" class="submit-link" style="background:#111827;" href="sms:" onclick="return sendShareOrder('sms')">
-        💬 문자로 주문 보내기
+      <a id="smsOrderLink" class="submit-link" style="background:#111827;" href="sms:07080647086" onclick="return sendShareOrder('sms')">
+        💬 문자로 주문 보내기 (070-8064-7086)
       </a>
       <div id="shareMsg" style="text-align:center;font-size:13px;font-weight:700;color:var(--accent-dark);min-height:18px;"></div>
     </div>
+  </div>
+</div>
+
+<!-- 의견 · 수정 요청 모달 -->
+<button type="button" onclick="openFbModal()" style="position:fixed;right:14px;bottom:84px;z-index:45;border:1px solid #cbd5e1;background:#ffffff;color:#0f172a;font-size:12px;font-weight:800;padding:8px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(15,23,42,0.12);cursor:pointer;">💬 의견·수정 요청</button>
+<div class="sheet-backdrop" id="fbBackdrop" onclick="if(event.target===this)closeFbModal()">
+  <div class="sheet">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <h3 style="margin:0;font-size:18px;">💬 의견 · 수정 요청</h3>
+      <button type="button" onclick="closeFbModal()" style="border:none;background:#f1f5f9;border-radius:999px;width:32px;height:32px;font-size:16px;cursor:pointer;">✕</button>
+    </div>
+    <p style="margin:0 0 10px;font-size:13px;color:#475569;">불편한 점, 찾는 상품, 가격 문의, 고쳐 달라는 내용을 바로 보내 주세요. 서울 서버로 즉시 전달됩니다.</p>
+    <input type="text" id="fbContact" placeholder="연락처 (선택 · 예: 010-1234-5678)">
+    <textarea id="fbMessage" rows="4" placeholder="의견이나 요청 내용을 적어 주세요." style="width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:10px;font-family:inherit;resize:vertical;"></textarea>
+    <button type="button" id="fbSendBtn" class="submit-link" style="border:none;cursor:pointer;width:100%;background:#0f172a;" onclick="submitFeedback()">보내기</button>
+    <div id="fbMsg" style="text-align:center;font-size:13px;font-weight:700;color:#16a34a;margin-top:8px;min-height:18px;"></div>
   </div>
 </div>
 
@@ -779,10 +798,11 @@ function syncOrderState() {
     ? lines.join("<br>") + `<br><br><strong>합계(예상): ${sumLabel}</strong> · ${payMethod}<br>받는 분: ${name} (${phone})<br>배송지: ${addr}<br>요청: ${note}`
     : "아직 담은 품목이 없어요. 먼저 담아 주세요!";
   const ok = lines.length > 0 && name !== "미입력" && phone !== "미입력" && addr !== "미입력" && document.getElementById("consentChk").checked;
+  document.getElementById("liveOrderBtn").classList.toggle("disabled", !ok);
   document.getElementById("copyOrderBtn").classList.toggle("disabled", !ok);
   document.getElementById("smsOrderLink").classList.toggle("disabled", !ok);
   const txt = buildOrderText();
-  document.getElementById("smsOrderLink").href = ok ? "sms:?body=" + encodeURIComponent(txt) : "sms:";
+  document.getElementById("smsOrderLink").href = ok ? "sms:07080647086?body=" + encodeURIComponent(txt) : "sms:07080647086";
 }
 
 function buildOrderText() {
@@ -833,6 +853,82 @@ function copyFallback(text) {
   document.body.removeChild(ta);
 }
 
+const LIVE_SUBMIT_URL = "https://live.goodcyclemall.com/live/b2b_submit";
+
+function openFbModal() {
+  document.getElementById("fbMsg").textContent = "";
+  document.getElementById("fbBackdrop").classList.add("open");
+}
+function closeFbModal() { document.getElementById("fbBackdrop").classList.remove("open"); }
+
+async function submitFeedback() {
+  const msg = document.getElementById("fbMessage").value.trim();
+  const contact = document.getElementById("fbContact").value.trim();
+  const out = document.getElementById("fbMsg");
+  const btn = document.getElementById("fbSendBtn");
+  if (!msg) { out.style.color = "#dc2626"; out.textContent = "내용을 입력해 주세요."; return; }
+  btn.disabled = true; btn.textContent = "전송 중...";
+  try {
+    const res = await fetch(LIVE_SUBMIT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind: "feedback", channel: "b2c", contact, message: msg, url: location.href })
+    });
+    const data = await res.json();
+    if (res.ok && data.ok) {
+      out.style.color = "#16a34a";
+      out.textContent = `접수됐어요! (${data.id})`;
+      document.getElementById("fbMessage").value = "";
+      setTimeout(() => closeFbModal(), 1400);
+    } else {
+      throw new Error(data.error || "전송 실패");
+    }
+  } catch (e) {
+    out.style.color = "#dc2626";
+    out.textContent = "전송에 실패했어요. 잠시 후 다시 시도하거나 문자로 보내 주세요.";
+  } finally {
+    btn.disabled = false; btn.textContent = "보내기";
+  }
+}
+
+async function submitLiveOrder() {
+  const ok = !document.getElementById("copyOrderBtn").classList.contains("disabled");
+  if (!ok) {
+    showShareNotice("품목·이름·연락처·주소·동의 체크를 확인해 주세요.");
+    return;
+  }
+  const btn = document.getElementById("liveOrderBtn");
+  btn.disabled = true; btn.textContent = "주문 접수 중...";
+  const items = [];
+  let total = 0;
+  getAllItems().forEach(item => {
+    const q = cart[item.id] || 0;
+    if (q > 0) { items.push({ id: item.id, name: item.name, unit: item.unit, qty: q, price: item.price || 0, subtotal: q * (item.price || 0) }); total += q * (item.price || 0); }
+  });
+  const name = document.getElementById("nameInput").value.trim();
+  const phone = document.getElementById("phoneInput").value.trim();
+  const addr = document.getElementById("addrInput").value.trim();
+  const note = document.getElementById("noteInput").value.trim();
+  try {
+    const res = await fetch(LIVE_SUBMIT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ kind: "order", channel: "b2c", name, phone, address: addr, note, payMethod, total, items })
+    });
+    const data = await res.json();
+    if (res.ok && data.ok) {
+      showShareNotice(`✅ 바로 접수 완료! 접수번호: ${data.id}`);
+      saveCurrentOrder(data.id);
+    } else {
+      throw new Error(data.error || "접수 실패");
+    }
+  } catch (e) {
+    showShareNotice("자동 접수 연결이 잠시 지연됐어요. 아래 문자·카톡으로 보내 주세요.");
+  } finally {
+    btn.disabled = false; btn.textContent = "✅ 바로 주문 접수하기 (즉시 전달)";
+  }
+}
+
 function sendShareOrder(mode) {
   const ok = !document.getElementById("copyOrderBtn").classList.contains("disabled");
   if (!ok) {
@@ -859,7 +955,7 @@ function sendShareOrder(mode) {
   return true;
 }
 
-function saveCurrentOrder() {
+function saveCurrentOrder(receiptId) {
   const items = [];
   let total = 0;
   getAllItems().forEach(item => {
@@ -872,7 +968,7 @@ function saveCurrentOrder() {
   const note = document.getElementById("noteInput").value.trim();
   const now = new Date();
   const timeStr = `${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
-  const orderObj = { time: timeStr, name, phone, address: addr, note, payMethod, total, items, status: "주문서 작성 완료" };
+  const orderObj = { id: receiptId || "", time: timeStr, name, phone, address: addr, note, payMethod, total, items, status: receiptId ? `접수완료 (${receiptId})` : "주문서 작성 완료" };
   try {
     localStorage.setItem("b2c_last_name", name);
     localStorage.setItem("b2c_last_phone", phone);
