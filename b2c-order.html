@@ -341,7 +341,11 @@
     <div class="section-lbl">4. 결제 희망 방식</div>
     <div class="chip-row" id="payPresets"></div>
 
-    <div class="section-lbl">5. 담은 품목</div>
+    <div class="section-lbl" style="display:flex;justify-content:space-between;align-items:center;">
+      <span>5. 담은 품목</span>
+      <button type="button" onclick="clearCartAll()" style="border:none;background:none;color:#ef4444;font-size:12px;font-weight:800;cursor:pointer;padding:2px 4px;">전체 비우기</button>
+    </div>
+    <div id="cartEditList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:10px;"></div>
     <div class="summary-box" id="orderSummary"></div>
 
     <label class="consent-row">
@@ -705,8 +709,21 @@ function renderPresets() {
 function openSheet() { renderPresets(); syncOrderState(); document.getElementById("sheetBackdrop").classList.add("open"); }
 function closeSheet() { document.getElementById("sheetBackdrop").classList.remove("open"); }
 
+function removeCartItem(id) {
+  delete cart[id];
+  saveCart(); renderItems(); renderBottom(); syncOrderState();
+}
+function clearCartAll() {
+  cart = {};
+  saveCart(); renderItems(); renderBottom(); syncOrderState();
+}
+function adjustCartInSheet(id, delta) {
+  changeQty(id, delta);
+  syncOrderState();
+}
 function syncOrderState() {
   const lines = [];
+  const editRows = [];
   let total = 0, quoteCount = 0;
   getAllItems().forEach(item => {
     const q = cart[item.id] || 0;
@@ -716,10 +733,22 @@ function syncOrderState() {
         lines.push(`• ${item.name} × ${q} (${(q * item.price).toLocaleString()}원)`);
       } else {
         quoteCount += q;
-        lines.push(`• ${item.name} × ${q} (단가 확인 후 안내)`);
+        lines.push(`• ${item.name} × ${q}`);
       }
+      editRows.push(`<div style="display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;">
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:13px;font-weight:800;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeAttr(item.name)}</div>
+          <div style="font-size:12px;color:var(--muted);">${item.price > 0 ? `${(q * item.price).toLocaleString()}원` : "확인 후 안내"}</div>
+        </div>
+        <button type="button" onclick="adjustCartInSheet('${item.id}', -1)" style="width:28px;height:28px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:16px;font-weight:800;cursor:pointer;">−</button>
+        <span style="min-width:20px;text-align:center;font-size:14px;font-weight:800;color:var(--text);">${q}</span>
+        <button type="button" onclick="adjustCartInSheet('${item.id}', 1)" style="width:28px;height:28px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:16px;font-weight:800;cursor:pointer;">+</button>
+        <button type="button" onclick="removeCartItem('${item.id}')" style="height:28px;padding:0 8px;border-radius:7px;border:1px solid #fecaca;background:#fef2f2;color:#ef4444;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;">삭제</button>
+      </div>`);
     }
   });
+  const editEl = document.getElementById("cartEditList");
+  if (editEl) editEl.innerHTML = editRows.join("");
   const nameRaw = document.getElementById("nameInput").value.trim();
   const phoneRaw = document.getElementById("phoneInput").value.trim();
   const addrRaw = document.getElementById("addrInput").value.trim();
