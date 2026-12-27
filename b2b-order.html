@@ -328,7 +328,7 @@
     <button type="button" id="pwaInstallBtn" style="flex:0 0 auto;height:38px;padding:0 12px;border-radius:10px;border:none;background:var(--text);color:var(--bg);font-size:13px;font-weight:800;cursor:pointer;">앱 설치</button>
   </div>
   <div id="viewOrder">
-    <div class="notice-bar">🚚 <strong>현장 앱 무료배송</strong> (평일 정기 묶음 기준 · 긴급 퀵·주말 할증은 사전 안내) · 📋 <strong>2026-12-27 반영 · 24종</strong> · 공개가 표시 품목 외에는 재고·부가세 확인 후 최종 단가를 확정해요(역마진 0원 기준).</div>
+    <div class="notice-bar">🚚 <strong>현장 앱 무료배송</strong> (평일 정기 묶음 기준 · 긴급 퀵·주말 할증은 사전 안내) · 📋 <strong>2026-12-27 반영 · 9종 즉시 보기</strong></div>
     <div id="reorderSlot"></div>
     <div class="grid" id="itemGrid"></div>
   </div>
@@ -651,7 +651,7 @@ function addPhotoRequest() {
 function renderItems() {
   const qText = (document.getElementById("searchInput").value || "").trim();
   const all = getAllItems();
-  const list = all.filter(x => (activeCat === "전체" || x.cat === activeCat) && (matchQuery(x.name, qText) || matchQuery(x.cat, qText) || matchQuery(x.src || "", qText)));
+  const list = all.filter(x => (x.price > 0 || x.custom) && (activeCat === "전체" || x.cat === activeCat) && (matchQuery(x.name, qText) || matchQuery(x.cat, qText) || matchQuery(x.src || "", qText)));
   const cardsHtml = list.map(item => {
     const q = cart[item.id] || 0;
     const priceHtml = item.price > 0

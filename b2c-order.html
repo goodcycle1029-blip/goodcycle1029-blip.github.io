@@ -613,7 +613,7 @@ function addPhotoRequest() {
 
 function renderItems() {
   const qText = (document.getElementById("searchInput").value || "").trim();
-  const list = getAllItems().filter(x => (activeCat === "전체" || x.cat === activeCat) && (matchQuery(x.name, qText) || matchQuery(x.cat, qText)));
+  const list = getAllItems().filter(x => (x.price > 0 || x.custom) && (activeCat === "전체" || x.cat === activeCat) && (matchQuery(x.name, qText) || matchQuery(x.cat, qText)));
   const cardsHtml = list.map(item => {
     const q = cart[item.id] || 0;
     const tagHtml = item.price > 0 && item.ref > item.price
