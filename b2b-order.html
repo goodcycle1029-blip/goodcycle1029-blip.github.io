@@ -262,6 +262,15 @@
     box-shadow: 0 6px 18px rgba(0,0,0,.14);
   }
   .home-fab:active { transform: scale(.97); }
+
+.sort-bar { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:8px 0 10px; padding:0 2px; font-size:13px; color:var(--muted); }
+.sort-chips { display:flex; gap:6px; overflow-x:auto; }
+.sort-chip { border:1px solid var(--line); background:#fff; color:var(--text); border-radius:999px; padding:5px 10px; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.sort-chip.active { background:#0f172a; color:#fff; border-color:#0f172a; }
+.wish-btn { position:absolute; top:6px; right:6px; width:28px; height:28px; border-radius:50%; border:1px solid rgba(15,23,42,.08); background:rgba(255,255,255,.92); font-size:14px; line-height:1; display:flex; align-items:center; justify-content:center; cursor:pointer; padding:0; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+.item-card { position:relative; }
+.unit-price { font-size:11px; font-weight:700; color:#2563eb; margin-top:2px; }
+
 </style>
 </head>
 <body>
@@ -302,6 +311,7 @@
         <button type="button" onclick="submitInlineCustom()" style="height:42px;padding:0 14px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-size:14px;font-weight:800;cursor:pointer;white-space:nowrap;">바로 담기</button>
       </div>
       <div class="cats" id="catBar"></div>
+      <div class="sort-bar" id="sortBar"></div>
     </div>
   </div>
 </div>
@@ -401,10 +411,10 @@ const ITEMS = [
   { id: "g3", cat: "안전·장갑", emoji: "🧤", img: "img/v2_g3.jpg", name: "목장갑 (면장갑 국내산)", unit: "1묶음 (10켤레)", price: 2519, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
   { id: "g4", cat: "안전·장갑", emoji: "😷", img: "img/v2_g4.jpg", name: "3M 방진마스크 8822 (2급)", unit: "1통 (10개입)", price: 14500, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
   { id: "g5", cat: "안전·장갑", emoji: "😷", img: "img/v2_g5.jpg", name: "3M 반면형 면체 6200", unit: "1개", price: 17000, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "g6", cat: "안전·장갑", emoji: "🔥", name: "용접용 가죽 장갑", unit: "1묶음 (10켤레)", price: 0, priceNote: "", src: "매일안전물산·OK산업안전·한성안전", tag: "단가확인 대기", warn: true },
-  { id: "g7", cat: "안전·장갑", emoji: "⛑️", name: "안전모 (ABS·턱끈 포함)", unit: "1개", price: 0, priceNote: "", src: "매일안전물산·갑을안전·광개토", tag: "단가확인 대기", warn: true },
-  { id: "g8", cat: "안전·장갑", emoji: "🦺", name: "형광 안전조끼 (신호수)", unit: "1벌", price: 0, priceNote: "", src: "매일안전물산·울산 로컬 안전", tag: "단가확인 대기", warn: true },
-  { id: "g9", cat: "안전·장갑", emoji: "🥽", name: "보안경 (투명·김서림방지)", unit: "1개", price: 0, priceNote: "", src: "태영에이치앤에스·매일안전물산", tag: "단가확인 대기", warn: true },
+  { id: "g6", cat: "안전·장갑", emoji: "🔥", img: "img/v2_g6.jpg", name: "용접 알곤 가죽장갑 (견피·이중내피)", unit: "1묶음 (10켤레)", price: 47000, priceNote: "2026-12 참고가(배송 별도 확인 후 확정)", src: "아임툴 기준 참고가", tag: "바로주문가능", warn: false },
+  { id: "g7", cat: "안전·장갑", emoji: "⛑️", img: "img/v2_g7.jpg", name: "투구형 쎄다 ABS 안전모 (ABE종·자동턱끈)", unit: "1개", price: 8060, priceNote: "2026-12 배송포함 참고가(확정 후 발주)", src: "가자안전센터 참고가", tag: "바로주문가능", warn: false },
+  { id: "g8", cat: "안전·장갑", emoji: "🦺", img: "img/v2_g8.jpg", name: "형광 망사 반사조끼 (신호수·고휘도 2줄띠)", unit: "1벌", price: 8500, priceNote: "2026-12 배송포함 참고가(확정 후 발주)", src: "가자안전센터 참고가", tag: "바로주문가능", warn: false },
+  { id: "g9", cat: "안전·장갑", emoji: "🥽", img: "img/v2_g9.jpg", name: "3M 보안경 1611 투명 (안경겸착용)", unit: "1개", price: 8500, priceNote: "2026-12 배송포함 참고가(확정 후 발주)", src: "가자안전센터 참고가", tag: "바로주문가능", warn: false },
 
   // 공구·작업
   { id: "t1", cat: "공구·작업", emoji: "🔧", img: "img/v2_t1.jpg", name: "몽키스패너 10인치 (250mm)", unit: "1개 (540510)", price: 6919, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
@@ -676,10 +686,48 @@ function addPhotoRequest() {
   clearPhotoPreview();
 }
 
+
+let sortMode = "default";
+let wishOnly = false;
+let wishSet = new Set();
+try { wishSet = new Set(JSON.parse(localStorage.getItem("b2b_wish") || "[]")); } catch (e) {}
+function toggleWish(id, ev) {
+  if (ev) { ev.stopPropagation(); ev.preventDefault(); }
+  if (wishSet.has(id)) wishSet.delete(id); else wishSet.add(id);
+  try { localStorage.setItem("b2b_wish", JSON.stringify([...wishSet])); } catch (e) {}
+  renderItems();
+}
+function setSort(mode) { sortMode = mode; renderSortBar(); renderItems(); }
+function toggleWishOnly() { wishOnly = !wishOnly; renderSortBar(); renderItems(); }
+function calcUnitPriceText(item) {
+  if (!item || !item.price || item.price <= 0) return "";
+  const u = String(item.unit || "");
+  const m = u.match(/(\d[\d,]*)\s*(개입|개|봉|캔|병|롤|팩|켤레|T|매)/);
+  if (!m) return "";
+  const cnt = parseInt(m[1].replace(/,/g, ""), 10);
+  if (!cnt || cnt <= 1) return "";
+  const unit = m[2] === "개입" ? "개" : m[2];
+  return `(${unit}당 약 ${Math.round(item.price / cnt).toLocaleString()}원)`;
+}
+function renderSortBar(count) {
+  const el = document.getElementById("sortBar");
+  if (!el) return;
+  const cntHtml = count !== undefined ? `<span style="font-weight:700;color:var(--text);">총 ${count}종</span>` : "";
+  el.innerHTML = `${cntHtml}<div class="sort-chips">
+    <button type="button" class="sort-chip ${wishOnly ? "active" : ""}" onclick="toggleWishOnly()">${wishOnly ? "♥" : "♡"} 찜 ${wishSet.size}</button>
+    <button type="button" class="sort-chip ${sortMode === "default" ? "active" : ""}" onclick="setSort('default')">기본순</button>
+    <button type="button" class="sort-chip ${sortMode === "asc" ? "active" : ""}" onclick="setSort('asc')">낮은가</button>
+    <button type="button" class="sort-chip ${sortMode === "desc" ? "active" : ""}" onclick="setSort('desc')">높은가</button>
+  </div>`;
+}
+
 function renderItems() {
   const qText = (document.getElementById("searchInput").value || "").trim();
   const all = getAllItems();
-  const list = ITEMS.filter(x => x.price > 0 && (activeCat === "전체" || x.cat === activeCat) && (matchQuery(x.name, qText) || matchQuery(x.cat, qText) || matchQuery(x.src || "", qText)));
+  let list = ITEMS.filter(x => x.price > 0 && (activeCat === "전체" || x.cat === activeCat) && (!wishOnly || wishSet.has(x.id)) && (matchQuery(x.name, qText) || matchQuery(x.cat, qText) || matchQuery(x.src || "", qText)));
+  if (sortMode === "asc") list = [...list].sort((a, b) => a.price - b.price);
+  else if (sortMode === "desc") list = [...list].sort((a, b) => b.price - a.price);
+  renderSortBar(list.length);
   const cardsHtml = list.map(item => {
     const q = cart[item.id] || 0;
     const priceHtml = item.price > 0
@@ -687,13 +735,14 @@ function renderItems() {
       : `<span class="item-price quote">단가 확인 후 확정</span>`;
     return `
       <div class="item-card ${q > 0 ? "selected" : ""}">
+        <button type="button" class="wish-btn" aria-label="찜하기" onclick="toggleWish('${item.id}', event)">${wishSet.has(item.id) ? "♥" : "♡"}</button>
         <div class="item-left" onclick="openDetail('${item.id}')" style="cursor:pointer;">
           <div class="item-thumb" style="overflow:hidden;background:#fff;">${item.img ? `<img src="${item.img}" alt="${escapeAttr(item.name)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">` : item.emoji}</div>
           <div class="item-info">
             <span class="disc-tag ${item.warn ? "warn" : ""}">${item.tag || "확인중"}</span>
             <div class="item-name">${escapeAttr(item.name)}</div>
             <div class="item-unit">${escapeAttr(item.unit)}</div>
-            <div class="item-price-row">${priceHtml}</div>
+            <div class="item-price-row">${priceHtml}</div>${calcUnitPriceText(item) ? `<div class="unit-price">${calcUnitPriceText(item)}</div>` : ""}
             <div class="item-src">${escapeAttr(item.src || "")}${item.priceNote ? " · " + escapeAttr(item.priceNote) : ""}</div>
           </div>
         </div>
@@ -1056,7 +1105,7 @@ renderHistory();
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./b2b-sw.js', { scope: './b2b-order.html' }).catch(function () {});
+    navigator.serviceWorker.register('./b2b-sw.js?v=31', { scope: './b2b-order.html' }).catch(function () {});
   });
 }
 </script>
