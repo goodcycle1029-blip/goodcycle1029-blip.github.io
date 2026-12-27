@@ -418,28 +418,28 @@
 <script>
 const ITEMS = [
   // 안전·장갑
-  { id: "g1", cat: "안전·장갑", emoji: "🧤", img: "img/v2_g1.jpg", name: "3M 슈퍼그립 200 코팅장갑", unit: "1묶음 (10켤레)", price: 21890, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
-  { id: "g2", cat: "안전·장갑", emoji: "🧤", img: "img/v2_g2.jpg", name: "목장갑 (면장갑 수입)", unit: "1묶음 (10켤레)", price: 2189, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
-  { id: "g3", cat: "안전·장갑", emoji: "🧤", img: "img/v2_g3.jpg", name: "목장갑 (면장갑 국내산)", unit: "1묶음 (10켤레)", price: 2519, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
-  { id: "g4", cat: "안전·장갑", emoji: "😷", img: "img/v2_g4.jpg", name: "3M 방진마스크 8822 (2급)", unit: "1통 (10개입)", price: 14500, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "g5", cat: "안전·장갑", emoji: "😷", img: "img/v2_g5.jpg", name: "3M 반면형 면체 6200", unit: "1개", price: 17000, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "g6", cat: "안전·장갑", emoji: "🔥", img: "img/v2_g6.jpg", name: "용접 알곤 가죽장갑 (견피·이중내피)", unit: "1묶음 (10켤레)", price: 47000, priceNote: "2026-12 참고가(배송 별도 확인 후 확정)", src: "아임툴 기준 참고가", tag: "바로주문가능", warn: false },
-  { id: "g7", cat: "안전·장갑", emoji: "⛑️", img: "img/v2_g7.jpg", name: "투구형 쎄다 ABS 안전모 (ABE종·자동턱끈)", unit: "1개", price: 8060, priceNote: "2026-12 배송포함 참고가(확정 후 발주)", src: "가자안전센터 참고가", tag: "바로주문가능", warn: false },
-  { id: "g8", cat: "안전·장갑", emoji: "🦺", img: "img/v2_g8.jpg", name: "형광 망사 반사조끼 (신호수·고휘도 2줄띠)", unit: "1벌", price: 8500, priceNote: "2026-12 배송포함 참고가(확정 후 발주)", src: "가자안전센터 참고가", tag: "바로주문가능", warn: false },
-  { id: "g9", cat: "안전·장갑", emoji: "🥽", img: "img/v2_g9.jpg", name: "3M 보안경 1611 투명 (안경겸착용)", unit: "1개", price: 8500, priceNote: "2026-12 배송포함 참고가(확정 후 발주)", src: "가자안전센터 참고가", tag: "바로주문가능", warn: false },
+  { id: "g1", cat: "안전·장갑", emoji: "🧤", img: "img/v2_g1.jpg", name: "3M 슈퍼그립 200 코팅장갑", unit: "1묶음 (10켤레)", price: 26700, basePrice: 21890, shipAdd: 3500, marginRate: 5, estMargin: 1310, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "바로주문가능", warn: false },
+  { id: "g2", cat: "안전·장갑", emoji: "🧤", img: "img/v2_g2.jpg", name: "목장갑 (면장갑 수입)", unit: "1묶음 (10켤레)", price: 6000, basePrice: 2189, shipAdd: 3500, marginRate: 5, estMargin: 311, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "바로주문가능", warn: false },
+  { id: "g3", cat: "안전·장갑", emoji: "🧤", img: "img/v2_g3.jpg", name: "목장갑 (면장갑 국내산)", unit: "1묶음 (10켤레)", price: 6400, basePrice: 2519, shipAdd: 3500, marginRate: 5, estMargin: 381, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "바로주문가능", warn: false },
+  { id: "g4", cat: "안전·장갑", emoji: "😷", img: "img/v2_g4.jpg", name: "3M 방진마스크 8822 (2급)", unit: "1통 (10개입)", price: 19800, basePrice: 14500, shipAdd: 3500, marginRate: 10, estMargin: 1800, priceNote: "임시 안전가 (택배+3,500원·마진 10% 반영)", src: "", tag: "확인중", warn: false },
+  { id: "g5", cat: "안전·장갑", emoji: "😷", img: "img/v2_g5.jpg", name: "3M 반면형 면체 6200", unit: "1개", price: 22600, basePrice: 17000, shipAdd: 3500, marginRate: 10, estMargin: 2100, priceNote: "임시 안전가 (택배+3,500원·마진 10% 반영)", src: "", tag: "확인중", warn: false },
+  { id: "g6", cat: "안전·장갑", emoji: "🔥", img: "img/v2_g6.jpg", name: "용접 알곤 가죽장갑 (견피·이중내피)", unit: "1묶음 (10켤레)", price: 55600, basePrice: 47000, shipAdd: 3500, marginRate: 10, estMargin: 5100, priceNote: "임시 안전가 (택배+3,500원·마진 10% 반영)", src: "아임툴 기준 참고가", tag: "바로주문가능", warn: false },
+  { id: "g7", cat: "안전·장갑", emoji: "⛑️", img: "img/v2_g7.jpg", name: "투구형 쎄다 ABS 안전모 (ABE종·자동턱끈)", unit: "1개", price: 8900, basePrice: 8060, shipAdd: 0, marginRate: 10, estMargin: 840, priceNote: "임시 안전가 (택배포함·마진 10% 반영)", src: "가자안전센터 참고가", tag: "바로주문가능", warn: false },
+  { id: "g8", cat: "안전·장갑", emoji: "🦺", img: "img/v2_g8.jpg", name: "형광 망사 반사조끼 (신호수·고휘도 2줄띠)", unit: "1벌", price: 9400, basePrice: 8500, shipAdd: 0, marginRate: 10, estMargin: 900, priceNote: "임시 안전가 (택배포함·마진 10% 반영)", src: "가자안전센터 참고가", tag: "바로주문가능", warn: false },
+  { id: "g9", cat: "안전·장갑", emoji: "🥽", img: "img/v2_g9.jpg", name: "3M 보안경 1611 투명 (안경겸착용)", unit: "1개", price: 9400, basePrice: 8500, shipAdd: 0, marginRate: 10, estMargin: 900, priceNote: "임시 안전가 (택배포함·마진 10% 반영)", src: "가자안전센터 참고가", tag: "바로주문가능", warn: false },
 
   // 공구·작업
-  { id: "t1", cat: "공구·작업", emoji: "🔧", img: "img/v2_t1.jpg", name: "몽키스패너 10인치 (250mm)", unit: "1개 (540510)", price: 6919, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
-  { id: "t1b", cat: "공구·작업", emoji: "🔧", img: "img/v2_t1b.jpg", name: "몽키스패너 12인치 (300mm)", unit: "1개 (540512)", price: 8129, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
-  { id: "pt_bosch_g", cat: "공구·작업", emoji: "⚙️", img: "img/v2_pt_bosch_g.jpg", name: "보쉬 앵글그라인더 GWS7-100 (4인치·720W)", unit: "1대 (유선)", price: 75700, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
-  { id: "pt_dewalt_d", cat: "공구·작업", emoji: "🔋", img: "img/v2_pt_dewalt_d.jpg", name: "디월트 충전드릴 DCD708N (20V·베어툴)", unit: "1대 (본체만)", price: 109270, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
-  { id: "pt_makita_i", cat: "공구·작업", emoji: "🔋", img: "img/v2_pt_makita_i.jpg", name: "마끼다 충전임팩트 DTD156Z (18V·베어툴)", unit: "1대 (본체만)", price: 110400, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
-  { id: "pt_ky_i", cat: "공구·작업", emoji: "🔋", img: "img/v2_pt_ky_i.jpg", name: "계양 충전임팩트 ID16BL-150I (2.0Ah)", unit: "1세트 (배터리포함)", price: 168000, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
-  { id: "ht_dw_long", cat: "공구·작업", emoji: "🛠️", img: "img/v2_ht_dw_long.jpg", name: "디월트 레이저하드닝 롱노즈 8인치", unit: "1개 (DWHT82798-0)", price: 16300, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
-  { id: "ht_dw_nip", cat: "공구·작업", emoji: "✂️", img: "img/v2_ht_dw_nip.jpg", name: "디월트 레이저하드닝 니퍼 8인치", unit: "1개 (DWHT82797-0)", price: 17500, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
-  { id: "ht_dw_pl", cat: "공구·작업", emoji: "🛠️", img: "img/v2_ht_dw_pl.jpg", name: "디월트 레이저하드닝 펜치 8인치", unit: "1개 (DWHT82795-0)", price: 17500, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
-  { id: "mt_kmc55", cat: "공구·작업", emoji: "📏", img: "img/v2_mt_kmc55.jpg", name: "코메론 줄자 맥그립 KMC-32D (5.5m×25mm)", unit: "1개", price: 11340, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
-  { id: "mt_kmc75", cat: "공구·작업", emoji: "📏", img: "img/v2_mt_kmc75.jpg", name: "코메론 줄자 센티 KMC-33 (7.5m×25mm)", unit: "1개", price: 11790, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
+  { id: "t1", cat: "공구·작업", emoji: "🔧", img: "img/v2_t1.jpg", name: "몽키스패너 10인치 (250mm)", unit: "1개 (540510)", price: 11500, basePrice: 6919, shipAdd: 3500, marginRate: 10, estMargin: 1081, priceNote: "임시 안전가 (택배+3,500원·마진 10% 반영)", src: "", tag: "바로주문가능", warn: false },
+  { id: "t1b", cat: "공구·작업", emoji: "🔧", img: "img/v2_t1b.jpg", name: "몽키스패너 12인치 (300mm)", unit: "1개 (540512)", price: 12800, basePrice: 8129, shipAdd: 3500, marginRate: 10, estMargin: 1171, priceNote: "임시 안전가 (택배+3,500원·마진 10% 반영)", src: "", tag: "바로주문가능", warn: false },
+  { id: "pt_bosch_g", cat: "공구·작업", emoji: "⚙️", img: "img/v2_pt_bosch_g.jpg", name: "보쉬 앵글그라인더 GWS7-100 (4인치·720W)", unit: "1대 (유선)", price: 87200, basePrice: 75700, shipAdd: 3500, marginRate: 10, estMargin: 8000, priceNote: "임시 안전가 (택배+3,500원·마진 10% 반영)", src: "", tag: "바로주문가능", warn: false },
+  { id: "pt_dewalt_d", cat: "공구·작업", emoji: "🔋", img: "img/v2_pt_dewalt_d.jpg", name: "디월트 충전드릴 DCD708N (20V·베어툴)", unit: "1대 (본체만)", price: 124100, basePrice: 109270, shipAdd: 3500, marginRate: 10, estMargin: 11330, priceNote: "임시 안전가 (택배+3,500원·마진 10% 반영) · 쿠팡가 재확인중", src: "", tag: "바로주문가능", warn: false },
+  { id: "pt_makita_i", cat: "공구·작업", emoji: "🔋", img: "img/v2_pt_makita_i.jpg", name: "마끼다 충전임팩트 DTD156Z (18V·베어툴)", unit: "1대 (본체만)", price: 125300, basePrice: 110400, shipAdd: 3500, marginRate: 10, estMargin: 11400, priceNote: "임시 안전가 (택배+3,500원·마진 10% 반영) · 쿠팡가 재확인중", src: "", tag: "바로주문가능", warn: false },
+  { id: "pt_ky_i", cat: "공구·작업", emoji: "🔋", img: "img/v2_pt_ky_i.jpg", name: "계양 충전임팩트 ID16BL-150I (2.0Ah)", unit: "1세트 (배터리포함)", price: 188700, basePrice: 168000, shipAdd: 3500, marginRate: 10, estMargin: 17200, priceNote: "임시 안전가 (택배+3,500원·마진 10% 반영)", src: "", tag: "바로주문가능", warn: false },
+  { id: "ht_dw_long", cat: "공구·작업", emoji: "🛠️", img: "img/v2_ht_dw_long.jpg", name: "디월트 레이저하드닝 롱노즈 8인치", unit: "1개 (DWHT82798-0)", price: 21800, basePrice: 16300, shipAdd: 3500, marginRate: 10, estMargin: 2000, priceNote: "임시 안전가 (택배+3,500원·마진 10% 반영)", src: "", tag: "바로주문가능", warn: false },
+  { id: "ht_dw_nip", cat: "공구·작업", emoji: "✂️", img: "img/v2_ht_dw_nip.jpg", name: "디월트 레이저하드닝 니퍼 8인치", unit: "1개 (DWHT82797-0)", price: 23200, basePrice: 17500, shipAdd: 3500, marginRate: 10, estMargin: 2200, priceNote: "임시 안전가 (택배+3,500원·마진 10% 반영)", src: "", tag: "바로주문가능", warn: false },
+  { id: "ht_dw_pl", cat: "공구·작업", emoji: "🛠️", img: "img/v2_ht_dw_pl.jpg", name: "디월트 레이저하드닝 펜치 8인치", unit: "1개 (DWHT82795-0)", price: 23200, basePrice: 17500, shipAdd: 3500, marginRate: 10, estMargin: 2200, priceNote: "임시 안전가 (택배+3,500원·마진 10% 반영)", src: "", tag: "바로주문가능", warn: false },
+  { id: "mt_kmc55", cat: "공구·작업", emoji: "📏", img: "img/v2_mt_kmc55.jpg", name: "코메론 줄자 맥그립 KMC-32D (5.5m×25mm)", unit: "1개", price: 16400, basePrice: 11340, shipAdd: 3500, marginRate: 10, estMargin: 1560, priceNote: "임시 안전가 (택배+3,500원·마진 10% 반영)", src: "", tag: "바로주문가능", warn: false },
+  { id: "mt_kmc75", cat: "공구·작업", emoji: "📏", img: "img/v2_mt_kmc75.jpg", name: "코메론 줄자 센티 KMC-33 (7.5m×25mm)", unit: "1개", price: 16900, basePrice: 11790, shipAdd: 3500, marginRate: 10, estMargin: 1610, priceNote: "임시 안전가 (택배+3,500원·마진 10% 반영)", src: "", tag: "바로주문가능", warn: false },
   { id: "t2", cat: "공구·작업", emoji: "🔩", name: "임팩트 드라이버·소켓 세트", unit: "1세트", price: 0, priceNote: "", src: "울산산업공구월드·나비엠알오", tag: "공구·월요일확인", warn: true },
   { id: "t3", cat: "공구·작업", emoji: "🪚", name: "그라인더 절단석 (4인치)", unit: "1통 (규격 기재)", price: 0, priceNote: "", src: "울산산업공구월드·나비엠알오", tag: "공구·월요일확인", warn: true },
   { id: "t4", cat: "공구·작업", emoji: "🪛", name: "드라이버·육각렌치 세트", unit: "1세트", price: 0, priceNote: "", src: "울산산업공구월드·나비엠알오", tag: "공구·월요일확인", warn: true },
@@ -448,25 +448,28 @@ const ITEMS = [
   { id: "t7", cat: "공구·작업", emoji: "🔗", name: "배관 피팅·밸브·가스켓 (규격)", unit: "요청 규격", price: 0, priceNote: "", src: "건호이엔씨·하이록·국일인토트·NS가스켓", tag: "특수자재 견적", warn: true },
 
   // 라면·음료
-  { id: "f1", cat: "라면·음료", emoji: "☕", img: "img/v2_f3.jpg", name: "맥심 모카골드 커피믹스 (100T)", unit: "1박스 (100T)", price: 22200, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "f2", cat: "라면·음료", emoji: "🍜", img: "img/v2_f2.jpg", name: "신라면 큰사발 (114g)", unit: "1박스 (16개입)", price: 23550, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "w1", cat: "라면·음료", emoji: "💧", img: "img/v2_w1.jpg", name: "제주 삼다수 500ml", unit: "1묶음 (20병)", price: 9490, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "w2", cat: "라면·음료", emoji: "💧", img: "img/v2_w2.jpg", name: "아이시스 8.0 무라벨 500ml", unit: "1묶음 (20병)", price: 10820, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "w3", cat: "라면·음료", emoji: "💧", img: "img/v2_w3.jpg", name: "농심 백산수 500ml", unit: "1묶음 (20병)", price: 10030, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "f3", cat: "라면·음료", emoji: "💧", img: "img/v2_f1.jpg", name: "스파클 생수 500ml", unit: "1묶음 (20병)", price: 7570, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "f1", cat: "라면·음료", emoji: "☕", img: "img/v2_f3.jpg", name: "맥심 모카골드 커피믹스 (100T)", unit: "1박스 (100T)", price: 27000, basePrice: 22200, shipAdd: 3500, marginRate: 5, estMargin: 1300, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "확인중", warn: false },
+  { id: "f2", cat: "라면·음료", emoji: "🍜", img: "img/v2_f2.jpg", name: "신라면 큰사발 (114g)", unit: "1박스 (16개입)", price: 28500, basePrice: 23550, shipAdd: 3500, marginRate: 5, estMargin: 1450, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "확인중", warn: false },
+  { id: "w1", cat: "라면·음료", emoji: "💧", img: "img/v2_w1.jpg", name: "제주 삼다수 500ml", unit: "1묶음 (20병)", price: 13700, basePrice: 9490, shipAdd: 3500, marginRate: 5, estMargin: 710, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "확인중", warn: false },
+  { id: "w2", cat: "라면·음료", emoji: "💧", img: "img/v2_w2.jpg", name: "아이시스 8.0 무라벨 500ml", unit: "1묶음 (20병)", price: 15100, basePrice: 10820, shipAdd: 3500, marginRate: 5, estMargin: 780, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "확인중", warn: false },
+  { id: "w3", cat: "라면·음료", emoji: "💧", img: "img/v2_w3.jpg", name: "농심 백산수 500ml", unit: "1묶음 (20병)", price: 14300, basePrice: 10030, shipAdd: 3500, marginRate: 5, estMargin: 770, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "확인중", warn: false },
+  { id: "f3", cat: "라면·음료", emoji: "💧", img: "img/v2_f1.jpg", name: "스파클 생수 500ml", unit: "1묶음 (20병)", price: 11700, basePrice: 7570, shipAdd: 3500, marginRate: 5, estMargin: 630, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "확인중", warn: false },
   { id: "f4", cat: "라면·음료", emoji: "🥤", name: "캔음료·이온음료 (박스)", unit: "1박스 (24~30캔)", price: 0, priceNote: "", src: "코카콜라·롯데칠성 대리점·까까하우스", tag: "당일/주말 대체", warn: true },
 
   // 현장 소모품
-  { id: "s1", cat: "현장 소모품", emoji: "🥤", img: "img/v2_h1.jpg", name: "종이컵 (195ml·6.5온스)", unit: "1박스 (1,000개)", price: 18738, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "c1", cat: "현장 소모품", emoji: "🥛", img: "img/v2_c1.jpg", name: "소주컵 (2.5온스)", unit: "1박스 (2,000개)", price: 24550, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "c2", cat: "현장 소모품", emoji: "☕", img: "img/v2_c2.jpg", name: "테이크아웃 종이컵 (10온스·무지)", unit: "1박스 (1,000개)", price: 31500, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "c3", cat: "현장 소모품", emoji: "☕", img: "img/v2_c3.jpg", name: "테이크아웃 종이컵 (13온스·무지)", unit: "1박스 (1,000개)", price: 33000, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "c4", cat: "현장 소모품", emoji: "🧋", img: "img/v2_c4.jpg", name: "투명 아이스컵 PET (14온스·Ø92)", unit: "1박스 (1,000개)", price: 42900, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "c5", cat: "현장 소모품", emoji: "🧋", img: "img/v2_c5.jpg", name: "투명 아이스컵 PET (16온스·Ø92)", unit: "1박스 (1,000개)", price: 56000, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
-  { id: "c6", cat: "현장 소모품", emoji: "🥤", img: "img/v2_c6.jpg", name: "아이스컵 뚜껑 평형 (Ø92)", unit: "1박스 (1,000개)", price: 24000, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "s1", cat: "현장 소모품", emoji: "🥤", img: "img/v2_h1.jpg", name: "종이컵 (195ml·6.5온스)", unit: "1박스 (1,000개)", price: 23400, basePrice: 18738, shipAdd: 3500, marginRate: 5, estMargin: 1162, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "확인중", warn: false },
+  { id: "c1", cat: "현장 소모품", emoji: "🥛", img: "img/v2_c1.jpg", name: "소주컵 (2.5온스)", unit: "1박스 (2,000개)", price: 29500, basePrice: 24550, shipAdd: 3500, marginRate: 5, estMargin: 1450, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "확인중", warn: false },
+  { id: "c2", cat: "현장 소모품", emoji: "☕", img: "img/v2_c2.jpg", name: "테이크아웃 종이컵 (10온스·무지)", unit: "1박스 (1,000개)", price: 36800, basePrice: 31500, shipAdd: 3500, marginRate: 5, estMargin: 1800, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "확인중", warn: false },
+  { id: "c3", cat: "현장 소모품", emoji: "☕", img: "img/v2_c3.jpg", name: "테이크아웃 종이컵 (13온스·무지)", unit: "1박스 (1,000개)", price: 38400, basePrice: 33000, shipAdd: 3500, marginRate: 5, estMargin: 1900, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "확인중", warn: false },
+  { id: "c4", cat: "현장 소모품", emoji: "🧋", img: "img/v2_c4.jpg", name: "투명 아이스컵 PET (14온스·Ø92)", unit: "1박스 (1,000개)", price: 48800, basePrice: 42900, shipAdd: 3500, marginRate: 5, estMargin: 2400, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "확인중", warn: false },
+  { id: "c5", cat: "현장 소모품", emoji: "🧋", img: "img/v2_c5.jpg", name: "투명 아이스컵 PET (16온스·Ø92)", unit: "1박스 (1,000개)", price: 62500, basePrice: 56000, shipAdd: 3500, marginRate: 5, estMargin: 3000, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "확인중", warn: false },
+  { id: "c6", cat: "현장 소모품", emoji: "🥤", img: "img/v2_c6.jpg", name: "아이스컵 뚜껑 평형 (Ø92)", unit: "1박스 (1,000개)", price: 28900, basePrice: 24000, shipAdd: 3500, marginRate: 5, estMargin: 1400, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "확인중", warn: false },
   { id: "s2", cat: "현장 소모품", emoji: "🧻", name: "물티슈·점보롤 화장지", unit: "1박스", price: 0, priceNote: "", src: "장보고·24시킹콩·나비엠알오", tag: "당일/주말 대체", warn: true },
-  { id: "s3", cat: "현장 소모품", emoji: "📦", img: "img/v2_s3.jpg", name: "3M 전기절연테이프 170 (10롤)", unit: "1묶음 (19mm×10m×10롤)", price: 6039, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
-  { id: "s4", cat: "현장 소모품", emoji: "🪢", img: "img/v2_s4.jpg", name: "케이블타이 흑색 200mm×4.8mm", unit: "1팩 (1,000개입)", price: 16500, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false }
+  { id: "s3", cat: "현장 소모품", emoji: "📦", img: "img/v2_s3.jpg", name: "3M 전기절연테이프 170 (10롤)", unit: "1묶음 (19mm×10m×10롤)", price: 10100, basePrice: 6039, shipAdd: 3500, marginRate: 5, estMargin: 561, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "바로주문가능", warn: false },
+  { id: "s4", cat: "현장 소모품", emoji: "🪢", img: "img/v2_s4.jpg", name: "케이블타이 흑색 200mm×4.8mm", unit: "1팩 (1,000개입)", price: 21000, basePrice: 16500, shipAdd: 3500, marginRate: 5, estMargin: 1000, priceNote: "임시 안전가 (택배+3,500원·마진 5% 반영)", src: "", tag: "바로주문가능", warn: false },
+  { id: "g10", cat: "안전·장갑", emoji: "🎧", img: "img/v2_g10.jpg", name: "3M 귀마개 1100 (폼타입·200쌍)", unit: "1팩 (200쌍·끈없음)", price: 45700, basePrice: 41460, shipAdd: 0, marginRate: 10, estMargin: 4240, priceNote: "임시 안전가 (택배포함·마진 10% 반영)", src: "G마켓 3M 스타배송 참고가", tag: "바로주문가능", warn: false },
+  { id: "s5", cat: "현장 소모품", emoji: "🧴", img: "img/v2_s5.jpg", name: "WD-40 방청윤활제 스마트스트로우 (360ml)", unit: "1캔 (360ml)", price: 9900, basePrice: 8920, shipAdd: 0, marginRate: 10, estMargin: 980, priceNote: "임시 안전가 (택배포함·마진 10% 반영)", src: "G마켓 스타배송 참고가", tag: "바로주문가능", warn: false },
+  { id: "t8", cat: "공구·작업", emoji: "⚙️", img: "img/v2_t8.jpg", name: "보쉬 4인치 스테인리스 절단석 534", unit: "1통 (50매·105×1.0×16mm)", price: 36500, basePrice: 33150, shipAdd: 0, marginRate: 10, estMargin: 3350, priceNote: "임시 안전가 (택배포함·마진 10% 반영)", src: "에누리/G마켓 2026-12-28 참고가", tag: "바로주문가능", warn: false }
 ];
 
 const ADDR_PRESETS = ["울산 온산공단 현장 (한진전설)", "울산 남구 매암동 현장", "청량·용연 공단 현장"];
@@ -1118,7 +1121,7 @@ renderHistory();
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./b2b-sw.js?v=32', { scope: './b2b-order.html' }).catch(function () {});
+    navigator.serviceWorker.register('./b2b-sw.js?v=33', { scope: './b2b-order.html' }).catch(function () {});
   });
 }
 </script>
@@ -1298,6 +1301,9 @@ function _buildDetailGalleryHtml(item) {
 }
 
 const TECH_SPECS = {
+  "g10": [["브랜드/모델", "3M 1100 (끈없음·폼타입)"], ["차음등급", "NRR 29dB (소음방지)"], ["구성/수량", "1팩 200쌍 개별포장"], ["용도", "플랜트·제조·건설 소음 현장"]],
+  "s5": [["브랜드/용량", "WD-40 스마트스트로우 360ml"], ["노즐 방식", "일체형 빨대·광각 겸용"], ["용도", "방청·윤활·녹 제거·습기 차단"], ["주의", "고압가스 화기 엄금"]],
+  "t8": [["브랜드/모델", "보쉬 534 (2608601534)"], ["규격", "4인치 · 외경 105×두께 1.0×내경 16mm"], ["용도", "스테인리스·금속 고속 절단"], ["포장 수량", "1통 50매입"]],
   pt_bosch_g: [
     ["모델명", "BOSCH PRO GWS 7-100 (유선)"],
     ["소비전력", "720W"],
