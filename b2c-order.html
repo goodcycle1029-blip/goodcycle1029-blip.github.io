@@ -369,19 +369,19 @@
 <script>
 const ITEMS = [
   // 일반인 간편주문 — 먹거리·음료·생활용품 우선 배치 (안전·공구는 하단)
-  { id: "f2", cat: "먹거리·음료", emoji: "🍜", img: "img/prod_f2_ramen.jpg", name: "신라면 큰사발 (114g)", unit: "1박스 (16개입)", price: 23550, ref: 0, note: "11번가 오피스큐 공개 참고가·확인중" },
-  { id: "f3", cat: "먹거리·음료", emoji: "☕", img: "img/prod_f3_coffee.jpg", name: "맥심 모카골드 믹스 (100T)", unit: "1박스 (100T)", price: 22200, ref: 0, note: "11번가 오피스큐 공개 참고가·확인중" },
-  { id: "w1", cat: "먹거리·음료", emoji: "💧", img: "img/prod_w_samdasoo.jpg", name: "제주 삼다수 500ml", unit: "1묶음 (20병)", price: 9490, ref: 0, note: "G마켓 광동 직영 무료배송 참고가·확인중" },
-  { id: "w2", cat: "먹거리·음료", emoji: "💧", img: "img/prod_w_icis.jpg", name: "아이시스 8.0 무라벨 500ml", unit: "1묶음 (20병)", price: 10820, ref: 0, note: "G마켓 롯데칠성 무료배송 참고가·확인중" },
-  { id: "w3", cat: "먹거리·음료", emoji: "💧", img: "img/prod_w_baeksansu.jpg", name: "농심 백산수 500ml", unit: "1묶음 (20병)", price: 10030, ref: 0, note: "11번가 도착가(7,030+배송비 3,000)·확인중" },
-  { id: "f1", cat: "먹거리·음료", emoji: "💧", img: "img/prod_f1_water.jpg", name: "스파클 생수 500ml", unit: "1묶음 (20병)", price: 7570, ref: 0, note: "G마켓 무료배송 참고가·확인중" },
-  { id: "h1", cat: "생활·위생", emoji: "🥤", img: "img/prod_h1_papercup.jpg", name: "종이컵 (195ml·6.5온스)", unit: "1박스 (1,000개)", price: 18738, ref: 0, note: "아이마켓 동방제지 공개 참고가·확인중" },
+  { id: "f2", cat: "먹거리·음료", emoji: "🍜", img: "img/prod_f2_ramen.jpg", name: "신라면 큰사발 (114g)", unit: "1박스 (16개입)", price: 23550, ref: 0, note: "박스·묶음 단위 · 최종 금액은 주문 확인 시 안내" },
+  { id: "f3", cat: "먹거리·음료", emoji: "☕", img: "img/prod_f3_coffee.jpg", name: "맥심 모카골드 믹스 (100T)", unit: "1박스 (100T)", price: 22200, ref: 0, note: "박스·묶음 단위 · 최종 금액은 주문 확인 시 안내" },
+  { id: "w1", cat: "먹거리·음료", emoji: "💧", img: "img/prod_w_samdasoo.jpg", name: "제주 삼다수 500ml", unit: "1묶음 (20병)", price: 9490, ref: 0, note: "박스·묶음 단위 · 최종 금액은 주문 확인 시 안내" },
+  { id: "w2", cat: "먹거리·음료", emoji: "💧", img: "img/prod_w_icis.jpg", name: "아이시스 8.0 무라벨 500ml", unit: "1묶음 (20병)", price: 10820, ref: 0, note: "박스·묶음 단위 · 최종 금액은 주문 확인 시 안내" },
+  { id: "w3", cat: "먹거리·음료", emoji: "💧", img: "img/prod_w_baeksansu.jpg", name: "농심 백산수 500ml", unit: "1묶음 (20병)", price: 10030, ref: 0, note: "박스·묶음 단위 · 최종 금액은 주문 확인 시 안내" },
+  { id: "f1", cat: "먹거리·음료", emoji: "💧", img: "img/prod_f1_water.jpg", name: "스파클 생수 500ml", unit: "1묶음 (20병)", price: 7570, ref: 0, note: "박스·묶음 단위 · 최종 금액은 주문 확인 시 안내" },
+  { id: "h1", cat: "생활·위생", emoji: "🥤", img: "img/prod_h1_papercup.jpg", name: "종이컵 (195ml·6.5온스)", unit: "1박스 (1,000개)", price: 18738, ref: 0, note: "박스·묶음 단위 · 최종 금액은 주문 확인 시 안내" },
   { id: "h2", cat: "생활·위생", emoji: "🧻", name: "키친타올·물티슈·화장지", unit: "1묶음/박스", price: 0, ref: 0, note: "단가 확인 후 확정" },
-  { id: "g2", cat: "안전·공구", emoji: "🧤", img: "img/prod_g2_cotton_import.jpg", name: "목장갑 (면장갑 수입)", unit: "1묶음 (10켤레)", price: 2189, ref: 0, note: "나비엠알오 부가세 포함·배송비 별도" },
-  { id: "g3", cat: "안전·공구", emoji: "🧤", img: "img/prod_g3_cotton_kr.jpg", name: "목장갑 (면장갑 국내산)", unit: "1묶음 (10켤레)", price: 2519, ref: 0, note: "나비엠알오 부가세 포함·배송비 별도" },
-  { id: "g1", cat: "안전·공구", emoji: "🧤", img: "img/prod_g1_supergrip.jpg", name: "3M 슈퍼그립 200 코팅장갑", unit: "1묶음 (10켤레)", price: 21890, ref: 0, note: "나비엠알오 부가세 포함 환산·배송비 별도" },
-  { id: "g4", cat: "안전·공구", emoji: "😷", img: "img/prod_g4_mask8822.jpg", name: "3M 방진마스크 8822 (2급)", unit: "1통 (10개입)", price: 14500, ref: 0, note: "태영몰 공개 참고가·재고/배송비 확인중" },
-  { id: "g5", cat: "안전·공구", emoji: "😷", img: "img/prod_g5_mask6200.jpg", name: "3M 반면형 면체 6200", unit: "1개", price: 17000, ref: 0, note: "태영몰 공개 참고가·재고/배송비 확인중" }
+  { id: "g2", cat: "안전·공구", emoji: "🧤", img: "img/prod_g2_cotton_import.jpg", name: "목장갑 (면장갑 수입)", unit: "1묶음 (10켤레)", price: 2189, ref: 0, note: "부가세 포함·묶음 단위 주문" },
+  { id: "g3", cat: "안전·공구", emoji: "🧤", img: "img/prod_g3_cotton_kr.jpg", name: "목장갑 (면장갑 국내산)", unit: "1묶음 (10켤레)", price: 2519, ref: 0, note: "부가세 포함·묶음 단위 주문" },
+  { id: "g1", cat: "안전·공구", emoji: "🧤", img: "img/prod_g1_supergrip.jpg", name: "3M 슈퍼그립 200 코팅장갑", unit: "1묶음 (10켤레)", price: 21890, ref: 0, note: "부가세 포함·묶음 단위 주문" },
+  { id: "g4", cat: "안전·공구", emoji: "😷", img: "img/prod_g4_mask8822.jpg", name: "3M 방진마스크 8822 (2급)", unit: "1통 (10개입)", price: 14500, ref: 0, note: "박스·묶음 단위 · 최종 금액은 주문 확인 시 안내" },
+  { id: "g5", cat: "안전·공구", emoji: "😷", img: "img/prod_g5_mask6200.jpg", name: "3M 반면형 면체 6200", unit: "1개", price: 17000, ref: 0, note: "최종 금액은 주문 확인 시 안내" }
 ];
 
 const NOTE_PRESETS = ["문 앞에 놓아 주세요", "경비실에 맡겨 주세요", "배송 전 연락 주세요"];
@@ -800,7 +800,7 @@ function buildOrderText() {
   const note = (document.getElementById("noteInput").value || "").trim() || "-";
   const sumLabel = total > 0 && quoteCount > 0 ? `${total.toLocaleString()}원 + 확인 ${quoteCount}건` : (total > 0 ? `${total.toLocaleString()}원` : "단가 확인 후 안내");
   return [
-    "[굿사이클 간편주문 요청 (개인용 · 샘플)]",
+    "[굿사이클 간편주문 요청 (개인용)]",
     ...items,
     `합계(예상): ${sumLabel}`,
     `받는 분: ${name} / ${phone}`,
@@ -1009,10 +1009,10 @@ const PRODUCT_POINTS = {
   g3: ["두께감이 있는 국내산 면장갑", "마찰이 많은 반복 작업에 내구성 유리", "가정·창고 상시 비치용으로 편리"],
   g4: ["2급 방진마스크 10개입 1통 구성", "배기 밸브 장착으로 호흡이 한결 편안함", "청소·먼지 많은 작업 시 활용"],
   g5: ["교체형 필터를 끼워 쓰는 반면형 면체", "장기 반복 작업 시 경제적 관리 가능", "사용 환경에 맞는 필터 별도 확인"],
-  w1: ["제주 삼다수 500ml 20병 1묶음 구성", "국내 대표 생수 브랜드로 가정·사무실 선호도 높음", "G마켓 광동 직영 무료배송 참고가 기준"],
-  w2: ["분리수거가 간편한 무라벨 500ml 20병", "깔끔한 디자인으로 손님 접대·사무실 비치용", "G마켓 롯데칠성 무료배송 참고가 기준"],
-  w3: ["농심 백산수 500ml 20병 1묶음 구성", "부드러운 목 넘김으로 일상 음용 적합", "11번가 상품가+배송비 도착가 기준"],
-  f1: ["가성비 좋은 스파클 500ml 20병 1묶음", "대량 소비·가정 상시 비치용으로 부담 적음", "G마켓 무료배송 참고가 기준"],
+  w1: ["제주 삼다수 500ml 20병 1묶음 구성", "국내 대표 생수 브랜드로 가정·사무실 선호도 높음", "박스·묶음 단위 간편 주문"],
+  w2: ["분리수거가 간편한 무라벨 500ml 20병", "깔끔한 디자인으로 손님 접대·사무실 비치용", "박스·묶음 단위 간편 주문"],
+  w3: ["농심 백산수 500ml 20병 1묶음 구성", "부드러운 목 넘김으로 일상 음용 적합", "박스·묶음 단위 간편 주문"],
+  f1: ["가성비 좋은 스파클 500ml 20병 1묶음", "대량 소비·가정 상시 비치용으로 부담 적음", "박스·묶음 단위 간편 주문"],
   f2: ["114g 큰사발 16개입 1박스 구성", "든든한 간식·비상식량으로 보관 편리", "박스 단위 넉넉한 구성"],
   f3: ["가정·사무실 휴게용 100T 1박스", "개별 스틱 포장으로 위생적 보관·나눔", "부담 없이 꺼내 마시기 좋음"],
   h1: ["195ml(6.5온스) 표준 위생 종이컵", "1박스 1,000개입 대용량 구성", "가정·모임·사무실 상시 비치용"]
