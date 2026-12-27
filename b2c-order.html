@@ -16,6 +16,7 @@
 <title>굿사이클 간편주문</title>
 <style>
   :root {
+    color-scheme: light;
     --bg: #f6f7f9;
     --card: #ffffff;
     --text: #111827;
@@ -28,21 +29,7 @@
     --red-soft: #fee2e2;
     --btn-bg: #f3f4f6;
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --line: #334155;
-      --accent: #3b82f6;
-      --accent-dark: #2563eb;
-      --accent-soft: #1e3a5f;
-      --red: #f87171;
-      --red-soft: #450a0a;
-      --btn-bg: #334155;
-    }
-  }
+  
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0;
@@ -164,7 +151,7 @@
     height: 46px; padding: 0 16px; border-radius: 12px; border: 1.5px solid var(--accent);
     background: var(--accent-soft); color: var(--accent-dark); font-size: 15px; font-weight: 800; cursor: pointer;
   }
-  @media (prefers-color-scheme: dark) { .add-pill { color: #93c5fd; } }
+  
   .qty-box {
     display: flex; align-items: center; gap: 4px;
     background: var(--accent); border-radius: 12px; padding: 3px;
@@ -185,7 +172,7 @@
     text-align: center; font-size: 13px; font-weight: 800; color: var(--accent-dark);
     margin-bottom: 6px;
   }
-  @media (prefers-color-scheme: dark) { .save-strip { color: #93c5fd; } }
+  
   .order-cta {
     width: 100%; height: 54px; border-radius: 14px; border: none;
     background: var(--accent); color: #fff; font-size: 18px; font-weight: 900;
@@ -224,7 +211,7 @@
     background: var(--btn-bg); color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer;
   }
   .chip.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-dark); }
-  @media (prefers-color-scheme: dark) { .chip.active { color: #93c5fd; } }
+  
   input[type="text"], input[type="tel"] {
     width: 100%; padding: 13px 14px; border-radius: 12px; border: 1.5px solid var(--line);
     background: var(--bg); color: var(--text); font-size: 16px; font-family: inherit; margin-bottom: 8px;
