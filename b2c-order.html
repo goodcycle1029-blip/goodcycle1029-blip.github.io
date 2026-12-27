@@ -74,6 +74,26 @@
   }
   .mode-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
 
+  .search-wrap {
+    display: flex; align-items: center; flex: 1; height: 46px;
+    border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg);
+    padding: 0 4px 0 12px; gap: 4px;
+  }
+  .search-wrap:focus-within { border-color: var(--accent); background: var(--card); }
+  .search-wrap input {
+    flex: 1; min-width: 0; border: none; background: transparent; color: var(--text);
+    font-size: 16px; font-family: inherit; outline: none; padding: 0; height: 100%;
+  }
+  .search-clear {
+    display: none; width: 28px; height: 28px; border-radius: 999px; border: none;
+    background: var(--line); color: var(--text); font-size: 14px; font-weight: 800;
+    cursor: pointer; flex-shrink: 0; padding: 0; line-height: 28px; text-align: center;
+  }
+  .search-go {
+    width: 38px; height: 38px; border-radius: 10px; border: none;
+    background: var(--accent); color: #fff; font-size: 17px; cursor: pointer;
+    flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  }
   .search-box {
     width: 100%; height: 46px; border-radius: 12px; border: 1.5px solid var(--line);
     background: var(--bg); color: var(--text); padding: 0 14px; font-size: 16px;
@@ -250,8 +270,12 @@
       </div>
     </div>
     <div id="orderHeaderExtras">
-      <div style="display:flex;gap:6px;margin-bottom:10px;">
-        <input class="search-box" id="searchInput" type="search" style="margin-bottom:0;flex:1;" placeholder="🔍 상품·초성 검색 (없는 상품은 바로 추가)" oninput="renderItems()">
+      <div style="display:flex;gap:6px;margin-bottom:10px;align-items:center;">
+        <div class="search-wrap">
+          <input id="searchInput" type="text" enterkeyhint="search" placeholder="상품명·초성 검색 (예: ㅅㅅ, 신라면)" oninput="onSearchInput()" onkeydown="if(event.key==='Enter'){doSearch();}">
+          <button type="button" class="search-clear" id="searchClearBtn" aria-label="검색어 지우기" onclick="clearSearch()">×</button>
+          <button type="button" class="search-go" aria-label="검색" onclick="doSearch()">🔍</button>
+        </div>
         <button type="button" onclick="addCustomFromSearch()" style="flex:0 0 auto;height:46px;padding:0 12px;border-radius:12px;border:1.5px solid var(--accent);background:var(--accent-soft);color:var(--accent-dark);font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;">+ 없는 상품</button>
       </div>
       <div class="cats" id="catBar"></div>
@@ -386,6 +410,8 @@ function addCustomItem(nameRaw, unitRaw) {
   saveCart();
   const sEl = document.getElementById("searchInput");
   if (sEl) sEl.value = "";
+  const clr = document.getElementById("searchClearBtn");
+  if (clr) clr.style.display = "none";
   activeCat = "전체";
   renderCats();
   renderItems();
@@ -461,6 +487,8 @@ function renderCats() {
 }
 
 const CHO = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+const CHO_SET = new Set(CHO);
+function isChosungChar(ch) { return CHO_SET.has(ch); }
 function toChosung(str) {
   let out = "";
   for (let i = 0; i < str.length; i++) {
@@ -472,10 +500,42 @@ function toChosung(str) {
 }
 function matchQuery(text, q) {
   if (!q) return true;
-  const low = text.toLowerCase();
-  const qLow = q.toLowerCase();
-  if (low.includes(qLow)) return true;
-  return toChosung(low).replace(/\s+/g, "").includes(qLow.replace(/\s+/g, ""));
+  const normT = String(text || "").toLowerCase().replace(/\s+/g, "");
+  const normQ = String(q || "").toLowerCase().replace(/\s+/g, "");
+  if (!normQ) return true;
+  if (normT.includes(normQ)) return true;
+  const choT = toChosung(normT);
+  if (choT.includes(normQ)) return true;
+  for (let i = 0; i <= normT.length - normQ.length; i++) {
+    let ok = true;
+    for (let j = 0; j < normQ.length; j++) {
+      const qc = normQ[j];
+      const tc = normT[i + j];
+      if (isChosungChar(qc)) {
+        if (choT[i + j] !== qc) { ok = false; break; }
+      } else if (tc !== qc) {
+        ok = false; break;
+      }
+    }
+    if (ok) return true;
+  }
+  return false;
+}
+function onSearchInput() {
+  const el = document.getElementById("searchInput");
+  const clr = document.getElementById("searchClearBtn");
+  if (clr) clr.style.display = (el && el.value) ? "block" : "none";
+  renderItems();
+}
+function clearSearch() {
+  const el = document.getElementById("searchInput");
+  if (el) { el.value = ""; el.focus(); }
+  onSearchInput();
+}
+function doSearch() {
+  const el = document.getElementById("searchInput");
+  if (el) el.blur();
+  renderItems();
 }
 
 function renderItems() {
