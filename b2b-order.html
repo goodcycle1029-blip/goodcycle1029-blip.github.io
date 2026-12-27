@@ -312,7 +312,7 @@
     <button type="button" id="pwaInstallBtn" style="flex:0 0 auto;height:38px;padding:0 12px;border-radius:10px;border:none;background:var(--text);color:var(--bg);font-size:13px;font-weight:800;cursor:pointer;">앱 설치</button>
   </div>
   <div id="viewOrder">
-    <div class="notice-bar">🚚 <strong>현장 앱 무료배송</strong> (평일 정기 묶음 기준 · 긴급 퀵·주말 할증은 사전 안내) · 📋 <strong>12종 즉시 보기</strong></div>
+    <div class="notice-bar">🚚 <strong>현장 앱 무료배송</strong> (평일 정기 묶음 기준 · 긴급 퀵·주말 할증은 사전 안내) · 📋 <strong>22종 즉시 보기</strong></div>
     <div id="reorderSlot"></div>
     <div class="grid" id="itemGrid"></div>
   </div>
@@ -388,7 +388,8 @@ const ITEMS = [
   { id: "g9", cat: "안전·장갑", emoji: "🥽", name: "보안경 (투명·김서림방지)", unit: "1개", price: 0, priceNote: "", src: "태영에이치앤에스·매일안전물산", tag: "단가확인 대기", warn: true },
 
   // 공구·작업
-  { id: "t1", cat: "공구·작업", emoji: "🔧", name: "몽키스패너·양구스패너 세트", unit: "1세트", price: 0, priceNote: "", src: "울산산업공구월드(288점포)·나비엠알오", tag: "공구·월요일확인", warn: true },
+  { id: "t1", cat: "공구·작업", emoji: "🔧", img: "img/prod_t_wrench.jpg", name: "몽키스패너 10인치 (250mm)", unit: "1개 (540510)", price: 6919, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
+  { id: "t1b", cat: "공구·작업", emoji: "🔧", img: "img/prod_t_wrench.jpg", name: "몽키스패너 12인치 (300mm)", unit: "1개 (540512)", price: 8129, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
   { id: "t2", cat: "공구·작업", emoji: "🔩", name: "임팩트 드라이버·소켓 세트", unit: "1세트", price: 0, priceNote: "", src: "울산산업공구월드·나비엠알오", tag: "공구·월요일확인", warn: true },
   { id: "t3", cat: "공구·작업", emoji: "🪚", name: "그라인더 절단석 (4인치)", unit: "1통 (규격 기재)", price: 0, priceNote: "", src: "울산산업공구월드·나비엠알오", tag: "공구·월요일확인", warn: true },
   { id: "t4", cat: "공구·작업", emoji: "🪛", name: "드라이버·육각렌치 세트", unit: "1세트", price: 0, priceNote: "", src: "울산산업공구월드·나비엠알오", tag: "공구·월요일확인", warn: true },
@@ -407,9 +408,15 @@ const ITEMS = [
 
   // 현장 소모품
   { id: "s1", cat: "현장 소모품", emoji: "🥤", img: "img/prod_h1_papercup.jpg", name: "종이컵 (195ml·6.5온스)", unit: "1박스 (1,000개)", price: 18738, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "c1", cat: "현장 소모품", emoji: "🥛", img: "img/prod_h1_papercup.jpg", name: "소주컵 (2.5온스)", unit: "1박스 (2,000개)", price: 24550, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "c2", cat: "현장 소모품", emoji: "☕", img: "img/prod_cup_takeout.jpg", name: "테이크아웃 종이컵 (10온스·무지)", unit: "1박스 (1,000개)", price: 31500, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "c3", cat: "현장 소모품", emoji: "☕", img: "img/prod_cup_takeout.jpg", name: "테이크아웃 종이컵 (13온스·무지)", unit: "1박스 (1,000개)", price: 33000, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "c4", cat: "현장 소모품", emoji: "🧋", img: "img/prod_cup_ice.jpg", name: "투명 아이스컵 PET (14온스·Ø92)", unit: "1박스 (1,000개)", price: 42900, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "c5", cat: "현장 소모품", emoji: "🧋", img: "img/prod_cup_ice.jpg", name: "투명 아이스컵 PET (16온스·Ø92)", unit: "1박스 (1,000개)", price: 56000, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
+  { id: "c6", cat: "현장 소모품", emoji: "🥤", img: "img/prod_cup_ice.jpg", name: "아이스컵 뚜껑 평형 (Ø92)", unit: "1박스 (1,000개)", price: 24000, priceNote: "재고·배송 조건 확인 후 확정", src: "", tag: "확인중", warn: false },
   { id: "s2", cat: "현장 소모품", emoji: "🧻", name: "물티슈·점보롤 화장지", unit: "1박스", price: 0, priceNote: "", src: "장보고·24시킹콩·나비엠알오", tag: "당일/주말 대체", warn: true },
-  { id: "s3", cat: "현장 소모품", emoji: "📦", name: "청테이프·OPP·절연테이프", unit: "1묶음 / 1박스", price: 0, priceNote: "", src: "울산산업공구월드·나비엠알오", tag: "단가확인 대기", warn: true },
-  { id: "s4", cat: "현장 소모품", emoji: "🪢", name: "케이블타이 (검정/백색 규격)", unit: "1봉 / 1묶음", price: 0, priceNote: "", src: "울산산업공구월드·나비엠알오", tag: "단가확인 대기", warn: true }
+  { id: "s3", cat: "현장 소모품", emoji: "📦", img: "img/prod_s_tape.jpg", name: "3M 전기절연테이프 170 (10롤)", unit: "1묶음 (19mm×10m×10롤)", price: 6039, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false },
+  { id: "s4", cat: "현장 소모품", emoji: "🪢", img: "img/prod_s_cabletie.jpg", name: "케이블타이 흑색 200mm×4.8mm", unit: "1팩 (1,000개입)", price: 16500, priceNote: "부가세 포함·배송 조건 확인 후 확정", src: "", tag: "바로주문가능", warn: false }
 ];
 
 const ADDR_PRESETS = ["울산 온산공단 현장 (한진전설)", "울산 남구 매암동 현장", "청량·용연 공단 현장"];
@@ -1035,6 +1042,16 @@ const PRODUCT_POINTS = {
   w2: ["분리수거가 간편한 무라벨 500ml 20병", "현장 대량 소비 후 라벨 분리 부담 적음", "박스·묶음 단위 간편 발주"],
   w3: ["농심 백산수 500ml 20병 1묶음 구성", "작업자 1병씩 지급하기 편리한 규격", "박스·묶음 단위 간편 발주"],
   f3: ["가성비 좋은 스파클 500ml 20병 1묶음", "현장 다량 발주 시 단가 부담 낮춤", "박스·묶음 단위 간편 발주"],
+  t1: ["합금 열처리 크롬 도금 몽키스패너 10인치(250mm)", "최대 벌림 29~32mm 현장 표준 규격", "볼트·너트 작업 상시 비치용"],
+  t1b: ["합금 열처리 크롬 도금 몽키스패너 12인치(300mm)", "최대 벌림 34~37mm 배관·중작업용", "1개 단위 간편 발주 가능"],
+  s3: ["600V 전선 접속·보수용 전기절연테이프", "폭 19mm · 길이 10m · 두께 0.18mm", "1묶음 10롤 구성(흑·적·청·녹·황·백)"],
+  s4: ["길이 200mm · 폭 4.8mm 흑색 케이블타이", "신재 원료 사용으로 겨울철 끊어짐 최소화", "1팩 1,000개입 대용량 현장 구성"],
+  c1: ["2.5온스 소형 위생 종이컵(소주컵)", "1박스 2,000개입 대용량 구성", "시음·회식·현장 행사 비치용"],
+  c2: ["무지 테이크아웃 종이컵 10온스", "1박스 1,000개입 (뚜껑 별도)", "아메리카노·따뜻한 음료용"],
+  c3: ["무지 테이크아웃 종이컵 13온스", "1박스 1,000개입 (뚜껑 별도)", "넉넉한 390ml 규격"],
+  c4: ["투명 PET 아이스컵 14온스 (Ø92mm)", "1박스 1,000개입 (뚜껑 별도)", "냉커피·음료·휴게실 비치용"],
+  c5: ["투명 PET 아이스컵 16온스 (Ø92mm)", "1박스 1,000개입 (뚜껑 별도)", "대용량 아이스 음료용"],
+  c6: ["Ø92mm 아이스컵 겸용 평형 뚜껑", "14·16·20온스 Ø92 규격 호환", "1박스 1,000개입"],
   s1: ["195ml(6.5온스) 표준 위생 종이컵", "1박스 1,000개입 대용량 구성", "정수기·커피믹스 옆 상시 비치용"]
 };
 let detailItemId = null;
