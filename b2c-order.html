@@ -410,39 +410,39 @@
 <script>
 const ITEMS = [
   // 일반인 간편주문 — 먹거리·음료·생활용품 우선 배치 (안전·공구는 하단)
-  { id: "e_hetbahn", cat: "먹거리·음료", emoji: "🍚", img: "img/v2_e_hetbahn.jpg", name: "CJ 햇반 백미밥 (210g)", unit: "1박스 (24개입)", price: 33000, basePrice: 27900, shipAdd: 3500, marginRate: 5, estMargin: 1600, ref: 0, note: "임시 안전가 (택배+3,500원·마진 5% 반영)" },
-  { id: "e_tuna", cat: "먹거리·음료", emoji: "🐟", img: "img/v2_e_tuna.jpg", name: "동원참치 라이트스탠다드 (150g)", unit: "1묶음 (10캔)", price: 23100, basePrice: 21930, shipAdd: 0, marginRate: 5, estMargin: 1170, ref: 0, note: "임시 안전가 (택배포함·마진 5% 반영)" },
-  { id: "e_spam", cat: "먹거리·음료", emoji: "🥫", img: "img/v2_e_spam.jpg", name: "CJ 스팸 클래식 (200g)", unit: "1묶음 (10캔)", price: 29200, basePrice: 27800, shipAdd: 0, marginRate: 5, estMargin: 1400, ref: 0, note: "임시 안전가 (택배포함·마진 5% 반영)" },
-  { id: "h_kleenex", cat: "생활·위생", emoji: "🧻", img: "img/v2_h_kleenex.jpg", name: "크리넥스 3겹 데코&소프트 (25m)", unit: "2팩 (60롤)", price: 30400, basePrice: 28860, shipAdd: 0, marginRate: 5, estMargin: 1540, ref: 0, note: "임시 안전가 (택배포함·마진 5% 반영)" },
-  { id: "h_bebesup", cat: "생활·위생", emoji: "🧻", img: "img/v2_h_bebesup.jpg", name: "베베숲 고평량 물티슈 (70매·캡형)", unit: "1박스 (20팩)", price: 28800, basePrice: 23900, shipAdd: 3500, marginRate: 5, estMargin: 1400, ref: 0, note: "임시 안전가 (택배+3,500원·마진 5% 반영)" },
-  { id: "f2", cat: "먹거리·음료", emoji: "🍜", img: "img/v2_f2.jpg", name: "신라면 큰사발 (114g)", unit: "1박스 (16개입)", price: 28500, basePrice: 23550, shipAdd: 3500, marginRate: 5, estMargin: 1450, ref: 0, note: "임시 안전가 (택배+3,500원·마진 5% 반영)" },
-  { id: "f3", cat: "먹거리·음료", emoji: "☕", img: "img/v2_f3.jpg", name: "맥심 모카골드 믹스 (100T)", unit: "1박스 (100T)", price: 27000, basePrice: 22200, shipAdd: 3500, marginRate: 5, estMargin: 1300, ref: 0, note: "임시 안전가 (택배+3,500원·마진 5% 반영)" },
-  { id: "r_jin", cat: "먹거리·음료", emoji: "🍜", img: "img/v2_r_jin.jpg", name: "오뚜기 진라면 매운맛 (120g)", unit: "1박스 (40봉)", price: 26300, basePrice: 24980, shipAdd: 0, marginRate: 5, estMargin: 1320, ref: 0, note: "임시 안전가 (택배포함·마진 5% 반영)" },
-  { id: "r_shin40", cat: "먹거리·음료", emoji: "🍜", img: "img/v2_r_shin40.jpg", name: "농심 신라면 봉지 (120g)", unit: "1박스 (40봉)", price: 41800, basePrice: 39780, shipAdd: 0, marginRate: 5, estMargin: 2020, ref: 0, note: "임시 안전가 (택배포함·마진 5% 반영)" },
-  { id: "d_coke", cat: "먹거리·음료", emoji: "🥤", img: "img/v2_d_coke.jpg", name: "코카콜라 캔 (250ml)", unit: "1박스 (30캔)", price: 29100, basePrice: 27700, shipAdd: 0, marginRate: 5, estMargin: 1400, ref: 0, note: "임시 안전가 (택배포함·마진 5% 반영)" },
-  { id: "d_cider", cat: "먹거리·음료", emoji: "🥤", img: "img/v2_d_cider.jpg", name: "롯데 칠성사이다 캔 (250ml)", unit: "1박스 (30캔)", price: 27600, basePrice: 22780, shipAdd: 3500, marginRate: 5, estMargin: 1320, ref: 0, note: "임시 안전가 (택배+3,500원·마진 5% 반영)" },
-  { id: "d_milkis", cat: "먹거리·음료", emoji: "🥛", img: "img/v2_d_milkis.jpg", name: "롯데 밀키스 캔 (250ml)", unit: "1박스 (30캔)", price: 24200, basePrice: 19480, shipAdd: 3500, marginRate: 5, estMargin: 1220, ref: 0, note: "임시 안전가 (택배+3,500원·마진 5% 반영)" },
-  { id: "d_letsbe", cat: "먹거리·음료", emoji: "☕", img: "img/v2_d_letsbe.jpg", name: "롯데 레쓰비 마일드 캔 (175ml)", unit: "1박스 (30캔)", price: 16900, basePrice: 12560, shipAdd: 3500, marginRate: 5, estMargin: 840, ref: 0, note: "임시 안전가 (택배+3,500원·마진 5% 반영)" },
-  { id: "d_pocari", cat: "먹거리·음료", emoji: "💧", img: "img/v2_d_pocari.jpg", name: "포카리스웨트 캔 (240ml)", unit: "1박스 (30캔)", price: 28700, basePrice: 23760, shipAdd: 3500, marginRate: 5, estMargin: 1440, ref: 0, note: "임시 안전가 (택배+3,500원·마진 5% 반영)" },
-  { id: "w1", cat: "먹거리·음료", emoji: "💧", img: "img/v2_w1.jpg", name: "제주 삼다수 500ml", unit: "1묶음 (20병)", price: 13700, basePrice: 9490, shipAdd: 3500, marginRate: 5, estMargin: 710, ref: 0, note: "임시 안전가 (택배+3,500원·마진 5% 반영)" },
-  { id: "w2", cat: "먹거리·음료", emoji: "💧", img: "img/v2_w2.jpg", name: "아이시스 8.0 무라벨 500ml", unit: "1묶음 (20병)", price: 15100, basePrice: 10820, shipAdd: 3500, marginRate: 5, estMargin: 780, ref: 0, note: "임시 안전가 (택배+3,500원·마진 5% 반영)" },
-  { id: "w3", cat: "먹거리·음료", emoji: "💧", img: "img/v2_w3.jpg", name: "농심 백산수 500ml", unit: "1묶음 (20병)", price: 14300, basePrice: 10030, shipAdd: 3500, marginRate: 5, estMargin: 770, ref: 0, note: "임시 안전가 (택배+3,500원·마진 5% 반영)" },
-  { id: "f1", cat: "먹거리·음료", emoji: "💧", img: "img/v2_f1.jpg", name: "스파클 생수 500ml", unit: "1묶음 (20병)", price: 11700, basePrice: 7570, shipAdd: 3500, marginRate: 5, estMargin: 630, ref: 0, note: "임시 안전가 (택배+3,500원·마진 5% 반영)" },
-  { id: "h1", cat: "생활·위생", emoji: "🥤", img: "img/v2_h1.jpg", name: "종이컵 (195ml·6.5온스)", unit: "1박스 (1,000개)", price: 23400, basePrice: 18738, shipAdd: 3500, marginRate: 5, estMargin: 1162, ref: 0, note: "임시 안전가 (택배+3,500원·마진 5% 반영)" },
-  { id: "c1", cat: "생활·위생", emoji: "🥛", img: "img/v2_c1.jpg", name: "소주컵 (2.5온스)", unit: "1박스 (2,000개)", price: 29500, basePrice: 24550, shipAdd: 3500, marginRate: 5, estMargin: 1450, ref: 0, note: "임시 안전가 (택배+3,500원·마진 5% 반영)" },
-  { id: "c2", cat: "생활·위생", emoji: "☕", img: "img/v2_c2.jpg", name: "테이크아웃 종이컵 (10온스·무지)", unit: "1박스 (1,000개)", price: 36800, basePrice: 31500, shipAdd: 3500, marginRate: 5, estMargin: 1800, ref: 0, note: "임시 안전가 (택배+3,500원·마진 5% 반영)" },
-  { id: "c3", cat: "생활·위생", emoji: "☕", img: "img/v2_c3.jpg", name: "테이크아웃 종이컵 (13온스·무지)", unit: "1박스 (1,000개)", price: 38400, basePrice: 33000, shipAdd: 3500, marginRate: 5, estMargin: 1900, ref: 0, note: "임시 안전가 (택배+3,500원·마진 5% 반영)" },
-  { id: "c4", cat: "생활·위생", emoji: "🧋", img: "img/v2_c4.jpg", name: "투명 아이스컵 PET (14온스·Ø92)", unit: "1박스 (1,000개)", price: 48800, basePrice: 42900, shipAdd: 3500, marginRate: 5, estMargin: 2400, ref: 0, note: "임시 안전가 (택배+3,500원·마진 5% 반영)" },
-  { id: "c5", cat: "생활·위생", emoji: "🧋", img: "img/v2_c5.jpg", name: "투명 아이스컵 PET (16온스·Ø92)", unit: "1박스 (1,000개)", price: 62500, basePrice: 56000, shipAdd: 3500, marginRate: 5, estMargin: 3000, ref: 0, note: "임시 안전가 (택배+3,500원·마진 5% 반영)" },
-  { id: "c6", cat: "생활·위생", emoji: "🥤", img: "img/v2_c6.jpg", name: "아이스컵 뚜껑 평형 (Ø92)", unit: "1박스 (1,000개)", price: 28900, basePrice: 24000, shipAdd: 3500, marginRate: 5, estMargin: 1400, ref: 0, note: "임시 안전가 (택배+3,500원·마진 5% 반영)" },
+  { id: "e_hetbahn", cat: "먹거리·음료", emoji: "🍚", img: "img/v2_e_hetbahn.jpg", name: "CJ 햇반 백미밥 (210g)", unit: "1박스 (24개입)", price: 33000, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "e_tuna", cat: "먹거리·음료", emoji: "🐟", img: "img/v2_e_tuna.jpg", name: "동원참치 라이트스탠다드 (150g)", unit: "1묶음 (10캔)", price: 23100, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "e_spam", cat: "먹거리·음료", emoji: "🥫", img: "img/v2_e_spam.jpg", name: "CJ 스팸 클래식 (200g)", unit: "1묶음 (10캔)", price: 29200, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "h_kleenex", cat: "생활·위생", emoji: "🧻", img: "img/v2_h_kleenex.jpg", name: "크리넥스 3겹 데코&소프트 (25m)", unit: "2팩 (60롤)", price: 30400, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "h_bebesup", cat: "생활·위생", emoji: "🧻", img: "img/v2_h_bebesup.jpg", name: "베베숲 고평량 물티슈 (70매·캡형)", unit: "1박스 (20팩)", price: 28800, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "f2", cat: "먹거리·음료", emoji: "🍜", img: "img/v2_f2.jpg", name: "신라면 큰사발 (114g)", unit: "1박스 (16개입)", price: 28500, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "f3", cat: "먹거리·음료", emoji: "☕", img: "img/v2_f3.jpg", name: "맥심 모카골드 믹스 (100T)", unit: "1박스 (100T)", price: 27000, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "r_jin", cat: "먹거리·음료", emoji: "🍜", img: "img/v2_r_jin.jpg", name: "오뚜기 진라면 매운맛 (120g)", unit: "1박스 (40봉)", price: 26300, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "r_shin40", cat: "먹거리·음료", emoji: "🍜", img: "img/v2_r_shin40.jpg", name: "농심 신라면 봉지 (120g)", unit: "1박스 (40봉)", price: 41800, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "d_coke", cat: "먹거리·음료", emoji: "🥤", img: "img/v2_d_coke.jpg", name: "코카콜라 캔 (250ml)", unit: "1박스 (30캔)", price: 29100, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "d_cider", cat: "먹거리·음료", emoji: "🥤", img: "img/v2_d_cider.jpg", name: "롯데 칠성사이다 캔 (250ml)", unit: "1박스 (30캔)", price: 27600, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "d_milkis", cat: "먹거리·음료", emoji: "🥛", img: "img/v2_d_milkis.jpg", name: "롯데 밀키스 캔 (250ml)", unit: "1박스 (30캔)", price: 24200, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "d_letsbe", cat: "먹거리·음료", emoji: "☕", img: "img/v2_d_letsbe.jpg", name: "롯데 레쓰비 마일드 캔 (175ml)", unit: "1박스 (30캔)", price: 16900, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "d_pocari", cat: "먹거리·음료", emoji: "💧", img: "img/v2_d_pocari.jpg", name: "포카리스웨트 캔 (240ml)", unit: "1박스 (30캔)", price: 28700, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "w1", cat: "먹거리·음료", emoji: "💧", img: "img/v2_w1.jpg", name: "제주 삼다수 500ml", unit: "1묶음 (20병)", price: 13700, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "w2", cat: "먹거리·음료", emoji: "💧", img: "img/v2_w2.jpg", name: "아이시스 8.0 무라벨 500ml", unit: "1묶음 (20병)", price: 15100, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "w3", cat: "먹거리·음료", emoji: "💧", img: "img/v2_w3.jpg", name: "농심 백산수 500ml", unit: "1묶음 (20병)", price: 14300, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "f1", cat: "먹거리·음료", emoji: "💧", img: "img/v2_f1.jpg", name: "스파클 생수 500ml", unit: "1묶음 (20병)", price: 11700, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "h1", cat: "생활·위생", emoji: "🥤", img: "img/v2_h1.jpg", name: "종이컵 (195ml·6.5온스)", unit: "1박스 (1,000개)", price: 23400, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "c1", cat: "생활·위생", emoji: "🥛", img: "img/v2_c1.jpg", name: "소주컵 (2.5온스)", unit: "1박스 (2,000개)", price: 29500, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "c2", cat: "생활·위생", emoji: "☕", img: "img/v2_c2.jpg", name: "테이크아웃 종이컵 (10온스·무지)", unit: "1박스 (1,000개)", price: 36800, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "c3", cat: "생활·위생", emoji: "☕", img: "img/v2_c3.jpg", name: "테이크아웃 종이컵 (13온스·무지)", unit: "1박스 (1,000개)", price: 38400, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "c4", cat: "생활·위생", emoji: "🧋", img: "img/v2_c4.jpg", name: "투명 아이스컵 PET (14온스·Ø92)", unit: "1박스 (1,000개)", price: 48800, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "c5", cat: "생활·위생", emoji: "🧋", img: "img/v2_c5.jpg", name: "투명 아이스컵 PET (16온스·Ø92)", unit: "1박스 (1,000개)", price: 62500, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "c6", cat: "생활·위생", emoji: "🥤", img: "img/v2_c6.jpg", name: "아이스컵 뚜껑 평형 (Ø92)", unit: "1박스 (1,000개)", price: 28900, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
   { id: "h2", cat: "생활·위생", emoji: "🧻", name: "키친타올·물티슈·화장지", unit: "1묶음/박스", price: 0, ref: 0, note: "단가 확인 후 확정" },
-  { id: "g2", cat: "안전·공구", emoji: "🧤", img: "img/v2_g2.jpg", name: "목장갑 (면장갑 수입)", unit: "1묶음 (10켤레)", price: 6000, basePrice: 2189, shipAdd: 3500, marginRate: 5, estMargin: 311, ref: 0, note: "임시 안전가 (택배+3,500원·마진 5% 반영)" },
-  { id: "g3", cat: "안전·공구", emoji: "🧤", img: "img/v2_g3.jpg", name: "목장갑 (면장갑 국내산)", unit: "1묶음 (10켤레)", price: 6400, basePrice: 2519, shipAdd: 3500, marginRate: 5, estMargin: 381, ref: 0, note: "임시 안전가 (택배+3,500원·마진 5% 반영)" },
-  { id: "g1", cat: "안전·공구", emoji: "🧤", img: "img/v2_g1.jpg", name: "3M 슈퍼그립 200 코팅장갑", unit: "1묶음 (10켤레)", price: 26700, basePrice: 21890, shipAdd: 3500, marginRate: 5, estMargin: 1310, ref: 0, note: "임시 안전가 (택배+3,500원·마진 5% 반영)" },
-  { id: "g4", cat: "안전·공구", emoji: "😷", img: "img/v2_g4.jpg", name: "3M 방진마스크 8822 (2급)", unit: "1통 (10개입)", price: 19800, basePrice: 14500, shipAdd: 3500, marginRate: 10, estMargin: 1800, ref: 0, note: "임시 안전가 (택배+3,500원·마진 10% 반영)" },
-  { id: "g5", cat: "안전·공구", emoji: "😷", img: "img/v2_g5.jpg", name: "3M 반면형 면체 6200", unit: "1개", price: 22600, basePrice: 17000, shipAdd: 3500, marginRate: 10, estMargin: 2100, ref: 0, note: "임시 안전가 (택배+3,500원·마진 10% 반영)" },
-  { id: "r_jjapa", cat: "먹거리·음료", emoji: "🍜", img: "img/v2_r_jjapa.jpg", name: "농심 짜파게티 (140g)", unit: "1박스 (40봉)", price: 45100, basePrice: 42900, shipAdd: 0, marginRate: 5, estMargin: 2200, ref: 0, note: "임시 안전가 (택배포함·마진 5% 반영)" },
-  { id: "w_sam2l", cat: "먹거리·음료", emoji: "💧", img: "img/v2_w_sam2l.jpg", name: "제주 삼다수 그린 무라벨 2L", unit: "1묶음 (12병)", price: 13700, basePrice: 12960, shipAdd: 0, marginRate: 5, estMargin: 740, ref: 0, note: "임시 안전가 (택배포함·마진 5% 반영)" }
+  { id: "g2", cat: "안전·공구", emoji: "🧤", img: "img/v2_g2.jpg", name: "목장갑 (면장갑 수입)", unit: "1묶음 (10켤레)", price: 6000, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "g3", cat: "안전·공구", emoji: "🧤", img: "img/v2_g3.jpg", name: "목장갑 (면장갑 국내산)", unit: "1묶음 (10켤레)", price: 6400, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "g1", cat: "안전·공구", emoji: "🧤", img: "img/v2_g1.jpg", name: "3M 슈퍼그립 200 코팅장갑", unit: "1묶음 (10켤레)", price: 26700, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "g4", cat: "안전·공구", emoji: "😷", img: "img/v2_g4.jpg", name: "3M 방진마스크 8822 (2급)", unit: "1통 (10개입)", price: 19800, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "g5", cat: "안전·공구", emoji: "😷", img: "img/v2_g5.jpg", name: "3M 반면형 면체 6200", unit: "1개", price: 22600, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "r_jjapa", cat: "먹거리·음료", emoji: "🍜", img: "img/v2_r_jjapa.jpg", name: "농심 짜파게티 (140g)", unit: "1박스 (40봉)", price: 45100, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" },
+  { id: "w_sam2l", cat: "먹거리·음료", emoji: "💧", img: "img/v2_w_sam2l.jpg", name: "제주 삼다수 그린 무라벨 2L", unit: "1묶음 (12병)", price: 13700, ref: 0, note: "최종 금액·배송 조건 확인 후 확정" }
 ];
 
 const NOTE_PRESETS = ["문 앞에 놓아 주세요", "경비실에 맡겨 주세요", "배송 전 연락 주세요"];
@@ -1103,7 +1103,7 @@ renderHistory();
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./b2c-sw.js?v=39', { scope: './b2c-order.html' }).catch(function () {});
+    navigator.serviceWorker.register('./b2c-sw.js?v=40', { scope: './b2c-order.html' }).catch(function () {});
   });
 }
 </script>
