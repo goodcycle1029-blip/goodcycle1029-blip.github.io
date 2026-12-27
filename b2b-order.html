@@ -472,8 +472,8 @@ const ITEMS = [
   { id: "t8", cat: "공구·작업", emoji: "⚙️", img: "img/v2_t8.jpg", name: "보쉬 4인치 스테인리스 절단석 534", unit: "1통 (50매·105×1.0×16mm)", price: 36500, basePrice: 33150, shipAdd: 0, marginRate: 10, estMargin: 3350, priceNote: "임시 안전가 (택배포함·마진 10% 반영)", src: "에누리/G마켓 2026-12-28 참고가", tag: "바로주문가능", warn: false }
 ];
 
-const ADDR_PRESETS = ["울산 온산공단 현장 (한진전설)", "울산 남구 매암동 현장", "청량·용연 공단 현장"];
-const NOTE_PRESETS = ["오전 8시 전 도착 희망", "정문 경비실 앞 보관", "도착 전 소장님 전화"];
+const ADDR_PRESETS = ["울산 온산공단 현장", "울산 남구 매암동 현장", "청량·용연 공단 현장"];
+const NOTE_PRESETS = ["오전 8시 전 도착 희망", "정문 경비실 앞 보관", "도착 전 담당자 전화"];
 const PAY_PRESETS = ["현장 계좌이체", "월말 정산", "선입금"];
 
 let activeCat = "전체";
@@ -1121,7 +1121,7 @@ renderHistory();
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./b2b-sw.js?v=33', { scope: './b2b-order.html' }).catch(function () {});
+    navigator.serviceWorker.register('./b2b-sw.js?v=34', { scope: './b2b-order.html' }).catch(function () {});
   });
 }
 </script>
