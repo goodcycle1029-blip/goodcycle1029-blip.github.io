@@ -55,10 +55,11 @@
   }
   .addr-sub { font-size: 13px; color: var(--accent-dark); font-weight: 700; }
   
-  .mode-tabs { display: flex; gap: 6px; }
+  .mode-tabs { display: flex; gap: 6px; flex-shrink: 0; }
   .mode-btn {
     height: 36px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--line);
     background: var(--card); color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer;
+    white-space: nowrap; flex-shrink: 0;
   }
   .mode-btn.active { background: var(--text); color: var(--bg); border-color: var(--text); }
 
