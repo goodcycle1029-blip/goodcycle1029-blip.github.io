@@ -81,8 +81,9 @@
   }
   .search-wrap:focus-within { border-color: var(--accent); background: var(--card); }
   .search-wrap input {
-    flex: 1; min-width: 0; border: none; background: transparent; color: var(--text);
-    font-size: 16px; font-family: inherit; outline: none; padding: 0; height: 100%;
+    flex: 1; min-width: 0; border: none !important; background: transparent !important; color: var(--text);
+    font-size: 16px; font-family: inherit; outline: none !important; padding: 0 !important;
+    height: 100%; border-radius: 0 !important; box-shadow: none !important; -webkit-appearance: none;
   }
   .search-clear {
     display: none; width: 28px; height: 28px; border-radius: 999px; border: none;
@@ -311,7 +312,7 @@
   </div>
   <div class="sample-note">
     🚚 <b>상품별 배송비 지원</b> — 상품별 이익 안에서 배송비를 <b>1,000~2,000원 지원(인하)</b>해 드려요(최종 금액은 주문 확인 시 안내).<br>
-    💡 <b>굿사이클 간편주문 (개인용 · 샘플 단가)</b> — 주문서를 만들어 카톡·문자로 보내면 확인 후 안내해 드려요.
+    💡 <b>굿사이클 간편주문 (개인용)</b> — 필요한 상품을 담아 주문해 주세요.
   </div>
   <div id="viewOrder">
     <div id="reorderSlot"></div>
@@ -618,7 +619,7 @@ function renderItems() {
     const q = cart[item.id] || 0;
     const tagHtml = item.price > 0 && item.ref > item.price
       ? `<span class="disc-tag">시중가 대비 ${Math.round((1 - item.price / item.ref) * 100)}%↓</span>`
-      : `<span class="disc-tag" style="background:var(--accent-soft);color:var(--accent-dark);">직접 요청</span>`;
+      : (item.custom ? `<span class="disc-tag" style="background:var(--accent-soft);color:var(--accent-dark);">직접 추가</span>` : `<span class="disc-tag" style="background:var(--accent-soft);color:var(--accent-dark);">${escapeAttr(item.cat)}</span>`);
     const priceHtml = item.price > 0
       ? `<span class="item-price">${item.price.toLocaleString()}원</span>${item.ref > item.price ? `<span class="item-ref">${item.ref.toLocaleString()}원</span>` : ""}`
       : `<span class="item-price" style="font-size:14px;color:var(--muted);">단가 확인 후 안내</span>`;
@@ -686,13 +687,10 @@ function renderBottom() {
     }
   });
   document.getElementById("ctaBadge").textContent = count;
-  document.getElementById("ctaTotal").textContent = count === 0 ? "0원" : (total > 0 && quoteCount > 0 ? `${total.toLocaleString()}원 + 확인` : (total > 0 ? `${total.toLocaleString()}원` : "가격 확인 요청"));
+  document.getElementById("ctaTotal").textContent = count === 0 ? "0원" : `${total.toLocaleString()}원`;
   document.getElementById("openSheetBtn").disabled = count === 0;
   const strip = document.getElementById("saveStrip");
-  if (count > 0 && quoteCount > 0) {
-    strip.style.display = "block";
-    strip.textContent = `📌 직접 요청 ${quoteCount}건 포함 — 확인 후 최종 가격을 안내해 드려요`;
-  } else if (count > 0 && saved > 0) {
+  if (count > 0 && saved > 0) {
     strip.style.display = "block";
     strip.textContent = `🎉 시중가보다 약 ${saved.toLocaleString()}원 절약!`;
   } else {

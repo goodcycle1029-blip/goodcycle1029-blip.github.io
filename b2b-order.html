@@ -82,8 +82,9 @@
   }
   .search-wrap:focus-within { border-color: var(--accent); background: var(--card); }
   .search-wrap input {
-    flex: 1; min-width: 0; border: none; background: transparent; color: var(--text);
-    font-size: 16px; font-family: inherit; outline: none; padding: 0; height: 100%;
+    flex: 1; min-width: 0; border: none !important; background: transparent !important; color: var(--text);
+    font-size: 16px; font-family: inherit; outline: none !important; padding: 0 !important;
+    height: 100%; border-radius: 0 !important; box-shadow: none !important; -webkit-appearance: none;
   }
   .search-clear {
     display: none; width: 28px; height: 28px; border-radius: 999px; border: none;
@@ -730,15 +731,7 @@ function renderBottom() {
   }
   document.getElementById("openSheetBtn").disabled = count === 0;
   const strip = document.getElementById("saveStrip");
-  if (count > 0 && quoteCount > 0) {
-    strip.style.display = "block";
-    strip.textContent = `📌 단가 미확정 품목 ${quoteCount}건 포함 — 접수 후 최종 단가(역마진 0원 기준)를 알려드려요`;
-  } else if (count > 0) {
-    strip.style.display = "block";
-    strip.textContent = `※ 공개가 기준 예상액이에요. 배송비·부가세·재고 확인 후 최종 금액 확정`;
-  } else {
-    strip.style.display = "none";
-  }
+  strip.style.display = "none";
   document.getElementById("topAddrText").textContent = localStorage.getItem("b2b_last_addr") || ADDR_PRESETS[0];
 }
 

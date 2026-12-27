@@ -1,4 +1,4 @@
-const CACHE = 'gcu-b2c-order-v11';
+const CACHE = 'gcu-b2c-order-v12';
 const ASSETS = [
   './b2c-order.html',
   './b2c-manifest.json',
