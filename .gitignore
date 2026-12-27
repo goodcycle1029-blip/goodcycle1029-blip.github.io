@@ -1,3 +1,8 @@
 __pycache__/
 *.pyc
 sync/
+tools/
+company_full_backup.html
+status.json.bak*
+sd_seeds.json
+sd_status.json
