@@ -660,7 +660,7 @@ function renderItems() {
       : `<span class="item-price quote">단가 확인 후 확정</span>`;
     return `
       <div class="item-card ${q > 0 ? "selected" : ""}">
-        <div class="item-left">
+        <div class="item-left" onclick="openDetail('${item.id}')" style="cursor:pointer;">
           <div class="item-thumb" style="overflow:hidden;background:#fff;">${item.img ? `<img src="${item.img}" alt="${escapeAttr(item.name)}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;">` : item.emoji}</div>
           <div class="item-info">
             <span class="disc-tag ${item.warn ? "warn" : ""}">${item.tag || "확인중"}</span>
@@ -963,6 +963,48 @@ if ('serviceWorker' in navigator) {
     });
   }
 })();
+</script>
+<div id="detailBg" onclick="if(event.target===this)closeDetail()" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:120;align-items:flex-end;justify-content:center;">
+  <div style="width:100%;max-width:520px;background:var(--card);border-radius:20px 20px 0 0;padding:16px 16px 24px;max-height:88vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+      <span id="detailCat" class="disc-tag"></span>
+      <button type="button" onclick="closeDetail()" aria-label="닫기" style="width:34px;height:34px;border-radius:999px;border:none;background:var(--line);color:var(--text);font-size:18px;font-weight:800;cursor:pointer;">×</button>
+    </div>
+    <div id="detailMedia" style="width:100%;aspect-ratio:1/1;max-height:280px;background:#fff;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:64px;margin-bottom:14px;border:1px solid var(--line);"></div>
+    <div id="detailName" style="font-size:20px;font-weight:900;color:var(--text);margin-bottom:4px;"></div>
+    <div id="detailUnit" style="font-size:14px;color:var(--muted);margin-bottom:8px;"></div>
+    <div id="detailPrice" style="font-size:24px;font-weight:900;color:var(--accent-dark);margin-bottom:12px;"></div>
+    <div id="detailDesc" style="font-size:14px;line-height:1.6;color:var(--text);background:var(--bg);border-radius:12px;padding:12px;margin-bottom:14px;"></div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:14px;">🚚 현장 앱 무료배송 (평일 정기 묶음 기준 · 긴급 퀵·주말 할증은 사전 안내)</div>
+    <button type="button" id="detailAddBtn" style="width:100%;height:52px;border-radius:12px;border:none;background:var(--accent);color:#fff;font-size:17px;font-weight:900;cursor:pointer;">장바구니 담기</button>
+  </div>
+</div>
+<script>
+const PRODUCT_DESCS = {
+  g1: "미끄럼 방지 니트릴 코팅 작업장갑 10켤레 묶음이에요. 정밀 조립·운반·현장 작업용으로 손에 잘 맞습니다.",
+  g2: "일반 작업용 수입 면장갑(목장갑) 10켤레 묶음이에요. 현장 소모용으로 대량 구비하기 좋아요.",
+  g3: "국내산 면장갑(목장갑) 10켤레 묶음이에요. 두께감이 안정적이라 반복 작업에 쓰기 편합니다.",
+  g4: "배기 밸브가 달린 2급 방진마스크 10개입(1통)이에요. 분진·현장 작업 환경에 맞춰 사용하세요.",
+  g5: "재사용 가능한 반면형 면체(필터 별도 확인)예요. 장기 현장 작업 시 교체형으로 사용합니다.",
+  f1: "현장·사무실 휴게용 맥심 모카골드 커피믹스 100T(1박스)예요. 공개 참고가 기준입니다.",
+  f2: "현장 야식·간식용 신라면 큰사발 114g 16개입(1박스)이에요. 공개 참고가 기준입니다.",
+  f3: "휴대·배분하기 편한 생수 500ml 20병(스파클 기준 1묶음)이에요. 삼다수는 별도 규격으로 확인됩니다.",
+  s1: "현장·사무실 공용 195ml(6.5온스) 위생 종이컵 1,000개입(1박스)이에요."
+};
+function openDetail(id) {
+  const item = getAllItems().find(x => x.id === id);
+  if (!item) return;
+  document.getElementById("detailCat").textContent = item.cat || "상품";
+  document.getElementById("detailMedia").innerHTML = item.img ? `<img src="${item.img}" alt="${escapeAttr(item.name)}" style="width:100%;height:100%;object-fit:contain;">` : item.emoji;
+  document.getElementById("detailName").textContent = item.name;
+  document.getElementById("detailUnit").textContent = item.unit || "";
+  document.getElementById("detailPrice").textContent = item.price > 0 ? `${item.price.toLocaleString()}원` : "확인 후 안내";
+  document.getElementById("detailDesc").textContent = PRODUCT_DESCS[item.id] || (item.priceNote || "선택하신 상품이에요. 수량 확인 후 장바구니에 담아 주문해 주세요.");
+  const btn = document.getElementById("detailAddBtn");
+  btn.onclick = () => { changeQty(item.id, 1); closeDetail(); };
+  document.getElementById("detailBg").style.display = "flex";
+}
+function closeDetail() { document.getElementById("detailBg").style.display = "none"; }
 </script>
 </body>
 </html>
