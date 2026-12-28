@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="gcu-catalog-mode" content="catalog-only-v41"><meta name="gcu-catalog-revision" content="detail-v46"><meta name="theme-color" content="#00b894"><link rel="manifest" href="./b2b-manifest.json"><link rel="apple-touch-icon" href="./icon-market-192.png"><link rel="icon" href="./icon-market-192.png"><title>굿사이클 현장 상품 안내</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="gcu-catalog-mode" content="catalog-only-v41"><meta name="gcu-catalog-revision" content="detail-v47"><meta name="theme-color" content="#00b894"><link rel="manifest" href="./b2b-manifest.json"><link rel="apple-touch-icon" href="./icon-market-192.png"><link rel="icon" href="./icon-market-192.png"><title>굿사이클 현장 상품 안내</title>
 <style>
 :root{color-scheme:light;--bg:#f6f7f9;--card:white;--text:#111827;--muted:#64748b;--line:#e5e7eb;--accent:#009e81}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;padding-bottom:env(safe-area-inset-bottom)}button,input{font:inherit}button{cursor:pointer;min-height:44px}button:focus-visible,input:focus-visible{outline:3px solid #2563eb;outline-offset:2px}[hidden]{display:none!important}img{display:block;max-width:100%}
@@ -55,21 +55,46 @@ dialog{width:min(96vw,680px);max-height:92dvh;padding:0;border:0;border-radius:1
  .guide-links strong{display:block;color:#194f38;font-size:15px;margin-bottom:7px}
  .guide-links button{display:block;width:100%;text-align:left;background:#fff;color:#23664c;border:1px solid #c8dcd0;border-radius:8px;padding:9px;margin-top:5px;font-weight:700;overflow-wrap:anywhere}
  .guide-links small{display:block;color:#52675c;font-size:12px;line-height:1.4;margin-top:2px}
+
+ /* v47 persistent clear CTA; local-only request form. */
+ body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ .batch-order-bar{position:fixed;inset:auto 0 0 0;z-index:3;background:white;border-top:1px solid #cbe0d4;box-shadow:0 -3px 13px #183e2c17;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+ .batch-order-inner{max-width:780px;margin:auto;display:flex;align-items:center;gap:9px;justify-content:space-between}
+ .batch-order-inner div{min-width:0;flex:1}
+ .batch-order-inner strong{display:block;color:#17583e;font-size:15px}
+ .batch-order-inner small{font-size:11px;color:#576960;line-height:1.3;display:block}
+ .batch-order-inner button{min-height:48px;padding:9px 13px;border:1px solid #08664a;background:#087b58;color:white;border-radius:9px;font-weight:900;white-space:normal;flex:none;max-width:55%}
+ .batch-order-inner button:disabled{opacity:.5;cursor:default}
+ .request-row-actions{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;max-width:45%}
+ .request-row-actions button{font-size:12px;padding:5px 7px}
+ .request-summary{scroll-margin-top:143px}
+ @media(max-width:360px){.batch-order-inner button{font-size:13px;padding:8px 10px}.batch-order-inner small{font-size:10px}.request-row-actions{flex-direction:column}}
+
+ .detail-action-bar{display:flex;gap:6px;align-items:center;min-width:0}
+ .detail-header .order-cta,.order-request-actions .order-cta{border:1px solid #08664a;background:#087b58;color:#fff;font-weight:900;min-height:44px;padding:9px 13px;border-radius:8px}
+ .detail-header .order-cta:focus-visible,.order-request-actions .order-cta:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+ .order-request-actions .order-cta:disabled{opacity:.5;cursor:default}
+ .detail-header>strong{min-width:0;font-size:14px;overflow-wrap:anywhere}
+ .request-choices label small{color:#3c594a;font-size:11px;line-height:1.45}
+ .order-request-actions{display:flex;align-items:center;gap:8px}
+ .order-request-actions .order-cta{flex:1 1 180px;overflow-wrap:anywhere}
+ #detailRequestPanel,#detailGuideLinks{scroll-margin-top:62px}
+ @media(max-width:380px){.detail-header{padding:8px 10px}.detail-header .order-cta,.detail-header #detailClose{font-size:13px;padding:8px 9px}}
 </style></head>
-<body><header class="top"><div class="top-inner"><div class="brand"><strong>굿사이클 현장 상품</strong><small>상품 조회 · 희망 요청 메모</small></div><div class="search"><input id="searchInput" type="search" placeholder="상품명·모델·규격 검색" autocomplete="off" aria-label="상품명·모델·규격 검색"><button id="searchClear" type="button" aria-label="검색어 지우기">×</button></div><div id="catBar" class="cats" role="group" aria-label="상품 카테고리"></div></div></header>
-<main><div class="notice-bar"><strong>상품 조회 및 희망 요청 메모</strong>희망 배송 조건과 쿠팡 대신 대리구매 희망을 품목별로 선택해 이 기기에 메모할 수 있습니다. 실제 주문·결제·발송은 중단되어 있습니다.</div>
-<details class="request-summary" id="requestSummary"><summary id="requestSummaryToggle">희망 요청 기록 · 0품목</summary><div class="request-summary-body"><p class="request-sm request-warning">실제 주문이 아닙니다. 운영사나 쿠팡으로 전송되지 않으며 구매·결제·납기 확정도 아닙니다.</p><div id="requestRecords"></div><div class="request-controls"><button type="button" id="copyRequests" class="primary" disabled>희망 요청 메모 복사</button></div><p id="requestCopyMessage" class="request-sm" aria-live="polite"></p><label for="requestCopyText" id="requestCopyLabel" class="request-sm" hidden>아래 문구를 직접 선택해 복사하세요.</label><textarea id="requestCopyText" class="request-select-copy" readonly hidden></textarea><p id="requestStorageStatus" class="request-sm" aria-live="polite"></p></div></details>
-<div class="toolbar"><strong id="count" aria-live="polite"></strong><span>상품 목록</span></div><div id="itemGrid" class="grid"></div><div class="empty" id="empty" hidden>등록된 상품 중 검색 결과가 없습니다. 상품명 또는 규격을 바꿔 검색해 주세요.</div></main>
-<dialog id="detail" aria-labelledby="detailName"><div class="detail-header"><strong>상품 상세 정보</strong><button id="detailClose" type="button" aria-label="상세 닫기">닫기 ×</button></div><div class="detail-body"><div class="detail-image" id="detailMedia"></div><span class="photo-caption" id="detailCaption"></span><div id="galleryControls" class="gallery-controls" hidden></div><h1 id="detailName"></h1><p id="detailUnit"></p><div id="detailGuideLinks" class="guide-links" hidden></div><div id="detailFlag" class="flag" hidden></div>
+<body><header class="top"><div class="top-inner"><div class="brand"><strong>굿사이클 현장 상품</strong><small>상품 조회 · 주문 요청서 작성</small></div><div class="search"><input id="searchInput" type="search" placeholder="상품명·모델·규격 검색" autocomplete="off" aria-label="상품명·모델·규격 검색"><button id="searchClear" type="button" aria-label="검색어 지우기">×</button></div><div id="catBar" class="cats" role="group" aria-label="상품 카테고리"></div></div></header>
+<main><div class="notice-bar"><strong>상품 조회 및 주문 요청서 작성</strong>상품 상세의 주문하기에서 긴급 주문 또는 일반 주문을 선택하고 요청서를 이 기기에 작성할 수 있습니다. 실제 주문 접수·결제·발송은 중단되어 있습니다.</div>
+<details class="request-summary" id="requestSummary"><summary id="requestSummaryToggle">주문 요청서·희망 메모 · 0품목</summary><div class="request-summary-body"><p class="request-sm request-warning">실제 주문이 아닙니다. 운영사나 쿠팡으로 전송되지 않으며 구매·결제·납기 확정도 아닙니다.</p><div id="requestRecords"></div><p id="batchOrderStatus" class="request-sm request-warning" aria-live="polite">상품을 선택하세요.</p><div class="request-controls"><button type="button" id="copyRequests" class="primary" disabled>요청서·메모 복사</button></div><p id="requestCopyMessage" class="request-sm" aria-live="polite"></p><label for="requestCopyText" id="requestCopyLabel" class="request-sm" hidden>아래 문구를 직접 선택해 복사하세요.</label><textarea id="requestCopyText" class="request-select-copy" readonly hidden></textarea><p id="requestStorageStatus" class="request-sm" aria-live="polite"></p></div></details>
+<div class="toolbar"><strong id="count" aria-live="polite"></strong><span>상품 목록</span></div><div id="itemGrid" class="grid"></div><div class="empty" id="empty" hidden>등록된 상품 중 검색 결과가 없습니다. 상품명 또는 규격을 바꿔 검색해 주세요.</div></main><div class="batch-order-bar" role="region" aria-label="선택 상품 주문 요청"><div class="batch-order-inner"><div><strong id="batchOrderCount">선택 0품목</strong><small>기기 저장용 요청서 · 실제 접수 아님</small></div><button type="button" id="batchOrderCta" class="order-cta" aria-controls="requestSummary" disabled>선택 상품 주문하기</button></div></div>
+<dialog id="detail" aria-labelledby="detailName"><div class="detail-header"><strong>상품 상세 정보</strong><div class="detail-action-bar"><button id="detailOrderCta" type="button" class="order-cta" aria-controls="detailRequestPanel">주문하기</button><button id="detailClose" type="button" aria-label="상세 닫기">닫기 ×</button></div></div><div class="detail-body"><div class="detail-image" id="detailMedia"></div><span class="photo-caption" id="detailCaption"></span><div id="galleryControls" class="gallery-controls" hidden></div><h1 id="detailName"></h1><p id="detailUnit"></p><div id="detailGuideLinks" class="guide-links" hidden></div><div id="detailFlag" class="flag" hidden></div>
 <section class="request-panel" id="detailRequestPanel" aria-labelledby="detailRequestTitle">
-<h2 id="detailRequestTitle">이 상품 희망 요청 메모</h2>
-<p class="request-sm">지금은 문의·희망사항만 기록합니다. 상품별 공급 조건과 실제 배송·대리구매 가능 여부는 별도 확인합니다.</p>
-<fieldset><legend>희망 배송 조건</legend><div class="request-choices"><label><input type="radio" data-req-key="urgency" name="reqUrgency" value="urgent"><span>긴급배송<small>지금 필요한 상품</small></span></label><label><input type="radio" data-req-key="urgency" name="reqUrgency" value="flexible"><span>일반배송<small>시간 여유가 있는 상품</small></span></label></div></fieldset>
-<fieldset><legend>희망 구매 방법</legend><div class="request-choices"><label id="directRequestChoice"><input id="directRequestRadio" type="radio" data-req-key="method" name="reqMethod" value="goodcycle">굿사이클 공급 요청</label><label><input type="radio" data-req-key="method" name="reqMethod" value="coupang_proxy">쿠팡 대신 주문 요청</label></div></fieldset>
-<div class="request-qty"><label for="reqQty">희망 수량 (등록 단위)</label><input id="reqQty" data-req-key="qty" type="number" min="1" max="999" step="1" value="1" inputmode="numeric"></div>
-<div id="deliveryQuotePanel" class="delivery-quote" hidden><h3>선택 배송 조건</h3><p id="deliveryQuoteStatus" class="request-sm" aria-live="polite"></p><dl><div><dt>등록 단위 판매가</dt><dd id="deliveryQuotePrice">견적 요청</dd></div><div><dt>상품 합계</dt><dd id="deliveryQuoteSubtotal">견적 요청</dd></div><div><dt>배송비</dt><dd id="deliveryQuoteShipping">견적 요청</dd></div><div><dt>최종 합계</dt><dd id="deliveryQuoteTotal">견적 요청</dd></div></dl><p class="request-sm request-warning">표시는 확인된 견적 안내이며 실제 주문·결제는 중단 중입니다.</p></div><div id="proxyQuotePanel" class="delivery-quote" hidden><h3>쿠팡 대신 주문 요청</h3><p class="request-sm">대리구매 수수료 없음 / 실제 쿠팡 결제금액 및 적용 배송비 기준</p><dl><div><dt>쿠팡 상품 금액</dt><dd id="proxyQuotePrice">견적 요청</dd></div><div><dt>적용 배송비</dt><dd id="proxyQuoteShipping">견적 요청</dd></div><div><dt>대리구매 수수료</dt><dd>없음</dd></div><div><dt>최종 합계</dt><dd id="proxyQuoteTotal">견적 요청</dd></div></dl><p class="request-sm request-warning">현재 실제 구매·결제·전송 없음.</p></div><p id="detailRequestState" class="request-sm" aria-live="polite">선택하시면 이 기기에 희망 요청 메모가 기록됩니다.</p>
-<div class="request-controls"><button type="button" id="clearDetailRequest" disabled>이 상품 메모 지우기</button></div>
-<p class="request-sm request-warning">긴급배송 선택도 특정 도착 시간 또는 당일 납품을 보장하지 않습니다. 쿠팡 대신 주문 요청은 대리구매 희망 기록일 뿐이며 실제 접수되지 않습니다.</p>
+<h2 id="detailRequestTitle" tabindex="-1">이 상품 주문 요청서 작성</h2>
+<p class="request-sm">지금은 주문 조건을 선택해 요청서를 이 기기에만 보관합니다. 실제 접수 또는 결제가 아닙니다. 상품별 확인 후 견적을 안내할 수 있습니다.</p>
+<fieldset><legend>주문 조건</legend><div class="request-choices"><label><input type="radio" data-req-key="urgency" name="reqUrgency" value="urgent"><span>긴급 주문<small>울산 현지 실재고 확인 · 가능한 가장 빠른 납품 조건</small></span></label><label><input type="radio" data-req-key="urgency" name="reqUrgency" value="flexible"><span>일반 주문<small>전국 온라인·도매 동일 품목 배송 포함 비용 비교</small></span></label></div></fieldset>
+<fieldset id="requestMethodField"><legend>희망 구매 방법</legend><div class="request-choices"><label id="directRequestChoice"><input id="directRequestRadio" type="radio" data-req-key="method" name="reqMethod" value="goodcycle">굿사이클 공급 요청</label><label><input type="radio" data-req-key="method" name="reqMethod" value="coupang_proxy">쿠팡 대신 주문 요청</label></div></fieldset>
+<p id="directOrderMethod" class="request-sm" hidden>굿사이클 주문 조건 선택</p><div class="request-qty"><label for="reqQty">희망 수량 (등록 단위)</label><input id="reqQty" data-req-key="qty" type="number" min="1" max="999" step="1" value="1" inputmode="numeric"></div>
+<div id="deliveryQuotePanel" class="delivery-quote" hidden><h3>선택 주문 조건</h3><p id="deliveryQuoteStatus" class="request-sm" aria-live="polite"></p><dl><div><dt>등록 단위 판매가</dt><dd id="deliveryQuotePrice">견적 요청</dd></div><div><dt>상품 합계</dt><dd id="deliveryQuoteSubtotal">견적 요청</dd></div><div><dt>배송비</dt><dd id="deliveryQuoteShipping">견적 요청</dd></div><div><dt>최종 합계</dt><dd id="deliveryQuoteTotal">견적 요청</dd></div></dl><p class="request-sm request-warning">표시는 확인된 견적 안내이며 실제 주문·결제는 중단 중입니다.</p></div><div id="proxyQuotePanel" class="delivery-quote" hidden><h3>쿠팡 대신 주문 요청</h3><p class="request-sm">대리구매 수수료 없음 / 실제 쿠팡 결제금액 및 적용 배송비 기준</p><dl><div><dt>쿠팡 상품 금액</dt><dd id="proxyQuotePrice">견적 요청</dd></div><div><dt>적용 배송비</dt><dd id="proxyQuoteShipping">견적 요청</dd></div><div><dt>대리구매 수수료</dt><dd>없음</dd></div><div><dt>최종 합계</dt><dd id="proxyQuoteTotal">견적 요청</dd></div></dl><p class="request-sm request-warning">현재 실제 구매·결제·전송 없음.</p></div><p id="detailRequestState" class="request-sm" aria-live="polite">선택하시면 이 기기에 희망 요청 메모가 기록됩니다.</p>
+<div class="request-controls order-request-actions"><button type="button" id="prepareOrderRequest" class="order-cta" aria-describedby="orderRequestStatus">주문 요청서 작성·저장</button><button type="button" id="clearDetailRequest" disabled>이 상품 기록 지우기</button></div><p id="orderRequestStatus" class="request-sm request-warning" role="status" aria-live="polite">실제 주문은 접수되지 않습니다.</p>
+<p class="request-sm request-warning">긴급 주문은 울산 현지 실재고 및 가장 빠른 납품 가능 조건 확인 요청입니다. 일반 주문은 전국 온라인·도매 동일 상품/규격/수량의 배송 포함 최저 조달 조건 확인 요청입니다. 특정 도착 시간 보장 또는 실제 주문 접수가 아닙니다.</p>
 </section>
 <nav class="detail-jumps" aria-label="상세 정보 바로가기"><button type="button" data-section="detailOverview">핵심 정보</button><button type="button" data-section="detailSpecsSection">전체 사양</button><button type="button" data-section="detailChecksSection">현장 확인</button></nav>
 <section class="detail-section" id="detailOverview"><p class="detail-eyebrow">PRODUCT OVERVIEW</p><h2>한눈에 보는 상품</h2><div id="detailOverviewCard"></div></section>
@@ -148,7 +173,7 @@ function renderItems(){
  const items=filterItems($("searchInput").value,activeCat),models=items.filter(x=>!isGenericGuide(x)),guides=items.filter(isGenericGuide);
  $("count").textContent=items.length+"종 상품·안내"+(guides.length?" (제품군 "+guides.length+")":"");
  $("empty").hidden=items.length!==0;
- const card=x=>`<button class="item-card${isGenericGuide(x)?" family-card":""}" type="button" data-id="${esc(x.id)}"><span class="item-photo">${photoPart(x)}</span>${modelBadge(x)}<span class="item-name">${esc(x.name)}</span><span class="item-unit">${esc(x.unit)}</span><span class="more">${isGenericGuide(x)?"제품군 확인 · 구체 모델 선택":"상세보기 · 희망 요청"}</span>${requestBadge(x.id)}</button>`;
+ const card=x=>`<button class="item-card${isGenericGuide(x)?" family-card":""}" type="button" data-id="${esc(x.id)}"><span class="item-photo">${photoPart(x)}</span>${modelBadge(x)}<span class="item-name">${esc(x.name)}</span><span class="item-unit">${esc(x.unit)}</span><span class="more">${isGenericGuide(x)?"제품군 확인 · 구체 모델 선택":"상세보기 · 주문하기"}</span>${requestBadge(x.id)}</button>`;
  $("itemGrid").innerHTML=models.map(card).join("")+(guides.length?'<div class="family-divider">제품군 안내 · 실제 개별 모델과 구분</div>'+guides.map(card).join(""):"");
 }
 
@@ -218,7 +243,7 @@ document.addEventListener("error",e=>{if(e.target.tagName==="IMG"){e.target.repl
 
 // v45 local-only request wish notes; never submit externally or store personal data.
 const REQUEST_KEY="gcu-b2b-local-wishes-v1";
-const URGENCY=Object.freeze({urgent:"긴급배송",flexible:"일반배송"});
+const URGENCY=Object.freeze({urgent:"긴급 주문",flexible:"일반 주문"});
 const REQUEST_METHOD=Object.freeze({goodcycle:"굿사이클 공급 요청",coupang_proxy:"쿠팡 대신 주문 요청"});
 const REQUEST_ITEMS=new Map(ITEMS.map(x=>[x.id,x]));
 // Public customer-facing amounts only. Never include supplier costs, margins or synthetic prices.
@@ -227,6 +252,12 @@ const REQUEST_ITEMS=new Map(ITEMS.map(x=>[x.id,x]));
 const APPROVED_DELIVERY_PRICES=Object.freeze({});
 // Proxy-only products: exact verified Coupang checkout amount and actual delivery, no added fee.
 const APPROVED_PROXY_COSTS=Object.freeze({});
+function approvedOrderCondition(row,mode){
+ if(!row||row.sameSkuVerified!==true||row.shippingConfirmed!==true)return false;
+ if(mode==="urgent")return row.localStockVerified===true&&row.localRegion==="울산"&&row.fastestDeliveryCompared===true;
+ if(mode==="flexible")return row.nationwideComparisonVerified===true&&row.lowestDeliveredSourcingVerified===true;
+ return false;
+}
 function deliveryPricingEligible(x){
  if(!x)return false;
  if(x.cat==="라면·음료"||/^f[1-4]$|^w[1-3]$|^c[1-6]$|^s[12]$/.test(x.id))return false;
@@ -234,10 +265,10 @@ function deliveryPricingEligible(x){
 }
 function approvedDeliveryQuote(id,mode,qty,method="goodcycle",config=APPROVED_DELIVERY_PRICES,now=Date.now()){
  const item=REQUEST_ITEMS.get(id);
- if(!deliveryPricingEligible(item)||isGenericGuide(item)||!validChoice(URGENCY,mode)||!validChoice(REQUEST_METHOD,method)||!Number.isSafeInteger(qty)||qty<1||qty>999)return null;
+ if(!deliveryPricingEligible(item)||isGenericGuide(item)||!validChoice(URGENCY,mode)||method!=="goodcycle"||!Number.isSafeInteger(qty)||qty<1||qty>999)return null;
  function own(o,key){return o&&Object.hasOwn(o,key)?o[key]:null}
  const row=own(own(own(own(config,id),method),mode),String(qty));
- if(!row||row.approved!==true||row.currency!=="KRW"||row.vatIncluded!==true||!Number.isSafeInteger(row.unitSaleKrw)||row.unitSaleKrw<1||!Number.isSafeInteger(row.shippingKrw)||row.shippingKrw<0||typeof row.validUntil!=="string"||!Number.isFinite(Date.parse(row.validUntil))||Date.parse(row.validUntil)<=now)return null;
+ if(!row||row.approved!==true||!approvedOrderCondition(row,mode)||row.currency!=="KRW"||row.vatIncluded!==true||!Number.isSafeInteger(row.unitSaleKrw)||row.unitSaleKrw<1||!Number.isSafeInteger(row.shippingKrw)||row.shippingKrw<0||typeof row.validUntil!=="string"||!Number.isFinite(Date.parse(row.validUntil))||Date.parse(row.validUntil)<=now)return null;
  const subtotal=row.unitSaleKrw*qty,total=subtotal+row.shippingKrw;
  if(!Number.isSafeInteger(subtotal)||!Number.isSafeInteger(total))return null;
  return {unitSaleKrw:row.unitSaleKrw,subtotalKrw:subtotal,shippingKrw:row.shippingKrw,totalKrw:total};
@@ -247,7 +278,7 @@ function approvedProxyQuote(id,mode,qty,config=APPROVED_PROXY_COSTS,now=Date.now
  if(!item||deliveryPricingEligible(item)||!validChoice(URGENCY,mode)||!Number.isSafeInteger(qty)||qty<1||qty>999)return null;
  function own(o,key){return o&&Object.hasOwn(o,key)?o[key]:null}
  const row=own(own(own(config,id),mode),String(qty));
- if(!row||row.approved!==true||row.currency!=="KRW"||row.coupangCheckoutVerified!==true||!Number.isSafeInteger(row.productTotalKrw)||row.productTotalKrw<1||!Number.isSafeInteger(row.shippingKrw)||row.shippingKrw<0||!Number.isSafeInteger(row.checkoutTotalKrw)||row.checkoutTotalKrw!==row.productTotalKrw+row.shippingKrw||!Number.isFinite(Date.parse(row.validUntil))||Date.parse(row.validUntil)<=now)return null;
+ if(!row||row.approved!==true||!approvedOrderCondition(row,mode)||row.currency!=="KRW"||row.coupangCheckoutVerified!==true||!Number.isSafeInteger(row.productTotalKrw)||row.productTotalKrw<1||!Number.isSafeInteger(row.shippingKrw)||row.shippingKrw<0||!Number.isSafeInteger(row.checkoutTotalKrw)||row.checkoutTotalKrw!==row.productTotalKrw+row.shippingKrw||!Number.isFinite(Date.parse(row.validUntil))||Date.parse(row.validUntil)<=now)return null;
  return {productTotalKrw:row.productTotalKrw,shippingKrw:row.shippingKrw,checkoutTotalKrw:row.checkoutTotalKrw};
 }
 function renderProxyQuote(id,p=getRequest(id),config=APPROVED_PROXY_COSTS,now=Date.now()){
@@ -260,9 +291,9 @@ const fmtKrw=n=>n.toLocaleString("ko-KR")+"원";
 function renderDeliveryQuote(id,p=getRequest(id),config=APPROVED_DELIVERY_PRICES,now=Date.now()){
  const item=REQUEST_ITEMS.get(id),panel=$("deliveryQuotePanel");panel.hidden=!deliveryPricingEligible(item);
  if(panel.hidden)return;
- const method=p.method||"goodcycle", q=approvedDeliveryQuote(id,p.urgency,p.qty,method,config,now);
+ const method="goodcycle", q=approvedDeliveryQuote(id,p.urgency,p.qty,method,config,now);
  if(isGenericGuide(item)){for(const el of ["deliveryQuotePrice","deliveryQuoteSubtotal","deliveryQuoteShipping","deliveryQuoteTotal"])$(el).textContent="견적 요청";$("deliveryQuoteStatus").textContent="제품군 안내 · 구체 모델 선택 후 견적 요청";return;}
- $("deliveryQuoteStatus").textContent=(URGENCY[p.urgency]||"배송 조건 선택 전")+" · "+REQUEST_METHOD[method]+" 기준 · "+(q?"확인된 견적 안내":"견적 요청");
+ $("deliveryQuoteStatus").textContent=(URGENCY[p.urgency]||"주문 조건 선택 전")+" · "+REQUEST_METHOD[method]+" 기준 · "+(q?"확인된 견적 안내":"견적 요청");
  for(const [el,key]of [["deliveryQuotePrice","unitSaleKrw"],["deliveryQuoteSubtotal","subtotalKrw"],["deliveryQuoteShipping","shippingKrw"],["deliveryQuoteTotal","totalKrw"]])$(el).textContent=q?fmtKrw(q[key]):"견적 요청";
 }
 let storageOk=true;
@@ -273,56 +304,119 @@ function loadRequests(){
  try{const raw=localStorage.getItem(REQUEST_KEY);if(!raw)return found;const parsed=JSON.parse(raw);
  if(!Array.isArray(parsed))return found;
  for(const p of parsed){if(!p||typeof p!=="object"||!REQUEST_ITEMS.has(p.id))continue;
- const urgency=validChoice(URGENCY,p.urgency),method=(!deliveryPricingEligible(REQUEST_ITEMS.get(p.id))&&p.method==="goodcycle")?null:validChoice(REQUEST_METHOD,p.method),qty=checkedQty(p.qty);
- if(urgency||method||qty!==1)found.set(p.id,{urgency,method,qty})}
+  const direct=deliveryPricingEligible(REQUEST_ITEMS.get(p.id)),qty=checkedQty(p.qty),legacyProxyRemoved=direct&&(p.method==="coupang_proxy"||p.legacyProxyRemoved===true);
+ const urgency=legacyProxyRemoved?null:validChoice(URGENCY,p.urgency),method=legacyProxyRemoved?null:(direct?(urgency?"goodcycle":null):validChoice(REQUEST_METHOD,p.method)==="coupang_proxy"?"coupang_proxy":null);
+ if(urgency||method||qty!==1||legacyProxyRemoved)found.set(p.id,{urgency,method,qty,legacyProxyRemoved,prepared:p.prepared===true&&!!urgency&&!!method&&!legacyProxyRemoved&&!isGenericGuide(REQUEST_ITEMS.get(p.id))})}
  }catch{storageOk=false}
  return found;
 }
 const requestDrafts=loadRequests();
 function saveRequests(){
- try{localStorage.setItem(REQUEST_KEY,JSON.stringify(Array.from(requestDrafts,([id,p])=>({id,urgency:p.urgency,method:p.method,qty:p.qty}))));storageOk=true}catch{storageOk=false}
+ try{localStorage.setItem(REQUEST_KEY,JSON.stringify(Array.from(requestDrafts,([id,p])=>({id,urgency:p.urgency,method:p.method,qty:p.qty,prepared:p.prepared===true,legacyProxyRemoved:p.legacyProxyRemoved===true}))));storageOk=true}catch{storageOk=false}
 }
 function requestBadge(id){
  const p=requestDrafts.get(id);if(!p)return "";
- const status=[URGENCY[p.urgency]||"배송 조건 미선택",REQUEST_METHOD[p.method]||"방법 미선택"];
- return `<span class="request-badge">희망 메모 · ${esc(status.join(" / "))}</span>`;
+ const status=[URGENCY[p.urgency]||"주문 조건 미선택",REQUEST_METHOD[p.method]||"주문 조건 선택 필요"];
+ return `<span class="request-badge">${p.prepared?"요청서 작성됨":"희망 메모"} · ${esc(status.join(" / "))}</span>`;
 }
-function getRequest(id){return requestDrafts.get(id)||{urgency:null,method:null,qty:1}}
+function getRequest(id){return requestDrafts.get(id)||{urgency:null,method:null,qty:1,prepared:false}}
 function changeRequest(id,key,value){
  if(!REQUEST_ITEMS.has(id))return false;
  const p={...getRequest(id)};
- if(key==="urgency"){if(!validChoice(URGENCY,value))return false;p.urgency=value}
- else if(key==="method"){if(!validChoice(REQUEST_METHOD,value)||(!deliveryPricingEligible(REQUEST_ITEMS.get(id))&&value==="goodcycle"))return false;p.method=value}
+ if(key==="urgency"){if(!validChoice(URGENCY,value))return false;p.urgency=value;p.method=deliveryPricingEligible(REQUEST_ITEMS.get(id))?"goodcycle":"coupang_proxy";p.legacyProxyRemoved=false}
+ else if(key==="method"){const direct=deliveryPricingEligible(REQUEST_ITEMS.get(id));if(!validChoice(REQUEST_METHOD,value)||value!==(direct?"goodcycle":"coupang_proxy"))return false;if(direct&&p.legacyProxyRemoved)return false;p.method=value}
  else if(key==="qty"){if(!Number.isSafeInteger(value)||value<1||value>999)return false;p.qty=value}
  else return false;
- if(!p.urgency&&!p.method&&p.qty===1)requestDrafts.delete(id);else requestDrafts.set(id,p);
+ p.prepared=false;
+ if(!p.urgency&&!p.method&&p.qty===1&&!p.legacyProxyRemoved)requestDrafts.delete(id);else requestDrafts.set(id,p);
  saveRequests();renderRequestSummary();return true;
 }
 function clearRequest(id){requestDrafts.delete(id);saveRequests();renderRequestSummary();if(activeDetail?.id===id)syncDetailRequest(id);if(!$("detail").open)renderItems()}
 function requestText(){
- const out=["[굿사이클 현장 상품 희망 요청 초안 — 실제 주문/접수/구매/결제/납품 아님]","운영사 또는 쿠팡에 전송되지 않은 이 기기 내 요청 메모입니다. 아래 희망 조건은 확정된 배송 또는 실제 구매가 아닙니다."];
+ const out=["[굿사이클 현장 상품 주문 요청서/희망 메모 — 실제 주문/접수/구매/결제/납품 아님]","운영사 또는 쿠팡에 전송되지 않은 이 기기 내 요청 메모입니다. 아래 희망 조건은 확정된 배송 또는 실제 구매가 아닙니다."];
  let i=0;
  for(const [id,p] of requestDrafts){const x=REQUEST_ITEMS.get(id);if(!x)continue;
- out.push(++i+". "+x.name+" ("+x.unit+")", "희망 수량: "+p.qty+" / 희망 배송: "+(URGENCY[p.urgency]||"미선택")+" / 희망 구매 방법: "+(REQUEST_METHOD[p.method]||"미선택"));if(!deliveryPricingEligible(x))out.push("대리구매 수수료 없음 / 실제 쿠팡 결제금액 및 적용 배송비 기준 · 미확인 시 견적 요청");}
+ out.push(++i+". "+x.name+" ("+x.unit+") · "+(p.prepared?"요청서 작성됨 (기기 보관용)":"희망 메모/미완성"), "희망 수량: "+p.qty+" / 주문 조건: "+(URGENCY[p.urgency]||"미선택")+" / 희망 구매 방법: "+(REQUEST_METHOD[p.method]||"주문 조건 선택 필요"));if(p.legacyProxyRemoved)out.push("이전 구매 방법은 해당되지 않아 해제됨. 주문 조건 다시 선택 필요.");if(!deliveryPricingEligible(x))out.push("대리구매 수수료 없음 / 실제 쿠팡 결제금액 및 적용 배송비 기준 · 미확인 시 견적 요청");}
  return out.join("\n");
 }
 function renderRequestSummary(){
  const count=requestDrafts.size;
- $("requestSummaryToggle").textContent="희망 요청 기록 · "+count+"품목";
+ $("requestSummaryToggle").textContent="주문 요청서·희망 메모 · "+count+"품목";
  $("copyRequests").disabled=!count;
  $("requestCopyText").hidden=true;$("requestCopyLabel").hidden=true;$("requestCopyMessage").textContent="";
- $("requestRecords").innerHTML=count?Array.from(requestDrafts,([id,p])=>`<div class="request-record"><div><strong>${esc(REQUEST_ITEMS.get(id).name)}</strong><span>${esc(REQUEST_ITEMS.get(id).unit)} × ${p.qty}</span><br><span>${esc(URGENCY[p.urgency]||"배송 조건 미선택")} · ${esc(REQUEST_METHOD[p.method]||"방법 미선택")}</span></div><button type="button" data-remove-request="${esc(id)}" aria-label="${esc(REQUEST_ITEMS.get(id).name)} 메모 지우기">지우기</button></div>`).join(""):'<p class="request-sm">상품 상세에서 희망 배송과 구매 방법을 선택하면 이곳에 표시됩니다.</p>';
+ $("requestRecords").innerHTML=count?Array.from(requestDrafts,([id,p])=>`<div class="request-record"><div><strong>${esc(REQUEST_ITEMS.get(id).name)}</strong><span>${esc(REQUEST_ITEMS.get(id).unit)} × ${p.qty}</span><br><span>${esc(URGENCY[p.urgency]||"주문 조건 미선택")} · ${esc(REQUEST_METHOD[p.method]||"주문 조건 선택 필요")}</span><br><span>${p.prepared?"요청서 작성됨 (실제 미접수)":"희망 메모/미완성"}</span></div><div class="request-row-actions"><button type="button" data-edit-request="${esc(id)}" aria-label="${esc(REQUEST_ITEMS.get(id).name)} 주문 조건 수정">조건 수정</button><button type="button" data-remove-request="${esc(id)}" aria-label="${esc(REQUEST_ITEMS.get(id).name)} 메모 지우기">지우기</button></div></div>`).join(""):'<p class="request-sm">상품 상세의 주문하기에서 주문 조건과 구매 방법을 선택해 요청서를 작성하면 이곳에 표시됩니다.</p>';
+ updateBatchUI();
  $("requestStorageStatus").textContent=storageOk?"이 기기의 브라우저에만 메모를 저장합니다. 다른 기기에는 동기화되지 않습니다.":"기기 저장이 제한되어 이 화면을 닫으면 메모가 사라질 수 있습니다. 필요한 메모를 복사해 두세요.";
 }
 function syncDetailRequest(id){
  const p=getRequest(id);
- const eligible=deliveryPricingEligible(REQUEST_ITEMS.get(id));$("directRequestChoice").hidden=!eligible;$("directRequestRadio").disabled=!eligible;
- for(const e of $("detailRequestPanel").querySelectorAll("input[type=radio]"))e.checked=p[e.dataset.reqKey]===e.value;
+ const eligible=deliveryPricingEligible(REQUEST_ITEMS.get(id));$("requestMethodField").hidden=eligible;$("directOrderMethod").hidden=!eligible;$("directRequestChoice").hidden=true;$("directRequestRadio").disabled=true;
+ for(const e of $("detailRequestPanel").querySelectorAll("input[type=radio]")){e.checked=p[e.dataset.reqKey]===e.value;if(e.dataset.reqKey==="method")e.disabled=eligible||e.value!=="coupang_proxy";}
  $("reqQty").value=p.qty;
  renderDeliveryQuote(id,p);renderProxyQuote(id,p);
- $("clearDetailRequest").disabled=!requestDrafts.has(id);
- $("detailRequestState").textContent=requestDrafts.has(id)?((p.urgency&&p.method)?"희망 요청 메모 작성됨":"메모 작성 중 · 배송 조건과 구매 방법을 모두 선택해 주세요")+(storageOk?" · 이 기기에만 저장됨":" · 이 화면에서만 유지됨"):"희망 배송과 구매 방법을 선택하면 이 기기에만 메모합니다.";
+ $("clearDetailRequest").disabled=!requestDrafts.has(id);syncOrderActions(id,p);
+ $("detailRequestState").textContent=requestDrafts.has(id)?((p.urgency&&p.method)?"희망 요청 메모 작성됨":"메모 작성 중 · 주문 조건과 구매 방법을 모두 선택해 주세요")+(storageOk?" · 이 기기에만 저장됨":" · 이 화면에서만 유지됨"):"주문 조건과 구매 방법을 선택하고 요청서를 작성하세요.";
 }
+
+function syncOrderActions(id,p=getRequest(id)){
+ const item=REQUEST_ITEMS.get(id),guide=isGenericGuide(item);
+ $("detailOrderCta").textContent=guide?"모델 선택":"주문하기";
+ $("detailOrderCta").setAttribute("aria-controls",guide?"detailGuideLinks":"detailRequestPanel");
+ $("prepareOrderRequest").disabled=guide;
+ $("orderRequestStatus").textContent=guide?"제품군 안내입니다. 개별 모델을 먼저 선택하세요.":p.legacyProxyRemoved?"이전 구매 방법은 해당되지 않아 해제되었습니다. 주문 조건을 다시 선택해 주세요.":p.prepared?(storageOk?"주문 요청서 작성·이 기기에 저장됨. 실제 주문 접수/결제/전송 없음.":"주문 요청서 작성됨. 기기 저장이 제한되어 복사하여 보관하세요. 실제 주문 접수/결제/전송 없음."):"주문 조건과 구매 방법을 선택해 주문 요청서를 작성하세요. 실제 주문은 접수되지 않습니다.";
+}
+function focusOrderRequest(){
+ if(!activeDetail)return;
+ const guide=isGenericGuide(activeDetail),target=$(guide?"detailGuideLinks":"detailRequestPanel");
+ target.scrollIntoView({behavior:"smooth",block:"start"});
+ if(guide){const first=target.querySelector("button");if(first)first.focus();else $("detailOrderCta").focus();}
+ else $("detailRequestTitle").focus({preventScroll:true});
+}
+function prepareOrderRequest(id){
+ const item=REQUEST_ITEMS.get(id);
+ if(!item||isGenericGuide(item))return false;
+ const p=getRequest(id);
+ if(!p.urgency||p.legacyProxyRemoved||p.method!==(deliveryPricingEligible(item)?"goodcycle":"coupang_proxy")){
+   $("orderRequestStatus").textContent="주문 조건과 구매 방법을 모두 선택하세요. 아직 주문 요청서가 완성되지 않았습니다.";
+   const missing=Array.from($("detailRequestPanel").querySelectorAll("input[type=radio]")).find(e=>e.dataset.reqKey===(!p.urgency?"urgency":"method")&&!e.disabled);
+   missing?.focus();return false;
+ }
+ requestDrafts.set(id,{...p,prepared:true});saveRequests();renderRequestSummary();syncDetailRequest(id);return true;
+}
+
+function missingRequestConditions(id,p=getRequest(id)){
+ const item=REQUEST_ITEMS.get(id);
+ if(!item||isGenericGuide(item))return "개별 모델 선택";
+ if(p.legacyProxyRemoved||!validChoice(URGENCY,p.urgency))return "주문 조건 재선택";
+ if(p.method!==(deliveryPricingEligible(item)?"goodcycle":"coupang_proxy"))return "구매 방법 선택";
+ if(!Number.isSafeInteger(p.qty)||p.qty<1||p.qty>999)return "수량 수정";
+ return "";
+}
+function updateBatchUI(){
+ const rows=Array.from(requestDrafts),count=rows.length,missing=rows.filter(([id,p])=>missingRequestConditions(id,p)),prepared=rows.filter(([id,p])=>p.prepared===true&&!missingRequestConditions(id,p)).length;
+ $("batchOrderCount").textContent="선택 "+count+"품목";
+ $("batchOrderCta").disabled=!count;
+ $("batchOrderStatus").textContent=!count?"상품을 선택하세요.":missing.length?missing.length+"개 품목 조건 수정 필요. 해당 상품의 주문 조건 또는 모델을 선택하세요.":prepared===count?count+"개 품목 요청서 작성됨 · 실제 주문 미접수.":count+"개 품목 선택됨 · 선택 상품 주문하기로 요청서를 작성하세요.";
+}
+function prepareSelectedRequests(){
+ const rows=Array.from(requestDrafts);
+ if(!rows.length){updateBatchUI();return false;}
+ $("requestSummary").open=true;
+ const missing=rows.map(([id,p])=>({id,reason:missingRequestConditions(id,p)})).filter(x=>x.reason);
+ if(missing.length){
+  $("batchOrderStatus").textContent=missing.length+"개 품목 수정 필요: "+missing.map(x=>REQUEST_ITEMS.get(x.id).name+" ("+x.reason+")").join(" / ")+" · 일괄 요청서 작성 전 조건을 수정하세요.";
+  $("requestSummary").scrollIntoView({behavior:"smooth",block:"start"});return false;
+ }
+ for(const [id,p]of rows)requestDrafts.set(id,{...p,prepared:true});
+ saveRequests();renderRequestSummary();
+ $("batchOrderStatus").textContent=rows.length+"개 품목 주문 요청서 "+(storageOk?"작성·이 기기에 저장됨":"작성됨 · 기기 저장이 제한되어 복사 필요")+". 실제 주문 접수/결제/전송 없음. 아래 버튼에서 요청서를 복사할 수 있습니다.";
+ $("requestSummary").scrollIntoView({behavior:"smooth",block:"start"});return true;
+}
+$("batchOrderCta").onclick=prepareSelectedRequests;
+
+$("detailOrderCta").onclick=focusOrderRequest;
+$("prepareOrderRequest").onclick=()=>{if(activeDetail)prepareOrderRequest(activeDetail.id)};
+
 $("detailRequestPanel").addEventListener("change",e=>{
  const key=e.target.dataset?.reqKey;if(!activeDetail||!key)return;
  const val=key==="qty"?Number(e.target.value):e.target.value;
@@ -330,15 +424,15 @@ $("detailRequestPanel").addEventListener("change",e=>{
  syncDetailRequest(activeDetail.id);
 });
 $("clearDetailRequest").onclick=()=>{if(activeDetail)clearRequest(activeDetail.id)};
-$("requestRecords").addEventListener("click",e=>{const b=e.target.closest("[data-remove-request]");if(b)clearRequest(b.dataset.removeRequest)});
+$("requestRecords").addEventListener("click",e=>{const edit=e.target.closest("[data-edit-request]");if(edit){openDetail(edit.dataset.editRequest);focusOrderRequest();return;}const b=e.target.closest("[data-remove-request]");if(b)clearRequest(b.dataset.removeRequest)});
 $("copyRequests").onclick=async()=>{
  if(!requestDrafts.size)return;
  const txt=requestText();
- try{if(!navigator.clipboard?.writeText)throw Error("clipboard unavailable");await navigator.clipboard.writeText(txt);$("requestCopyMessage").textContent="희망 요청 초안 복사 완료 · 실제 주문/전송 없음.";}
+ try{if(!navigator.clipboard?.writeText)throw Error("clipboard unavailable");await navigator.clipboard.writeText(txt);$("requestCopyMessage").textContent="주문 요청서·희망 메모 복사 완료 · 실제 주문/전송 없음.";}
  catch{$("requestCopyText").value=txt;$("requestCopyText").hidden=false;$("requestCopyLabel").hidden=false;$("requestCopyText").focus();$("requestCopyText").select();$("requestCopyMessage").textContent="자동 복사가 제한되어 원문을 표시했습니다. 직접 복사만 가능합니다.";}
 };
 
  renderCats();renderItems();renderRequestSummary();
  // Existing installed PWA clients receive catalog-only service worker; no order/payment function is present.
-if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("./b2b-sw.js?v=46",{scope:"./b2b-order.html"}).catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("./b2b-sw.js?v=47",{scope:"./b2b-order.html"}).catch(()=>{});
 </script></body></html>
