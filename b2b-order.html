@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="gcu-catalog-mode" content="catalog-only-v41"><meta name="gcu-catalog-revision" content="detail-v56"><meta name="gcu-compatible-catalog-revision" content="detail-v45"><meta name="gcu-compatible-catalog-revision" content="detail-v46"><meta name="gcu-compatible-catalog-revision" content="detail-v47"><meta name="gcu-compatible-catalog-revision" content="detail-v48"><meta name="gcu-compatible-catalog-revision" content="detail-v49"><meta name="gcu-compatible-catalog-revision" content="detail-v50"><meta name="gcu-compatible-catalog-revision" content="detail-v51"><meta name="gcu-compatible-catalog-revision" content="detail-v53"><meta name="gcu-compatible-catalog-revision" content="detail-v54"><meta name="gcu-compatible-catalog-revision" content="detail-v55"><meta name="theme-color" content="#00b894"><link rel="manifest" href="./b2b-manifest.json"><link rel="apple-touch-icon" href="./icon-market-192.png"><link rel="icon" href="./icon-market-192.png"><title>굿사이클 현장 상품 안내</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="gcu-catalog-mode" content="catalog-only-v41"><meta name="gcu-catalog-revision" content="detail-v57"><meta name="gcu-compatible-catalog-revision" content="detail-v56"><meta name="gcu-compatible-catalog-revision" content="detail-v45"><meta name="gcu-compatible-catalog-revision" content="detail-v46"><meta name="gcu-compatible-catalog-revision" content="detail-v47"><meta name="gcu-compatible-catalog-revision" content="detail-v48"><meta name="gcu-compatible-catalog-revision" content="detail-v49"><meta name="gcu-compatible-catalog-revision" content="detail-v50"><meta name="gcu-compatible-catalog-revision" content="detail-v51"><meta name="gcu-compatible-catalog-revision" content="detail-v53"><meta name="gcu-compatible-catalog-revision" content="detail-v54"><meta name="gcu-compatible-catalog-revision" content="detail-v55"><meta name="theme-color" content="#00b894"><link rel="manifest" href="./b2b-manifest.json"><link rel="apple-touch-icon" href="./icon-market-192.png"><link rel="icon" href="./icon-market-192.png"><title>굿사이클 현장 상품 안내</title>
 <style>
 :root{color-scheme:light;--bg:#f6f7f9;--card:white;--text:#111827;--muted:#64748b;--line:#e5e7eb;--accent:#009e81}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;padding-bottom:env(safe-area-inset-bottom)}button,input{font:inherit}button{cursor:pointer;min-height:44px}button:focus-visible,input:focus-visible{outline:3px solid #2563eb;outline-offset:2px}[hidden]{display:none!important}img{display:block;max-width:100%}
@@ -105,12 +105,35 @@ dialog{width:min(96vw,680px);max-height:92dvh;padding:0;border:0;border-radius:1
  .checkout-order-button{display:block;width:100%;min-height:50px;font-size:17px;font-weight:900;color:white;background:#087b58;border:1px solid #08664a;border-radius:9px;padding:10px}
  .checkout-order-button:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
  #checkoutStatus{scroll-margin-top:65px}
-.reference-price{font-size:14px;font-weight:750;margin:0;color:#134f3a;line-height:1.5;overflow-wrap:anywhere}.delivery-quote:has(dl[hidden]){padding:10px 12px}.request-panel .delivery-quote{margin:7px 0}.delivery-quote .request-sm{margin:5px 0 0}</style></head>
-<body><header class="top"><div class="top-inner"><div class="brand"><strong>굿사이클 현장 상품</strong><small>상품 조회 · 주문서</small></div><div class="search"><input id="searchInput" type="search" placeholder="상품명·모델·규격 검색" autocomplete="off" aria-label="상품명·모델·규격 검색"><button id="searchClear" type="button" aria-label="검색어 지우기">×</button></div><div id="catBar" class="cats" role="group" aria-label="상품 카테고리"></div></div></header>
-<main><div class="notice-bar"><strong>상품 조회 및 주문서 <small style="color:#466353;font-weight:600;font-size:11px">버전 v56</small></strong>상품 상세의 주문하기에서 긴급 주문 또는 일반 주문과 수량을 골라 주문서를 확인하세요. 실제 주문 접수·결제·발송은 중단되어 있습니다.</div>
+.reference-price{font-size:14px;font-weight:750;margin:0;color:#134f3a;line-height:1.5;overflow-wrap:anywhere}.delivery-quote:has(dl[hidden]){padding:10px 12px}.request-panel .delivery-quote{margin:7px 0}.delivery-quote .request-sm{margin:5px 0 0}
+/* v57: accessible explicit submit, device voice and local photo-assisted search. */
+.search{padding:0 3px 0 6px;gap:2px;border-width:2px;min-width:0}
+.search input{width:0;flex:1;min-width:0;height:48px;font-size:16px;padding:8px 3px}
+.search input::-webkit-search-cancel-button{display:none}
+.search #searchSubmit{height:44px;min-width:70px;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:3px;background:#087b58;color:white;border-radius:8px;padding:0 8px;font-size:14px;font-weight:900}
+.search #searchClear{min-width:32px;min-height:44px;padding:0 3px;font-size:23px}
+.search svg,.search-tools svg{width:21px;height:21px;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round;fill:none;flex:none}
+.search-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}
+.search-tools button{display:flex;justify-content:center;align-items:center;gap:6px;min-width:0;min-height:44px;border:1px solid #cadfd5;background:#f0f9f5;border-radius:9px;font-weight:800;color:#176246;padding:6px 4px;font-size:14px}
+.search-tools button[aria-pressed=true]{background:#ffe9e5;color:#9a291d;border-color:#f0ae9f}
+.search-status{margin:5px 0 0;padding:4px 7px;background:#edf6f1;border-radius:6px;color:#174f39;font-size:12px;line-height:1.4;overflow-wrap:anywhere}
+#photoSheet{max-height:88dvh}
+.photo-body{padding:14px}
+.photo-body p{font-size:14px;line-height:1.55;color:#38554a}
+.photo-actions{display:flex;flex-wrap:wrap;gap:7px}
+.photo-actions button,#photoFind{border:1px solid #0b795b;border-radius:8px;background:white;color:#126044;font-weight:800;padding:8px 12px;flex:1;min-width:110px}
+#photoFind{background:#087b58;color:white;width:100%;margin-top:9px}
+#photoPreview{width:100%;max-height:180px;object-fit:contain;margin:12px 0;background:#edf1ee;border-radius:8px}
+#photoQuery{width:100%;min-height:48px;border:1px solid #bfd2c7;border-radius:9px;padding:10px;font-size:16px}
+#photoCandidates button{display:inline-block;min-height:44px;border:1px solid #bfd2c7;background:#edf8f2;color:#176246;border-radius:8px;margin:3px;padding:7px;font-weight:700;max-width:100%;overflow-wrap:anywhere}
+#photoStatus{font-size:13px;color:#38554a}
+@media(max-width:360px){.search #searchSubmit{min-width:60px;padding:0 6px}.search-tools button{font-size:13px}.search input{padding:8px 1px}}
+</style></head>
+<body><header class="top"><div class="top-inner"><div class="brand"><strong>굿사이클 현장 상품</strong><small>상품 조회 · 주문서</small></div><form class="search" id="searchForm" role="search"><input id="searchInput" type="search" placeholder="상품명·모델·규격 검색" autocomplete="off" enterkeyhint="search" aria-label="상품명·모델·규격 검색"><button id="searchClear" type="button" aria-label="검색어 지우기" hidden>×</button><button id="searchSubmit" type="submit" aria-label="상품 검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>찾기</span></button></form><div class="search-tools"><button id="photoSearch" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3z"/><circle cx="12" cy="13.5" r="4"/></svg><span>사진으로 찾기</span></button><button id="voiceSearch" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="13" rx="3"/><path d="M5 12v1a7 7 0 0 0 14 0v-1M12 20v2m-4 0h8"/></svg><span id="voiceSearchLabel">음성 검색</span></button></div><p id="searchStatus" class="search-status" role="status" hidden></p><div id="catBar" class="cats" role="group" aria-label="상품 카테고리"></div></div></header>
+<main><div class="notice-bar"><strong>상품 조회 및 주문서 <small style="color:#466353;font-weight:600;font-size:11px">버전 v57</small></strong>상품 상세의 주문하기에서 긴급 주문 또는 일반 주문과 수량을 골라 주문서를 확인하세요. 실제 주문 접수·결제·발송은 중단되어 있습니다.</div>
 <details class="request-summary" id="requestSummary"><summary id="requestSummaryToggle">주문서·선택 상품 · 0품목</summary><div class="request-summary-body"><p class="request-sm request-warning">선택한 상품 목록입니다. 실제 주문은 아직 접수되지 않았습니다. 배송지 등 개인정보는 주문서 화면에서만 임시 입력합니다.</p><div id="requestRecords"></div><p id="batchOrderStatus" class="request-sm request-warning" aria-live="polite">상품을 선택하세요.</p><div class="request-controls"><button type="button" id="copyRequests" class="primary" disabled>주문서 상품내역 복사</button></div><p id="requestCopyMessage" class="request-sm" aria-live="polite"></p><label for="requestCopyText" id="requestCopyLabel" class="request-sm" hidden>아래 주문서 상품 내역을 직접 선택해 복사하세요. 배송 주소와 연락처는 포함하지 않습니다.</label><textarea id="requestCopyText" class="request-select-copy" readonly hidden></textarea><p id="requestStorageStatus" class="request-sm" aria-live="polite"></p></div></details>
 <div class="toolbar"><strong id="count" aria-live="polite"></strong><span>상품 목록</span></div><div id="itemGrid" class="grid"></div><div class="empty" id="empty" hidden>등록된 상품 중 검색 결과가 없습니다. 상품명 또는 규격을 바꿔 검색해 주세요.</div></main><div class="batch-order-bar" role="region" aria-label="선택 상품 주문하기"><div class="batch-order-inner"><div><strong id="batchOrderCount">선택 0품목</strong><small>기기 보관용 주문서 · 실제 접수 아님</small></div><button type="button" id="batchOrderCta" class="order-cta" aria-controls="requestSummary" disabled>선택 상품 주문하기</button></div></div>
-<dialog id="detail" aria-labelledby="detailName"><div class="detail-header"><strong>상품 상세 정보</strong><div class="detail-action-bar"><button id="detailOrderCta" type="button" class="order-cta" aria-controls="detailRequestPanel">주문하기</button><button id="detailClose" type="button" aria-label="상세 닫기">닫기 ×</button></div></div><div class="detail-body"><div class="detail-image" id="detailMedia"></div><span class="photo-caption" id="detailCaption"></span><div id="galleryControls" class="gallery-controls" hidden></div><h1 id="detailName"></h1><p id="detailUnit"></p><div id="detailGuideLinks" class="guide-links" hidden></div><div id="detailFlag" class="flag" hidden></div>
+<dialog id="photoSheet" aria-labelledby="photoTitle"><div class="detail-header"><strong id="photoTitle">사진으로 제품 찾기</strong><button id="photoClose" type="button" aria-label="사진 검색 닫기">닫기 ×</button></div><div class="photo-body"><p>제품의 바코드·모델 번호가 선명하게 보이도록 찍어 주세요. 사진은 이 기기 안에서만 처리하고 전송·저장하지 않습니다.</p><div class="photo-actions"><button id="photoTake" type="button">카메라 촬영</button><button id="photoPick" type="button">갤러리 사진</button></div><input id="photoCameraFile" type="file" accept="image/*" capture="environment" hidden><input id="photoGalleryFile" type="file" accept="image/*" hidden><img id="photoPreview" alt="선택한 제품 사진 미리보기" hidden><p id="photoStatus" role="status">기기가 바코드·글자 인식을 지원하면 검색 후보를 표시합니다. 상품의 외형만으로 자동 판별하는 AI는 아직 연결되지 않았습니다.</p><div id="photoCandidates" hidden aria-label="사진에서 찾은 검색어"></div><form id="photoForm"><label for="photoQuery">제품명 또는 모델 번호</label><input id="photoQuery" type="search" enterkeyhint="search" placeholder="사진의 제품명·모델 번호를 입력" autocomplete="off" required maxlength="120"><button id="photoFind" type="submit">이 제품 찾기</button></form></div></dialog><dialog id="detail" aria-labelledby="detailName"><div class="detail-header"><strong>상품 상세 정보</strong><div class="detail-action-bar"><button id="detailOrderCta" type="button" class="order-cta" aria-controls="detailRequestPanel">주문하기</button><button id="detailClose" type="button" aria-label="상세 닫기">닫기 ×</button></div></div><div class="detail-body"><div class="detail-image" id="detailMedia"></div><span class="photo-caption" id="detailCaption"></span><div id="galleryControls" class="gallery-controls" hidden></div><h1 id="detailName"></h1><p id="detailUnit"></p><div id="detailGuideLinks" class="guide-links" hidden></div><div id="detailFlag" class="flag" hidden></div>
 <section class="request-panel" id="detailRequestPanel" aria-labelledby="detailRequestTitle">
 <h2 id="detailRequestTitle" tabindex="-1">이 상품 주문서</h2>
 
@@ -269,7 +292,84 @@ function makeSelection(x){
 function openDetail(id){const x=ITEMS.find(p=>p.id===id);if(!x)return;if(!$("detail").open){lastFocus=document.activeElement;detailOriginId=id;}activeDetail=x;viewIdx=0;renderDetailMedia();$("detailName").textContent=x.name;$("detailUnit").textContent=x.unit;$("detailFlag").hidden=!x.note;$("detailFlag").textContent=x.note;showGuideLinks(x);
 const rows=x.details.length?x.details:[["등록 상품",x.name],["등록 공급 단위",x.unit],["확인 필요","정확 모델 및 실물 구성"]];$("detailSpec").innerHTML=rows.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");$("detailOverviewCard").innerHTML=makeOverview(x,rows);makeSelection(x);$("detailUse").textContent=x.use;$("detailCheck").textContent=x.check;syncDetailRequest(x.id);if(!$("detail").open)$("detail").showModal();$("detail").scrollTop=0;$("detailClose").focus()}
 $("detailGuideLinks").addEventListener("click",e=>{const b=e.target.closest("[data-guide-model]");if(b)openDetail(b.dataset.guideModel)});
-$("searchInput").addEventListener("input",renderItems);$("searchClear").onclick=()=>{$("searchInput").value="";renderItems();$("searchInput").focus()};
+
+// v57 Search UI, optional browser speech recognition, photo-assisted local search.
+let currentSpeech=null,speechTimer=0,photoObjectUrl="",photoSequence=0;
+function setSearchStatus(message){const el=$("searchStatus");el.textContent=message||"";el.hidden=!message}
+function searchClearState(){$("searchClear").hidden=!$("searchInput").value}
+function submitProductSearch(value){
+ if(typeof value==="string")$("searchInput").value=value.trim().slice(0,120);
+ activeCat="전체";renderCats();searchClearState();renderItems();$("searchInput").blur();
+ const count=filterItems($("searchInput").value,activeCat).length;
+ setSearchStatus($("searchInput").value.trim()?count+"개 상품·안내 검색 완료":"전체 상품을 표시합니다.");
+}
+$("searchInput").addEventListener("input",()=>{searchClearState();setSearchStatus("");renderItems()});
+$("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.isComposing)e.preventDefault()});
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();submitProductSearch()});
+$("searchClear").onclick=()=>{$("searchInput").value="";searchClearState();setSearchStatus("");renderItems();$("searchInput").focus()};
+function finishVoice(rec,message){
+ if(currentSpeech!==rec)return;
+ currentSpeech=null;clearTimeout(speechTimer);speechTimer=0;
+ $("voiceSearch").setAttribute("aria-pressed","false");$("voiceSearchLabel").textContent="음성 검색";
+ if(message)setSearchStatus(message);
+}
+$("voiceSearch").onclick=()=>{
+ if(currentSpeech){const rec=currentSpeech;finishVoice(rec,"음성 검색을 중지했습니다.");try{rec.abort()}catch{}return}
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Recognition){setSearchStatus("이 브라우저는 음성 인식을 지원하지 않습니다. 검색창을 누르고 휴대폰 키보드의 마이크를 이용하세요.");$("searchInput").focus();return}
+ if(!window.confirm("음성 인식은 브라우저 제공자의 음성 처리 서비스를 사용할 수 있습니다. 제품명만 말해 주세요. 음성 검색을 시작할까요?"))return;
+ let rec;try{rec=new Recognition();rec.lang="ko-KR";rec.interimResults=false;rec.continuous=false;rec.maxAlternatives=1;}catch{setSearchStatus("음성 인식을 시작할 수 없습니다. 직접 입력하거나 키보드 마이크를 사용하세요.");return}
+ currentSpeech=rec;$("voiceSearch").setAttribute("aria-pressed","true");$("voiceSearchLabel").textContent="듣는 중 · 중지";
+ setSearchStatus("듣는 중입니다. 제품명을 말해 주세요.");
+ rec.onresult=e=>{
+  if(currentSpeech!==rec)return;
+  const value=Array.from(e.results||[]).filter(r=>r.isFinal!==false).map(r=>r[0]?.transcript||"").join(" ").trim();
+  if(!value)return;
+  finishVoice(rec);submitProductSearch(value);
+ };
+ rec.onerror=e=>{const messages={"not-allowed":"마이크 권한이 필요합니다. 직접 입력하거나 브라우저 권한을 확인해 주세요.","audio-capture":"마이크를 사용할 수 없습니다. 키보드 마이크 또는 직접 입력을 이용해 주세요.","network":"음성 인식 연결에 실패했습니다. 직접 입력해 주세요.","no-speech":"음성을 듣지 못했습니다. 다시 말하거나 직접 입력해 주세요."};finishVoice(rec,messages[e.error]||"음성 인식이 중단되었습니다. 직접 검색할 수 있습니다.")};
+ rec.onend=()=>finishVoice(rec,"음성 인식이 끝났습니다. 검색어를 입력하거나 다시 눌러 주세요.");
+ try{rec.start();speechTimer=setTimeout(()=>{finishVoice(rec,"음성 인식 시간이 초과되었습니다. 다시 시도해 주세요.");try{rec.abort()}catch{}},16000)}catch{finishVoice(rec,"음성 인식 시작 실패. 직접 입력하거나 키보드 마이크를 사용하세요.")}
+};
+const defaultPhotoStatus="기기가 바코드·글자 인식을 지원하면 검색 후보를 표시합니다. 상품의 외형만으로 자동 판별하는 AI는 아직 연결되지 않았습니다.";
+function clearPhoto(){
+ photoSequence++;if(photoObjectUrl){URL.revokeObjectURL(photoObjectUrl);photoObjectUrl=""}
+ $("photoPreview").removeAttribute("src");$("photoPreview").hidden=true;
+ $("photoCameraFile").value="";$("photoGalleryFile").value="";
+ $("photoCandidates").replaceChildren();$("photoCandidates").hidden=true;
+ $("photoQuery").value="";$("photoStatus").textContent=defaultPhotoStatus;
+}
+$("photoSearch").onclick=()=>{clearPhoto();$("photoQuery").value=$("searchInput").value;if(!$("photoSheet").open)$("photoSheet").showModal();$("photoTake").focus()};
+$("photoClose").onclick=()=>$("photoSheet").close();
+$("photoSheet").addEventListener("close",()=>{clearPhoto();$("photoSearch").focus()});
+$("photoTake").onclick=()=>$("photoCameraFile").click();
+$("photoPick").onclick=()=>$("photoGalleryFile").click();
+async function readLocalPhoto(file){
+ if(!file)return;
+ if(!file.type.startsWith("image/")||file.size>20*1024*1024){$("photoStatus").textContent="20MB 이하의 이미지 파일을 선택해 주세요.";return}
+ clearPhoto();const seq=photoSequence;photoObjectUrl=URL.createObjectURL(file);
+ const img=$("photoPreview");img.src=photoObjectUrl;img.hidden=false;
+ $("photoStatus").textContent="사진을 기기 안에서 확인 중입니다.";
+ let source=img,bitmap=null;const hits=new Set();
+ try{
+  if(typeof createImageBitmap==="function"){try{bitmap=await createImageBitmap(file);source=bitmap}catch{}}
+  if(!bitmap)await img.decode();
+  if(seq!==photoSequence)return;
+  if(typeof window.BarcodeDetector==="function")try{const result=await new window.BarcodeDetector().detect(source);for(const r of result||[]){if(r.rawValue)hits.add(String(r.rawValue).trim().slice(0,120))}}catch{}
+  if(seq!==photoSequence)return;
+  if(typeof window.TextDetector==="function")try{const result=await new window.TextDetector().detect(source);for(const r of result||[]){if(r.rawValue)hits.add(String(r.rawValue).trim().slice(0,120))}}catch{}
+  if(seq!==photoSequence)return;
+  const el=$("photoCandidates");
+  for(const value of [...hits].filter(Boolean).slice(0,8)){const b=document.createElement("button");b.type="button";b.textContent=value;b.onclick=()=>{$("photoQuery").value=value;$("photoQuery").focus()};el.append(b)}
+  el.hidden=!el.children.length;
+  $("photoStatus").textContent=el.children.length?"인식 후보를 선택하고 정확한 모델인지 확인한 뒤 검색하세요.":"자동 인식 결과가 없습니다. 사진을 보며 제품명·모델 번호를 아래에 입력해 주세요.";
+ }catch{if(seq===photoSequence)$("photoStatus").textContent="사진 형식을 읽지 못했습니다. 다른 사진을 선택하거나 제품명을 직접 입력해 주세요."}
+ finally{bitmap?.close()}
+}
+for(const id of ["photoCameraFile","photoGalleryFile"])$(id).addEventListener("change",e=>readLocalPhoto(e.target.files?.[0]));
+$("photoForm").addEventListener("submit",e=>{e.preventDefault();const value=$("photoQuery").value.trim();if(!value){$("photoQuery").focus();return}$("photoSheet").close();submitProductSearch(value)});
+searchClearState();
+
 $("catBar").addEventListener("click",e=>{const b=e.target.closest("[data-cat]");if(b){activeCat=b.dataset.cat;renderCats();renderItems()}});
 $("itemGrid").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(b)openDetail(b.dataset.id)});
 document.addEventListener("click",e=>{const b=e.target.closest?.("button[data-section]");if(b){const sec=$(b.dataset.section);sec?.scrollIntoView({behavior:"smooth",block:"start"})}});
@@ -571,5 +671,5 @@ $("copyRequests").onclick=async()=>{
 
  renderCats();renderItems();renderRequestSummary();
  // Existing installed PWA clients receive catalog-only service worker; no order/payment function is present.
-if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("./b2b-sw.js?v=56",{scope:"./b2b-order.html",updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("./b2b-sw.js?v=57",{scope:"./b2b-order.html",updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{});
 </script></body></html>
