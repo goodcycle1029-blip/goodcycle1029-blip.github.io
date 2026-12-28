@@ -2,7 +2,7 @@
   "id": "./b2b-order.html",
   "name": "굿사이클 현장주문",
   "short_name": "현장주문",
-  "description": "플랜트 현장에서 장갑·소모품·음료를 골라 도매처 직배송으로 주문하는 굿사이클 B2B 현장 납품 주문 앱.",
+  "description": "플랜트 현장에서 장갑·공구·소모품을 골라 주문하는 굿사이클 B2B 현장 주문 앱.",
   "lang": "ko",
   "start_url": "./b2b-order.html",
   "scope": "./",
