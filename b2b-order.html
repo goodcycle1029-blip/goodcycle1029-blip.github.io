@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="gcu-catalog-mode" content="catalog-only-v41"><meta name="gcu-catalog-revision" content="detail-v54"><meta name="gcu-compatible-catalog-revision" content="detail-v45"><meta name="gcu-compatible-catalog-revision" content="detail-v46"><meta name="gcu-compatible-catalog-revision" content="detail-v47"><meta name="gcu-compatible-catalog-revision" content="detail-v48"><meta name="gcu-compatible-catalog-revision" content="detail-v49"><meta name="gcu-compatible-catalog-revision" content="detail-v50"><meta name="gcu-compatible-catalog-revision" content="detail-v51"><meta name="theme-color" content="#00b894"><link rel="manifest" href="./b2b-manifest.json"><link rel="apple-touch-icon" href="./icon-market-192.png"><link rel="icon" href="./icon-market-192.png"><title>굿사이클 현장 상품 안내</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="gcu-catalog-mode" content="catalog-only-v41"><meta name="gcu-catalog-revision" content="detail-v55"><meta name="gcu-compatible-catalog-revision" content="detail-v45"><meta name="gcu-compatible-catalog-revision" content="detail-v46"><meta name="gcu-compatible-catalog-revision" content="detail-v47"><meta name="gcu-compatible-catalog-revision" content="detail-v48"><meta name="gcu-compatible-catalog-revision" content="detail-v49"><meta name="gcu-compatible-catalog-revision" content="detail-v50"><meta name="gcu-compatible-catalog-revision" content="detail-v51"><meta name="gcu-compatible-catalog-revision" content="detail-v53"><meta name="gcu-compatible-catalog-revision" content="detail-v54"><meta name="theme-color" content="#00b894"><link rel="manifest" href="./b2b-manifest.json"><link rel="apple-touch-icon" href="./icon-market-192.png"><link rel="icon" href="./icon-market-192.png"><title>굿사이클 현장 상품 안내</title>
 <style>
 :root{color-scheme:light;--bg:#f6f7f9;--card:white;--text:#111827;--muted:#64748b;--line:#e5e7eb;--accent:#009e81}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;padding-bottom:env(safe-area-inset-bottom)}button,input{font:inherit}button{cursor:pointer;min-height:44px}button:focus-visible,input:focus-visible{outline:3px solid #2563eb;outline-offset:2px}[hidden]{display:none!important}img{display:block;max-width:100%}
@@ -107,7 +107,7 @@ dialog{width:min(96vw,680px);max-height:92dvh;padding:0;border:0;border-radius:1
  #checkoutStatus{scroll-margin-top:65px}
 .reference-price{font-size:14px;font-weight:750;margin:0;color:#134f3a;line-height:1.5;overflow-wrap:anywhere}.delivery-quote:has(dl[hidden]){padding:10px 12px}.request-panel .delivery-quote{margin:7px 0}.delivery-quote .request-sm{margin:5px 0 0}</style></head>
 <body><header class="top"><div class="top-inner"><div class="brand"><strong>굿사이클 현장 상품</strong><small>상품 조회 · 주문서</small></div><div class="search"><input id="searchInput" type="search" placeholder="상품명·모델·규격 검색" autocomplete="off" aria-label="상품명·모델·규격 검색"><button id="searchClear" type="button" aria-label="검색어 지우기">×</button></div><div id="catBar" class="cats" role="group" aria-label="상품 카테고리"></div></div></header>
-<main><div class="notice-bar"><strong>상품 조회 및 주문서 <small style="color:#466353;font-weight:600;font-size:11px">버전 v54</small></strong>상품 상세의 주문하기에서 긴급 주문 또는 일반 주문과 수량을 골라 주문서를 확인하세요. 실제 주문 접수·결제·발송은 중단되어 있습니다.</div>
+<main><div class="notice-bar"><strong>상품 조회 및 주문서 <small style="color:#466353;font-weight:600;font-size:11px">버전 v55</small></strong>상품 상세의 주문하기에서 긴급 주문 또는 일반 주문과 수량을 골라 주문서를 확인하세요. 실제 주문 접수·결제·발송은 중단되어 있습니다.</div>
 <details class="request-summary" id="requestSummary"><summary id="requestSummaryToggle">주문서·선택 상품 · 0품목</summary><div class="request-summary-body"><p class="request-sm request-warning">선택한 상품 목록입니다. 실제 주문은 아직 접수되지 않았습니다. 배송지 등 개인정보는 주문서 화면에서만 임시 입력합니다.</p><div id="requestRecords"></div><p id="batchOrderStatus" class="request-sm request-warning" aria-live="polite">상품을 선택하세요.</p><div class="request-controls"><button type="button" id="copyRequests" class="primary" disabled>주문서 상품내역 복사</button></div><p id="requestCopyMessage" class="request-sm" aria-live="polite"></p><label for="requestCopyText" id="requestCopyLabel" class="request-sm" hidden>아래 주문서 상품 내역을 직접 선택해 복사하세요. 배송 주소와 연락처는 포함하지 않습니다.</label><textarea id="requestCopyText" class="request-select-copy" readonly hidden></textarea><p id="requestStorageStatus" class="request-sm" aria-live="polite"></p></div></details>
 <div class="toolbar"><strong id="count" aria-live="polite"></strong><span>상품 목록</span></div><div id="itemGrid" class="grid"></div><div class="empty" id="empty" hidden>등록된 상품 중 검색 결과가 없습니다. 상품명 또는 규격을 바꿔 검색해 주세요.</div></main><div class="batch-order-bar" role="region" aria-label="선택 상품 주문하기"><div class="batch-order-inner"><div><strong id="batchOrderCount">선택 0품목</strong><small>기기 보관용 주문서 · 실제 접수 아님</small></div><button type="button" id="batchOrderCta" class="order-cta" aria-controls="requestSummary" disabled>선택 상품 주문하기</button></div></div>
 <dialog id="detail" aria-labelledby="detailName"><div class="detail-header"><strong>상품 상세 정보</strong><div class="detail-action-bar"><button id="detailOrderCta" type="button" class="order-cta" aria-controls="detailRequestPanel">주문하기</button><button id="detailClose" type="button" aria-label="상세 닫기">닫기 ×</button></div></div><div class="detail-body"><div class="detail-image" id="detailMedia"></div><span class="photo-caption" id="detailCaption"></span><div id="galleryControls" class="gallery-controls" hidden></div><h1 id="detailName"></h1><p id="detailUnit"></p><div id="detailGuideLinks" class="guide-links" hidden></div><div id="detailFlag" class="flag" hidden></div>
@@ -289,7 +289,10 @@ const REQUEST_ITEMS=new Map(ITEMS.map(x=>[x.id,x]));
 // Key item ID -> purchase method -> urgent/flexible -> exact quantity string.
 // Approved row: {approved:true,currency:"KRW",vatIncluded:true,unitSaleKrw:<integer>,shippingKrw:<integer for selected quantity>,validUntil:<ISO date>}.
 const APPROVED_DELIVERY_PRICES=Object.freeze({});
-// Proxy-only products: exact verified Coupang checkout amount and actual delivery, no added fee.
+// Proxy-only products: provider-neutral verified checkout amount and actual delivery, no added fee.
+// Customer-facing config only; keep source identity and sourcing evidence in the private audit.
+// Row must bind itemId, quantity and mode, have verified actual stock and VAT-inclusive checkout,
+// and include exact productTotalKrw + shippingKrw = checkoutTotalKrw. No legacy marketplace-only flag.
 const APPROVED_PROXY_COSTS=Object.freeze({});
 function approvedOrderCondition(row,mode){
  if(!row||row.sameSkuVerified!==true||row.shippingConfirmed!==true)return false;
@@ -317,7 +320,7 @@ function approvedProxyQuote(id,mode,qty,config=APPROVED_PROXY_COSTS,now=Date.now
  if(!item||deliveryPricingEligible(item)||!validChoice(URGENCY,mode)||!Number.isSafeInteger(qty)||qty<1||qty>999)return null;
  function own(o,key){return o&&Object.hasOwn(o,key)?o[key]:null}
  const row=own(own(own(config,id),mode),String(qty));
- if(!row||row.approved!==true||!approvedOrderCondition(row,mode)||row.currency!=="KRW"||row.coupangCheckoutVerified!==true||!Number.isSafeInteger(row.productTotalKrw)||row.productTotalKrw<1||!Number.isSafeInteger(row.shippingKrw)||row.shippingKrw<0||!Number.isSafeInteger(row.checkoutTotalKrw)||row.checkoutTotalKrw!==row.productTotalKrw+row.shippingKrw||!Number.isFinite(Date.parse(row.validUntil))||Date.parse(row.validUntil)<=now)return null;
+ if(!row||row.approved!==true||!approvedOrderCondition(row,mode)||row.currency!=="KRW"||row.onlineLowestCheckoutVerified!==true||row.stockVerified!==true||row.vatIncluded!==true||row.itemId!==id||row.quantity!==qty||row.mode!==mode||!Number.isSafeInteger(row.productTotalKrw)||row.productTotalKrw<1||!Number.isSafeInteger(row.shippingKrw)||row.shippingKrw<0||!Number.isSafeInteger(row.checkoutTotalKrw)||row.checkoutTotalKrw!==row.productTotalKrw+row.shippingKrw||typeof row.validUntil!=="string"||!Number.isFinite(Date.parse(row.validUntil))||Date.parse(row.validUntil)<=now)return null;
  return {productTotalKrw:row.productTotalKrw,shippingKrw:row.shippingKrw,checkoutTotalKrw:row.checkoutTotalKrw};
 }
 function renderMethodControls(id,p=getRequest(id)){
@@ -331,22 +334,22 @@ function renderProxyQuote(id,p=getRequest(id),config=APPROVED_PROXY_COSTS,now=Da
  const item=REQUEST_ITEMS.get(id),slot=$("proxyQuoteSlot");
  if(!item||deliveryPricingEligible(item)){slot.innerHTML="";return;}
  const q=approvedProxyQuote(id,p.urgency,p.qty,config,now);
- slot.innerHTML=`<div id="proxyQuotePanel" class="delivery-quote"><p class="reference-price">${q?"확인된 금액":esc((p.urgency?URGENCY[p.urgency]+" · ":"")+publicReferenceText(id))}</p><p class="request-sm">동일 상품 배송비 포함 최저가 확인 · 대리구매 수수료 없음</p>${q?`<dl><div><dt>상품 금액</dt><dd id="proxyQuotePrice">${fmtKrw(q.productTotalKrw)}</dd></div><div><dt>적용 배송비</dt><dd id="proxyQuoteShipping">${fmtKrw(q.shippingKrw)}</dd></div><div><dt>대리구매 수수료</dt><dd>없음</dd></div><div><dt>최종 합계</dt><dd id="proxyQuoteTotal">${fmtKrw(q.checkoutTotalKrw)}</dd></div></dl>`:""}</div>`;
+ slot.innerHTML=`<div id="proxyQuotePanel" class="delivery-quote"><p class="reference-price">${q?"확인된 금액":esc((p.urgency?URGENCY[p.urgency]+" · ":"")+publicReferenceText(id,p.urgency,p.qty))}</p><p class="request-sm">동일 상품 배송비 포함 최저가 확인 · 대리구매 수수료 없음</p>${q?`<dl><div><dt>상품 금액</dt><dd id="proxyQuotePrice">${fmtKrw(q.productTotalKrw)}</dd></div><div><dt>적용 배송비</dt><dd id="proxyQuoteShipping">${fmtKrw(q.shippingKrw)}</dd></div><div><dt>대리구매 수수료</dt><dd>없음</dd></div><div><dt>최종 합계</dt><dd id="proxyQuoteTotal">${fmtKrw(q.checkoutTotalKrw)}</dd></div></dl>`:""}</div>`;
 }
 function clearProcurementSlots(){
  $("purchaseMethodSlot").innerHTML="";$("proxyQuoteSlot").innerHTML="";
 }
 const fmtKrw=n=>n.toLocaleString("ko-KR")+"원";
 // Public observations only; never treated as approved sale prices.
-const PUBLIC_REFERENCE_RANGES=Object.freeze({"f2":{"low":20980,"high":25440,"date":"2026-12-28","unit":"1박스 16개입"}});
-function publicReferenceText(id){const r=PUBLIC_REFERENCE_RANGES[id];return r?"참고 가격대(판매가 미확정) · "+fmtKrw(r.low)+"~"+fmtKrw(r.high)+" ("+r.unit+", 공개 배송비 포함 · "+r.date+")":"가격 확인 중";}
+const PUBLIC_REFERENCE_RANGES=Object.freeze({"f2":{"low":20980,"high":22700,"date":"2026-12-28","unit":"1박스 16개입"}});
+function publicReferenceText(id,mode,qty){const r=PUBLIC_REFERENCE_RANGES[id];return r&&mode==="flexible"&&qty===1?"참고 가격대(판매가 미확정) · "+fmtKrw(r.low)+"~"+fmtKrw(r.high)+" ("+r.unit+", 공개 배송비 포함 · "+r.date+")":"가격 확인 중";}
 function renderDeliveryQuote(id,p=getRequest(id),config=APPROVED_DELIVERY_PRICES,now=Date.now()){
  const item=REQUEST_ITEMS.get(id),panel=$("deliveryQuotePanel"),breakdown=$("deliveryQuoteBreakdown");
  panel.hidden=!deliveryPricingEligible(item);
  breakdown.hidden=true;
  if(panel.hidden)return;
  const q=approvedDeliveryQuote(id,p.urgency,p.qty,"goodcycle",config,now);
- $("deliveryQuoteStatus").textContent=isGenericGuide(item)?"구체 모델 선택":q?(URGENCY[p.urgency]||"주문 조건")+" · 확인된 금액":(p.urgency?URGENCY[p.urgency]+" · ":"")+publicReferenceText(id);
+ $("deliveryQuoteStatus").textContent=isGenericGuide(item)?"구체 모델 선택":q?(URGENCY[p.urgency]||"주문 조건")+" · 확인된 금액":(p.urgency?URGENCY[p.urgency]+" · ":"")+publicReferenceText(id,p.urgency,p.qty);
  breakdown.hidden=!q||isGenericGuide(item);
  for(const [el,key]of [["deliveryQuotePrice","unitSaleKrw"],["deliveryQuoteSubtotal","subtotalKrw"],["deliveryQuoteShipping","shippingKrw"],["deliveryQuoteTotal","totalKrw"]])$(el).textContent=q?fmtKrw(q[key]):"";
 }
@@ -543,5 +546,5 @@ $("copyRequests").onclick=async()=>{
 
  renderCats();renderItems();renderRequestSummary();
  // Existing installed PWA clients receive catalog-only service worker; no order/payment function is present.
-if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("./b2b-sw.js?v=54",{scope:"./b2b-order.html",updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("./b2b-sw.js?v=55",{scope:"./b2b-order.html",updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{});
 </script></body></html>
