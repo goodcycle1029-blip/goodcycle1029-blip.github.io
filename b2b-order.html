@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="gcu-catalog-mode" content="catalog-only-v41"><meta name="gcu-catalog-revision" content="detail-v49"><meta name="gcu-compatible-catalog-revision" content="detail-v45"><meta name="gcu-compatible-catalog-revision" content="detail-v46"><meta name="gcu-compatible-catalog-revision" content="detail-v47"><meta name="gcu-compatible-catalog-revision" content="detail-v48"><meta name="theme-color" content="#00b894"><link rel="manifest" href="./b2b-manifest.json"><link rel="apple-touch-icon" href="./icon-market-192.png"><link rel="icon" href="./icon-market-192.png"><title>굿사이클 현장 상품 안내</title>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="gcu-catalog-mode" content="catalog-only-v41"><meta name="gcu-catalog-revision" content="detail-v50"><meta name="gcu-compatible-catalog-revision" content="detail-v45"><meta name="gcu-compatible-catalog-revision" content="detail-v46"><meta name="gcu-compatible-catalog-revision" content="detail-v47"><meta name="gcu-compatible-catalog-revision" content="detail-v48"><meta name="gcu-compatible-catalog-revision" content="detail-v49"><meta name="theme-color" content="#00b894"><link rel="manifest" href="./b2b-manifest.json"><link rel="apple-touch-icon" href="./icon-market-192.png"><link rel="icon" href="./icon-market-192.png"><title>굿사이클 현장 상품 안내</title>
 <style>
 :root{color-scheme:light;--bg:#f6f7f9;--card:white;--text:#111827;--muted:#64748b;--line:#e5e7eb;--accent:#009e81}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif;padding-bottom:env(safe-area-inset-bottom)}button,input{font:inherit}button{cursor:pointer;min-height:44px}button:focus-visible,input:focus-visible{outline:3px solid #2563eb;outline-offset:2px}[hidden]{display:none!important}img{display:block;max-width:100%}
@@ -81,7 +81,7 @@ dialog{width:min(96vw,680px);max-height:92dvh;padding:0;border:0;border-radius:1
  #detailRequestPanel,#detailGuideLinks{scroll-margin-top:62px}
  @media(max-width:380px){.detail-header{padding:8px 10px}.detail-header .order-cta,.detail-header #detailClose{font-size:13px;padding:8px 9px}}
 
- /* v49: order sheet and temporary delivery address. */
+ /* v50: concise delivery choice and temporary contact/address validation. */
  #orderSheet{max-height:92dvh;width:min(96vw,680px);overflow:auto}
  .checkout-head{position:sticky;top:0;background:white;border-bottom:1px solid #e1e8e3;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:12px 15px}
  .checkout-head strong{font-size:19px;color:#18553d}.checkout-head button{padding:8px 11px;border-radius:8px;background:white;border:1px solid #cbdcd2;color:#174f39;font-weight:700}
@@ -107,19 +107,19 @@ dialog{width:min(96vw,680px);max-height:92dvh;padding:0;border:0;border-radius:1
  #checkoutStatus{scroll-margin-top:65px}
 </style></head>
 <body><header class="top"><div class="top-inner"><div class="brand"><strong>굿사이클 현장 상품</strong><small>상품 조회 · 주문서</small></div><div class="search"><input id="searchInput" type="search" placeholder="상품명·모델·규격 검색" autocomplete="off" aria-label="상품명·모델·규격 검색"><button id="searchClear" type="button" aria-label="검색어 지우기">×</button></div><div id="catBar" class="cats" role="group" aria-label="상품 카테고리"></div></div></header>
-<main><div class="notice-bar"><strong>상품 조회 및 주문서 <small style="color:#466353;font-weight:600;font-size:11px">버전 v49</small></strong>상품 상세의 주문하기에서 긴급 주문 또는 일반 주문과 수량을 골라 주문서를 확인하세요. 실제 주문 접수·결제·발송은 중단되어 있습니다.</div>
+<main><div class="notice-bar"><strong>상품 조회 및 주문서 <small style="color:#466353;font-weight:600;font-size:11px">버전 v50</small></strong>상품 상세의 주문하기에서 긴급 주문 또는 일반 주문과 수량을 골라 주문서를 확인하세요. 실제 주문 접수·결제·발송은 중단되어 있습니다.</div>
 <details class="request-summary" id="requestSummary"><summary id="requestSummaryToggle">주문서·선택 상품 · 0품목</summary><div class="request-summary-body"><p class="request-sm request-warning">선택한 상품 목록입니다. 실제 주문은 아직 접수되지 않았습니다. 배송지 등 개인정보는 주문서 화면에서만 임시 입력합니다.</p><div id="requestRecords"></div><p id="batchOrderStatus" class="request-sm request-warning" aria-live="polite">상품을 선택하세요.</p><div class="request-controls"><button type="button" id="copyRequests" class="primary" disabled>주문서 상품내역 복사</button></div><p id="requestCopyMessage" class="request-sm" aria-live="polite"></p><label for="requestCopyText" id="requestCopyLabel" class="request-sm" hidden>아래 주문서 상품 내역을 직접 선택해 복사하세요. 배송 주소와 연락처는 포함하지 않습니다.</label><textarea id="requestCopyText" class="request-select-copy" readonly hidden></textarea><p id="requestStorageStatus" class="request-sm" aria-live="polite"></p></div></details>
 <div class="toolbar"><strong id="count" aria-live="polite"></strong><span>상품 목록</span></div><div id="itemGrid" class="grid"></div><div class="empty" id="empty" hidden>등록된 상품 중 검색 결과가 없습니다. 상품명 또는 규격을 바꿔 검색해 주세요.</div></main><div class="batch-order-bar" role="region" aria-label="선택 상품 주문하기"><div class="batch-order-inner"><div><strong id="batchOrderCount">선택 0품목</strong><small>기기 보관용 주문서 · 실제 접수 아님</small></div><button type="button" id="batchOrderCta" class="order-cta" aria-controls="requestSummary" disabled>선택 상품 주문하기</button></div></div>
 <dialog id="detail" aria-labelledby="detailName"><div class="detail-header"><strong>상품 상세 정보</strong><div class="detail-action-bar"><button id="detailOrderCta" type="button" class="order-cta" aria-controls="detailRequestPanel">주문하기</button><button id="detailClose" type="button" aria-label="상세 닫기">닫기 ×</button></div></div><div class="detail-body"><div class="detail-image" id="detailMedia"></div><span class="photo-caption" id="detailCaption"></span><div id="galleryControls" class="gallery-controls" hidden></div><h1 id="detailName"></h1><p id="detailUnit"></p><div id="detailGuideLinks" class="guide-links" hidden></div><div id="detailFlag" class="flag" hidden></div>
 <section class="request-panel" id="detailRequestPanel" aria-labelledby="detailRequestTitle">
 <h2 id="detailRequestTitle" tabindex="-1">이 상품 주문서</h2>
 <p class="request-sm">지금은 주문 조건을 선택해 주문서를 이 기기에만 보관합니다. 실제 접수 또는 결제가 아닙니다. 상품별 확인 후 견적을 안내할 수 있습니다.</p>
-<fieldset><legend>주문 조건</legend><div class="request-choices"><label><input type="radio" data-req-key="urgency" name="reqUrgency" value="urgent"><span>긴급 주문<small>울산 현지 실재고 확인 · 가능한 가장 빠른 납품 조건</small></span></label><label><input type="radio" data-req-key="urgency" name="reqUrgency" value="flexible"><span>일반 주문<small>전국 온라인·도매 동일 품목 배송 포함 비용 비교</small></span></label></div></fieldset>
+<fieldset><legend>주문 조건</legend><div class="request-choices"><label><input type="radio" data-req-key="urgency" name="reqUrgency" value="urgent"><span>긴급 주문<small>빠른 배송 요청</small></span></label><label><input type="radio" data-req-key="urgency" name="reqUrgency" value="flexible"><span>일반 주문<small>일반 배송 요청</small></span></label></div></fieldset>
 <div id="purchaseMethodSlot"></div>
 <div class="request-qty"><label for="reqQty">희망 수량 (등록 단위)</label><input id="reqQty" data-req-key="qty" type="number" min="1" max="999" step="1" value="1" inputmode="numeric"></div>
 <div id="deliveryQuotePanel" class="delivery-quote" hidden><h3>선택 주문 조건</h3><p id="deliveryQuoteStatus" class="request-sm" aria-live="polite"></p><dl><div><dt>등록 단위 판매가</dt><dd id="deliveryQuotePrice">견적 확인 필요</dd></div><div><dt>상품 합계</dt><dd id="deliveryQuoteSubtotal">견적 확인 필요</dd></div><div><dt>배송비</dt><dd id="deliveryQuoteShipping">견적 확인 필요</dd></div><div><dt>최종 합계</dt><dd id="deliveryQuoteTotal">견적 확인 필요</dd></div></dl><p class="request-sm request-warning">표시는 확인된 견적 안내이며 실제 주문·결제는 중단 중입니다.</p></div><div id="proxyQuoteSlot"></div><p id="detailRequestState" class="request-sm" aria-live="polite">선택하시면 이 기기에 선택 상품가 기록됩니다.</p>
 <div class="request-controls order-request-actions"><button type="button" id="prepareOrderRequest" class="order-cta" aria-describedby="orderRequestStatus">주문하기</button><button type="button" id="clearDetailRequest" disabled>이 상품 기록 지우기</button></div><p id="orderRequestStatus" class="request-sm request-warning" role="status" aria-live="polite">실제 주문은 접수되지 않습니다.</p>
-<p class="request-sm request-warning">긴급 주문은 울산 현지 실재고 및 가장 빠른 납품 가능 조건 확인 요청입니다. 일반 주문은 전국 온라인·도매 동일 상품/규격/수량의 배송 포함 최저 조달 조건 확인 요청입니다. 특정 도착 시간 보장 또는 실제 주문 접수가 아닙니다.</p>
+<p class="request-sm request-warning">배송 일정과 금액은 확인 후 안내합니다.</p>
 </section>
 <nav class="detail-jumps" aria-label="상세 정보 바로가기"><button type="button" data-section="detailOverview">핵심 정보</button><button type="button" data-section="detailSpecsSection">전체 사양</button><button type="button" data-section="detailChecksSection">현장 확인</button></nav>
 <section class="detail-section" id="detailOverview"><p class="detail-eyebrow">PRODUCT OVERVIEW</p><h2>한눈에 보는 상품</h2><div id="detailOverviewCard"></div></section>
@@ -130,11 +130,10 @@ dialog{width:min(96vw,680px);max-height:92dvh;padding:0;border:0;border-radius:1
 <div class="checkout-body">
 <p class="checkout-notice">상품·주문 조건·배송지를 확인하세요. 실제 주문 접수 연결은 확인 중이며 현재 주문이 자동 전송되거나 결제되지 않습니다.</p>
 <section class="checkout-block"><h2>선택 상품</h2><div id="checkoutLines"></div><dl class="checkout-total"><div><dt>상품 합계</dt><dd id="checkoutSubtotal">견적 확인 필요</dd></div><div><dt>배송비 합계</dt><dd id="checkoutShipping">견적 확인 필요</dd></div><div><dt>총액</dt><dd id="checkoutTotal">견적 확인 필요</dd></div></dl><p class="request-sm" id="checkoutPriceNotice" aria-live="polite"></p></section>
-<section class="checkout-block"><h2>배송 주소</h2><p class="request-sm">주소는 이 화면에서만 임시로 확인합니다. 서버 전송·기기 영구저장·복사 내역에 포함되지 않으며 화면을 닫으면 지워집니다.</p>
-<label for="checkoutPostcode">우편번호 <small>(선택)</small></label><input id="checkoutPostcode" inputmode="numeric" maxlength="5" type="text" autocomplete="off" placeholder="5자리 우편번호">
-<label for="checkoutAddress">배송 주소 <strong class="required-mark">(필수)</strong></label><input id="checkoutAddress" type="text" maxlength="160" autocomplete="off" required placeholder="도로명 또는 지번 주소">
-<label for="checkoutAddressDetail">상세주소 <small>(선택)</small></label><input id="checkoutAddressDetail" type="text" maxlength="120" autocomplete="off" placeholder="동·층·호 또는 현장 상세 위치">
-<label for="checkoutPhone">연락처 <small>(선택 · 실제 접수 미연결)</small></label><input id="checkoutPhone" type="tel" maxlength="24" autocomplete="off" placeholder="필요한 경우">
+<section class="checkout-block"><h2>배송 정보</h2><p class="request-sm">배송 정보는 이 화면에서만 확인하며 접수 연결 전에는 전송·저장하지 않습니다.</p>
+<label for="checkoutAddress">기본 주소</label><input id="checkoutAddress" type="text" maxlength="160" autocomplete="off" required placeholder="도로명 또는 지번 주소">
+<label for="checkoutAddressDetail">상세 주소</label><input id="checkoutAddressDetail" type="text" maxlength="120" autocomplete="off" required placeholder="동·층·호 또는 현장 상세 위치">
+<label for="checkoutPhone">휴대폰 번호</label><input id="checkoutPhone" type="tel" inputmode="tel" maxlength="24" autocomplete="off" required placeholder="010-0000-0000">
 </section>
 <p id="checkoutStatus" class="checkout-notice" role="status" aria-live="polite">주소와 주문 조건을 확인한 후 주문하기를 누르세요.</p>
 <button type="button" id="finalCheckoutOrder" class="checkout-order-button">주문하기</button>
@@ -456,7 +455,7 @@ function updateBatchUI(){
 }
 
 let orderSheetIds=[];
-const CHECKOUT_PRIVATE_FIELDS=["checkoutPostcode","checkoutAddress","checkoutAddressDetail","checkoutPhone"];
+const CHECKOUT_PRIVATE_FIELDS=["checkoutAddress","checkoutAddressDetail","checkoutPhone"];
 function clearCheckoutPrivateFields(){for(const id of CHECKOUT_PRIVATE_FIELDS)$(id).value="";}
 function checkoutQuote(id,p,normalConfig=APPROVED_DELIVERY_PRICES,proxyConfig=APPROVED_PROXY_COSTS,now=Date.now()){
  const x=REQUEST_ITEMS.get(id);
@@ -490,8 +489,10 @@ function finalizeOrderSheet(){
  $("checkoutStatus").textContent="선택한 상품의 주문 조건을 다시 확인해야 합니다. 실제 주문은 접수되지 않았습니다.";return false;}
  const address=String($("checkoutAddress").value||"").trim();
  if(!address){$("checkoutStatus").textContent="배송 주소를 입력해 주세요."; $("checkoutAddress").focus();return false;}
- const postcode=String($("checkoutPostcode").value||"").trim();
- if(postcode&&!/^\d{5}$/.test(postcode)){$("checkoutStatus").textContent="우편번호는 5자리 숫자로 입력하거나 비워 두세요."; $("checkoutPostcode").focus();return false;}
+ const detailAddress=String($("checkoutAddressDetail").value||"").trim();
+ if(!detailAddress){$("checkoutStatus").textContent="상세 주소를 입력해 주세요."; $("checkoutAddressDetail").focus();return false;}
+ const phone=String($("checkoutPhone").value||"").trim();
+ if(!/^010[ -]?\d{4}[ -]?\d{4}$/.test(phone)){$("checkoutStatus").textContent="휴대폰 번호를 확인해 주세요."; $("checkoutPhone").focus();return false;}
  // No external request, no order number, no successful receipt; non-sensitive selections only may persist.
  for(const id of orderSheetIds){const p=getRequest(id);requestDrafts.set(id,{...p,prepared:true});}
  saveRequests();renderRequestSummary();renderItems();
@@ -537,5 +538,5 @@ $("copyRequests").onclick=async()=>{
 
  renderCats();renderItems();renderRequestSummary();
  // Existing installed PWA clients receive catalog-only service worker; no order/payment function is present.
-if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("./b2b-sw.js?v=49",{scope:"./b2b-order.html",updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{});
+if("serviceWorker" in navigator&&location.protocol!=="file:")navigator.serviceWorker.register("./b2b-sw.js?v=50",{scope:"./b2b-order.html",updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{});
 </script></body></html>
