@@ -1,13 +1,18 @@
 /* Catalog-only safety release: never fall back to earlier B2B order cache. */
-const CACHE='gcu-b2b-order-v47';
+const CACHE='gcu-b2b-order-v49';
 const PAGE='./b2b-order.html';
 const MARK='content="catalog-only-v41"';
-const REV='content="detail-v47"';
+const MIN_CATALOG_REVISION=49;
+const REV=/<meta\s+name="gcu-catalog-revision"\s+content="detail-v(\d+)"\s*\/?>/;
 const FALLBACK=()=>new Response('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>굿사이클 상품 안내</title><p>상품 정보 갱신 중입니다. 인터넷 연결 후 다시 열어 주세요. 주문과 결제는 중단되어 있습니다.</p></html>',{status:503,headers:{"Content-Type":"text/html;charset=utf-8","Cache-Control":"no-store"}});
-const safe=async res=>res&&res.ok&&(await res.clone().text()).includes(MARK)&&(await res.clone().text()).includes(REV);
+const safe=async res=>{
+ if(!res||!res.ok)return false;
+ const body=await res.clone().text(),match=body.match(REV),n=match?Number(match[1]):NaN;
+ return body.includes(MARK)&&Number.isSafeInteger(n)&&n>=MIN_CATALOG_REVISION;
+};
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const c=await caches.open(CACHE);
- try{const r=await fetch(PAGE,{cache:'reload'});if(await safe(r))await c.put(PAGE,r)}catch{}
+ try{const r=await fetch(PAGE+"?v=49",{cache:'reload'});if(await safe(r))await c.put(PAGE,r)}catch{}
  await self.skipWaiting();
 })()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
